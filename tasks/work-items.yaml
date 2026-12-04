@@ -6935,8 +6935,8 @@ items:
   - id: slice-93
     title: graph marks a dependency that points from a higher level to a lower one
     phase: 1
-    owner: null
-    status: todo
+    owner: donvargax
+    status: doing
     depends_on: []
     kind: slice
     why: >
