@@ -7260,3 +7260,71 @@ Feature: Mutation testing
       Then the report names its site "mutation.flaky" with outcomes "killed", "survived"
       And the exit code is 0
       And stderr has a "flaky" line for its site, in the shape of a survivor's
+
+  # slice-94 (the person, 2026-12-03; unclebob/Acceptance-Pipeline-Specification
+  # accaa33, mutator-spec.md): mutation run also mutates the values of the
+  # Examples tables of a Gherkin feature file and runs the scenarios, to find a
+  # value no step reads, which makes the scenario pass for any value. Decisions:
+  # - Sites: each non-empty cell of each body row of each Examples table under
+  #   a Scenario Outline, in a .feature file. A site is its file, line and
+  #   column, as a source site is. Its function is the outline's @ID tag, or the
+  #   outline's name when it has none. The header row is never mutated.
+  # - Operators. Upstream's rules are pseudo-random: a comma list mutates one
+  #   item, true/false flip, null, nil and none become text, an integer or a
+  #   decimal moves by a random delta, ISO dates, times and durations move, any
+  #   other text gets one small edit. Sites here must be stable, because a site
+  #   is identified by its replacement, so every delta is +1 and every edit
+  #   fixed: an integer or decimal becomes n+1 (the same number of decimals);
+  #   true/false and yes/no flip, keeping their case; null, nil and none, and
+  #   any other text, get one character changed; a comma list changes its
+  #   first item by these rules. Dates, times and durations are text here: one
+  #   character changes.
+  # - Judging: the mutated feature file is written into the worker's copy, as a
+  #   source mutant is, and the outline's scenario runs through mutation.tests,
+  #   the listed-tests runner, with the outline's ID through ids_pattern and
+  #   join. The mutant is killed when that run fails, and survives when it
+  #   passes. A project with no mutation.tests cannot judge a feature file: a
+  #   .feature path given then is a usage error, "tests.unconfigured", exit 80,
+  #   naming mutation.tests.
+  # - Selection: a feature file is judged when given as a path. A run with no
+  #   path judges sources only, as before; feature files in whole runs and the
+  #   nightly are an idea.
+  # - Results are snapshotted under .metrics/mutate/ like a source file's, and
+  #   report-only holds as for a source: a survivor is a finding (ID-MUT-432).
+  # Before the slice a .feature path is no source, so each scenario fails at
+  # its first Then.
+  Rule: mutation run mutates the values of Gherkin Examples tables and runs the scenarios
+
+    @slice-94 @wip
+    Scenario: An Examples value the steps check is killed
+      Given a project whose outline "ID-CART-01" has one Examples row, and whose listed test checks its quantity, price and total
+      When I run mutation run on features/cart.feature with "--workers 1 --json"
+      Then the mutants of the quantity, price and total cells are "killed", each in function "ID-CART-01" with its cell's line and column
+
+    @slice-94 @wip
+    Scenario: An Examples value no step reads survived
+      Given a project whose outline "ID-CART-01" has one Examples row, and whose listed test checks its quantity, price and total
+      When I run mutation run on features/cart.feature with "--workers 1 --json"
+      Then the mutant of the note cell "first" is "survived", as "firsu"
+      And the problem is "mutation.survived", at features/cart.feature, the note cell's line and column
+      And the exit code is 1
+
+    @slice-94 @wip
+    Scenario: The header row of an Examples table is never mutated
+      Given a project whose outline "ID-CART-01" has one Examples row, and whose listed test checks its quantity, price and total
+      When I run mutation run on features/cart.feature with "--workers 1 --json"
+      Then the run judged one mutant for each of the row's four cells, and none on the header row
+
+    @slice-94 @wip
+    Scenario: --report-only reports a surviving Examples value and exits 0
+      Given a project whose outline "ID-CART-01" has one Examples row, and whose listed test checks its quantity, price and total
+      When I run mutation run on features/cart.feature with "--workers 1 --report-only --json"
+      Then the mutant of the note cell "first" is "survived", as "firsu"
+      And the exit code is 0
+
+    @slice-94 @wip
+    Scenario: A feature file cannot be judged without mutation.tests
+      Given a project whose outline "ID-CART-01" has one Examples row, and no mutation.tests
+      When I run mutation run on features/cart.feature with "--workers 1 --json"
+      Then the problem is "tests.unconfigured", naming mutation.tests
+      And the exit code is 80
