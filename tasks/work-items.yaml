@@ -6999,8 +6999,8 @@ items:
   - id: bug-15
     title: tests plan's help says to pass -json through GOFLAGS, which reaches every go a test starts
     phase: 1
-    owner: null
-    status: todo
+    owner: donvargax
+    status: doing
     depends_on: []
     kind: bug
     why: >
