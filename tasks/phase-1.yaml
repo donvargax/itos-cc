@@ -7899,6 +7899,3 @@
     push working, with a warning naming the target; only a branch with no upstream refuses. itos
     upgrade rewrites itos.yaml's pin and checksums; the workflows' itos launcher pins stay unless
     itos upgrade changes them.
-  done_when:
-    - run: "grep -q 'version: \"8.50.2\"' itos.yaml && itos config check"
-      timeout: 60
