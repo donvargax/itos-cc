@@ -6997,3 +6997,14 @@ items:
     status: done
     depends_on: []
     kind: bug
+  - id: mutation-gherkin-whole-runs
+    title: mutation run judges feature files in whole runs and the nightly
+    phase: 1
+    owner: null
+    status: todo
+    depends_on: []
+    kind: idea
+    why: >
+      from slice-94: a feature file is judged only when given as a path; a run with no path judges
+      sources only. Examples cells of every feature file could be sites of the whole run, the
+      nightly and mutation sample.
