@@ -14,6 +14,7 @@ import (
 	"github.com/donvargax/itos-cc/internal/metricsdir"
 	"github.com/donvargax/itos-cc/internal/project"
 	"github.com/donvargax/itos-cc/internal/slices/graph"
+	"github.com/donvargax/itos-cc/internal/slices/mutation/adapters/settings"
 	snapport "github.com/donvargax/itos-cc/internal/snapshot/port"
 	"github.com/donvargax/itos-cc/internal/workdir"
 	"github.com/donvargax/itos-cc/server"
@@ -103,7 +104,7 @@ func newServer(ctx context.Context, roots []string, ui string, logger *log.Logge
 	var b *graph.Builder
 	if err == nil {
 		reading := servedFrom(mutation)
-		reading.Levels, err = servedLevels(ctx, a, roots)
+		reading.Levels, err = servedLevels(roots)
 		if err == nil {
 			b, err = graph.NewBuilder(roots, reading)
 		}
@@ -116,11 +117,11 @@ func newServer(ctx context.Context, roots []string, ui string, logger *log.Logge
 
 // servedLevels are the graph.levels of the first of roots' itos-cc.yaml,
 // read once as serve starts: serve does not watch the file.
-func servedLevels(ctx context.Context, a adapters, roots []string) ([]graph.Level, error) {
+func servedLevels(roots []string) ([]graph.Level, error) {
 	if len(roots) == 0 {
 		return nil, nil
 	}
-	text, err := a.GraphConfig(ctx, roots[0])
+	text, err := settings.Read(project.RootOf(roots[0]))
 	if err != nil {
 		return nil, err
 	}
