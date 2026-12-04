@@ -142,6 +142,7 @@ output of the commands it runs passes as it is.
 | `flags.repeated`             | 80   | every          | `flag`                                                      |
 | `flags.conflict`             | 80   | mutation run, mutation check, mutation sample, mutation except, dry, scrap, units (`--at` with `--changed`) | `flag`                  |
 | `dry.feature.unparsed`       | 0 (a finding) | dry | `file`; the message holds the Gherkin parser's own |
+| `tests.unconfigured`         | 80   | mutation run (a `.feature` path without `mutation.tests`) | `file`, `key` (`mutation.tests`) |
 | `at.bad-rev`                 | 80   | dry, scrap, units | `rev`                                                      |
 | `at.no-git`                  | 82   | dry, scrap, units | none                                                       |
 | `at.unsupported`             | 80   | crap, mutation run, mutation list, mutation check, mutation sample | none                      |

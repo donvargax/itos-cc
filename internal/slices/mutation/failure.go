@@ -105,6 +105,14 @@ type CountedPlanFailed struct {
 	Flag    string
 }
 
+// ExamplesNeedTests is a feature file given to mutation run in a project
+// whose itos-cc.yaml has no mutation.tests: the scenarios of an Examples
+// table are judged through the listed tests alone.
+type ExamplesNeedTests struct {
+	Path string
+}
+
+func (ExamplesNeedTests) failure()  {}
 func (LinesWithoutSince) failure()  {}
 func (SinceWithChanged) failure()   {}
 func (SinceUnavailable) failure()   {}
@@ -119,6 +127,9 @@ func (CountedNoGit) failure()       {}
 func (OutsideRepository) failure()  {}
 func (CountedPlanFailed) failure()  {}
 
+func (f ExamplesNeedTests) Error() string {
+	return f.Path + " is judged through mutation.tests, which is not set"
+}
 func (LinesWithoutSince) Error() string { return "--fail-uncovered=lines without --since" }
 func (SinceWithChanged) Error() string  { return "--since beside --changed" }
 func (f SinceUnavailable) Error() string {

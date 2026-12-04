@@ -403,6 +403,12 @@ keeps the finding records in "problems" and includes "itos_proof" on success.
 Failed baselines, missing coverage evidence, failed trials and other errors
 still fail the command, as does a run that stops early.
 
+A .feature file given as a path is judged by its Examples cells, one change at
+a time (n+1, a flipped true/false or yes/no, else a last character changed,
+never the header row), the outline's scenario run through mutation.tests with
+its @ID tag or name as the ID. It is killed when that run fails. Without
+mutation.tests it is tests.unconfigured, exit 80.
+
 A survivor that itos-cc.yaml excepts (see mutation except) fails nothing: it
 is counted excepted, not survived, and is reused without running, as a kill
 is, while its function and the tests that import its file are unchanged.

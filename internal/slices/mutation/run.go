@@ -93,6 +93,9 @@ func (h Handler) Run(ctx context.Context, q RunQuery) (RunFound, error) {
 		return found, err
 	}
 	found.Root = root
+	if features, others := splitFeatures(q.Paths); len(features) > 0 {
+		return h.runExamples(ctx, q, cfg, features, others)
+	}
 	sources, judge, renamed, lines, excluded, err := h.selectSources(ctx, q.SelectionQuery)
 	if err != nil {
 		return found, err

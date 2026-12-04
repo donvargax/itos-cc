@@ -7295,13 +7295,13 @@ Feature: Mutation testing
   # its first Then.
   Rule: mutation run mutates the values of Gherkin Examples tables and runs the scenarios
 
-    @slice-94 @wip
+    @slice-94 @ID-MUT-439
     Scenario: An Examples value the steps check is killed
       Given a project whose outline "ID-CART-01" has one Examples row, and whose listed test checks its quantity, price and total
       When I run mutation run on features/cart.feature with "--workers 1 --json"
       Then the mutants of the quantity, price and total cells are "killed", each in function "ID-CART-01" with its cell's line and column
 
-    @slice-94 @wip
+    @slice-94 @ID-MUT-440
     Scenario: An Examples value no step reads survived
       Given a project whose outline "ID-CART-01" has one Examples row, and whose listed test checks its quantity, price and total
       When I run mutation run on features/cart.feature with "--workers 1 --json"
@@ -7309,20 +7309,20 @@ Feature: Mutation testing
       And the problem is "mutation.survived", at features/cart.feature, the note cell's line and column
       And the exit code is 1
 
-    @slice-94 @wip
+    @slice-94 @ID-MUT-441
     Scenario: The header row of an Examples table is never mutated
       Given a project whose outline "ID-CART-01" has one Examples row, and whose listed test checks its quantity, price and total
       When I run mutation run on features/cart.feature with "--workers 1 --json"
       Then the run judged one mutant for each of the row's four cells, and none on the header row
 
-    @slice-94 @wip
+    @slice-94 @ID-MUT-442
     Scenario: --report-only reports a surviving Examples value and exits 0
       Given a project whose outline "ID-CART-01" has one Examples row, and whose listed test checks its quantity, price and total
       When I run mutation run on features/cart.feature with "--workers 1 --report-only --json"
       Then the mutant of the note cell "first" is "survived", as "firsu"
       And the exit code is 0
 
-    @slice-94 @wip
+    @slice-94 @ID-MUT-443
     Scenario: A feature file cannot be judged without mutation.tests
       Given a project whose outline "ID-CART-01" has one Examples row, and no mutation.tests
       When I run mutation run on features/cart.feature with "--workers 1 --json"

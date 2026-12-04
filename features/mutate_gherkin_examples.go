@@ -132,7 +132,12 @@ func gherkinProject(m *mutateState, tests bool) error {
 			return err
 		}
 	}
-	return nil
+	if !tests {
+		return nil
+	}
+	// The test passes for the note's mutant alone: it reads no other cell.
+	return w.d.Tests(w.dir, Tests{Language: "go", Command: "sh check.sh ID-CART-01",
+		Surviving: []Site{{File: "features/cart.feature", Line: gherkinRow, Original: "first", Replacement: "firsu"}}})
 }
 
 func gherkinLine(n int) string {

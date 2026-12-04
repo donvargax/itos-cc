@@ -43,6 +43,11 @@ func configInvalid(reason, key, own, fix string) *cli.Problem {
 // failureError words failure, naming a file as rel names it for a person.
 func failureError(failure Failure, rel func(string) string) error {
 	switch failure := failure.(type) {
+	case ExamplesNeedTests:
+		return cli.NewProblem(cli.CodeUsage, "tests.unconfigured",
+			fmt.Sprintf("%s is a feature file, and mutation run judges the values of its Examples tables through mutation.tests, which itos-cc.yaml does not set", named("", failure.Path, rel)),
+			"Set mutation.tests in itos-cc.yaml: list, run with {pattern}, ids_pattern with {ids}, and join with each, holding {id}, and sep; or leave the feature file out of the run.").
+			With("file", named("", failure.Path, rel)).With("key", "mutation.tests")
 	case LinesWithoutSince:
 		return cli.NewProblem(cli.CodeUsage, "flags.conflict", "--fail-uncovered=lines judges only the lines a --since range changed, and was given without --since", "Add --since REF, such as --since origin/main, or write --fail-uncovered alone to judge whole functions.").With("flag", "--fail-uncovered=lines")
 	case SinceWithChanged:

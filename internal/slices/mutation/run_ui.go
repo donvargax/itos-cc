@@ -409,7 +409,7 @@ func (c Run) present(ctx context.Context, p *Presentation, found RunFound, resul
 			_, _ = fmt.Fprintln(ui.Stdout, line)
 		}
 		for _, u := range units {
-			p.Failed(r.Rel, u.Namespace+"#"+u.Name, u.Mutants, uncoveredFails(failUncovered, scope, r.Rel))
+			p.Failed(r.Rel, unitName(u), u.Mutants, uncoveredFails(failUncovered, scope, r.Rel))
 		}
 		if r.Incomplete {
 			for _, m := range r.Mutants {
@@ -601,4 +601,13 @@ func (p *Presentation) describeStop(s *mutants.Stop) string {
 		return fmt.Sprintf("%s:%d in %s", file, s.Line, s.Function)
 	}
 	return "in " + file.String()
+}
+
+// unitName is the name of a unit of a result: its namespace#name, or its name
+// alone for an outline of a feature file, which has no namespace.
+func unitName(u mutants.UnitResult) string {
+	if u.Namespace == "" {
+		return u.Name
+	}
+	return u.Namespace + "#" + u.Name
 }
