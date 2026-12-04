@@ -1,6 +1,10 @@
 package golang_test
 
 import (
+	"os"
+	"os/exec"
+	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/donvargax/itos-cc/internal/slices/tests/adapters/golang"
@@ -34,11 +38,62 @@ func TestCommandsAreBuiltFromTheirParts(t *testing.T) {
 		t.Errorf("placeholders = %q, want %q", got, want)
 	}
 	unit := l.Unit([]domain.UnitTest{{TestRef: domain.TestRef{Package: "./a", Name: "TestB"}}, {TestRef: domain.TestRef{Package: "./a", Name: "TestA"}}, {TestRef: domain.TestRef{Package: "./a", Name: "TestB"}}, {TestRef: domain.TestRef{Package: "./b"}}, {TestRef: domain.TestRef{Package: "./c", Name: "TestC"}}, {TestRef: domain.TestRef{Package: "./c"}}})
-	if want := "go test ./a -run '^(TestB|TestA)$' && go test ./b && go test ./c"; unit != want {
+	if want := "itoscc_status=0; go test ./a -run '^(TestB|TestA)$' || itoscc_status=1; go test ./b || itoscc_status=1; go test ./c || itoscc_status=1; [ \"$itoscc_status\" = 0 ]"; unit != want {
 		t.Errorf("Unit = %q, want %q", unit, want)
 	}
 	skip := l.Unit([]domain.UnitTest{{TestRef: domain.TestRef{Package: "./d"}, Except: []string{"TestA", "TestB"}}, {TestRef: domain.TestRef{Package: "./d", Name: "TestC"}}})
-	if want := "go test ./d -run '^(TestC)$' && go test ./d -skip '^(TestA|TestB)$'"; skip != want {
+	if want := "itoscc_status=0; go test ./d -run '^(TestC)$' || itoscc_status=1; go test ./d -skip '^(TestA|TestB)$' || itoscc_status=1; [ \"$itoscc_status\" = 0 ]"; skip != want {
 		t.Errorf("Unit with a catch-all = %q, want %q", skip, want)
 	}
 }
+
+// stubGo puts a go script first on PATH: it appends its arguments to a log and
+// exits 1 for the package ./a, 0 otherwise.
+func stubGo(t *testing.T) (env []string, log string) {
+	t.Helper()
+	dir := t.TempDir()
+	log = filepath.Join(dir, "calls")
+	script := "#!/bin/sh\necho \"$*\" >> " + log + "\n[ \"$2\" != ./a ]\n"
+	if err := os.WriteFile(filepath.Join(dir, "go"), []byte(script), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	return append(os.Environ(), "PATH="+dir+string(os.PathListSeparator)+os.Getenv("PATH")), log
+}
+
+func twoPackageJob() string {
+	return golang.Language{}.Unit([]domain.UnitTest{{TestRef: domain.TestRef{Package: "./a"}}, {TestRef: domain.TestRef{Package: "./b"}}})
+}
+
+func runShell(t *testing.T, script string) (calls string, err error) {
+	t.Helper()
+	env, log := stubGo(t)
+	cmd := exec.Command("bash", "-c", script)
+	cmd.Env = env
+	err = cmd.Run()
+	b, _ := os.ReadFile(log)
+	return string(b), err
+}
+
+func TestAJobRunsEveryCallWhenTheFirstFailsUnderBash(t *testing.T) {
+	calls, err := runShell(t, twoPackageJob())
+	if want := "test ./a\ntest ./b\n"; calls != want {
+		t.Errorf("calls = %q, want %q", calls, want)
+	}
+	if err == nil {
+		t.Error("the job exited 0 though ./a failed")
+	}
+}
+
+func TestAJobRunsEveryCallWhenTheFirstFailsUnderEval(t *testing.T) {
+	// as go-ci.yml does: a go function in the shell, and the command evaluated.
+	script := "go() { command go \"$@\"; }\neval " + shellQuote(twoPackageJob())
+	calls, err := runShell(t, script)
+	if want := "test ./a\ntest ./b\n"; calls != want {
+		t.Errorf("calls = %q, want %q", calls, want)
+	}
+	if err == nil {
+		t.Error("the eval exited 0 though ./a failed")
+	}
+}
+
+func shellQuote(s string) string { return "'" + strings.ReplaceAll(s, "'", `'\''`) + "'" }

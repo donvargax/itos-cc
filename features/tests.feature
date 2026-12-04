@@ -43,11 +43,11 @@ Feature: Tests: which tests a project's CI runs, whatever the language
     And its JSON output has "jobs.1.name" equal to "go-unit-1"
     And its JSON output has "jobs.1.tests.0.package" equal to "./billing"
     And its JSON output has "jobs.1.tests.0.name" equal to ""
-    And its JSON output has "jobs.1.command" equal to "go test ./billing && go test ./tax"
+    And its JSON output has "jobs.1.command" equal to "itoscc_status=0; go test ./billing || itoscc_status=1; go test ./tax || itoscc_status=1; [ \"$itoscc_status\" = 0 ]"
     When I run "itos-cc tests plan --full"
     Then it exits with code 0
     And its standard output says "go-scenarios-1: go test ./features -godog.tags='@ID-CART-01,@ID-CART-02,@ID-CART-03'"
-    And its standard output says "go-unit-1: go test ./billing && go test ./tax"
+    And its standard output says "go-unit-1: itoscc_status=0; go test ./billing || itoscc_status=1; go test ./tax || itoscc_status=1; [ \"$itoscc_status\" = 0 ]"
 
   @ID-TESTS-101 @slice-86
   Scenario: Without a trailer or a change the plan is the smoke set
@@ -85,7 +85,7 @@ Feature: Tests: which tests a project's CI runs, whatever the language
     And its JSON output has "jobs.0.scenarios.1.sources.0" matching "^trailer [0-9a-f]{8}$"
     And its JSON output has "jobs.0.scenarios.2.id" equal to "@ID-CART-03"
     And its JSON output has "jobs.0.command" equal to "go test ./features -godog.tags='@smoke,@ID-CART-02,@ID-CART-03' -godog.format=cucumber:go-scenarios-1.cucumber.json"
-    And its JSON output has "jobs.1.command" equal to "go test ./billing -run '^(TestInvoiceTotal)$' && go test ./tax -run '^(TestRate)$'"
+    And its JSON output has "jobs.1.command" equal to "itoscc_status=0; go test ./billing -run '^(TestInvoiceTotal)$' || itoscc_status=1; go test ./tax -run '^(TestRate)$' || itoscc_status=1; [ \"$itoscc_status\" = 0 ]"
     And its JSON output has "jobs.1.tests.1.sources.0" matching "^trailer [0-9a-f]{8}$"
 
   @ID-TESTS-106 @slice-86
@@ -517,7 +517,7 @@ Feature: Tests: which tests a project's CI runs, whatever the language
     And its JSON output has "jobs.2.tests.1.name" equal to "TestRefund"
     And its JSON output has "jobs.2.tests.1.weight" equal to 900
     And its JSON output has "jobs.2.weight" equal to 1800
-    And its JSON output has "jobs.2.command" equal to "go test ./billing -run '^(TestRefund)$' && go test ./billing -skip '^(TestInvoiceTotal|TestRefund)$'"
+    And its JSON output has "jobs.2.command" equal to "itoscc_status=0; go test ./billing -run '^(TestRefund)$' || itoscc_status=1; go test ./billing -skip '^(TestInvoiceTotal|TestRefund)$' || itoscc_status=1; [ \"$itoscc_status\" = 0 ]"
     And its JSON output has "jobs.3.name" equal to "go-unit-2"
     And its JSON output has "jobs.3.tests.0.name" equal to "TestInvoiceTotal"
     And its JSON output has "jobs.3.tests.0.weight" equal to 900
@@ -525,7 +525,7 @@ Feature: Tests: which tests a project's CI runs, whatever the language
     And its JSON output has "jobs.3.tests.1.name" equal to ""
     And its JSON output has "jobs.3.tests.1.weight" equal to 1
     And its JSON output has "jobs.3.weight" equal to 901
-    And its JSON output has "jobs.3.command" equal to "go test ./billing -run '^(TestInvoiceTotal)$' && go test ./tax"
+    And its JSON output has "jobs.3.command" equal to "itoscc_status=0; go test ./billing -run '^(TestInvoiceTotal)$' || itoscc_status=1; go test ./tax || itoscc_status=1; [ \"$itoscc_status\" = 0 ]"
     And its JSON output has "jobs.4" equal to null
 
   @ID-TESTS-401 @slice-90
@@ -546,7 +546,7 @@ Feature: Tests: which tests a project's CI runs, whatever the language
     And its JSON output has "jobs.3.tests.0.name" equal to ""
     And its JSON output has "jobs.3.tests.0.except.0" equal to "TestRate"
     And its JSON output has "jobs.3.tests.1.name" equal to "TestRate"
-    And its JSON output has "jobs.3.command" equal to "go test ./tax -run '^(TestRate)$' && go test ./tax -skip '^(TestRate)$'"
+    And its JSON output has "jobs.3.command" equal to "itoscc_status=0; go test ./tax -run '^(TestRate)$' || itoscc_status=1; go test ./tax -skip '^(TestRate)$' || itoscc_status=1; [ \"$itoscc_status\" = 0 ]"
 
   # slice-92: tests plan reads only git. The diff of FROM..TO selects tests; no
   # --issue, no Done when. The cart project's last commit holds the change.
@@ -908,7 +908,7 @@ Feature: Tests: which tests a project's CI runs, whatever the language
     And its JSON output has "jobs.1.tests.2.package" equal to "./pay"
     And its JSON output has "jobs.1.tests.3.package" equal to "./tax"
     And its JSON output has "jobs.1.tests.4" equal to null
-    And its JSON output has "jobs.1.command" equal to "go test ./billing && go test ./ledger && go test ./pay && go test ./tax"
+    And its JSON output has "jobs.1.command" equal to "itoscc_status=0; go test ./billing || itoscc_status=1; go test ./ledger || itoscc_status=1; go test ./pay || itoscc_status=1; go test ./tax || itoscc_status=1; [ \"$itoscc_status\" = 0 ]"
 
   @ID-TESTS-508 @slice-92
   Scenario: A change to go.mod, go.sum or a workflow plans the full suite, with its reason
@@ -928,7 +928,7 @@ Feature: Tests: which tests a project's CI runs, whatever the language
     And its JSON output has "full" equal to true
     And its JSON output has "reasons.0" matching "go\.mod"
     And its JSON output has "jobs.0.scenarios.2.id" equal to "@ID-CART-03"
-    And its JSON output has "jobs.1.command" equal to "go test ./billing && go test ./tax"
+    And its JSON output has "jobs.1.command" equal to "itoscc_status=0; go test ./billing || itoscc_status=1; go test ./tax || itoscc_status=1; [ \"$itoscc_status\" = 0 ]"
     And ".github/workflows/ci.yml" holds:
       """
       name: ci
@@ -941,7 +941,7 @@ Feature: Tests: which tests a project's CI runs, whatever the language
     Then it exits with code 0
     And its JSON output has "full" equal to true
     And its JSON output has "reasons.0" matching "\.github/workflows/ci\.yml"
-    And its JSON output has "jobs.1.command" equal to "go test ./billing && go test ./tax"
+    And its JSON output has "jobs.1.command" equal to "itoscc_status=0; go test ./billing || itoscc_status=1; go test ./tax || itoscc_status=1; [ \"$itoscc_status\" = 0 ]"
 
   @ID-TESTS-509 @slice-92
   Scenario: tests plan has no --issue, and its help says the diff selects tests
