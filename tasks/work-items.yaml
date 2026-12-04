@@ -7004,15 +7004,7 @@ items:
     title: tests plan chains a job's go test calls with &&, so one red package skips the rest of its shard
     phase: 1
     owner: donvargax
-    status: doing
+    status: done
     depends_on: []
     kind: bug
-    why: >
-      Issue #94: commands.go joins a job's per-package go test calls with ' && ', so in CI the first
-      failing package stops the job and every later package of the shard never runs; a second
-      failure hides until the first is fixed. Run every call and fail if any failed, as one shell
-      line valid under bash -c and eval (go-template-itos's go-ci.yml evals it inside a function
-      that adds -json to go test): itoscc_status=0; go test ./a ... || itoscc_status=1; go test ./b
-      ... || itoscc_status=1; [ "$itoscc_status" = 0 ] , with no exit, so an eval'd command does not
-      end the caller's shell. A job of one call keeps its plain command. Released as a patch.
     refs: ["#94"]
