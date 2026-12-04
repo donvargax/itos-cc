@@ -70,6 +70,15 @@ func graphSteps(sc *godog.ScenarioContext, w *world) {
 		return graph.isModule(repo + "/app/store")
 	})
 	sc.Step(`^each function in \.metrics/graph\.json is marked stale exactly when "itos-cc mutation check" calls it stale$`, g.staleAsCheck)
+	sc.Step(`^in \.metrics/graph\.json the edge from (\S+) to (\S+) is marked against the levels "([^"]*)" to "([^"]*)"$`, g.edgeMarked)
+	sc.Step(`^in \.metrics/graph\.json the edge from (\S+) to (\S+) is not marked against the levels$`, g.edgeNotMarked)
+	sc.Step(`^its report lists the dependency from (\S+) \(([^)]*)\) to (\S+) \(([^)]*)\)$`, g.reportLists)
+	sc.Step(`^its report lists no dependency against the levels$`, func() error {
+		if strings.Contains(w.stdout, "against the levels") {
+			return fmt.Errorf("the report lists dependencies against the levels\n%s", w.report())
+		}
+		return nil
+	})
 	sc.Step(`^\.metrics/graph\.json is byte for byte as it was$`, func() error {
 		now, err := g.read()
 		if err != nil {
@@ -163,9 +172,13 @@ type writtenGraph struct {
 	Version *int          `json:"version"`
 	Nodes   []writtenNode `json:"nodes"`
 	Edges   []struct {
-		From string `json:"from"`
-		To   string `json:"to"`
-		Kind string `json:"kind"`
+		From          string `json:"from"`
+		To            string `json:"to"`
+		Kind          string `json:"kind"`
+		AgainstLevels *struct {
+			From string `json:"from"`
+			To   string `json:"to"`
+		} `json:"against_levels"`
 	} `json:"edges"`
 }
 
@@ -321,4 +334,56 @@ func (g *graphState) staleAsCheck() error {
 		return fmt.Errorf("mutation check calls the functions %v, not one fresh and one stale\n%s", states, stdout)
 	}
 	return nil
+}
+
+// edgeMarked is whether the import edge from module from to module to, the
+// repository's own, is marked as pointing from level from to level to.
+func (g *graphState) edgeMarked(from, to, fromLevel, toLevel string) error {
+	graph, repo, err := g.graph()
+	if err != nil {
+		return err
+	}
+	for _, e := range graph.Edges {
+		if e.From == repo+"/"+from && e.To == repo+"/"+to && e.Kind == "import" {
+			if e.AgainstLevels == nil || e.AgainstLevels.From != fromLevel || e.AgainstLevels.To != toLevel {
+				return fmt.Errorf("the edge from %s to %s is marked %+v, not from %s to %s\n%s", from, to, e.AgainstLevels, fromLevel, toLevel, g.w.report())
+			}
+			return nil
+		}
+	}
+	return fmt.Errorf("no import edge from %s to %s: %+v", from, to, graph.Edges)
+}
+
+// edgeNotMarked is whether the import edge from module from to module to
+// carries no mark.
+func (g *graphState) edgeNotMarked(from, to string) error {
+	graph, repo, err := g.graph()
+	if err != nil {
+		return err
+	}
+	for _, e := range graph.Edges {
+		if e.From == repo+"/"+from && e.To == repo+"/"+to && e.Kind == "import" {
+			if e.AgainstLevels != nil {
+				return fmt.Errorf("the edge from %s to %s is marked %+v\n%s", from, to, *e.AgainstLevels, g.w.report())
+			}
+			return nil
+		}
+	}
+	return fmt.Errorf("no import edge from %s to %s: %+v", from, to, graph.Edges)
+}
+
+// reportLists is whether what graph printed lists a dependency from module
+// from, at level fromLevel, to module to, at toLevel, as a line of its own.
+func (g *graphState) reportLists(from, fromLevel, to, toLevel string) error {
+	_, repo, err := g.graph()
+	if err != nil {
+		return err
+	}
+	want := fmt.Sprintf("%s/%s (%s) -> %s/%s (%s)", repo, from, fromLevel, repo, to, toLevel)
+	for _, line := range strings.Split(g.w.stdout, "\n") {
+		if strings.TrimSpace(line) == want {
+			return nil
+		}
+	}
+	return fmt.Errorf("the report holds no line %q\n%s", want, g.w.report())
 }

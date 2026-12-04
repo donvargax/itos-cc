@@ -73,3 +73,74 @@ Feature: The architecture graph as a snapshot
     When I run "itos-cc graph --json"
     Then stdout is one object with "schema": 1, "ok", "repositories", "modules", "functions", and "edges"
     And the exit code is 0
+
+  # slice-93 (the person, 2026-12-03): graph marks a dependency that points
+  # from a higher architectural level to a lower one (the Dependency Rule),
+  # as a mark in the graph and its report, never a check that fails a
+  # build: graph's exit codes do not change. Decided:
+  # 1. The levels come from itos-cc.yaml's graph.levels, listed from the
+  #    highest (policy, the most abstract) to the lowest (details), each
+  #    with a name and paths, for example
+  #    graph: {levels: [{name: domain, paths: ["internal/**/domain/**"]},
+  #    {name: adapters, paths: ["internal/**/adapters/**"]}, {name: entry,
+  #    paths: ["cmd/**"]}]}.
+  # 2. paths are doublestar globs from the project root, as exclude's are. A
+  #    file takes the first level whose glob matches it, and a module takes
+  #    the level of its first file that has one.
+  # 3. The key is listed in the config format (ADR-0068 refuses unknown
+  #    keys) and docs/CONFIG.md. A level with no name, or with no paths, is
+  #    config.invalid.
+  # 4. An edge whose source is at a higher level than its target is marked:
+  #    in graph.json, an additive "against_levels": {"from": ..., "to": ...}
+  #    on the edge, and in graph's text report, a section listing each such
+  #    edge. The viewer draws it red, with the two levels in its tooltip and
+  #    side panel.
+  # 5. An edge with an unlevelled end, or within one level, is not marked.
+  #    With no graph.levels the output is what it was.
+  # Before this item every scenario but the last two fails at its Then.
+  @slice-93 @wip
+  Scenario: A dependency from a higher level to a lower one is marked
+    Given a Go module with the packages app and app/store, app importing app/store
+    And itos-cc.yaml holds 'graph: {levels: [{name: domain, paths: ["app/*.go"]}, {name: adapters, paths: ["app/store/**"]}]}'
+    When I run "itos-cc graph"
+    Then the exit code is 0
+    And in .metrics/graph.json the edge from app to app/store is marked against the levels "domain" to "adapters"
+    And its report lists the dependency from app (domain) to app/store (adapters)
+
+  @slice-93 @wip
+  Scenario: A dependency from a lower level to a higher one is not marked
+    Given a Go module with the packages app and app/store, app importing app/store
+    And itos-cc.yaml holds 'graph: {levels: [{name: domain, paths: ["app/store/**"]}, {name: adapters, paths: ["app/*.go"]}]}'
+    When I run "itos-cc graph"
+    Then the exit code is 0
+    And in .metrics/graph.json the edge from app to app/store is not marked against the levels
+    And its report lists no dependency against the levels
+
+  @slice-93 @wip
+  Scenario: A dependency with an unlevelled end is not marked
+    Given a Go module with the packages app and app/store, app importing app/store
+    And itos-cc.yaml holds 'graph: {levels: [{name: domain, paths: ["app/*.go"]}]}'
+    When I run "itos-cc graph"
+    Then the exit code is 0
+    And in .metrics/graph.json the edge from app to app/store is not marked against the levels
+    And its report lists no dependency against the levels
+
+  @slice-93 @wip
+  Scenario: Without graph.levels the output is as it was
+    Given a Go module with the packages app and app/store, app importing app/store
+    When I run "itos-cc graph"
+    Then its standard output is one line
+    And in .metrics/graph.json the edge from app to app/store is not marked against the levels
+
+  @slice-93 @wip
+  Scenario Outline: A level with no <missing> is a config error
+    Given a Go module with the packages app and app/store, app importing app/store
+    And itos-cc.yaml holds '<yaml>'
+    When I run "itos-cc graph"
+    Then the problem is "config.invalid", with key "<key>"
+    And the exit code is 80
+
+    Examples:
+      | missing | yaml                                                   | key                |
+      | name    | graph: {levels: [{paths: ["app/**"]}]}                 | graph.levels[0]    |
+      | paths   | graph: {levels: [{name: domain}]}                      | graph.levels[0]    |
