@@ -7011,7 +7011,7 @@ items:
   - id: T-255
     title: Pin itos 8.50.2
     phase: 1
-    owner: null
-    status: todo
+    owner: donvargax
+    status: doing
     depends_on: []
     kind: task
