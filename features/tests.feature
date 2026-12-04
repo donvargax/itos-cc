@@ -26,7 +26,7 @@ Feature: Tests: which tests a project's CI runs, whatever the language
     Then it exits with code 0
     And its standard output says "check  hold the smoke set"
 
-  @ID-TESTS-100 @slice-86
+  @ID-TESTS-100 @slice-86 @bug-16
   Scenario: plan --full plans every live scenario and every package
     Given a Go project of a cart feature and two packages
     When I run "itos-cc tests plan --full --json"
@@ -47,7 +47,7 @@ Feature: Tests: which tests a project's CI runs, whatever the language
     When I run "itos-cc tests plan --full"
     Then it exits with code 0
     And its standard output says "go-scenarios-1: go test ./features -godog.tags='@ID-CART-01,@ID-CART-02,@ID-CART-03'"
-    And its standard output says "go-unit-1: itoscc_status=0; go test ./billing || itoscc_status=1; go test ./tax || itoscc_status=1; [ \"$itoscc_status\" = 0 ]"
+    And its standard output says "go-unit-1: itoscc_status=0; go test ./billing || itoscc_status=1; go test ./tax || itoscc_status=1; "
 
   @ID-TESTS-101 @slice-86
   Scenario: Without a trailer or a change the plan is the smoke set

@@ -43,7 +43,7 @@ func quote(s string) string {
 	return "'" + strings.ReplaceAll(s, "'", `'\''`) + "'"
 }
 
-// Unit is the go test calls that run tests, chained with &&, a package's
+// Unit is the go test calls that run tests, each run and any failure failing the line, a package's
 // named tests in one call, a package with no name whole, and a package with
 // no name and tests to leave out whole but for them, with -skip.
 func (Language) Unit(tests []domain.UnitTest) string {
@@ -77,7 +77,16 @@ func (Language) Unit(tests []domain.UnitTest) string {
 			calls = append(calls, "go test "+p+" -skip '^("+strings.Join(skips[p], "|")+")$'")
 		}
 	}
-	return strings.Join(calls, " && ")
+	if len(calls) < 2 {
+		return strings.Join(calls, "")
+	}
+	// Every call runs and any failure fails the line. No exit, so it works
+	// under bash -c and under eval inside a caller's shell.
+	line := "itoscc_status=0; "
+	for _, c := range calls {
+		line += c + " || itoscc_status=1; "
+	}
+	return line + `[ "$itoscc_status" = 0 ]`
 }
 
 var testName = regexp.MustCompile(`^Test\w*$`)
