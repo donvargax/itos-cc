@@ -6915,17 +6915,9 @@ items:
     title: mutation mutates the values in Gherkin Examples tables and runs the scenarios
     phase: 1
     owner: donvargax
-    status: doing
+    status: done
     depends_on: []
     kind: slice
-    why: >
-      Was mutation-gherkin-examples.
-      From the survey of Uncle Bob's tools (2026-12-03, read-only).
-      unclebob/Acceptance-Pipeline-Specification (accaa33) mutates example values in a feature
-      file's parsed form and reruns the generated tests, to find examples that are not connected to
-      the program under test. itos-cc mutates source only, so a scenario whose Examples values the
-      steps never check passes for any value. A site per Examples cell, killed when the scenario
-      fails; godog is the first runner. See docs/upstream.md.
   - id: slice-89
     title: dry reports repeated and near-duplicate step text in feature files
     phase: 1
