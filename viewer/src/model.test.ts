@@ -46,6 +46,24 @@ const graph: Graph = {
 const idx = buildIndex(graph);
 const labels = (container: string) => view(idx, container).nodes.map((n) => n.label);
 
+describe("dependency levels", () => {
+  const marked: Graph = {
+    ...graph,
+    edges: [
+      { from: "shop/api", to: "shop/web/src/app", count: 3, kind: "import", against_levels: { from: "domain", to: "adapters" } },
+      { from: "shop/web/src/app", to: "shop/app/src/main/com/acme/Invoice", count: 2, kind: "import" },
+    ],
+  };
+
+  it("flags an edge that points from a higher level to a lower one, with both levels", () => {
+    const edges = view(buildIndex(marked), "shop").edges;
+    expect(edges.map((e) => `${e.source}->${e.target} ${JSON.stringify(e.against)}`)).toEqual([
+      'shop/api->shop/web/src [{"from":"domain","to":"adapters"}]',
+      "shop/web/src->shop/app/src/main/com/acme []",
+    ]);
+  });
+});
+
 describe("view", () => {
   it("collapses single-child directory chains into one box", () => {
     expect(labels("shop")).toEqual(["api", "app/src/main/com/acme", "web/src"]);

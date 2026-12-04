@@ -42,11 +42,21 @@ other snapshots hold, its mutation results stale exactly when mutation
 check calls them stale. The repository is named by its git remote origin's
 repository name, or by its folder's without one. Every file of the project
 is read, whatever itos-cc.yaml's exclude says. The file is sorted and holds
-no time, so an unchanged project writes it byte for byte again.`,
+no time, so an unchanged project writes it byte for byte again.
+
+itos-cc.yaml's graph.levels lists architectural levels from the highest
+(policy) to the lowest (details), each with a name and paths, doublestar
+globs from the project root: graph.levels: [{name: domain, paths:
+["internal/**/domain/**"]}, {name: adapters, paths: ["internal/**/adapters/**"]}].
+A file takes the first level whose glob matches it, and a module that of its
+first file with one. An edge from a module at a higher level to one at a
+lower level, against the Dependency Rule, is marked in graph.json with
+"against_levels", and listed in the report; it never fails the command. An
+edge with an unlevelled end, or within one level, is not marked.`,
 		JSON: `"repositories", "modules", "functions", "edges"`,
 		Exits: []cli.Exit{
 			{Code: 0, Meaning: "success, whatever the graph holds"},
-			{Code: cli.CodeUsage, Meaning: "a usage error: a bad flag or an argument"},
+			{Code: cli.CodeUsage, Meaning: "a usage error: a bad flag or an argument; or config.invalid: a graph.levels level with no name or no paths, or a path that is no pattern"},
 		},
 		Examples: []string{
 			"itos-cc graph",
@@ -67,6 +77,9 @@ type Handler struct {
 	Store        snapport.Store
 	Mutation     Mutation
 	Origin       func(ctx context.Context, root string) string
+	// Config is the text of itos-cc.yaml at a root, nil for no file; nil
+	// for no levels to read.
+	Config func(ctx context.Context, root string) ([]byte, error)
 }
 
 // Ports are what the graph command reaches the world through, which cmd's
@@ -79,6 +92,7 @@ type Ports interface {
 	SnapshotStore() snapport.Store
 	GraphMutation() (Mutation, error)
 	RepositoryOrigin(ctx context.Context, root string) string
+	GraphConfig(ctx context.Context, root string) ([]byte, error)
 }
 
 // NewHandler is the handler over p's ports; the Mutation port's failure is
@@ -88,7 +102,7 @@ func NewHandler(_ context.Context, p Ports) (Handler, error) {
 	if err != nil {
 		return Handler{}, err
 	}
-	return Handler{Tree: p.SelectionTree(), Surroundings: p.LangSurroundings(), Store: p.SnapshotStore(), Mutation: mutation, Origin: p.RepositoryOrigin}, nil
+	return Handler{Tree: p.SelectionTree(), Surroundings: p.LangSurroundings(), Store: p.SnapshotStore(), Mutation: mutation, Origin: p.RepositoryOrigin, Config: p.GraphConfig}, nil
 }
 
 // Written is what Handle wrote: the counts of the graph's repositories,
@@ -98,6 +112,18 @@ type Written struct {
 	Modules      int `json:"modules"`
 	Functions    int `json:"functions"`
 	Edges        int `json:"edges"`
+	// Against lists the edges that point from a higher level of
+	// graph.levels to a lower one, none, and not written, without levels.
+	Against []AgainstEdge `json:"against_levels,omitempty"`
+}
+
+// AgainstEdge is one edge that points from a higher level to a lower one:
+// its two modules and the levels they are at.
+type AgainstEdge struct {
+	From      string `json:"from"`
+	FromLevel string `json:"from_level"`
+	To        string `json:"to"`
+	ToLevel   string `json:"to_level"`
 }
 
 // Handle builds the graph of the project whose root is the store's, under
@@ -111,8 +137,18 @@ func (h Handler) Handle(ctx context.Context) (Written, error) {
 		return Written{}, failure
 	}
 	name := RepositoryName(h.Origin(ctx, root), filepath.Base(root))
+	var levels []Level
+	if h.Config != nil {
+		text, err := h.Config(ctx, root)
+		if err != nil {
+			return Written{}, err
+		}
+		if levels, err = ParseLevels(text); err != nil {
+			return Written{}, err
+		}
+	}
 	b, err := NewBuilder([]string{root}, Reading{Tree: h.Tree, Surroundings: h.Surroundings, Store: func(string) snapport.Store { return h.Store },
-		Mutation: h.Mutation, Top: func(string) string { return root }, Name: func(string) string { return name }})
+		Mutation: h.Mutation, Top: func(string) string { return root }, Name: func(string) string { return name }, Levels: levels})
 	if err != nil {
 		return Written{}, err
 	}
@@ -122,6 +158,11 @@ func (h Handler) Handle(ctx context.Context) (Written, error) {
 	}
 	g.Version = snapshot.Version
 	written := Written{Edges: len(g.Edges)}
+	for _, e := range g.Edges {
+		if e.AgainstLevels != nil {
+			written.Against = append(written.Against, AgainstEdge{From: e.From, FromLevel: e.AgainstLevels.From, To: e.To, ToLevel: e.AgainstLevels.To})
+		}
+	}
 	for _, n := range g.Nodes {
 		switch n.Kind {
 		case "repo":
@@ -162,6 +203,12 @@ func (c CLI) Run(ctx context.Context, ui *cli.UI, h Handler) int {
 	}
 	if !c.JSON {
 		_, _ = fmt.Fprintf(ui.Stdout, "%d modules, %d functions and %d edges in .metrics/graph.json\n", written.Modules, written.Functions, written.Edges)
+		if len(written.Against) > 0 {
+			_, _ = fmt.Fprintf(ui.Stdout, "\ndependencies against the levels: %d, each from a higher level to a lower one\n", len(written.Against))
+			for _, e := range written.Against {
+				_, _ = fmt.Fprintf(ui.Stdout, "  %s (%s) -> %s (%s)\n", e.From, e.FromLevel, e.To, e.ToLevel)
+			}
+		}
 	}
 	return ui.Emit(c.JSON, written, nil)
 }

@@ -92,6 +92,14 @@ type raw struct {
 		Tests *rawTests `yaml:"tests"`
 		Copy  []string  `yaml:"copy"`
 	} `yaml:"mutation"`
+	// Graph is the graph command's key, which graph reads itself; it is
+	// listed here so the loader's walk accepts it.
+	Graph *struct {
+		Levels []struct {
+			Name  *string  `yaml:"name"`
+			Paths []string `yaml:"paths"`
+		} `yaml:"levels"`
+	} `yaml:"graph"`
 	// Tests is the tests command's key, which its own adapter reads; it is
 	// listed here so the loader's walk accepts it.
 	Tests *struct {

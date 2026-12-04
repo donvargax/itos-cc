@@ -59,6 +59,9 @@ type Edge struct {
 	Count int      `json:"count"`
 	Kind  string   `json:"kind"` // import or http
 	Via   []string `json:"via,omitempty"`
+	// AgainstLevels marks an edge that points from a higher level of
+	// graph.levels to a lower one; it is nil, and not written, otherwise.
+	AgainstLevels *Against `json:"against_levels,omitempty"`
 }
 
 // Graph is every repository's tree and the module dependencies.

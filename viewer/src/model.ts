@@ -51,6 +51,7 @@ export interface ViewEdge {
   pairs: [string, string][]; // the module dependencies behind this arrow
   via: string[]; // routes, for http
   cycle: boolean;
+  against: { from: string; to: string }[]; // the levels of the dependencies that point from a higher level to a lower one
 }
 
 export interface View {
@@ -113,10 +114,12 @@ export function view(idx: Index, container: string): View {
     const b = box.get(e.to);
     if (a && b && a !== b) {
       const key = `${e.kind}:${a}->${b}`;
-      const edge = edges.get(key) ?? { id: key, source: a, target: b, kind: e.kind, count: 0, pairs: [], via: [], cycle: false };
+      const edge = edges.get(key) ?? { id: key, source: a, target: b, kind: e.kind, count: 0, pairs: [], via: [], cycle: false, against: [] };
       edge.count += e.count;
       edge.pairs.push([e.from, e.to]);
       for (const v of e.via ?? []) if (!edge.via.includes(v)) edge.via.push(v);
+      const a2 = e.against_levels;
+      if (a2 && !edge.against.some((l) => l.from === a2.from && l.to === a2.to)) edge.against.push(a2);
       edges.set(key, edge);
     } else if (a && !b) {
       byId.get(a)!.outgoingOutside += e.count;

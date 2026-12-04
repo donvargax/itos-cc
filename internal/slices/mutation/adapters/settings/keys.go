@@ -51,6 +51,11 @@ var format = shape{keys: []listed{
 	{name: "tests", value: shape{entry: nil, keys: []listed{
 		{name: "go", value: shape{keys: plain("scenarios")}},
 	}}},
+	// graph is read by the graph command (graph.ParseLevels), which holds
+	// the levels' values; the reader only lists its keys.
+	{name: "graph", value: shape{keys: []listed{
+		{name: "levels", value: shape{entry: &shape{keys: plain("name", "paths")}}},
+	}}},
 }}
 
 // Extension is the prefix of an extension key, as Docker Compose and

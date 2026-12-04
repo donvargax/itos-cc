@@ -41,6 +41,11 @@ export function SidePanel({ idx, selection }: { idx: Index; selection: Selection
         <p className="meta">
           {e.kind === "http" ? `${e.count} HTTP request${e.count === 1 ? "" : "s"}` : `${e.count} import${e.count === 1 ? "" : "s"}`}
           {e.cycle && <span className="badge cycle">cycle</span>}
+          {e.against.map((l) => (
+            <span key={l.from + l.to} className="badge cycle">
+              against the levels: {l.from} → {l.to}
+            </span>
+          ))}
         </p>
         {e.via.length > 0 && (
           <ul className="routes">

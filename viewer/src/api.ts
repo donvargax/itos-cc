@@ -65,6 +65,8 @@ export interface GraphEdge {
   count: number;
   kind: "import" | "http";
   via?: string[];
+  // Set when the edge points from a higher level of graph.levels to a lower one.
+  against_levels?: { from: string; to: string };
 }
 
 export interface Graph {

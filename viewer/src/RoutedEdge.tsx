@@ -20,10 +20,14 @@ export function RoutedEdge(props: EdgeProps<RoutedEdgeType>) {
     label = { x, y };
   }
   const view = data?.view;
+  const against = view?.against.map((l) => `against the levels: ${l.from} → ${l.to}`).join(", ") ?? "";
   const text = view?.kind === "http" ? (view.count > 1 ? `HTTP ×${view.count}` : "HTTP") : view && view.count > 1 ? String(view.count) : "";
   return (
     <>
       <BaseEdge path={path} markerEnd={markerEnd} style={style} interactionWidth={14} />
+      {against && (
+        <title>{against}</title>
+      )}
       {text && (
         <EdgeLabelRenderer>
           <div

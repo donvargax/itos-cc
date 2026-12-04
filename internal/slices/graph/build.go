@@ -32,6 +32,9 @@ type Reading struct {
 	Mutation     Mutation
 	Top          func(root string) string
 	Name         func(root string) string
+	// Levels are itos-cc.yaml's graph.levels, none for none: the edges
+	// that point from a higher level to a lower one are marked.
+	Levels []Level
 }
 
 // Builder rebuilds the graph of some repositories, reparsing only files that
@@ -171,6 +174,7 @@ func (b *Builder) Build(ctx context.Context) (*Graph, bool, error) {
 		built = append(built, rg)
 	}
 	g.Edges = append(g.Edges, httpEdges(built)...)
+	markAgainst(g, b.reading.Levels)
 	for path := range b.cache {
 		if !live[path] {
 			delete(b.cache, path)

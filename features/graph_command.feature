@@ -97,8 +97,8 @@ Feature: The architecture graph as a snapshot
   #    side panel.
   # 5. An edge with an unlevelled end, or within one level, is not marked.
   #    With no graph.levels the output is what it was.
-  # Before this item every scenario but the last two fails at its Then.
-  @slice-93 @wip
+  # Before this item the first and the last two fail at their Then.
+  @slice-93 @ID-GRAPH-47
   Scenario: A dependency from a higher level to a lower one is marked
     Given a Go module with the packages app and app/store, app importing app/store
     And itos-cc.yaml holds 'graph: {levels: [{name: domain, paths: ["app/*.go"]}, {name: adapters, paths: ["app/store/**"]}]}'
@@ -107,7 +107,7 @@ Feature: The architecture graph as a snapshot
     And in .metrics/graph.json the edge from app to app/store is marked against the levels "domain" to "adapters"
     And its report lists the dependency from app (domain) to app/store (adapters)
 
-  @slice-93 @wip
+  @slice-93 @ID-GRAPH-48
   Scenario: A dependency from a lower level to a higher one is not marked
     Given a Go module with the packages app and app/store, app importing app/store
     And itos-cc.yaml holds 'graph: {levels: [{name: domain, paths: ["app/store/**"]}, {name: adapters, paths: ["app/*.go"]}]}'
@@ -116,7 +116,7 @@ Feature: The architecture graph as a snapshot
     And in .metrics/graph.json the edge from app to app/store is not marked against the levels
     And its report lists no dependency against the levels
 
-  @slice-93 @wip
+  @slice-93 @ID-GRAPH-49
   Scenario: A dependency with an unlevelled end is not marked
     Given a Go module with the packages app and app/store, app importing app/store
     And itos-cc.yaml holds 'graph: {levels: [{name: domain, paths: ["app/*.go"]}]}'
@@ -125,14 +125,14 @@ Feature: The architecture graph as a snapshot
     And in .metrics/graph.json the edge from app to app/store is not marked against the levels
     And its report lists no dependency against the levels
 
-  @slice-93 @wip
+  @slice-93 @ID-GRAPH-50
   Scenario: Without graph.levels the output is as it was
     Given a Go module with the packages app and app/store, app importing app/store
     When I run "itos-cc graph"
     Then its standard output is one line
     And in .metrics/graph.json the edge from app to app/store is not marked against the levels
 
-  @slice-93 @wip
+  @slice-93 @ID-GRAPH-51
   Scenario Outline: A level with no <missing> is a config error
     Given a Go module with the packages app and app/store, app importing app/store
     And itos-cc.yaml holds '<yaml>'

@@ -71,6 +71,16 @@ func (a adapters) RepositoryOrigin(ctx context.Context, root string) string {
 	return a.Origin(ctx, root)
 }
 
+// GraphConfig is the text of itos-cc.yaml in the project's folder, nil when there is none,
+// a slice's Ports method: graph reads its graph.levels from it.
+func (a adapters) GraphConfig(ctx context.Context, _ string) ([]byte, error) {
+	if a.Files == nil {
+		return nil, errors.New("graph config binding is missing")
+	}
+	text, _, err := a.Files.Read(ctx, settings.File)
+	return text, err
+}
+
 // Facts is f's facts, as mutation judges them.
 func (g graphMutation) Facts(f *lang.File) any { return mutation.GraphFactsOf(f) }
 

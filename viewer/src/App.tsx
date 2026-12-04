@@ -108,7 +108,7 @@ function Canvas() {
         type: "routed",
         source: e.source,
         target: e.target,
-        className: ["edge", e.kind, e.cycle ? "cycle" : ""].join(" "),
+        className: ["edge", e.kind, e.cycle ? "cycle" : "", e.against.length > 0 ? "against" : ""].join(" "),
         selected: selection?.kind === "edge" && selection.edge.id === e.id,
         markerEnd: { type: MarkerType.ArrowClosed, width: 16, height: 16 },
         style: { strokeWidth: 1.2 + Math.log2(e.count) },
@@ -177,6 +177,7 @@ function Canvas() {
           <span className="swatch" style={{ "--hue": 130 } as React.CSSProperties} /> healthy
           <span className="swatch none" /> no data
           <span className="line cycle" /> cycle
+          <span className="line cycle" /> against the levels
           <span className="line http" /> HTTP
         </div>
       </header>

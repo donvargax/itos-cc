@@ -6,6 +6,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 
@@ -100,7 +101,7 @@ func TestTheGraphIsWrittenToTheStore(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if want := (Written{Repositories: 1, Modules: 2, Functions: 2, Edges: 1}); got != want {
+	if want := (Written{Repositories: 1, Modules: 2, Functions: 2, Edges: 1}); !reflect.DeepEqual(got, want) {
 		t.Errorf("written %+v, want %+v", got, want)
 	}
 	g, ok := store.values["graph.json"].(*Graph)
@@ -142,10 +143,11 @@ type ports struct {
 	err      error
 }
 
-func (ports) SelectionTree() selport.Tree             { return diskTree{} }
-func (ports) LangSurroundings() langport.Surroundings { return project.Surroundings{} }
-func (ports) SnapshotStore() snapport.Store           { return &written{} }
-func (p ports) GraphMutation() (Mutation, error)      { return p.mutation, p.err }
+func (ports) SelectionTree() selport.Tree                         { return diskTree{} }
+func (ports) LangSurroundings() langport.Surroundings             { return project.Surroundings{} }
+func (ports) SnapshotStore() snapport.Store                       { return &written{} }
+func (p ports) GraphMutation() (Mutation, error)                  { return p.mutation, p.err }
+func (ports) GraphConfig(context.Context, string) ([]byte, error) { return nil, nil }
 func (ports) RepositoryOrigin(context.Context, string) string {
 	return "https://example.com/acme/shop.git"
 }

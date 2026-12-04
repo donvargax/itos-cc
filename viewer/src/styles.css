@@ -159,12 +159,15 @@ main {
   --xy-edge-label-color: var(--text);
 }
 
-.react-flow__edge.cycle path {
+.react-flow__edge.cycle path,
+.react-flow__edge.against path {
   stroke: var(--bad) !important;
 }
 
 .react-flow__edge.cycle .react-flow__arrowhead polyline,
-.react-flow__edge.cycle marker path {
+.react-flow__edge.cycle marker path,
+.react-flow__edge.against .react-flow__arrowhead polyline,
+.react-flow__edge.against marker path {
   fill: var(--bad);
   stroke: var(--bad);
 }

@@ -102,12 +102,29 @@ func newServer(ctx context.Context, roots []string, ui string, logger *log.Logge
 	mutation, err := newGraphMutation(a.SnapshotReaders, a.Toolchain, a.Fingerprints)
 	var b *graph.Builder
 	if err == nil {
-		b, err = graph.NewBuilder(roots, servedFrom(mutation))
+		reading := servedFrom(mutation)
+		reading.Levels, err = servedLevels(ctx, a, roots)
+		if err == nil {
+			b, err = graph.NewBuilder(roots, reading)
+		}
 	}
 	if err != nil {
 		return nil, err
 	}
 	return server.New(ctx, servedGraph{b}, ui, logger)
+}
+
+// servedLevels are the graph.levels of the first of roots' itos-cc.yaml,
+// read once as serve starts: serve does not watch the file.
+func servedLevels(ctx context.Context, a adapters, roots []string) ([]graph.Level, error) {
+	if len(roots) == 0 {
+		return nil, nil
+	}
+	text, err := a.GraphConfig(ctx, roots[0])
+	if err != nil {
+		return nil, err
+	}
+	return graph.ParseLevels(text)
 }
 
 // servedFrom is what serve reads repositories through: the disk, as
