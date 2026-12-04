@@ -7018,8 +7018,8 @@ items:
   - id: slice-95
     title: mutation reports Go gaps judged by owning tests, with work counts instead of time (oracle-gaps verdicts)
     phase: 1
-    owner: null
-    status: todo
+    owner: donvargax
+    status: doing
     depends_on: []
     kind: slice
     why: >
