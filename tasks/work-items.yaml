@@ -7008,3 +7008,16 @@ items:
     depends_on: []
     kind: bug
     refs: ["#94"]
+  - id: itos-8502
+    title: Pin itos 8.50.2
+    phase: 1
+    owner: null
+    status: todo
+    depends_on: []
+    kind: idea
+    why: >
+      The chief, 2026-12-04: move from itos 8.50.0 to 8.50.2, skipping 8.50.1 (which refused plain
+      itos push from a topic branch tracking origin/main with no explicit form). 8.50.2 keeps that
+      push working, with a warning naming the target; only a branch with no upstream refuses. itos
+      upgrade rewrites itos.yaml's pin and checksums; the workflows' itos launcher pins stay unless
+      itos upgrade changes them.
