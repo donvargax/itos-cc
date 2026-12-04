@@ -207,6 +207,43 @@ Feature: Tests report: one reader for go test -json and Cucumber JSON
     Then it exits with code 80
     And the problem is "report.unreadable", with file "missing.json"
 
+  @ID-TESTS-207 @bug-15
+  Scenario: Reading go test -json with --timings outside a module's checkout says so on standard error
+    Given "timings.json" holds:
+      """
+      {"schema": 1}
+      """
+    And "unit.json" holds:
+      """
+      {"Action":"run","Package":"example.com/m/internal/billing","Test":"TestPass"}
+      {"Action":"pass","Package":"example.com/m/internal/billing","Test":"TestPass","Elapsed":0.02}
+      {"Action":"pass","Package":"example.com/m/internal/billing","Elapsed":0.03}
+      """
+    When I run "itos-cc tests report unit.json --timings timings.json"
+    Then it exits with code 0
+    And its error output says "keyed by import path"
+    And its error output says "run report in the module's checkout"
+
+  @ID-TESTS-208 @bug-15
+  Scenario: Reading go test -json with --timings in a module's checkout says nothing on standard error
+    Given "go.mod" holds:
+      """
+      module example.com/m
+      """
+    And "timings.json" holds:
+      """
+      {"schema": 1}
+      """
+    And "unit.json" holds:
+      """
+      {"Action":"run","Package":"example.com/m/internal/billing","Test":"TestPass"}
+      {"Action":"pass","Package":"example.com/m/internal/billing","Test":"TestPass","Elapsed":0.02}
+      {"Action":"pass","Package":"example.com/m/internal/billing","Elapsed":0.03}
+      """
+    When I run "itos-cc tests report unit.json --timings timings.json"
+    Then it exits with code 0
+    And its error output does not say "keyed by import path"
+
   @ID-TESTS-402 @slice-90
   Scenario: --timings keys per-test times by top-level test, a subtest's time staying in its parent
     Given "go.mod" holds:
