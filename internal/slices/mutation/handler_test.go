@@ -66,6 +66,7 @@ func (p ports) MutationSourceEdits() mutants.SourceEdits       { return p.edits 
 func (p ports) MutationTestLister() mutants.TestLister         { return p.lister }
 func (p ports) MutationFresh() mutants.Fresh                   { return p.fresh }
 func (p ports) MutationFreshWorkers() mutants.Workers          { return p.freshWorkers }
+func (p ports) MutationGapRunner() mutants.GapRunner           { return nil }
 func (p ports) MutationPlatform() string                       { return p.platform }
 func (p ports) WorkingDir() string                             { return p.dir }
 func (p ports) MutationSnapshotReader() mutants.MutationSnapshotReader {

@@ -125,6 +125,11 @@ var toolchain = []struct{ name, file string }{
 	// winpthreads' COPYING at the same tag,
 	// https://github.com/mingw-w64/mingw-w64/blob/v13.0.0/mingw-w64-libraries/winpthreads/COPYING.
 	{"MinGW-w64 winpthreads, linked into the Windows build", "toolchain/winpthreads/COPYING"},
+	// The LICENSE of TanStack Oracles, https://github.com/TanStack/oracles
+	// (MIT), whose oracle-gaps' design and wording mutation gaps borrows
+	// (slice-95): no code of it is linked in, and its notice travels with the
+	// binary all the same.
+	{"TanStack Oracles, whose oracle-gaps' design and wording mutation gaps borrows", "toolchain/tanstack-oracles/LICENSE"},
 }
 
 // viewer is the viewer's folder, from the repository's root: its lockfile
@@ -481,7 +486,9 @@ const preamble = `THIRD-PARTY NOTICES
 
 The itos-cc binary compiles in the Go modules below, then links in Go's
 runtime and standard library, and the C runtime of a statically linked
-build: musl on Linux, MinGW-w64's runtime and winpthreads on Windows. A
+build: musl on Linux, MinGW-w64's runtime and winpthreads on Windows. Its
+mutation gaps command borrows the design and the wording of oracle-gaps in
+TanStack Oracles (MIT), whose notice follows the C runtimes'. A
 release's binary also carries the architecture viewer serve serves, whose
 bundle holds the npm packages after them, each named by its place under
 node_modules; each package's source is its npm package at the version

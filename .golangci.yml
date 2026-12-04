@@ -602,6 +602,17 @@ linters:
           deny:
             - pkg: github.com/donvargax/itos-cc
               desc: "the testtools adapter imports only the mutation domain and its observed libraries (T-89); no other adapters, UI or fakes"
+        gaptests:
+          list-mode: lax
+          files:
+            - "**/internal/slices/mutation/adapters/gaptests/**"
+            - "!$test"
+          allow:
+            - github.com/donvargax/itos-cc/internal/slices/mutation/domain$
+            - github.com/donvargax/itos-cc/internal/project$
+          deny:
+            - pkg: github.com/donvargax/itos-cc
+              desc: "the gaptests adapter imports only the mutation domain and the process environment it runs go test in (slice-95); no UI, other adapters or fakes"
         testinputs:
           list-mode: lax
           files:

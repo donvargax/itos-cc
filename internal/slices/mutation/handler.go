@@ -53,6 +53,8 @@ type Handler struct {
 	FreshWorkers mutants.Workers
 	Repository   func(ctx context.Context) (string, error)
 	PhysicalDir  func(ctx context.Context) (string, error)
+	// GapRunner runs the Go tests mutation gaps judges by.
+	GapRunner mutants.GapRunner
 	// Platform is the system the run is on, a value cmd detects: --count
 	// and --fail-fast run on Linux and macOS.
 	Platform string
@@ -87,6 +89,7 @@ type Ports interface {
 	MutationFreshWorkers() mutants.Workers
 	CoverageMutationMeasurer() coverage.MutationMeasurer
 	MutationCoverageCache() mutants.CoverageCache
+	MutationGapRunner() mutants.GapRunner
 	MutationPlatform() string
 	WorkingDir() string
 	MutationExceptions() func(root string) mutants.Exceptions
@@ -108,7 +111,7 @@ func NewHandler(_ context.Context, p Ports) (Handler, error) {
 		Snapshots: p.MutationSnapshots(), SourceEdits: p.MutationSourceEdits(), TestLister: p.MutationTestLister(),
 		Coverage: p.CoverageMutationMeasurer(), Metrics: p.SnapshotStore(), CoverageCache: p.MutationCoverageCache(),
 		Fresh: p.MutationFresh(), FreshWorkers: p.MutationFreshWorkers(),
-		Repository: p.MutationRepository(), PhysicalDir: p.MutationPhysicalDir(), Platform: p.MutationPlatform(),
+		Repository: p.MutationRepository(), PhysicalDir: p.MutationPhysicalDir(), GapRunner: p.MutationGapRunner(), Platform: p.MutationPlatform(),
 	}, nil
 }
 

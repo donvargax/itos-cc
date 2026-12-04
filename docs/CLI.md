@@ -145,7 +145,7 @@ output of the commands it runs passes as it is.
 | `tests.unconfigured`         | 80   | mutation run (a `.feature` path without `mutation.tests`) | `file`, `key` (`mutation.tests`) |
 | `at.bad-rev`                 | 80   | dry, scrap, units | `rev`                                                      |
 | `at.no-git`                  | 82   | dry, scrap, units | none                                                       |
-| `at.unsupported`             | 80   | crap, mutation run, mutation list, mutation check, mutation sample | none                      |
+| `at.unsupported`             | 80   | crap, mutation run, mutation list, mutation gaps, mutation check, mutation sample | none                      |
 | `command.unknown`            | 81   | itos-cc, mutation, tests, tests smoke | `command`                                                |
 | `command.missing`            | 80   | itos-cc --json, mutation --json, tests --json, tests smoke --json | none                                       |
 | `args.unexpected`            | 80   | version, graph, help, mutation except, mutation run --site, mutation show | `argument` |
@@ -161,12 +161,13 @@ output of the commands it runs passes as it is.
 | `plan.bad-rev`               | 80   | tests plan | `rev` (TO) |
 | `plan.no-git`                | 82   | tests plan | none |
 | `plan.no-language`           | 80   | tests plan | none |
-| `config.invalid`             | 80   | crap, dry, units, tests plan, mutation run, mutation list, mutation check, mutation sample, mutation except, mutation show | `file`, and `key` for an `exclude` or `mutation.copy` glob (`exclude[1]`, `mutation.copy[0]`) |
+| `gaps.go-only`               | 80   | mutation gaps | `argument` (the first source that is not Go, when the selection holds no Go source) |
+| `config.invalid`             | 80   | crap, dry, units, tests plan, mutation run, mutation list, mutation gaps, mutation check, mutation sample, mutation except, mutation show | `file`, and `key` for an `exclude` or `mutation.copy` glob (`exclude[1]`, `mutation.copy[0]`) |
 | `exception.no-survivor`      | 80   | mutation except | `file`, `line`, `column`                                   |
 | `exception.excluded`         | 80   | mutation except | `file`                                                     |
 | `exception.identity-stale`   | 80   | mutation except | `file`, `function`, `identity`, `why` (`changed`, with `hash` the function's hash now, or `gone`) |
-| `paths.unmatched`            | 80   | crap, dry, mutation run, mutation list, mutation check, mutation sample, scrap, units | `argument` |
-| `changed.no-git`             | 82   | crap, dry, mutation run, mutation list, mutation check, mutation sample, scrap, units | none     |
+| `paths.unmatched`            | 80   | crap, dry, mutation run, mutation list, mutation gaps, mutation check, mutation sample, scrap, units | `argument` |
+| `changed.no-git`             | 82   | crap, dry, mutation run, mutation list, mutation gaps, mutation check, mutation sample, scrap, units | none     |
 | `since.bad-ref`              | 80   | mutation run, mutation check, mutation sample | `ref`                                         |
 | `since.no-git`               | 82   | mutation run, mutation check, mutation sample | none                                          |
 | `sample.no-git`              | 82   | mutation sample, without `--seed` | none                                     |
@@ -645,6 +646,26 @@ identity that names no mutant now is `site.unmatched`, exit 80, with `why` `chan
 only another system builds is shown, as only running its tests needs it built. A position is no
 identity: `mutation list` prints a position's mutants.
 
+`mutation gaps [path ...]` judges the mutants of Go sources only by the tests that own each one's function,
+never by the clock, and prints a line a mutant with the next step an agent takes for each gap. It is
+report-only: it exits 0 whatever the verdicts, and nonzero only for a usage or config error (80), a
+`--changed` outside a git repository (82) or a failure of its own. Only Go is judged: a selection with
+no Go source is `gaps.go-only`, exit 80, its `argument` the first source; other sources of a mixed selection
+are left out. An owner is a scenario `mutation.tests` lists, whose count-mode coverage under `<dir>/<ID>`
+(`ITOS_CC_TEST_COVERDIR`) counts a block in the function, or a unit test of the same package that does when
+run alone with `-run` and `-covermode=count`. A mutant runs only its owners, applied with `go test -overlay`,
+after the owners ran twice with no mutant. The checkout, `.metrics/` and the sources' summary comments are
+never written. Each line is `file:line:column verdict original → replacement in namespace#name; owners:
+a, b; next: …`; the verdicts are `killed` (an owning test fails: the only kill), `survived`, `extra-work`
+(every owner passes and nothing they observe changed, but their work, the sum of the count-mode counters of
+their cover profile, is above their baseline, the budget's factor being 1), `blocked` (an owner fails with
+no mutant), `crashed` (a panic no test judged), `indeterminate` (go's own time limit, a mutant that does not
+build, a flaky owner, or a result that differs on its one rerun), `timeout` (a 30 minute backstop cut a run
+that never ended) and `uncovered` (no owner; nothing ran). A last line `gaps: N killed, ...` counts each.
+`--json` gives `mutants`, each with `verdict`, `file`, `line`, `column`, `original`, `replacement`, `function`,
+`owning_tests`, `work_baseline`, `work_mutant` and `next_step`, and `summary`. The design and wording are
+borrowed from oracle-gaps in TanStack Oracles (MIT); its notice is in `THIRD_PARTY_NOTICES`.
+
 `mutation except --prune`, run after `mutation run`, removes each entry of
 `itos-cc.yaml` that nothing can mend, judging every entry as `mutation
 check` of the whole project does: one stale as `gone`, as `killed` (its
@@ -934,7 +955,7 @@ verdict and no exit code changes for it.
 | ---- | ----- | ------- |
 | 1 | Short lowercase program name | Follows. |
 | 2 | Lowercase subcommands with dashes | Follows. |
-| 3, 4 | Groups are singular nouns, actions imperative verbs | Follows. One group, `mutation`, a singular noun whose actions are verbs: `mutation run`, `mutation list`, `mutation check`, `mutation sample`, `mutation except`, `mutation show`. `tests` is the second group, a plural noun for what it decides about, and holds a group of its own, `tests smoke`, whose action is `check` (`tests smoke check`); a group may hold a group, and each admits the words before its own subcommand as `mutation` does. Every other command is named for what it measures (`crap`, `dry`, `scrap`, `units`), writes (`graph`) or does (`serve`). |
+| 3, 4 | Groups are singular nouns, actions imperative verbs | Follows. One group, `mutation`, a singular noun whose actions are verbs: `mutation run`, `mutation list`, `mutation check`, `mutation sample`, `mutation except`, `mutation show`, `mutation gaps`. `tests` is the second group, a plural noun for what it decides about, and holds a group of its own, `tests smoke`, whose action is `check` (`tests smoke check`); a group may hold a group, and each admits the words before its own subcommand as `mutation` does. Every other command is named for what it measures (`crap`, `dry`, `scrap`, `units`), writes (`graph`) or does (`serve`). |
 | 5 | No two commands with similar names | Does not follow: `crap` and `scrap`. |
 | 6 | No everyday verb that points at another command | Follows. |
 | 7, 8 | No implicit default subcommand, no abbreviations | Follows: `itos-cc` alone and `itos-cc mutation` alone print help; an unknown command names the one meant. |

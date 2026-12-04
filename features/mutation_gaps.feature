@@ -36,7 +36,7 @@ Feature: Mutation gaps
 
     # smoke: every verdict of a small Go module, one generic function each, on a
     # godog scenario and on unit tests, none of them judged by time
-    @slice-95 @wip @binary-only
+    @slice-95 @ID-GAP-01 @binary-only @smoke
     Scenario: Each gap names its verdict and the tests that own the mutant
       Given the Go module "gapfix", committed, whose generic functions are owned by a godog scenario and by unit tests, one of them flaky
       When I run "itos-cc mutation gaps adult.go max.go even.go unused.go"
@@ -55,7 +55,7 @@ Feature: Mutation gaps
       And the exit code is 0
       And the checkout is untouched
 
-    @slice-95 @wip @binary-only
+    @slice-95 @ID-GAP-02 @binary-only
     Scenario: The same records in --json
       Given the Go module "gapfix", committed, whose generic functions are owned by a godog scenario and by unit tests, one of them flaky
       When I run "itos-cc mutation gaps --json adult.go max.go"
@@ -63,14 +63,14 @@ Feature: Mutation gaps
       And each mutant has its verdict, file, line, column, original, replacement, function, owning_tests, work_baseline, work_mutant and next_step
       And the exit code is 0
 
-    @slice-95 @wip @binary-only
+    @slice-95 @ID-GAP-03 @binary-only
     Scenario: An owner that fails with no mutant blocks its mutants
       Given the Go module "gapfix", committed, whose TestMax fails with no mutant
       When I run "itos-cc mutation gaps max.go"
       Then every mutant of max.go is blocked by TestMax
       And the exit code is 0
 
-    @slice-95 @wip
+    @slice-95 @ID-GAP-04
     Scenario: Only Go sources are judged
       Given the file "x.py":
         """

@@ -20,6 +20,7 @@ import (
 	selport "github.com/donvargax/itos-cc/internal/selection/port"
 	"github.com/donvargax/itos-cc/internal/slices/mutation/adapters/exceptions"
 	"github.com/donvargax/itos-cc/internal/slices/mutation/adapters/freshenv"
+	"github.com/donvargax/itos-cc/internal/slices/mutation/adapters/gaptests"
 	"github.com/donvargax/itos-cc/internal/slices/mutation/adapters/githistory"
 	"github.com/donvargax/itos-cc/internal/slices/mutation/adapters/importgraph"
 	"github.com/donvargax/itos-cc/internal/slices/mutation/adapters/settings"
@@ -59,6 +60,8 @@ type adapters struct {
 	Snapshots      mutation.MutationSnapshots
 	SourceEdits    mutation.SourceEdits
 	TestLister     mutation.TestLister
+	// GapRunner runs the Go tests mutation gaps judges by.
+	GapRunner mutation.GapRunner
 	// Workers owns command copies and process lifetimes for mutation.
 	History      mutation.History
 	Workers      mutation.Workers
@@ -208,6 +211,10 @@ func (a adapters) MutationSourceEdits() mutation.SourceEdits { return a.SourceEd
 // method.
 func (a adapters) MutationTestLister() mutation.TestLister { return a.TestLister }
 
+// MutationGapRunner runs the Go tests mutation gaps judges by, a slice's Ports
+// method.
+func (a adapters) MutationGapRunner() mutation.GapRunner { return a.GapRunner }
+
 // MutationFresh prepares a counted run's committed inputs, a slice's Ports
 // method.
 func (a adapters) MutationFresh() mutation.Fresh { return a.Fresh }
@@ -280,7 +287,7 @@ func diskAdapters(log io.Writer, hold func() (release func())) adapters {
 	reader := settings.Reader{Source: diskConfig{}}
 	return adapters{Settings: reader, SnapshotReaders: func(root string) mutation.MutationSnapshotReader {
 		return snapshots.Mutations{Store: metricsdir.Store{RootDir: root}}
-	}, Fresh: fresh, FreshWorkers: worktrees.Workers{Platform: runtime.GOOS, Owner: owner, Prepare: freshenv.CommandEnvironment}, Exceptions: func(root string) mutation.Exceptions { return exceptions.Exceptions{RootDir: root} }, SourceStatus: sources.SourceEdits{}, SnapshotReader: snapshots.Mutations{Store: metricsdir.Store{}}, Catalog: snapshots.Mutations{Store: metricsdir.Store{}}, Presence: sources.SourceEdits{}, Snapshots: snapshots.Mutations{Store: metricsdir.Store{}}, SourceEdits: sources.SourceEdits{}, TestLister: testtools.Lister{Platform: runtime.GOOS, Log: log}, History: githistory.History{Dir: dir}, Toolchain: testtools.Toolchain{Dir: dir, Env: project.InheritedEnv()}, Fingerprints: testinputs.Fingerprints{Runtime: testinputs.CurrentRuntime()}, Reach: importgraph.Reach{}, Workers: worktrees.Workers{Platform: runtime.GOOS, Hold: hold, Dir: dir, Settings: reader}, Dir: dir, Tree: workdir.Tree{}, Surroundings: workdir.Surroundings{}, Store: metricsdir.Store{},
+	}, Fresh: fresh, FreshWorkers: worktrees.Workers{Platform: runtime.GOOS, Owner: owner, Prepare: freshenv.CommandEnvironment}, Exceptions: func(root string) mutation.Exceptions { return exceptions.Exceptions{RootDir: root} }, SourceStatus: sources.SourceEdits{}, SnapshotReader: snapshots.Mutations{Store: metricsdir.Store{}}, Catalog: snapshots.Mutations{Store: metricsdir.Store{}}, Presence: sources.SourceEdits{}, Snapshots: snapshots.Mutations{Store: metricsdir.Store{}}, SourceEdits: sources.SourceEdits{}, TestLister: testtools.Lister{Platform: runtime.GOOS, Log: log}, GapRunner: &gaptests.Runner{Platform: runtime.GOOS, Log: log}, History: githistory.History{Dir: dir}, Toolchain: testtools.Toolchain{Dir: dir, Env: project.InheritedEnv()}, Fingerprints: testinputs.Fingerprints{Runtime: testinputs.CurrentRuntime()}, Reach: importgraph.Reach{}, Workers: worktrees.Workers{Platform: runtime.GOOS, Hold: hold, Dir: dir, Settings: reader}, Dir: dir, Tree: workdir.Tree{}, Surroundings: workdir.Surroundings{}, Store: metricsdir.Store{},
 		Past:     pastCommits(dir, workdir.Git{Dir: dir}, workdir.Disk{}),
 		Coverage: measurer, MutationCoverage: measurer, CoverageCache: snapshots.CoverageCache{Store: metricsdir.Store{}}, Selection: reader,
 		Repository: countedRoot, PhysicalDir: physicalDir, Platform: countedPlatform, Origin: project.OriginAt,

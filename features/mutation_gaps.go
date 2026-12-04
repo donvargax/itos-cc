@@ -62,11 +62,11 @@ func (g *gapsState) module(brokenMax bool) error {
 	if err != nil {
 		return err
 	}
-	mod, err := os.ReadFile(filepath.Join(root, "go.mod"))
+	mod, err := os.ReadFile(filepath.Join(root, "go.mod")) //nolint:gosec // itos-cc's own go.mod, above the working directory
 	if err != nil {
 		return err
 	}
-	sum, err := os.ReadFile(filepath.Join(root, "go.sum"))
+	sum, err := os.ReadFile(filepath.Join(root, "go.sum")) //nolint:gosec // itos-cc's own go.sum
 	if err != nil {
 		return err
 	}
@@ -123,15 +123,15 @@ func gapsRepository() (string, error) {
 	}
 }
 
-// inventory is the checkout's files but git's own and the counter file
-// TestEven keeps, which .gitignore leaves out.
+// inventory is the checkout's files but git's own and .metrics/, where TestEven
+// keeps its counter and where itos-cc may keep what it measures.
 func (g *gapsState) inventory() ([]string, error) {
 	all, err := g.w.d.Files(context.Background(), g.w.dir)
 	if err != nil {
 		return nil, err
 	}
 	return slices.DeleteFunc(all, func(name string) bool {
-		return strings.HasPrefix(name, ".git/") || name == ".even-runs"
+		return strings.HasPrefix(name, ".git/") || strings.HasPrefix(name, ".metrics/")
 	}), nil
 }
 

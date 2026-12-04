@@ -58,19 +58,25 @@ func TestMax(t *testing.T) {
 
 import (
 	"os"
+	"path/filepath"
 	"strconv"
 	"testing"
 )
 
-// TestEven fails on every second run of it, as a counter file in the
-// package folder says, so its result differs between two runs with no change.
+// TestEven fails on every second run of it, as a counter file says, so its
+// result differs between two runs with no change. The counter is under
+// .metrics, which itos-cc leaves to the project's runs and git ignores.
 func TestEven(t *testing.T) {
+	counter := filepath.Join(".metrics", "even-runs")
 	runs := 0
-	if data, err := os.ReadFile(".even-runs"); err == nil {
+	if data, err := os.ReadFile(counter); err == nil {
 		runs, _ = strconv.Atoi(string(data))
 	}
 	runs++
-	if err := os.WriteFile(".even-runs", []byte(strconv.Itoa(runs)), 0o644); err != nil {
+	if err := os.MkdirAll(filepath.Dir(counter), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(counter, []byte(strconv.Itoa(runs)), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	if !Even(4) || Even(3) {
@@ -81,9 +87,7 @@ func TestEven(t *testing.T) {
 	}
 }
 `
-
-	gapsIgnore = `.even-runs
-`
+	gapsIgnore = ".metrics/\n"
 
 	gapsHarness = `package features
 

@@ -154,7 +154,7 @@ func goWith(t *testing.T, license string) func(string) (string, error) {
 
 // toolchainWant is the toolchain's parts as the file holds them, after the
 // modules: Go's LICENSE, then musl's, MinGW-w64's runtime's and
-// winpthreads' committed texts, each under its header.
+// winpthreads' and TanStack Oracles' committed texts, each under its header.
 func toolchainWant(t *testing.T, goLicense string) string {
 	t.Helper()
 	want := header("Go, the runtime and standard library of every build") + "\n--- LICENSE ---\n\n" + goLicense
@@ -162,6 +162,7 @@ func toolchainWant(t *testing.T, goLicense string) string {
 		{"musl, the C library of the Linux builds", "musl/COPYRIGHT"},
 		{"MinGW-w64 runtime, linked into the Windows build", "mingw-w64-runtime/COPYING.MinGW-w64-runtime.txt"},
 		{"MinGW-w64 winpthreads, linked into the Windows build", "winpthreads/COPYING"},
+		{"TanStack Oracles, whose oracle-gaps' design and wording mutation gaps borrows", "tanstack-oracles/LICENSE"},
 	} {
 		text, err := os.ReadFile(filepath.Join("toolchain", filepath.FromSlash(p.file)))
 		if err != nil {
@@ -366,6 +367,7 @@ func TestToolchainTexts(t *testing.T) {
 		"toolchain/musl/COPYRIGHT":                                  "musl as a whole is licensed under the following standard MIT license:",
 		"toolchain/mingw-w64-runtime/COPYING.MinGW-w64-runtime.txt": "MinGW-w64 runtime licensing",
 		"toolchain/winpthreads/COPYING":                             "Copyright (c) 2011 mingw-w64 project",
+		"toolchain/tanstack-oracles/LICENSE":                        "MIT License",
 	}
 	if len(toolchain) != len(firsts) {
 		t.Errorf("toolchain names %d texts, want %d", len(toolchain), len(firsts))

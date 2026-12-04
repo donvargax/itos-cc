@@ -613,6 +613,7 @@ itos-cc mutation run --count 20 --since origin/main          # bounded and fresh
 itos-cc mutation run --site src/board.ts:3:13                # one mutant a report named, judged alone and fresh (Linux and macOS)
 itos-cc mutation except src/board.ts:3:13 --reason '…'       # an equivalent mutant: no test can kill it
 itos-cc mutation show '<identity>'                           # where a mutant a report named is and what it changes, running nothing
+itos-cc mutation gaps internal/board/board.go                # Go only: each mutant judged by the tests that own its function, never by time
 ```
 
 A suite that runs the built program, such as end-to-end scenarios that one
@@ -1321,6 +1322,68 @@ one), `failed` that they failed, and `not-run` that none ran, as for a file
 whose mutants were all reused from its snapshot, which said `passed` before,
 or one no test reaches. A script that checked for `passed` should accept
 `not-run`, or check for `failed` instead.
+
+#### mutation gaps
+
+`mutation gaps [path ...] [--json]` judges the mutants of Go sources only by
+the tests that own each one's function, never by the clock, and says what an
+agent should do next about every gap. It is report-only like all mutation: it
+exits 0 whatever the verdicts, and nonzero only for a usage or config error.
+A source that is not Go is refused (`gaps.go-only`, exit 80), and a selection
+of other languages as well; `mutation run` judges those. It writes nothing:
+`mutation run`'s snapshots, the sources' summary comments and the checkout are
+as they were. Its design and the wording of its next steps are borrowed from
+oracle-gaps in [TanStack Oracles](https://github.com/TanStack/oracles) (MIT);
+its notice is in `THIRD_PARTY_NOTICES`.
+
+An owner is a test that runs the function: the scenarios `mutation.tests`
+lists, by ID, first, and a Go unit test of the same package second. A
+scenario owns a function when its own run, with `ITOS_CC_TEST_COVERDIR` set as
+`mutation run` sets it (a harness that writes each scenario's coverage under
+`<dir>/<ID>`), counts a block in it; the lines `mutation.tests` gives list and
+run them, and its `whole` line, or else `run` with every ID, measures them
+once, in `-covermode=count` (itos-cc adds `-cover`, `-covermode=count` and
+`-coverpkg` for the packages of the judged files through `GOFLAGS`). A unit
+test owns a function when, run alone with `-run '^TestX$'` and
+`-covermode=count`, its profile counts a block in it. A function nothing owns
+is `uncovered`, and its mutants run nothing.
+
+A mutant runs only its owners: the scenarios by ID through `mutation.tests`'
+`run` line, with `GOFLAGS` carrying `-json`, the count-mode profile and
+`-overlay`, and the unit tests by `-run`, one `go test` for each package. The
+overlay is a JSON file mapping the source to a mutated copy in a private
+temporary folder, so the checkout is never written and nothing is copied.
+`go test -cover` instruments the source as the disk holds it and ignores the
+overlay, so a counting run goes through a `-toolexec` program, built once
+from the Go toolchain's, that hands the cover tool the mutant's file; no other
+tool is touched. Each set of owners first runs twice with no mutant. The work
+of a run is the sum of the counters of its count-mode profile.
+
+Only `killed` is a kill. One line a mutant, `file:line:column`, its verdict,
+the change, the function and the owners, and for every verdict but `killed`
+a next step, then one line that counts each verdict (`gaps: 2 killed, 1
+survived, ...`):
+
+| verdict | meaning | the next step says |
+| --- | --- | --- |
+| `killed` | an owning test fails | nothing: a kill |
+| `survived` | every owning test passes, with work within the budget | add an assertion that tells the change from the original |
+| `extra-work` | every owning test passes, and nothing they observe changed, but their work is above the budget | assert the result is reached without the extra work, or record why it is acceptable |
+| `blocked` | an owning test fails with no mutant, in both baseline runs; the mutant is not judged | make that test pass, then check again |
+| `crashed` | the code panicked where no test judged it | record the panic as an observation and assert what the input must give |
+| `indeterminate` | go's own time limit cut a run, the mutant does not build, an owner is flaky (its result differs between its two baseline runs), or the mutant's result differs on its one rerun | make the owner deterministic, or bound the work |
+| `timeout` | the backstop, 30 minutes of the clock, cut a run that never ended | bound the owners' run |
+| `uncovered` | no test owns the function; nothing ran | add a test that runs it |
+
+The work budget is the baseline work of the owners times a factor of 1: a
+mutant whose owners all pass with their work above their baseline is
+`extra-work`; at or below it is `survived`. Count-mode work repeats exactly
+for a deterministic test, so the budget needs no allowance. A mutant that was
+not cut by a clock or a build runs a second time, and one whose two results
+differ is `indeterminate`. `--json` gives one object with `mutants`, each with
+`verdict`, `file`, `line`, `column`, `original`, `replacement`, `function`,
+`owning_tests`, `work_baseline`, `work_mutant` and `next_step`, and `summary`,
+the count of each verdict.
 
 ### scrap
 

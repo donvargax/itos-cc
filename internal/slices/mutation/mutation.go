@@ -14,14 +14,14 @@ import "github.com/donvargax/itos-cc/internal/cli"
 
 // Command is the mutation group as cmd assembles it: its name, the line the
 // top-level help lists it by, and a fresh command line for each parser,
-// whose six children kong reads from CLI's fields.
+// whose seven children kong reads from CLI's fields.
 var Command = cli.Declaration{
 	Name: "mutation",
 	Help: "mutation testing: do the tests notice small changes?",
 	New:  func() any { return &CLI{} },
 }
 
-// CLI is one invocation's mutation group and its six child commands.
+// CLI is one invocation's mutation group and its seven child commands.
 type CLI struct {
 	Run    Run    `cmd:"" help:"mutate each function and run its tests: are the mutants killed?"`
 	List   List   `cmd:"" help:"list the mutation sites without running tests"`
@@ -29,6 +29,7 @@ type CLI struct {
 	Sample Sample `cmd:"" help:"run a sample of the cached mutants again: do their outcomes hold?"`
 	Except Except `cmd:"" help:"except an equivalent mutant, a survivor no test can kill, with a reason"`
 	Show   Show   `cmd:"" help:"print where a mutant is and what it changes, running nothing"`
+	Gaps   Gaps   `cmd:"" help:"judge each Go mutant by the tests that own its function, and say what to do about each gap"`
 }
 
 // Contract is the group's existing description and examples.
@@ -42,8 +43,10 @@ cached are there, fresh, and passing, without running any test either;
 mutation sample runs a few of the cached mutants again and fails when an
 outcome differs from the one recorded; mutation except excepts an
 equivalent mutant, a survivor no test can kill, in itos-cc.yaml, with the
-reason no test can; and mutation show says where the mutant an identity
-names is and what it changes, without running any test. The sources
+reason no test can; mutation show says where the mutant an identity
+names is and what it changes, without running any test; and mutation gaps
+judges the mutants of Go sources only by the tests that own each function,
+never by the clock, and says what to do next about each it does not kill. The sources
 itos-cc.yaml's exclude names, globs from the project root such as
 **/porttest/**, are none of theirs, however they
 are chosen; a test never is.`, Examples: []string{
@@ -52,7 +55,15 @@ are chosen; a test never is.`, Examples: []string{
 		"itos-cc mutation check --since origin/main --fail-uncovered",
 		"itos-cc mutation sample --count 20",
 		"itos-cc mutation except src/board.ts:3:13 --reason 'c is set again before it is read'",
+		"itos-cc mutation gaps internal/board/board.go",
 	}}
+}
+
+// Gaps judges Go mutants by their owners and prints the gaps, report-only.
+type Gaps struct {
+	cli.Selection
+	cli.NoPast
+	JSON bool `name:"json" help:"print one JSON object on stdout instead of text (shape below)"`
 }
 
 // Run declares mutation run's flags in their original help order. Workers
