@@ -6936,16 +6936,9 @@ items:
     title: graph marks a dependency that points from a higher level to a lower one
     phase: 1
     owner: donvargax
-    status: doing
+    status: done
     depends_on: []
     kind: slice
-    why: >
-      Was graph-dependency-rule.
-      From the survey of Uncle Bob's tools (2026-12-03, read-only). unclebob/uml-viewer (ad6c36d)
-      paints a dependency red when it points from a higher architectural level to a lower one (the
-      Dependency Rule), so a layering mistake shows on the diagram. itos-cc graph shows what depends
-      on what and where it is risky, but not whether the direction is allowed. The levels would come
-      from configuration in itos-cc.yaml. See docs/upstream.md.
   - id: slice-88
     title: tests smoke check reads the smoke set from @smoke tags and an //itos-cc:smoke directive, not smoke.yaml
     phase: 1
