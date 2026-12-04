@@ -7003,8 +7003,8 @@ items:
   - id: bug-16
     title: tests plan chains a job's go test calls with &&, so one red package skips the rest of its shard
     phase: 1
-    owner: null
-    status: todo
+    owner: donvargax
+    status: doing
     depends_on: []
     kind: bug
     why: >
