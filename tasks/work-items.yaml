@@ -6911,14 +6911,15 @@ items:
       The tests command group's Dart adapter, after the Go one ships: run a set of scenario IDs
       through a Dart Gherkin runner, and name, find and run unit tests as file plus test name (dart
       test, flutter test), so smoke check, plan and report work in a Dart repository unchanged.
-  - id: mutation-gherkin-examples
+  - id: slice-94
     title: mutation mutates the values in Gherkin Examples tables and runs the scenarios
     phase: 1
     owner: null
     status: todo
     depends_on: []
-    kind: idea
+    kind: slice
     why: >
+      Was mutation-gherkin-examples.
       From the survey of Uncle Bob's tools (2026-12-03, read-only).
       unclebob/Acceptance-Pipeline-Specification (accaa33) mutates example values in a feature
       file's parsed form and reruns the generated tests, to find examples that are not connected to
