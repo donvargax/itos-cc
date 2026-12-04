@@ -7015,14 +7015,15 @@ items:
     status: done
     depends_on: []
     kind: task
-  - id: oracle-gaps-go
+  - id: slice-95
     title: mutation reports Go gaps judged by owning tests, with work counts instead of time (oracle-gaps verdicts)
     phase: 1
     owner: null
     status: todo
     depends_on: []
-    kind: idea
+    kind: slice
     why: >
+      Was oracle-gaps-go.
       The person, 2026-12-04: add a Go version of TanStack Oracles' oracle-gaps (TanStack/oracles,
       MIT, packages/oracles) to itos-cc. A mutant is judged only by the tests that own its function
       (first mapping: the same package's tests that cover it in a coverage profile), never by
