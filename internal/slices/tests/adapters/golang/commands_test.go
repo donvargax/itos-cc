@@ -4,6 +4,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 
@@ -51,6 +52,9 @@ func TestCommandsAreBuiltFromTheirParts(t *testing.T) {
 // exits 1 for the package ./a, 0 otherwise.
 func stubGo(t *testing.T) (env []string, log string) {
 	t.Helper()
+	if runtime.GOOS == "windows" {
+		t.Skip("the stub go is a POSIX script the runner's bash does not find on PATH; the generated line is covered on Windows by the unit test")
+	}
 	dir := t.TempDir()
 	log = filepath.Join(dir, "calls")
 	script := "#!/bin/sh\necho \"$*\" >> " + log + "\n[ \"$2\" != ./a ]\n"
