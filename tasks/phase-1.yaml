@@ -7890,3 +7890,15 @@
     the tag form, tag the scenario each entry of features/smoke.yaml names @smoke (a comment above
     the tag keeps its why), and delete features/smoke.yaml, so itos's gate and itos-cc tests smoke
     check read the same tags and there is one source.
+- id: T-255
+  type: build
+  title: Pin itos 8.50.2
+  why: >
+    The chief, 2026-12-04: move from itos 8.50.0 to 8.50.2, skipping 8.50.1 (which refused plain
+    itos push from a topic branch tracking origin/main with no explicit form). 8.50.2 keeps that
+    push working, with a warning naming the target; only a branch with no upstream refuses. itos
+    upgrade rewrites itos.yaml's pin and checksums; the workflows' itos launcher pins stay unless
+    itos upgrade changes them.
+  done_when:
+    - run: "grep -q 'version: \"8.50.2\"' itos.yaml && itos config check"
+      timeout: 60
