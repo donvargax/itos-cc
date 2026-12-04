@@ -1400,6 +1400,11 @@ scenarios or tests and sources, its `command` (one shell line, run with
 under `tests.go.scenarios` of `itos-cc.yaml` (default `go test ./features
 -godog.tags={tags} -godog.format=cucumber:{report}`; `{tags}` is the smoke tag and
 the named IDs, `'@smoke,@ID-CART-07'`, and `{ids}` the IDs without `@`).
+Pass `-json` to a job's `go test` in the job's shell, through a function that
+wraps it: `go() { if [ "$1" = test ]; then shift; command go test -json "$@";
+else command go "$@"; fi; }`. Never pass it through `GOFLAGS`, which reaches
+every `go` a test starts (`go env` and `go build` take `-json` too). A flag no
+other go command takes, such as `-count=1`, may go in `GOFLAGS`.
 
 `itos-cc tests report [FILE|-]` reads a test run's report, `go test -json` or
 a Cucumber JSON report (godog's, Cucumber.js's, behave's, Cucumber-JVM's),
@@ -1412,7 +1417,10 @@ the counts, each failing and skipped test and the 10 slowest, is appended to
 report --nightly-red JOB=FILE...` prints the issue body of a red nightly, a
 `## JOB` section of failing tests for each job. It exits 0 when it read the
 report, even with failing tests, and 80 when the input is unreadable or in an
-unknown format.
+unknown format. Run it in the module's checkout: without a `go.mod` in the
+working directory, Go tests are keyed by import path, not the `./pkg` names the
+plan uses, so no timing matches; it says so on stderr when it reads
+`go test -json` with `--timings`.
 
 ## The architecture viewer
 

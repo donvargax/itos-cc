@@ -15,6 +15,11 @@ import (
 // file.
 const stepSummaryEnv = "GITHUB_STEP_SUMMARY"
 
+// noModuleNote is what tests report says on stderr when it keys Go tests with
+// no go.mod in the working directory.
+const noModuleNote = "itos-cc: no go.mod in the working directory, so the tests are keyed by import path; " +
+	"tests plan's ./pkg names will not match them; run report in the module's checkout.\n"
+
 // Report is tests report's command line: the report to read, how it is
 // written, where its times and summary go, and the red-nightly mode.
 type Report struct {
@@ -44,6 +49,11 @@ appended to $GITHUB_STEP_SUMMARY when it is set, and to --summary FILE.
 --nightly-red prints, with no title, the issue body of a red nightly: a
 ## section for each JOB=FILE, listing the job's failing tests with their
 file and the first lines of the failure.
+
+Run it in the module's checkout: Go tests are keyed by their ./ path from the
+module's go.mod, which it reads in the working directory. Without one they are
+keyed by import path, the plan's ./pkg names will not match them, and with
+--timings it says so on standard error.
 
 It exits 0 when it read the report, whether tests failed or not: the test
 step's own exit is the red signal. Paths are from the project root; a Go
@@ -226,6 +236,11 @@ func (c Report) Run(ctx context.Context, ui *cli.UI, h Handler) int {
 	}
 	if !c.JSON {
 		_, _ = io.WriteString(ui.Stdout, run.Text())
+	}
+	if c.Timings != "" && run.Format == domain.FormatGo {
+		if _, found, err := h.Files.Read(ctx, "go.mod"); err == nil && !found {
+			_, _ = io.WriteString(ui.Stderr, noModuleNote)
+		}
 	}
 	var problems []*cli.Problem
 	if c.Timings != "" {

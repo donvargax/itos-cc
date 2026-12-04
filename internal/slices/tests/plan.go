@@ -58,8 +58,12 @@ hold per-test times is split by top-level test (a subtest stays with its test):
 each timed test is its own unit, and the package's untimed tests are one
 catch-all, go test ./pkg -skip '^(TestA|TestB)$', weighted at the median. Each
 job's command is one shell
-line, run with bash -c. Chained unit commands take go test's flags through
-GOFLAGS. A scenario job writes its Cucumber report to the job's report file;
+line, run with bash -c. Chained unit commands take go test's flags in the
+job's shell, never through GOFLAGS for -json: GOFLAGS reaches every go a test
+starts, and go env and go build take -json too. Put -json in a shell function
+that wraps go test: go() { if [ "$1" = test ]; then shift; command go test
+-json "$@"; else command go "$@"; fi; }. A flag no other go command takes,
+such as -count=1, may go in GOFLAGS. A scenario job writes its Cucumber report to the job's report file;
 the command comes from a template, which itos-cc.yaml can set:
 
   tests:
