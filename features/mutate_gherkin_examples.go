@@ -2,6 +2,7 @@ package features
 
 import (
 	"fmt"
+	"path/filepath"
 	"strings"
 
 	"github.com/cucumber/godog"
@@ -79,7 +80,7 @@ func gherkinExamplesSteps(sc *godog.ScenarioContext, m *mutateState) {
 		}
 		column := strings.Index(gherkinLine(gherkinRow), "first") + 1
 		for _, p := range checkProblems(a) {
-			if p["rule"] == "mutation.survived" && p["file"] == "features/cart.feature" && p["line"] == float64(gherkinRow) && p["column"] == float64(column) {
+			if p["rule"] == "mutation.survived" && filepath.ToSlash(fmt.Sprint(p["file"])) == "features/cart.feature" && p["line"] == float64(gherkinRow) && p["column"] == float64(column) {
 				return nil
 			}
 		}
@@ -152,7 +153,7 @@ func gherkinMutants(m *mutateState) ([]map[string]any, error) {
 		return nil, err
 	}
 	for _, f := range objectList(a, "files") {
-		if f["file"] == "features/cart.feature" {
+		if filepath.ToSlash(fmt.Sprint(f["file"])) == "features/cart.feature" {
 			return objectList(f, "mutants"), nil
 		}
 	}
