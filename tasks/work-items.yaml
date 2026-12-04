@@ -6993,16 +6993,6 @@ items:
     title: tests plan's help says to pass -json through GOFLAGS, which reaches every go a test starts
     phase: 1
     owner: donvargax
-    status: doing
+    status: done
     depends_on: []
     kind: bug
-    why: >
-      Found by the go-template-itos shared CI proving its T-90 on itos-cc 0.55.0/0.56.0
-      (go-template-itos run 47256380129, job go-unit-3): following plan's help, GOFLAGS=-json made a
-      test's own child go env GOOS print JSON, since go env and go build take -json too. The
-      interface's diff 8: -json goes in the job's shell (a function wrapping go test), never in
-      GOFLAGS; flags no other go command takes, such as -count=1, may. Fix plan's help and docs to
-      say that. Also: tests report run outside the module's checkout keys Go tests by import path
-      while plan names ./pkg, so no timing matches; report's help says to run it in the checkout,
-      and report says so on stderr when it reads go test -json with --timings and finds no go.mod in
-      the working directory (exit unchanged).
