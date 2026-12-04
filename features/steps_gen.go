@@ -19,6 +19,7 @@ var stepped = []featureFile{
 	historyFeature,
 	metricsSnapshotsFeature,
 	mutateFeature,
+	mutationGapsFeature,
 	scrapFeature,
 	testsFeature,
 	testsReportFeature,
