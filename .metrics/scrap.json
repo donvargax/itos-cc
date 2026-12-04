@@ -3638,19 +3638,19 @@
       "recommendations": [
         {
           "confidence": "HIGH",
-          "text": "\"TestScenarios\" (lines 52-102) is 51 lines: split it into examples that each check one behavior"
+          "text": "\"TestScenarios\" (lines 54-104) is 51 lines: split it into examples that each check one behavior"
         },
         {
           "confidence": "MEDIUM",
-          "text": "\"TestScenarios\" (lines 52-102) takes 7 branches or loops: a test should not need logic; split the cases"
+          "text": "\"TestScenarios\" (lines 54-104) takes 7 branches or loops: a test should not need logic; split the cases"
         }
       ],
       "clusters": null,
       "details": [
         {
           "name": "TestScenarios",
-          "start_line": 52,
-          "end_line": 102,
+          "start_line": 54,
+          "end_line": 104,
           "score": 25.7,
           "smells": [
             "large",
@@ -7338,28 +7338,28 @@
     {
       "file": "internal/cli/dispatch_test.go",
       "language": "go",
-      "action": "LEAVE_ALONE",
-      "pressure": 9.2,
+      "action": "AUTO_REFACTOR",
+      "pressure": 10.2,
       "examples": 5,
       "setup_lines": 0,
-      "average_score": 2.8,
-      "max_score": 5.7,
+      "average_score": 3,
+      "max_score": 6.5,
       "recommendations": [
         {
           "confidence": "MEDIUM",
-          "text": "\"TestDispatchReadsHelpsTopics\" (lines 71-105) takes 1 branch or loop: a test should not need logic; split the cases"
+          "text": "\"TestDispatchReadsHelpsTopics\" (lines 76-117) takes 1 branch or loop: a test should not need logic; split the cases"
         },
         {
           "confidence": "MEDIUM",
-          "text": "\"TestDispatchRefusesWhatTheModelLacks\" (lines 110-138) takes 1 branch or loop: a test should not need logic; split the cases"
+          "text": "\"TestDispatchRefusesWhatTheModelLacks\" (lines 122-150) takes 1 branch or loop: a test should not need logic; split the cases"
         }
       ],
       "clusters": null,
       "details": [
         {
           "name": "TestDispatchRoutesACommandsLine",
-          "start_line": 35,
-          "end_line": 52,
+          "start_line": 40,
+          "end_line": 57,
           "table": true,
           "score": 1,
           "lines": 9,
@@ -7370,8 +7370,8 @@
         },
         {
           "name": "TestDispatchFindsTheTopLevelHelp",
-          "start_line": 56,
-          "end_line": 67,
+          "start_line": 61,
+          "end_line": 72,
           "table": true,
           "score": 1,
           "lines": 12,
@@ -7382,23 +7382,23 @@
         },
         {
           "name": "TestDispatchReadsHelpsTopics",
-          "start_line": 71,
-          "end_line": 105,
+          "start_line": 76,
+          "end_line": 117,
           "table": true,
-          "score": 5.7,
+          "score": 6.5,
           "smells": [
             "logic"
           ],
-          "lines": 26,
-          "raw_lines": 35,
+          "lines": 30,
+          "raw_lines": 42,
           "decisions": 1,
-          "assertions": 4,
+          "assertions": 5,
           "mocks": 0
         },
         {
           "name": "TestDispatchRefusesWhatTheModelLacks",
-          "start_line": 110,
-          "end_line": 138,
+          "start_line": 122,
+          "end_line": 150,
           "table": true,
           "score": 5.1,
           "smells": [
@@ -7412,12 +7412,12 @@
         },
         {
           "name": "TestUsageListsEveryCommandSorted",
-          "start_line": 142,
-          "end_line": 158,
+          "start_line": 154,
+          "end_line": 171,
           "table": true,
-          "score": 1.4,
-          "lines": 17,
-          "raw_lines": 17,
+          "score": 1.6,
+          "lines": 18,
+          "raw_lines": 18,
           "decisions": 0,
           "assertions": 2,
           "mocks": 0
@@ -13403,10 +13403,10 @@
       "file": "internal/project/project_test.go",
       "language": "go",
       "action": "AUTO_REFACTOR",
-      "pressure": 28.2,
-      "examples": 6,
+      "pressure": 33.3,
+      "examples": 7,
       "setup_lines": 0,
-      "average_score": 5.7,
+      "average_score": 5.8,
       "max_score": 10.5,
       "recommendations": [
         {
@@ -13428,6 +13428,10 @@
         {
           "confidence": "MEDIUM",
           "text": "\"TestPackageManagerIsTheOneTheProjectDeclares\" (lines 138-161) takes 1 branch or loop: a test should not need logic; split the cases"
+        },
+        {
+          "confidence": "MEDIUM",
+          "text": "\"TestDiscoverAndChangedFindFeatureFiles\" (lines 173-200) takes 1 branch or loop: a test should not need logic; split the cases"
         },
         {
           "confidence": "LOW",
@@ -13534,6 +13538,20 @@
           "raw_lines": 8,
           "decisions": 0,
           "assertions": 1,
+          "mocks": 0
+        },
+        {
+          "name": "TestDiscoverAndChangedFindFeatureFiles",
+          "start_line": 173,
+          "end_line": 200,
+          "score": 6.1,
+          "smells": [
+            "logic"
+          ],
+          "lines": 28,
+          "raw_lines": 28,
+          "decisions": 1,
+          "assertions": 3,
           "mocks": 0
         }
       ]
@@ -14461,18 +14479,189 @@
       ]
     },
     {
+      "file": "internal/slices/dry/domain/steps_test.go",
+      "language": "go",
+      "action": "LEAVE_ALONE",
+      "pressure": 2.2,
+      "examples": 10,
+      "setup_lines": 0,
+      "average_score": 1.2,
+      "max_score": 2.6,
+      "recommendations": [
+        {
+          "confidence": "LOW",
+          "text": "2 examples share most of their structure (80% alike); a shared helper may read better: \"TestOneTextUsedAgainIsNoFinding\" (50-55), \"TestWordlessStepsAreNotCompared\" (57-62)"
+        },
+        {
+          "confidence": "LOW",
+          "text": "2 examples share most of their structure (80% alike); a shared helper may read better: \"TestARunOnlyInsideALongerRepeatedRunIsQuiet\" (108-114), \"TestARunIsNoBackgroundCandidateWhenAScenarioOfItsFileStartsElsewhere\" (116-122)"
+        }
+      ],
+      "clusters": [
+        {
+          "kind": "duplication",
+          "similarity": 0.8,
+          "examples": [
+            {
+              "name": "TestOneTextUsedAgainIsNoFinding",
+              "start_line": 50,
+              "end_line": 55
+            },
+            {
+              "name": "TestWordlessStepsAreNotCompared",
+              "start_line": 57,
+              "end_line": 62
+            }
+          ]
+        },
+        {
+          "kind": "duplication",
+          "similarity": 0.8,
+          "examples": [
+            {
+              "name": "TestARunOnlyInsideALongerRepeatedRunIsQuiet",
+              "start_line": 108,
+              "end_line": 114
+            },
+            {
+              "name": "TestARunIsNoBackgroundCandidateWhenAScenarioOfItsFileStartsElsewhere",
+              "start_line": 116,
+              "end_line": 122
+            }
+          ]
+        }
+      ],
+      "details": [
+        {
+          "name": "TestNormalizeWritesValuesAsPlaceholders",
+          "start_line": 12,
+          "end_line": 24,
+          "table": true,
+          "score": 1,
+          "lines": 7,
+          "raw_lines": 13,
+          "decisions": 0,
+          "assertions": 1,
+          "mocks": 0
+        },
+        {
+          "name": "TestSimilarStepsGroupTextsAtOrAboveTheThreshold",
+          "start_line": 26,
+          "end_line": 48,
+          "score": 2.6,
+          "lines": 23,
+          "raw_lines": 23,
+          "decisions": 0,
+          "assertions": 5,
+          "mocks": 0
+        },
+        {
+          "name": "TestOneTextUsedAgainIsNoFinding",
+          "start_line": 50,
+          "end_line": 55,
+          "score": 1,
+          "lines": 6,
+          "raw_lines": 6,
+          "decisions": 0,
+          "assertions": 1,
+          "mocks": 0
+        },
+        {
+          "name": "TestWordlessStepsAreNotCompared",
+          "start_line": 57,
+          "end_line": 62,
+          "score": 1,
+          "lines": 6,
+          "raw_lines": 6,
+          "decisions": 0,
+          "assertions": 1,
+          "mocks": 0
+        },
+        {
+          "name": "TestARunIsReportedBesideALongerOneOnlyWhenItRepeatsMoreOften",
+          "start_line": 90,
+          "end_line": 106,
+          "score": 1.4,
+          "lines": 17,
+          "raw_lines": 17,
+          "decisions": 0,
+          "assertions": 1,
+          "mocks": 0
+        },
+        {
+          "name": "TestARunOnlyInsideALongerRepeatedRunIsQuiet",
+          "start_line": 108,
+          "end_line": 114,
+          "score": 1,
+          "lines": 7,
+          "raw_lines": 7,
+          "decisions": 0,
+          "assertions": 1,
+          "mocks": 0
+        },
+        {
+          "name": "TestARunIsNoBackgroundCandidateWhenAScenarioOfItsFileStartsElsewhere",
+          "start_line": 116,
+          "end_line": 122,
+          "score": 1,
+          "lines": 7,
+          "raw_lines": 7,
+          "decisions": 0,
+          "assertions": 1,
+          "mocks": 0
+        },
+        {
+          "name": "TestFocusKeepsFindingsWithAUseInAFocusFile",
+          "start_line": 124,
+          "end_line": 139,
+          "score": 1.2,
+          "lines": 16,
+          "raw_lines": 16,
+          "decisions": 0,
+          "assertions": 3,
+          "mocks": 0
+        },
+        {
+          "name": "TestAFileGherkinRefusesHoldsNoStepAndIsListedUnparsed",
+          "start_line": 141,
+          "end_line": 150,
+          "score": 1,
+          "lines": 10,
+          "raw_lines": 10,
+          "decisions": 0,
+          "assertions": 2,
+          "mocks": 0
+        },
+        {
+          "name": "TestRenamedNamesEachFile",
+          "start_line": 152,
+          "end_line": 161,
+          "score": 1,
+          "lines": 10,
+          "raw_lines": 10,
+          "decisions": 0,
+          "assertions": 1,
+          "mocks": 0
+        }
+      ]
+    },
+    {
       "file": "internal/slices/dry/dry_test.go",
       "language": "go",
       "action": "AUTO_REFACTOR",
-      "pressure": 12.3,
-      "examples": 12,
+      "pressure": 17.1,
+      "examples": 16,
       "setup_lines": 0,
-      "average_score": 2,
+      "average_score": 2.1,
       "max_score": 7.5,
       "recommendations": [
         {
           "confidence": "HIGH",
           "text": "\"TestHandleAtFindsTheDuplicatesOfTheCommitAndKeepsThem\" (lines 315-349) is 35 lines: split it into examples that each check one behavior"
+        },
+        {
+          "confidence": "HIGH",
+          "text": "\"TestChangedFeatureFilesAreChosen\" (lines 435-465) is 31 lines: split it into examples that each check one behavior"
         },
         {
           "confidence": "MEDIUM",
@@ -14620,6 +14809,55 @@
           "decisions": 0,
           "assertions": 2,
           "mocks": 0
+        },
+        {
+          "name": "TestHandleFindsSimilarStepsOfFeatureFiles",
+          "start_line": 391,
+          "end_line": 409,
+          "score": 1.8,
+          "lines": 19,
+          "raw_lines": 19,
+          "decisions": 0,
+          "assertions": 4,
+          "mocks": 0
+        },
+        {
+          "name": "TestPathsAndExcludeApplyToFeatureFiles",
+          "start_line": 414,
+          "end_line": 431,
+          "table": true,
+          "score": 1.6,
+          "lines": 18,
+          "raw_lines": 18,
+          "decisions": 0,
+          "assertions": 3,
+          "mocks": 0
+        },
+        {
+          "name": "TestChangedFeatureFilesAreChosen",
+          "start_line": 435,
+          "end_line": 465,
+          "score": 4.2,
+          "smells": [
+            "large"
+          ],
+          "lines": 31,
+          "raw_lines": 31,
+          "decisions": 0,
+          "assertions": 5,
+          "mocks": 0
+        },
+        {
+          "name": "TestRunPrintsTheStepFindings",
+          "start_line": 469,
+          "end_line": 484,
+          "table": true,
+          "score": 1.2,
+          "lines": 16,
+          "raw_lines": 16,
+          "decisions": 0,
+          "assertions": 2,
+          "mocks": 0
         }
       ]
     },
@@ -14637,8 +14875,8 @@
       "details": [
         {
           "name": "TestARepositoryIsNamedByItsRemoteOrigin",
-          "start_line": 75,
-          "end_line": 91,
+          "start_line": 76,
+          "end_line": 92,
           "table": true,
           "score": 1,
           "lines": 7,
@@ -14649,8 +14887,8 @@
         },
         {
           "name": "TestTheGraphIsWrittenToTheStore",
-          "start_line": 96,
-          "end_line": 110,
+          "start_line": 97,
+          "end_line": 111,
           "score": 1,
           "lines": 15,
           "raw_lines": 15,
@@ -14660,8 +14898,8 @@
         },
         {
           "name": "TestWhatTheGraphCannotReadOrWriteIsItsFailure",
-          "start_line": 115,
-          "end_line": 136,
+          "start_line": 116,
+          "end_line": 137,
           "score": 2.4,
           "lines": 22,
           "raw_lines": 22,
@@ -14671,8 +14909,8 @@
         },
         {
           "name": "TestTheHandlerIsBuiltOverItsPorts",
-          "start_line": 155,
-          "end_line": 164,
+          "start_line": 157,
+          "end_line": 166,
           "score": 1,
           "lines": 10,
           "raw_lines": 10,
@@ -14682,8 +14920,8 @@
         },
         {
           "name": "TestGraphPrintsWhatItWrote",
-          "start_line": 168,
-          "end_line": 188,
+          "start_line": 170,
+          "end_line": 190,
           "score": 2.2,
           "lines": 21,
           "raw_lines": 21,
@@ -14693,8 +14931,8 @@
         },
         {
           "name": "TestAGraphsFilesAreListedByRepository",
-          "start_line": 192,
-          "end_line": 202,
+          "start_line": 194,
+          "end_line": 204,
           "score": 1,
           "lines": 11,
           "raw_lines": 11,
@@ -14881,6 +15119,51 @@
           "lines": 16,
           "raw_lines": 16,
           "decisions": 2,
+          "assertions": 3,
+          "mocks": 0
+        }
+      ]
+    },
+    {
+      "file": "internal/slices/graph/levels_test.go",
+      "language": "go",
+      "action": "LEAVE_ALONE",
+      "pressure": 4.1,
+      "examples": 2,
+      "setup_lines": 0,
+      "average_score": 3.1,
+      "max_score": 5.1,
+      "recommendations": [
+        {
+          "confidence": "MEDIUM",
+          "text": "\"TestMarkAgainstMarksOnlyHigherToLower\" (lines 25-47) takes 1 branch or loop: a test should not need logic; split the cases"
+        }
+      ],
+      "clusters": null,
+      "details": [
+        {
+          "name": "TestParseLevelsRefusesALevelWithoutNameOrPaths",
+          "start_line": 11,
+          "end_line": 23,
+          "table": true,
+          "score": 1,
+          "lines": 9,
+          "raw_lines": 13,
+          "decisions": 0,
+          "assertions": 1,
+          "mocks": 0
+        },
+        {
+          "name": "TestMarkAgainstMarksOnlyHigherToLower",
+          "start_line": 25,
+          "end_line": 47,
+          "score": 5.1,
+          "smells": [
+            "logic"
+          ],
+          "lines": 23,
+          "raw_lines": 23,
+          "decisions": 1,
           "assertions": 3,
           "mocks": 0
         }
@@ -18843,6 +19126,44 @@
           "raw_lines": 17,
           "decisions": 0,
           "assertions": 3,
+          "mocks": 0
+        }
+      ]
+    },
+    {
+      "file": "internal/slices/mutation/domain/examples_test.go",
+      "language": "go",
+      "action": "LEAVE_ALONE",
+      "pressure": 2,
+      "examples": 2,
+      "setup_lines": 0,
+      "average_score": 2,
+      "max_score": 3,
+      "recommendations": [],
+      "clusters": null,
+      "details": [
+        {
+          "name": "TestMutateValue",
+          "start_line": 5,
+          "end_line": 29,
+          "table": true,
+          "score": 1,
+          "lines": 7,
+          "raw_lines": 25,
+          "decisions": 0,
+          "assertions": 1,
+          "mocks": 0
+        },
+        {
+          "name": "TestExampleOutlines",
+          "start_line": 53,
+          "end_line": 80,
+          "table": true,
+          "score": 3,
+          "lines": 25,
+          "raw_lines": 28,
+          "decisions": 0,
+          "assertions": 6,
           "mocks": 0
         }
       ]
@@ -23582,6 +23903,1081 @@
       ]
     },
     {
+      "file": "internal/slices/tests/adapters/files/files_test.go",
+      "language": "go",
+      "action": "LEAVE_ALONE",
+      "pressure": 0,
+      "examples": 1,
+      "setup_lines": 0,
+      "average_score": 1,
+      "max_score": 1,
+      "recommendations": [],
+      "clusters": null,
+      "details": [
+        {
+          "name": "TestDiskPassesTheFilesContract",
+          "start_line": 13,
+          "end_line": 27,
+          "table": true,
+          "score": 1,
+          "lines": 15,
+          "raw_lines": 15,
+          "decisions": 0,
+          "assertions": 2,
+          "mocks": 0
+        }
+      ]
+    },
+    {
+      "file": "internal/slices/tests/adapters/git/git_test.go",
+      "language": "go",
+      "action": "AUTO_REFACTOR",
+      "pressure": 15.3,
+      "examples": 3,
+      "setup_lines": 0,
+      "average_score": 6.1,
+      "max_score": 13.7,
+      "recommendations": [
+        {
+          "confidence": "HIGH",
+          "text": "\"TestDiffIsTheChangedLinesOfTheRangeWithTheTextOfGoAndFeatureFiles\" (lines 72-132) is 61 lines: split it into examples that each check one behavior"
+        },
+        {
+          "confidence": "MEDIUM",
+          "text": "\"TestDiffIsTheChangedLinesOfTheRangeWithTheTextOfGoAndFeatureFiles\" (lines 72-132) takes 1 branch or loop: a test should not need logic; split the cases"
+        },
+        {
+          "confidence": "MEDIUM",
+          "text": "\"TestDiffIsTheChangedLinesOfTheRangeWithTheTextOfGoAndFeatureFiles\" (lines 72-132) makes 12 assertions: it checks several behaviors; split it"
+        }
+      ],
+      "clusters": null,
+      "details": [
+        {
+          "name": "TestCommitsAreTheRangeOldestFirstWithTheirTrailers",
+          "start_line": 27,
+          "end_line": 47,
+          "score": 2.2,
+          "lines": 21,
+          "raw_lines": 21,
+          "decisions": 0,
+          "assertions": 4,
+          "mocks": 0
+        },
+        {
+          "name": "TestCommitsNameTheRevGitCannotRead",
+          "start_line": 49,
+          "end_line": 70,
+          "score": 2.4,
+          "lines": 22,
+          "raw_lines": 22,
+          "decisions": 0,
+          "assertions": 5,
+          "mocks": 0
+        },
+        {
+          "name": "TestDiffIsTheChangedLinesOfTheRangeWithTheTextOfGoAndFeatureFiles",
+          "start_line": 72,
+          "end_line": 132,
+          "score": 13.7,
+          "smells": [
+            "large",
+            "logic",
+            "assertion-heavy"
+          ],
+          "lines": 61,
+          "raw_lines": 61,
+          "decisions": 1,
+          "assertions": 12,
+          "mocks": 0
+        }
+      ]
+    },
+    {
+      "file": "internal/slices/tests/adapters/golang/commands_test.go",
+      "language": "go",
+      "action": "LEAVE_ALONE",
+      "pressure": 1,
+      "examples": 4,
+      "setup_lines": 0,
+      "average_score": 1.3,
+      "max_score": 2,
+      "recommendations": [
+        {
+          "confidence": "LOW",
+          "text": "2 examples share most of their structure (70% alike); a shared helper may read better: \"TestAJobRunsEveryCallWhenTheFirstFailsUnderBash\" (81-89), \"TestAJobRunsEveryCallWhenTheFirstFailsUnderEval\" (91-101)"
+        }
+      ],
+      "clusters": [
+        {
+          "kind": "duplication",
+          "similarity": 0.7,
+          "examples": [
+            {
+              "name": "TestAJobRunsEveryCallWhenTheFirstFailsUnderBash",
+              "start_line": 81,
+              "end_line": 89
+            },
+            {
+              "name": "TestAJobRunsEveryCallWhenTheFirstFailsUnderEval",
+              "start_line": 91,
+              "end_line": 101
+            }
+          ]
+        }
+      ],
+      "details": [
+        {
+          "name": "TestTestReadsAPackageAndATestName",
+          "start_line": 15,
+          "end_line": 28,
+          "table": true,
+          "score": 1,
+          "lines": 14,
+          "raw_lines": 14,
+          "decisions": 0,
+          "assertions": 3,
+          "mocks": 0
+        },
+        {
+          "name": "TestCommandsAreBuiltFromTheirParts",
+          "start_line": 30,
+          "end_line": 49,
+          "score": 2,
+          "lines": 20,
+          "raw_lines": 20,
+          "decisions": 0,
+          "assertions": 5,
+          "mocks": 0
+        },
+        {
+          "name": "TestAJobRunsEveryCallWhenTheFirstFailsUnderBash",
+          "start_line": 81,
+          "end_line": 89,
+          "score": 1,
+          "lines": 9,
+          "raw_lines": 9,
+          "decisions": 0,
+          "assertions": 2,
+          "mocks": 0
+        },
+        {
+          "name": "TestAJobRunsEveryCallWhenTheFirstFailsUnderEval",
+          "start_line": 91,
+          "end_line": 101,
+          "score": 1,
+          "lines": 11,
+          "raw_lines": 11,
+          "decisions": 0,
+          "assertions": 2,
+          "mocks": 0
+        }
+      ]
+    },
+    {
+      "file": "internal/slices/tests/adapters/golang/golang_test.go",
+      "language": "go",
+      "action": "AUTO_REFACTOR",
+      "pressure": 6.3,
+      "examples": 5,
+      "setup_lines": 0,
+      "average_score": 2.3,
+      "max_score": 7.3,
+      "recommendations": [
+        {
+          "confidence": "HIGH",
+          "text": "\"TestPackagesAreTheFoldersWithATestFunctionNamedAsAPath\" (lines 26-64) is 34 lines: split it into examples that each check one behavior"
+        },
+        {
+          "confidence": "MEDIUM",
+          "text": "\"TestPackagesAreTheFoldersWithATestFunctionNamedAsAPath\" (lines 26-64) takes 1 branch or loop: a test should not need logic; split the cases"
+        }
+      ],
+      "clusters": null,
+      "details": [
+        {
+          "name": "TestAProjectWithNoGoModIsNotGos",
+          "start_line": 16,
+          "end_line": 24,
+          "score": 1,
+          "lines": 9,
+          "raw_lines": 9,
+          "decisions": 0,
+          "assertions": 2,
+          "mocks": 0
+        },
+        {
+          "name": "TestPackagesAreTheFoldersWithATestFunctionNamedAsAPath",
+          "start_line": 26,
+          "end_line": 64,
+          "table": true,
+          "score": 7.3,
+          "smells": [
+            "large",
+            "logic"
+          ],
+          "lines": 34,
+          "raw_lines": 39,
+          "decisions": 1,
+          "assertions": 4,
+          "mocks": 0
+        },
+        {
+          "name": "TestPackagesReturnWhatTheFilesFail",
+          "start_line": 89,
+          "end_line": 98,
+          "table": true,
+          "score": 1,
+          "lines": 10,
+          "raw_lines": 10,
+          "decisions": 0,
+          "assertions": 2,
+          "mocks": 0
+        },
+        {
+          "name": "TestSmokeTestsAreTheTestFunctionsWhoseDocCommentHoldsTheDirective",
+          "start_line": 100,
+          "end_line": 113,
+          "score": 1,
+          "lines": 14,
+          "raw_lines": 14,
+          "decisions": 0,
+          "assertions": 3,
+          "mocks": 0
+        },
+        {
+          "name": "TestSmokeTestsSurviveGofmt",
+          "start_line": 115,
+          "end_line": 124,
+          "score": 1,
+          "lines": 10,
+          "raw_lines": 10,
+          "decisions": 0,
+          "assertions": 2,
+          "mocks": 0
+        }
+      ]
+    },
+    {
+      "file": "internal/slices/tests/adapters/golang/impact_test.go",
+      "language": "go",
+      "action": "AUTO_REFACTOR",
+      "pressure": 6.9,
+      "examples": 3,
+      "setup_lines": 0,
+      "average_score": 3.3,
+      "max_score": 7.3,
+      "recommendations": [
+        {
+          "confidence": "HIGH",
+          "text": "\"TestImportersAreTheMainModulesPackagesThatImportEachOneTestsIncluded\" (lines 73-115) is 34 lines: split it into examples that each check one behavior"
+        },
+        {
+          "confidence": "MEDIUM",
+          "text": "\"TestImportersAreTheMainModulesPackagesThatImportEachOneTestsIncluded\" (lines 73-115) takes 1 branch or loop: a test should not need logic; split the cases"
+        }
+      ],
+      "clusters": null,
+      "details": [
+        {
+          "name": "TestImpactReadsWhichTestFunctionsAChangeReaches",
+          "start_line": 29,
+          "end_line": 52,
+          "table": true,
+          "score": 1,
+          "lines": 10,
+          "raw_lines": 24,
+          "decisions": 0,
+          "assertions": 1,
+          "mocks": 0
+        },
+        {
+          "name": "TestImpactOfFilesThatAreNotTestFunctions",
+          "start_line": 54,
+          "end_line": 71,
+          "score": 1.6,
+          "lines": 18,
+          "raw_lines": 18,
+          "decisions": 0,
+          "assertions": 5,
+          "mocks": 0
+        },
+        {
+          "name": "TestImportersAreTheMainModulesPackagesThatImportEachOneTestsIncluded",
+          "start_line": 73,
+          "end_line": 115,
+          "table": true,
+          "score": 7.3,
+          "smells": [
+            "large",
+            "logic"
+          ],
+          "lines": 34,
+          "raw_lines": 43,
+          "decisions": 1,
+          "assertions": 6,
+          "mocks": 0
+        }
+      ]
+    },
+    {
+      "file": "internal/slices/tests/domain/diff_test.go",
+      "language": "go",
+      "action": "AUTO_REFACTOR",
+      "pressure": 7.3,
+      "examples": 5,
+      "setup_lines": 0,
+      "average_score": 2.5,
+      "max_score": 8.3,
+      "recommendations": [
+        {
+          "confidence": "HIGH",
+          "text": "\"TestDiffSelectsTestsOfGoFiles\" (lines 83-121) is 39 lines: split it into examples that each check one behavior"
+        },
+        {
+          "confidence": "MEDIUM",
+          "text": "\"TestDiffSelectsTestsOfGoFiles\" (lines 83-121) takes 1 branch or loop: a test should not need logic; split the cases"
+        }
+      ],
+      "clusters": null,
+      "details": [
+        {
+          "name": "TestDiffSelectsTheScenariosWhoseLinesChanged",
+          "start_line": 45,
+          "end_line": 70,
+          "table": true,
+          "score": 1,
+          "lines": 14,
+          "raw_lines": 26,
+          "decisions": 0,
+          "assertions": 2,
+          "mocks": 0
+        },
+        {
+          "name": "TestDiffLeavesOutFilesOutsideTheFeatureFolderAndDeletedOnes",
+          "start_line": 72,
+          "end_line": 81,
+          "score": 1,
+          "lines": 10,
+          "raw_lines": 10,
+          "decisions": 0,
+          "assertions": 1,
+          "mocks": 0
+        },
+        {
+          "name": "TestDiffSelectsTestsOfGoFiles",
+          "start_line": 83,
+          "end_line": 121,
+          "score": 8.3,
+          "smells": [
+            "large",
+            "logic"
+          ],
+          "lines": 39,
+          "raw_lines": 39,
+          "decisions": 1,
+          "assertions": 3,
+          "mocks": 0
+        },
+        {
+          "name": "TestDiffPlansTheFullSuiteForADependencyOrWorkflowChange",
+          "start_line": 123,
+          "end_line": 128,
+          "score": 1,
+          "lines": 6,
+          "raw_lines": 6,
+          "decisions": 0,
+          "assertions": 1,
+          "mocks": 0
+        },
+        {
+          "name": "TestDiffPlansTheFullSuiteWhenTheImportersCannotBeListed",
+          "start_line": 130,
+          "end_line": 138,
+          "score": 1,
+          "lines": 9,
+          "raw_lines": 9,
+          "decisions": 0,
+          "assertions": 1,
+          "mocks": 0
+        }
+      ]
+    },
+    {
+      "file": "internal/slices/tests/domain/feature_test.go",
+      "language": "go",
+      "action": "LEAVE_ALONE",
+      "pressure": 0,
+      "examples": 4,
+      "setup_lines": 0,
+      "average_score": 1,
+      "max_score": 1,
+      "recommendations": [
+        {
+          "confidence": "LOW",
+          "text": "2 examples share most of their structure (70% alike); a shared helper may read better: \"TestParseFeatureTagsEachScenarioByItsOwnFeatureAndRuleTags\" (20-56), \"TestParseFeatureReadsNoStructureInsideADocstring\" (58-64)"
+        }
+      ],
+      "clusters": [
+        {
+          "kind": "duplication",
+          "similarity": 0.7,
+          "examples": [
+            {
+              "name": "TestParseFeatureTagsEachScenarioByItsOwnFeatureAndRuleTags",
+              "start_line": 20,
+              "end_line": 56
+            },
+            {
+              "name": "TestParseFeatureReadsNoStructureInsideADocstring",
+              "start_line": 58,
+              "end_line": 64
+            }
+          ]
+        }
+      ],
+      "details": [
+        {
+          "name": "TestParseFeatureTagsEachScenarioByItsOwnFeatureAndRuleTags",
+          "start_line": 20,
+          "end_line": 56,
+          "score": 1,
+          "lines": 13,
+          "raw_lines": 37,
+          "decisions": 0,
+          "assertions": 3,
+          "mocks": 0
+        },
+        {
+          "name": "TestParseFeatureReadsNoStructureInsideADocstring",
+          "start_line": 58,
+          "end_line": 64,
+          "score": 1,
+          "lines": 7,
+          "raw_lines": 7,
+          "decisions": 0,
+          "assertions": 1,
+          "mocks": 0
+        },
+        {
+          "name": "TestAFeatureWithOnlyHeldBackScenariosIsNotLive",
+          "start_line": 66,
+          "end_line": 71,
+          "score": 1,
+          "lines": 6,
+          "raw_lines": 6,
+          "decisions": 0,
+          "assertions": 1,
+          "mocks": 0
+        },
+        {
+          "name": "TestParseFeatureKeepsAScenarioWithNoIDItsLineAndItsOwnFeatureAndRuleTags",
+          "start_line": 73,
+          "end_line": 86,
+          "score": 1,
+          "lines": 14,
+          "raw_lines": 14,
+          "decisions": 0,
+          "assertions": 3,
+          "mocks": 0
+        }
+      ]
+    },
+    {
+      "file": "internal/slices/tests/domain/plan_test.go",
+      "language": "go",
+      "action": "AUTO_REFACTOR",
+      "pressure": 54.6,
+      "examples": 12,
+      "setup_lines": 0,
+      "average_score": 5.6,
+      "max_score": 32.1,
+      "recommendations": [
+        {
+          "confidence": "HIGH",
+          "text": "\"TestMakePlanRunsEveryTestOfASplitPackageInExactlyOneShard\" (lines 206-263) is 58 lines: split it into examples that each check one behavior"
+        },
+        {
+          "confidence": "MEDIUM",
+          "text": "\"TestMakePlanWeighsSpecificTestsByTheirTimes\" (lines 118-137) takes 3 branches or loops: a test should not need logic; split the cases"
+        },
+        {
+          "confidence": "MEDIUM",
+          "text": "\"TestMakePlanRunsEveryTestOfASplitPackageInExactlyOneShard\" (lines 206-263) takes 9 branches or loops: a test should not need logic; split the cases"
+        },
+        {
+          "confidence": "MEDIUM",
+          "text": "\"TestMakePlanGivesAFullyTimedPackageItsCatchAllToo\" (lines 265-281) takes 4 branches or loops: a test should not need logic; split the cases"
+        }
+      ],
+      "clusters": null,
+      "details": [
+        {
+          "name": "TestMakePlanOfARangeIsTheSmokeSetAndWhatTheRangeNames",
+          "start_line": 37,
+          "end_line": 59,
+          "score": 2.6,
+          "lines": 23,
+          "raw_lines": 23,
+          "decisions": 0,
+          "assertions": 5,
+          "mocks": 0
+        },
+        {
+          "name": "TestMakePlanFallsBackToTheFullSuiteWithAReasonForEachCause",
+          "start_line": 61,
+          "end_line": 80,
+          "score": 2,
+          "lines": 20,
+          "raw_lines": 20,
+          "decisions": 0,
+          "assertions": 3,
+          "mocks": 0
+        },
+        {
+          "name": "TestMakePlanOfAnUnreadableFromIsTheFullSuiteWithItsReason",
+          "start_line": 82,
+          "end_line": 97,
+          "score": 1.2,
+          "lines": 16,
+          "raw_lines": 16,
+          "decisions": 0,
+          "assertions": 3,
+          "mocks": 0
+        },
+        {
+          "name": "TestMakePlanShardsEachKindByTheirTimingsLongestFirstAndUnknownAtTheMedian",
+          "start_line": 99,
+          "end_line": 116,
+          "table": true,
+          "score": 1.6,
+          "lines": 18,
+          "raw_lines": 18,
+          "decisions": 0,
+          "assertions": 3,
+          "mocks": 0
+        },
+        {
+          "name": "TestMakePlanWeighsSpecificTestsByTheirTimes",
+          "start_line": 118,
+          "end_line": 137,
+          "score": 9.5,
+          "smells": [
+            "logic"
+          ],
+          "lines": 20,
+          "raw_lines": 20,
+          "decisions": 3,
+          "assertions": 1,
+          "mocks": 0
+        },
+        {
+          "name": "TestMakePlanLeavesEmptyShardsOut",
+          "start_line": 139,
+          "end_line": 147,
+          "score": 1,
+          "lines": 9,
+          "raw_lines": 9,
+          "decisions": 0,
+          "assertions": 1,
+          "mocks": 0
+        },
+        {
+          "name": "TestParseTrailersReadsTheLastParagraph",
+          "start_line": 149,
+          "end_line": 160,
+          "table": true,
+          "score": 1,
+          "lines": 12,
+          "raw_lines": 12,
+          "decisions": 0,
+          "assertions": 2,
+          "mocks": 0
+        },
+        {
+          "name": "TestIDsInNamesEachIDOnceWithItsAt",
+          "start_line": 162,
+          "end_line": 167,
+          "score": 1,
+          "lines": 6,
+          "raw_lines": 6,
+          "decisions": 0,
+          "assertions": 1,
+          "mocks": 0
+        },
+        {
+          "name": "TestParseConfigReadsTheScenarioTemplateOfEachLanguage",
+          "start_line": 169,
+          "end_line": 182,
+          "table": true,
+          "score": 1,
+          "lines": 14,
+          "raw_lines": 14,
+          "decisions": 0,
+          "assertions": 3,
+          "mocks": 0
+        },
+        {
+          "name": "TestMakePlanRunsTheSmokeScenariosInTheFirstJobByTheirTag",
+          "start_line": 184,
+          "end_line": 204,
+          "score": 2.2,
+          "lines": 21,
+          "raw_lines": 21,
+          "decisions": 0,
+          "assertions": 4,
+          "mocks": 0
+        },
+        {
+          "name": "TestMakePlanRunsEveryTestOfASplitPackageInExactlyOneShard",
+          "start_line": 206,
+          "end_line": 263,
+          "table": true,
+          "score": 32.1,
+          "smells": [
+            "large",
+            "logic"
+          ],
+          "lines": 58,
+          "raw_lines": 58,
+          "decisions": 9,
+          "assertions": 4,
+          "mocks": 0
+        },
+        {
+          "name": "TestMakePlanGivesAFullyTimedPackageItsCatchAllToo",
+          "start_line": 265,
+          "end_line": 281,
+          "score": 11.4,
+          "smells": [
+            "logic"
+          ],
+          "lines": 17,
+          "raw_lines": 17,
+          "decisions": 4,
+          "assertions": 1,
+          "mocks": 0
+        }
+      ]
+    },
+    {
+      "file": "internal/slices/tests/domain/porttest/files_test.go",
+      "language": "go",
+      "action": "AUTO_REFACTOR",
+      "pressure": 6,
+      "examples": 1,
+      "setup_lines": 0,
+      "average_score": 7,
+      "max_score": 7,
+      "recommendations": [
+        {
+          "confidence": "HIGH",
+          "text": "\"TestTheFakePassesTheFilesContract\" (lines 10-12) asserts nothing: it passes whatever the code does; add an assertion"
+        }
+      ],
+      "clusters": null,
+      "details": [
+        {
+          "name": "TestTheFakePassesTheFilesContract",
+          "start_line": 10,
+          "end_line": 12,
+          "score": 7,
+          "smells": [
+            "no-assertions"
+          ],
+          "lines": 3,
+          "raw_lines": 3,
+          "decisions": 0,
+          "assertions": 0,
+          "mocks": 0
+        }
+      ]
+    },
+    {
+      "file": "internal/slices/tests/domain/report_test.go",
+      "language": "go",
+      "action": "LEAVE_ALONE",
+      "pressure": 2.6,
+      "examples": 11,
+      "setup_lines": 0,
+      "average_score": 1.2,
+      "max_score": 2.2,
+      "recommendations": [
+        {
+          "confidence": "LOW",
+          "text": "2 examples share most of their structure (80% alike); a shared helper may read better: \"TestAPackageThatFailsAsAWholeIsAFailure\" (40-51), \"TestASubtestFailureIsNamedInPlaceOfItsParent\" (53-66)"
+        }
+      ],
+      "clusters": [
+        {
+          "kind": "duplication",
+          "similarity": 0.8,
+          "examples": [
+            {
+              "name": "TestAPackageThatFailsAsAWholeIsAFailure",
+              "start_line": 40,
+              "end_line": 51
+            },
+            {
+              "name": "TestASubtestFailureIsNamedInPlaceOfItsParent",
+              "start_line": 53,
+              "end_line": 66
+            }
+          ]
+        }
+      ],
+      "details": [
+        {
+          "name": "TestDetectFormatTellsTheTwoFormatsApart",
+          "start_line": 11,
+          "end_line": 23,
+          "table": true,
+          "score": 1,
+          "lines": 13,
+          "raw_lines": 13,
+          "decisions": 0,
+          "assertions": 3,
+          "mocks": 0
+        },
+        {
+          "name": "TestReadReportRefusesInputThatDoesNotParse",
+          "start_line": 25,
+          "end_line": 38,
+          "table": true,
+          "score": 1,
+          "lines": 7,
+          "raw_lines": 14,
+          "decisions": 0,
+          "assertions": 1,
+          "mocks": 0
+        },
+        {
+          "name": "TestAPackageThatFailsAsAWholeIsAFailure",
+          "start_line": 40,
+          "end_line": 51,
+          "score": 1,
+          "lines": 12,
+          "raw_lines": 12,
+          "decisions": 0,
+          "assertions": 2,
+          "mocks": 0
+        },
+        {
+          "name": "TestASubtestFailureIsNamedInPlaceOfItsParent",
+          "start_line": 53,
+          "end_line": 66,
+          "score": 1,
+          "lines": 14,
+          "raw_lines": 14,
+          "decisions": 0,
+          "assertions": 3,
+          "mocks": 0
+        },
+        {
+          "name": "TestACucumberScenarioTakesTheWorstOfItsSteps",
+          "start_line": 68,
+          "end_line": 80,
+          "score": 1,
+          "lines": 9,
+          "raw_lines": 13,
+          "decisions": 0,
+          "assertions": 2,
+          "mocks": 0
+        },
+        {
+          "name": "TestTimingsRefuseAFileThatIsNotTimings",
+          "start_line": 82,
+          "end_line": 92,
+          "table": true,
+          "score": 1,
+          "lines": 11,
+          "raw_lines": 11,
+          "decisions": 0,
+          "assertions": 2,
+          "mocks": 0
+        },
+        {
+          "name": "TestModulePathReadsTheModuleLine",
+          "start_line": 94,
+          "end_line": 101,
+          "score": 1,
+          "lines": 8,
+          "raw_lines": 8,
+          "decisions": 0,
+          "assertions": 2,
+          "mocks": 0
+        },
+        {
+          "name": "TestARunIsCountedAndPrinted",
+          "start_line": 114,
+          "end_line": 134,
+          "table": true,
+          "score": 2.2,
+          "lines": 21,
+          "raw_lines": 21,
+          "decisions": 0,
+          "assertions": 4,
+          "mocks": 0
+        },
+        {
+          "name": "TestTheNightlyBodyNamesEachFailureWithItsFile",
+          "start_line": 136,
+          "end_line": 152,
+          "table": true,
+          "score": 1.4,
+          "lines": 17,
+          "raw_lines": 17,
+          "decisions": 0,
+          "assertions": 3,
+          "mocks": 0
+        },
+        {
+          "name": "TestMergingKeepsOtherTestsTimes",
+          "start_line": 154,
+          "end_line": 172,
+          "table": true,
+          "score": 1.8,
+          "lines": 19,
+          "raw_lines": 19,
+          "decisions": 0,
+          "assertions": 3,
+          "mocks": 0
+        },
+        {
+          "name": "TestResultsAreLabelledAsTheTablesNameThem",
+          "start_line": 174,
+          "end_line": 194,
+          "table": true,
+          "score": 1.2,
+          "lines": 16,
+          "raw_lines": 21,
+          "decisions": 0,
+          "assertions": 4,
+          "mocks": 0
+        }
+      ]
+    },
+    {
+      "file": "internal/slices/tests/domain/smoke_test.go",
+      "language": "go",
+      "action": "LEAVE_ALONE",
+      "pressure": 0,
+      "examples": 7,
+      "setup_lines": 0,
+      "average_score": 1,
+      "max_score": 1,
+      "recommendations": [],
+      "clusters": null,
+      "details": [
+        {
+          "name": "TestCheckCountsTheSmokeSetOfACompleteProject",
+          "start_line": 25,
+          "end_line": 35,
+          "score": 1,
+          "lines": 11,
+          "raw_lines": 11,
+          "decisions": 0,
+          "assertions": 1,
+          "mocks": 0
+        },
+        {
+          "name": "TestCheckFindsAFileWithALiveScenarioAndNoLiveSmokeOne",
+          "start_line": 37,
+          "end_line": 49,
+          "score": 1,
+          "lines": 13,
+          "raw_lines": 13,
+          "decisions": 0,
+          "assertions": 1,
+          "mocks": 0
+        },
+        {
+          "name": "TestCheckNamesAWipSmokeScenarioWithNoIDByItsLine",
+          "start_line": 51,
+          "end_line": 57,
+          "score": 1,
+          "lines": 7,
+          "raw_lines": 7,
+          "decisions": 0,
+          "assertions": 1,
+          "mocks": 0
+        },
+        {
+          "name": "TestCheckReadsTheTagItIsGiven",
+          "start_line": 59,
+          "end_line": 67,
+          "score": 1,
+          "lines": 9,
+          "raw_lines": 9,
+          "decisions": 0,
+          "assertions": 2,
+          "mocks": 0
+        },
+        {
+          "name": "TestCheckNeedsADirectiveTestInEachPackageOnlyWithNoFeatureFile",
+          "start_line": 69,
+          "end_line": 83,
+          "score": 1,
+          "lines": 15,
+          "raw_lines": 15,
+          "decisions": 0,
+          "assertions": 2,
+          "mocks": 0
+        },
+        {
+          "name": "TestGatherReadsTheFeatureFilesUnderTheFolderAndTheFirstLanguageThatApplies",
+          "start_line": 99,
+          "end_line": 107,
+          "score": 1,
+          "lines": 9,
+          "raw_lines": 9,
+          "decisions": 0,
+          "assertions": 1,
+          "mocks": 0
+        },
+        {
+          "name": "TestGatherFailsWhatItsPortsFail",
+          "start_line": 109,
+          "end_line": 114,
+          "score": 1,
+          "lines": 6,
+          "raw_lines": 6,
+          "decisions": 0,
+          "assertions": 1,
+          "mocks": 0
+        }
+      ]
+    },
+    {
+      "file": "internal/slices/tests/plan_test.go",
+      "language": "go",
+      "action": "LEAVE_ALONE",
+      "pressure": 0,
+      "examples": 4,
+      "setup_lines": 0,
+      "average_score": 1,
+      "max_score": 1,
+      "recommendations": [],
+      "clusters": null,
+      "details": [
+        {
+          "name": "TestPlanPrintsEachJobAndEachReasonAsALine",
+          "start_line": 62,
+          "end_line": 73,
+          "score": 1,
+          "lines": 12,
+          "raw_lines": 12,
+          "decisions": 0,
+          "assertions": 2,
+          "mocks": 0
+        },
+        {
+          "name": "TestPlanSaysWhenThereIsNothingToRun",
+          "start_line": 75,
+          "end_line": 80,
+          "score": 1,
+          "lines": 6,
+          "raw_lines": 6,
+          "decisions": 0,
+          "assertions": 1,
+          "mocks": 0
+        },
+        {
+          "name": "TestPlanWordsEachWayItFailsAsAProblemWithItsExit",
+          "start_line": 88,
+          "end_line": 119,
+          "table": true,
+          "score": 1,
+          "lines": 14,
+          "raw_lines": 32,
+          "decisions": 0,
+          "assertions": 1,
+          "mocks": 0
+        },
+        {
+          "name": "TestPlanReportsAFailedPortAsInternal",
+          "start_line": 127,
+          "end_line": 132,
+          "score": 1,
+          "lines": 6,
+          "raw_lines": 6,
+          "decisions": 0,
+          "assertions": 1,
+          "mocks": 0
+        }
+      ]
+    },
+    {
+      "file": "internal/slices/tests/tests_test.go",
+      "language": "go",
+      "action": "LEAVE_ALONE",
+      "pressure": 3,
+      "examples": 5,
+      "setup_lines": 0,
+      "average_score": 1.6,
+      "max_score": 4,
+      "recommendations": [],
+      "clusters": null,
+      "details": [
+        {
+          "name": "TestRunSaysACompleteSmokeSetIsComplete",
+          "start_line": 44,
+          "end_line": 49,
+          "score": 1,
+          "lines": 6,
+          "raw_lines": 6,
+          "decisions": 0,
+          "assertions": 1,
+          "mocks": 0
+        },
+        {
+          "name": "TestRunTakesTheSmokeTagWithOrWithoutItsAt",
+          "start_line": 51,
+          "end_line": 56,
+          "score": 1,
+          "lines": 6,
+          "raw_lines": 6,
+          "decisions": 0,
+          "assertions": 1,
+          "mocks": 0
+        },
+        {
+          "name": "TestRunWordsEachFindingAsAProblemWithItsFix",
+          "start_line": 58,
+          "end_line": 87,
+          "table": true,
+          "score": 4,
+          "lines": 30,
+          "raw_lines": 30,
+          "decisions": 0,
+          "assertions": 5,
+          "mocks": 0
+        },
+        {
+          "name": "TestProblemOfWordsAPackageAndAScenarioByItsID",
+          "start_line": 89,
+          "end_line": 98,
+          "score": 1,
+          "lines": 10,
+          "raw_lines": 10,
+          "decisions": 0,
+          "assertions": 2,
+          "mocks": 0
+        },
+        {
+          "name": "TestRunReportsAFailedPortAsInternal",
+          "start_line": 104,
+          "end_line": 109,
+          "score": 1,
+          "lines": 6,
+          "raw_lines": 6,
+          "decisions": 0,
+          "assertions": 1,
+          "mocks": 0
+        }
+      ]
+    },
+    {
       "file": "internal/slices/units/units_test.go",
       "language": "go",
       "action": "AUTO_REFACTOR",
@@ -26126,23 +27522,35 @@
       "language": "typescript",
       "action": "LEAVE_ALONE",
       "pressure": 2.5,
-      "examples": 13,
+      "examples": 14,
       "setup_lines": 0,
       "average_score": 1.2,
       "max_score": 3.5,
       "recommendations": [
         {
           "confidence": "MEDIUM",
-          "text": "\"keeps HTTP calls apart from imports and out of cycles\" (lines 86-91) takes 1 branch or loop: a test should not need logic; split the cases"
+          "text": "\"keeps HTTP calls apart from imports and out of cycles\" (lines 104-109) takes 1 branch or loop: a test should not need logic; split the cases"
         }
       ],
       "clusters": null,
       "details": [
         {
+          "name": "flags an edge that points from a higher level to a lower one, with both levels",
+          "group": "dependency levels",
+          "start_line": 58,
+          "end_line": 64,
+          "score": 1,
+          "lines": 7,
+          "raw_lines": 7,
+          "decisions": 0,
+          "assertions": 1,
+          "mocks": 0
+        },
+        {
           "name": "collapses single-child directory chains into one box",
           "group": "view",
-          "start_line": 50,
-          "end_line": 55,
+          "start_line": 68,
+          "end_line": 73,
           "score": 1,
           "lines": 6,
           "raw_lines": 6,
@@ -26153,8 +27561,8 @@
         {
           "name": "rolls module dependencies up to the boxes that contain them",
           "group": "view",
-          "start_line": 57,
-          "end_line": 60,
+          "start_line": 75,
+          "end_line": 78,
           "score": 1,
           "lines": 4,
           "raw_lines": 4,
@@ -26165,8 +27573,8 @@
         {
           "name": "shows a package's own code beside its subpackages",
           "group": "view",
-          "start_line": 62,
-          "end_line": 71,
+          "start_line": 80,
+          "end_line": 89,
           "score": 1,
           "lines": 10,
           "raw_lines": 10,
@@ -26177,8 +27585,8 @@
         {
           "name": "counts dependencies that cross the level's boundary",
           "group": "view",
-          "start_line": 73,
-          "end_line": 76,
+          "start_line": 91,
+          "end_line": 94,
           "score": 1,
           "lines": 4,
           "raw_lines": 4,
@@ -26189,8 +27597,8 @@
         {
           "name": "marks cycles on arrows and boxes",
           "group": "view",
-          "start_line": 78,
-          "end_line": 84,
+          "start_line": 96,
+          "end_line": 102,
           "score": 1,
           "lines": 7,
           "raw_lines": 7,
@@ -26201,8 +27609,8 @@
         {
           "name": "keeps HTTP calls apart from imports and out of cycles",
           "group": "view",
-          "start_line": 86,
-          "end_line": 91,
+          "start_line": 104,
+          "end_line": 109,
           "score": 3.5,
           "smells": [
             "logic"
@@ -26216,8 +27624,8 @@
         {
           "name": "lists repositories at the system level",
           "group": "view",
-          "start_line": 93,
-          "end_line": 95,
+          "start_line": 111,
+          "end_line": 113,
           "score": 1,
           "lines": 3,
           "raw_lines": 3,
@@ -26228,8 +27636,8 @@
         {
           "name": "opens a lone repository directly",
           "group": "navigation",
-          "start_line": 99,
-          "end_line": 101,
+          "start_line": 117,
+          "end_line": 119,
           "score": 1,
           "lines": 3,
           "raw_lines": 3,
@@ -26240,8 +27648,8 @@
         {
           "name": "builds breadcrumbs from the repository down",
           "group": "navigation",
-          "start_line": 103,
-          "end_line": 105,
+          "start_line": 121,
+          "end_line": 123,
           "score": 1,
           "lines": 3,
           "raw_lines": 3,
@@ -26252,8 +27660,8 @@
         {
           "name": "falls back to the nearest ancestor that still exists",
           "group": "navigation",
-          "start_line": 107,
-          "end_line": 110,
+          "start_line": 125,
+          "end_line": 128,
           "score": 1,
           "lines": 4,
           "raw_lines": 4,
@@ -26264,8 +27672,8 @@
         {
           "name": "grade %d is hue %d",
           "group": "gradeHue",
-          "start_line": 114,
-          "end_line": 120,
+          "start_line": 132,
+          "end_line": 138,
           "table": true,
           "score": 1,
           "lines": 3,
@@ -26277,8 +27685,8 @@
         {
           "name": "has no color without a grade",
           "group": "gradeHue",
-          "start_line": 122,
-          "end_line": 124,
+          "start_line": 140,
+          "end_line": 142,
           "score": 1,
           "lines": 3,
           "raw_lines": 3,
@@ -26289,8 +27697,8 @@
         {
           "name": "rounds corners and finds the halfway point",
           "group": "routes",
-          "start_line": 128,
-          "end_line": 137,
+          "start_line": 146,
+          "end_line": 155,
           "score": 1,
           "lines": 10,
           "raw_lines": 10,
