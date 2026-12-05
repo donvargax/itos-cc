@@ -7022,3 +7022,20 @@ items:
     status: done
     depends_on: []
     kind: slice
+  - id: slice-96
+    title: Report per-package Go coverage floors across unit tests and scenarios
+    phase: 1
+    owner: null
+    status: todo
+    depends_on: []
+    kind: slice
+    why: >
+      Issue #92. One coverage floors invocation runs Go unit tests and optionally a scenario command
+      against coverage-instrumented project binaries. Merge executed statement blocks across runs
+      without double-counting. Report each package against the configured matching package-path
+      floor or the default. Skip packages with no statements, include untested packages with
+      statements, name every package below its floor with measured and required percentages, and say
+      when all pass. Support a report-only invocation so a project can adopt the measurement. A
+      consumer can pin the released binary through mise and invoke it without writing a script.
+      Record the config and scenario invocation in executable Gherkin examples, and document the
+      command.
