@@ -227,6 +227,7 @@ linters:
             - "!**/internal/slices/crap/domain/**" # a slice's domain, held by domain
             - "!**/internal/slices/mutation/domain/**" # a slice's domain, held by domain
             - "!**/internal/slices/mutation/adapters/**" # a slice's adapters, each held by its own rule
+            - "!**/internal/slices/coverage/adapters/**" # a slice's adapters, each held by its own rule
             - "!**/internal/slices/tests/domain/**" # a slice's domain, held by domain
             - "!**/internal/slices/tests/adapters/**" # a slice's adapters, each held by its own rule
             - "!**/internal/slices/graph/**" # the graph slice, held by graph
@@ -268,9 +269,12 @@ linters:
             - "!**/internal/slices/crap/domain/**" # a slice's domain, held by domain
             - "!**/internal/slices/mutation/domain/**" # a slice's domain, held by domain
             - "!**/internal/slices/mutation/adapters/**" # a slice's adapters, each held by its own rule
+            - "!**/internal/slices/coverage/adapters/**" # a slice's adapters, each held by its own rule
             - "!**/internal/slices/tests/domain/**" # a slice's domain, held by domain
             - "!**/internal/slices/tests/adapters/**" # a slice's adapters, each held by its own rule
           deny:
+            - pkg: github.com/donvargax/itos-cc/internal/slices/coverage/adapters
+              desc: "a slice imports no adapter, its own neither (decision 29, ADR-0051): cmd wires a slice's adapters in through its Ports; never loosen this one"
             - pkg: github.com/donvargax/itos-cc/internal/slices/mutation/adapters
               desc: "a slice imports no adapter, its own neither (decision 29, ADR-0051): cmd wires a slice's adapters in through its Ports; never loosen this one"
             - pkg: github.com/donvargax/itos-cc/internal/slices/tests/adapters
@@ -292,6 +296,7 @@ linters:
             - "!**/internal/coverage/**" # a domain and its ports
             - "!**/internal/slices/mutation/domain/**" # a slice's domain, its porttest importing other ports' fakes
             - "!**/internal/slices/mutation/adapters/**" # a slice's adapters, each held by its own rule
+            - "!**/internal/slices/coverage/adapters/**" # a slice's adapters, each held by its own rule
             - "!**/internal/slices/graph/**" # the graph slice, held by graph
             - "!**/internal/workdir/**" # an adapter, held by workdir
             - "!**/internal/metricsdir/**" # an adapter, held by metricsdir
@@ -602,6 +607,19 @@ linters:
           deny:
             - pkg: github.com/donvargax/itos-cc
               desc: "the testtools adapter imports only the mutation domain and its observed libraries (T-89); no other adapters, UI or fakes"
+        gotool:
+          list-mode: lax
+          files:
+            - "**/internal/slices/coverage/adapters/gotool/**"
+            - "!$test"
+          allow:
+            - github.com/donvargax/itos-cc/internal/slices/coverage/domain$
+            - github.com/donvargax/itos-cc/internal/coverage$
+            - github.com/donvargax/itos-cc/internal/covrun$
+            - github.com/donvargax/itos-cc/internal/project$
+          deny:
+            - pkg: github.com/donvargax/itos-cc
+              desc: "the gotool adapter imports only the coverage floors domain, the coverage engine it builds its report with, and the go tool's environment (slice-96); no UI, other adapters or fakes"
         gaptests:
           list-mode: lax
           files:

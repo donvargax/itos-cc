@@ -137,7 +137,7 @@ func (g Go) unit(ctx context.Context, tmp string, log io.Writer) ([]coverage.Ent
 func (g Go) scenario(ctx context.Context, tmp string, req domain.Request, log io.Writer) ([]coverage.Entry, error) {
 	bin, data := filepath.Join(tmp, "bin"), filepath.Join(tmp, "cover")
 	for _, d := range []string{bin, data} {
-		if err := os.MkdirAll(d, 0o755); err != nil {
+		if err := os.MkdirAll(d, 0o750); err != nil {
 			return nil, err
 		}
 	}
