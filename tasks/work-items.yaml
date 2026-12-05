@@ -7036,3 +7036,19 @@ items:
     status: done
     depends_on: []
     kind: slice
+  - id: bug-17
+    title: TypeScript mutation sample fixture intermittently reports a second flaky mutant (ID-MUT-348)
+    phase: 1
+    owner: null
+    status: todo
+    depends_on: []
+    kind: bug
+    why: >
+      In the CD languages (scenarios-a) job, ID-MUT-348 expects mutation sample --repeat 3
+      src/board.ts to report one mutation.flaky finding for Board#place. On two distinct commits it
+      also reported Board#clear, with outcomes survived, killed, survived. The same job passed on
+      retry at each unchanged commit. First attempts: v0.60.0 at 2edd5492
+      https://github.com/donvargax/itos-cc/actions/runs/47550824115/job/145769942242 and v0.60.1 at
+      c7459309 https://github.com/donvargax/itos-cc/actions/runs/47557707417/job/145791714588.
+      Investigate why the second mutant alternates and make this scenario deterministic while
+      preserving its check of the intended alternating mutant.
