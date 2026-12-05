@@ -635,8 +635,8 @@
       },
       "right": {
         "file": "internal/slices/mutation/handler.go",
-        "start_line": 173,
-        "end_line": 176,
+        "start_line": 176,
+        "end_line": 179,
         "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation",
         "name": "beneath",
         "nodes": 72
@@ -660,6 +660,46 @@
         "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation/domain",
         "name": "KotlinCoverageProducer",
         "nodes": 136
+      }
+    },
+    {
+      "score": 1,
+      "language": "go",
+      "left": {
+        "file": "internal/slices/mutation/domain/gaps_words.go",
+        "start_line": 79,
+        "end_line": 84,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation/domain",
+        "name": "gapChange",
+        "nodes": 32
+      },
+      "right": {
+        "file": "internal/slices/mutation/domain/outcomes.go",
+        "start_line": 42,
+        "end_line": 47,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation/domain",
+        "name": "Show",
+        "nodes": 32
+      }
+    },
+    {
+      "score": 1,
+      "language": "go",
+      "left": {
+        "file": "internal/slices/mutation/domain/gaps_words.go",
+        "start_line": 79,
+        "end_line": 84,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation/domain",
+        "name": "gapChange",
+        "nodes": 32
+      },
+      "right": {
+        "file": "internal/slices/mutation/wording.go",
+        "start_line": 14,
+        "end_line": 19,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation",
+        "name": "Quote",
+        "nodes": 32
       }
     },
     {
@@ -840,6 +880,26 @@
         "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation/adapters/snapshots.unitResultWire",
         "name": "domain",
         "nodes": 194
+      }
+    },
+    {
+      "score": 0.932,
+      "language": "go",
+      "left": {
+        "file": "internal/slices/mutation/gaps_contract.go",
+        "start_line": 6,
+        "end_line": 55,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation.Gaps",
+        "name": "Contract",
+        "nodes": 112
+      },
+      "right": {
+        "file": "internal/slices/mutation/list_contract.go",
+        "start_line": 6,
+        "end_line": 28,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation.List",
+        "name": "Contract",
+        "nodes": 108
       }
     },
     {
@@ -1067,8 +1127,8 @@
       "language": "go",
       "left": {
         "file": "internal/slices/mutation/handler.go",
-        "start_line": 173,
-        "end_line": 176,
+        "start_line": 176,
+        "end_line": 179,
         "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation",
         "name": "beneath",
         "nodes": 72
@@ -1235,8 +1295,8 @@
       },
       "right": {
         "file": "tools/bin/notices/main.go",
-        "start_line": 168,
-        "end_line": 172,
+        "start_line": 173,
+        "end_line": 177,
         "namespace": "github.com/donvargax/itos-cc/tools/bin/notices",
         "name": "main",
         "nodes": 53
@@ -1367,11 +1427,11 @@
       "language": "go",
       "left": {
         "file": "internal/slices/mutation/mutation.go",
-        "start_line": 35,
-        "end_line": 56,
+        "start_line": 36,
+        "end_line": 60,
         "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation.CLI",
         "name": "Contract",
-        "nodes": 43
+        "nodes": 45
       },
       "right": {
         "file": "internal/slices/tests/tests.go",
@@ -1387,11 +1447,11 @@
       "language": "go",
       "left": {
         "file": "internal/slices/mutation/mutation.go",
-        "start_line": 35,
-        "end_line": 56,
+        "start_line": 36,
+        "end_line": 60,
         "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation.CLI",
         "name": "Contract",
-        "nodes": 43
+        "nodes": 45
       },
       "right": {
         "file": "internal/slices/tests/tests.go",
@@ -1500,6 +1560,26 @@
         "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation/domain",
         "name": "EvidenceVersion",
         "nodes": 26
+      }
+    },
+    {
+      "score": 0.867,
+      "language": "go",
+      "left": {
+        "file": "internal/slices/mutation/gaps_contract.go",
+        "start_line": 6,
+        "end_line": 55,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation.Gaps",
+        "name": "Contract",
+        "nodes": 112
+      },
+      "right": {
+        "file": "internal/slices/mutation/show_contract.go",
+        "start_line": 6,
+        "end_line": 47,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation.Show",
+        "name": "Contract",
+        "nodes": 102
       }
     },
     {
@@ -1783,6 +1863,86 @@
       }
     },
     {
+      "score": 0.844,
+      "language": "go",
+      "left": {
+        "file": "internal/slices/mutation/check_contract.go",
+        "start_line": 6,
+        "end_line": 170,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation.Check",
+        "name": "Contract",
+        "nodes": 168
+      },
+      "right": {
+        "file": "internal/slices/mutation/gaps_contract.go",
+        "start_line": 6,
+        "end_line": 55,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation.Gaps",
+        "name": "Contract",
+        "nodes": 112
+      }
+    },
+    {
+      "score": 0.844,
+      "language": "go",
+      "left": {
+        "file": "internal/slices/mutation/except_contract.go",
+        "start_line": 6,
+        "end_line": 166,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation.Except",
+        "name": "Contract",
+        "nodes": 164
+      },
+      "right": {
+        "file": "internal/slices/mutation/gaps_contract.go",
+        "start_line": 6,
+        "end_line": 55,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation.Gaps",
+        "name": "Contract",
+        "nodes": 112
+      }
+    },
+    {
+      "score": 0.844,
+      "language": "go",
+      "left": {
+        "file": "internal/slices/mutation/gaps_contract.go",
+        "start_line": 6,
+        "end_line": 55,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation.Gaps",
+        "name": "Contract",
+        "nodes": 112
+      },
+      "right": {
+        "file": "internal/slices/mutation/sample_contract.go",
+        "start_line": 6,
+        "end_line": 112,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation.Sample",
+        "name": "Contract",
+        "nodes": 144
+      }
+    },
+    {
+      "score": 0.843,
+      "language": "go",
+      "left": {
+        "file": "internal/slices/mutation/gaps_contract.go",
+        "start_line": 6,
+        "end_line": 55,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation.Gaps",
+        "name": "Contract",
+        "nodes": 112
+      },
+      "right": {
+        "file": "internal/slices/tests/smoke.go",
+        "start_line": 20,
+        "end_line": 51,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/tests.Check",
+        "name": "Contract",
+        "nodes": 104
+      }
+    },
+    {
       "score": 0.843,
       "language": "go",
       "left": {
@@ -1835,8 +1995,8 @@
       },
       "right": {
         "file": "internal/slices/mutation/handler.go",
-        "start_line": 154,
-        "end_line": 159,
+        "start_line": 157,
+        "end_line": 162,
         "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation",
         "name": "sourcePath",
         "nodes": 40
@@ -2006,6 +2166,26 @@
       "score": 0.833,
       "language": "go",
       "left": {
+        "file": "internal/slices/mutation/adapters/gaptests/runner.go",
+        "start_line": 303,
+        "end_line": 309,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation/adapters/gaptests",
+        "name": "coverpkg",
+        "nodes": 50
+      },
+      "right": {
+        "file": "internal/slices/scrap/domain/analyze.go",
+        "start_line": 356,
+        "end_line": 362,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/scrap/domain",
+        "name": "located",
+        "nodes": 62
+      }
+    },
+    {
+      "score": 0.833,
+      "language": "go",
+      "left": {
         "file": "internal/slices/mutation/errors.go",
         "start_line": 372,
         "end_line": 385,
@@ -2120,6 +2300,26 @@
         "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation",
         "name": "repointFirst",
         "nodes": 36
+      }
+    },
+    {
+      "score": 0.829,
+      "language": "go",
+      "left": {
+        "file": "internal/slices/mutation/gaps_contract.go",
+        "start_line": 6,
+        "end_line": 55,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation.Gaps",
+        "name": "Contract",
+        "nodes": 112
+      },
+      "right": {
+        "file": "internal/slices/scrap/scrap.go",
+        "start_line": 62,
+        "end_line": 103,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/scrap.CLI",
+        "name": "Contract",
+        "nodes": 108
       }
     },
     {
@@ -2334,12 +2534,28 @@
           "nodes": 78
         },
         {
+          "file": "internal/slices/mutation/check_contract.go",
+          "start_line": 6,
+          "end_line": 170,
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation.Check",
+          "name": "Contract",
+          "nodes": 168
+        },
+        {
           "file": "internal/slices/mutation/except_contract.go",
           "start_line": 6,
           "end_line": 166,
           "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation.Except",
           "name": "Contract",
           "nodes": 164
+        },
+        {
+          "file": "internal/slices/mutation/gaps_contract.go",
+          "start_line": 6,
+          "end_line": 55,
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation.Gaps",
+          "name": "Contract",
+          "nodes": 112
         },
         {
           "file": "internal/slices/mutation/list_contract.go",
@@ -2356,6 +2572,14 @@
           "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation.Run",
           "name": "Contract",
           "nodes": 184
+        },
+        {
+          "file": "internal/slices/mutation/sample_contract.go",
+          "start_line": 6,
+          "end_line": 112,
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation.Sample",
+          "name": "Contract",
+          "nodes": 144
         },
         {
           "file": "internal/slices/mutation/show_contract.go",
@@ -2679,8 +2903,8 @@
         },
         {
           "file": "internal/slices/mutation/handler.go",
-          "start_line": 173,
-          "end_line": 176,
+          "start_line": 176,
+          "end_line": 179,
           "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation",
           "name": "beneath",
           "nodes": 72
@@ -2692,6 +2916,37 @@
           "namespace": "github.com/donvargax/itos-cc/tools/bin/step-strictness",
           "name": "within",
           "nodes": 56
+        }
+      ]
+    },
+    {
+      "language": "go",
+      "min_score": 1,
+      "max_score": 1,
+      "members": [
+        {
+          "file": "internal/slices/mutation/domain/gaps_words.go",
+          "start_line": 79,
+          "end_line": 84,
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation/domain",
+          "name": "gapChange",
+          "nodes": 32
+        },
+        {
+          "file": "internal/slices/mutation/domain/outcomes.go",
+          "start_line": 42,
+          "end_line": 47,
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation/domain",
+          "name": "Show",
+          "nodes": 32
+        },
+        {
+          "file": "internal/slices/mutation/wording.go",
+          "start_line": 14,
+          "end_line": 19,
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation",
+          "name": "Quote",
+          "nodes": 32
         }
       ]
     },
@@ -3039,29 +3294,6 @@
       "max_score": 1,
       "members": [
         {
-          "file": "internal/slices/mutation/domain/outcomes.go",
-          "start_line": 42,
-          "end_line": 47,
-          "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation/domain",
-          "name": "Show",
-          "nodes": 32
-        },
-        {
-          "file": "internal/slices/mutation/wording.go",
-          "start_line": 14,
-          "end_line": 19,
-          "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation",
-          "name": "Quote",
-          "nodes": 32
-        }
-      ]
-    },
-    {
-      "language": "go",
-      "min_score": 1,
-      "max_score": 1,
-      "members": [
-        {
           "file": "internal/slices/tests/domain/project.go",
           "start_line": 12,
           "end_line": 45,
@@ -3122,29 +3354,6 @@
           "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation/adapters/snapshots.unitResultWire",
           "name": "domain",
           "nodes": 194
-        }
-      ]
-    },
-    {
-      "language": "go",
-      "min_score": 0.92,
-      "max_score": 0.92,
-      "members": [
-        {
-          "file": "internal/slices/mutation/check_contract.go",
-          "start_line": 6,
-          "end_line": 170,
-          "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation.Check",
-          "name": "Contract",
-          "nodes": 168
-        },
-        {
-          "file": "internal/slices/mutation/sample_contract.go",
-          "start_line": 6,
-          "end_line": 112,
-          "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation.Sample",
-          "name": "Contract",
-          "nodes": 144
         }
       ]
     },
@@ -3348,8 +3557,8 @@
         },
         {
           "file": "tools/bin/notices/main.go",
-          "start_line": 168,
-          "end_line": 172,
+          "start_line": 173,
+          "end_line": 177,
           "namespace": "github.com/donvargax/itos-cc/tools/bin/notices",
           "name": "main",
           "nodes": 53
@@ -3386,11 +3595,11 @@
       "members": [
         {
           "file": "internal/slices/mutation/mutation.go",
-          "start_line": 35,
-          "end_line": 56,
+          "start_line": 36,
+          "end_line": 60,
           "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation.CLI",
           "name": "Contract",
-          "nodes": 43
+          "nodes": 45
         },
         {
           "file": "internal/slices/tests/tests.go",
@@ -3563,8 +3772,8 @@
         },
         {
           "file": "internal/slices/mutation/handler.go",
-          "start_line": 154,
-          "end_line": 159,
+          "start_line": 157,
+          "end_line": 162,
           "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation",
           "name": "sourcePath",
           "nodes": 40
@@ -3637,6 +3846,29 @@
           "namespace": "github.com/donvargax/itos-cc/internal/lang.httpScan",
           "name": "call",
           "nodes": 69
+        }
+      ]
+    },
+    {
+      "language": "go",
+      "min_score": 0.833,
+      "max_score": 0.833,
+      "members": [
+        {
+          "file": "internal/slices/mutation/adapters/gaptests/runner.go",
+          "start_line": 303,
+          "end_line": 309,
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation/adapters/gaptests",
+          "name": "coverpkg",
+          "nodes": 50
+        },
+        {
+          "file": "internal/slices/scrap/domain/analyze.go",
+          "start_line": 356,
+          "end_line": 362,
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/scrap/domain",
+          "name": "located",
+          "nodes": 62
         }
       ]
     },
