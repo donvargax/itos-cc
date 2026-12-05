@@ -290,7 +290,7 @@ func goPlan(dir, out string, sources []string, own bool) Plan {
 
 func goPlanWithScope(dir, out string, sources []string, own bool, pkgs, testing []string) Plan {
 	report := filepath.Join(out, "coverage.out")
-	args := []string{"go", "test", "-count=1", "-covermode=set", "-coverprofile=" + report}
+	args := []string{"go", "test", "-covermode=set", "-coverprofile=" + report}
 	coverDir := ""
 	if wrapper := execFlag(); wrapper != "" {
 		// go test sets each test binary's GOCOVERDIR to a directory of its

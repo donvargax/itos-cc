@@ -630,7 +630,7 @@ Feature: Coverage
   # unchanged code and still writes the same profile, so the plan no longer
   # lists -count=1 (internal/covrun/go_cache_test.go shows the cached repeat,
   # and a repeated run through the exec wrapper counting the child afresh).
-    @wip @slice-97 @ID-COV-52 @binary-only
+    @slice-97 @ID-COV-52 @binary-only
     Scenario: A Go measurement lets go test answer from its result cache
       Given a/a.go and b/b.go, neither importing anything and no test in the module
       When I run "itos-cc crap b/b.go"
