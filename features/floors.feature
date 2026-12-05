@@ -11,6 +11,15 @@ Feature: Coverage floors
   profiles are merged by statement block: a statement either run hits counts
   once, and a statement only a scenario ran counts as covered.
 
+  Where the language lives. Floors are held on the coverage domain's Report,
+  never on a coverage file: the command reads no Go cover profile. How a
+  language is measured, its tools, its profile format and the folder its
+  binaries write to (GOCOVERDIR, go test, go tool covdata), is the
+  measurement's alone, behind a Measurer that returns the merged Report;
+  merging is the coverage domain's, by piece. A collector for another
+  language is a Measurer of its own, and is not part of this feature (issue
+  95).
+
   A figure is rounded to one decimal before it is compared, so 79.96% meets a
   floor of 80. A package with no statement is left out. A package under no
   floor is shown and never fails. Floors are in itos-cc.yaml:
@@ -32,7 +41,7 @@ Feature: Coverage floors
   Rule: Each package is held to its floor, on unit tests and scenarios together
 
     # smoke: a scenario's child process reaches the merged figure
-    @wip @slice-96 @ID-FLR-01 @binary-only
+    @slice-96 @ID-FLR-01 @binary-only @smoke
     Scenario: A statement only a scenario's binary runs counts, and one both run counts once
       Given the Go module "quotes": price has three statements, its unit test runs one, the quote binary runs two of them, one of them the unit test's, and stock has two statements and no test
       And the file "itos-cc.yaml":
@@ -56,7 +65,7 @@ Feature: Coverage floors
       And its standard output says "all 1 package under a floor meet it"
       And the exit code is 0
 
-    @wip @slice-96 @ID-FLR-02 @binary-only
+    @slice-96 @ID-FLR-02 @binary-only
     Scenario: A well covered package does not hide one below its floor
       Given the Go module "pooled": package a has eight statements all tested, and package b has two statements and one tested
       And the file "itos-cc.yaml":
@@ -71,7 +80,7 @@ Feature: Coverage floors
       And its standard output says "100.0%"
       And the exit code is 1
 
-    @wip @slice-96 @ID-FLR-03 @binary-only
+    @slice-96 @ID-FLR-03 @binary-only
     Scenario: No package under any floor passes and says so
       Given the Go module "pooled": package a has eight statements all tested, and package b has two statements and one tested
       And the file "itos-cc.yaml":
@@ -87,7 +96,7 @@ Feature: Coverage floors
       And its standard output says "50.0%"
       And the exit code is 0
 
-    @wip @slice-96 @ID-FLR-04 @binary-only
+    @slice-96 @ID-FLR-04 @binary-only
     Scenario: A package with statements and no test is below its floor, and one with no statement is left out
       Given the Go module "quotes": price has three statements, its unit test runs one, the quote binary runs two of them, one of them the unit test's, and stock has two statements and no test
       And the file "itos-cc.yaml":
@@ -100,7 +109,7 @@ Feature: Coverage floors
       And its standard output does not say "kinds"
       And the exit code is 1
 
-    @wip @slice-96 @ID-FLR-05 @binary-only
+    @slice-96 @ID-FLR-05 @binary-only
     Scenario: Report only prints the figures and holds no floor
       Given the Go module "quotes": price has three statements, its unit test runs one, the quote binary runs two of them, one of them the unit test's, and stock has two statements and no test
       When I run "itos-cc coverage floors --report-only --floor 90"
@@ -109,7 +118,7 @@ Feature: Coverage floors
       And its standard output says "report only: no floor is held"
       And the exit code is 0
 
-    @wip @slice-96 @ID-FLR-06 @binary-only
+    @slice-96 @ID-FLR-06 @binary-only
     Scenario: The figures in --json
       Given the Go module "quotes": price has three statements, its unit test runs one, the quote binary runs two of them, one of them the unit test's, and stock has two statements and no test
       When I run "itos-cc coverage floors --json --floor 20"
@@ -117,7 +126,7 @@ Feature: Coverage floors
       And each package has its name, statements, covered, percent, floor and status
       And the exit code is 1
 
-    @wip @slice-96 @ID-FLR-07 @binary-only
+    @slice-96 @ID-FLR-07 @binary-only
     Scenario: A failing unit test or scenario command is reported as it failed
       Given the Go module "failing", whose unit test fails
       When I run "itos-cc coverage floors"
@@ -129,3 +138,11 @@ Feature: Coverage floors
       Then the problem is "coverage.scenario-failed"
       And its error output says "exited 3"
       And the exit code is 1
+
+    @slice-96 @ID-FLR-08 @binary-only
+    Scenario: A scenario command that is a go test with -cover still reaches the measurement
+      Given the Go module "quotes": price has three statements, its unit test runs one, the quote binary runs two of them, one of them the unit test's, and stock has two statements and no test
+      When I run "itos-cc coverage floors --scenario-command 'go test -cover -tags scenarios ./features'"
+      Then its standard output says "price: 66.7%, 2 of 3 statements"
+      And its standard output says "cmd/quote: 100.0%, 1 of 1 statements"
+      And the exit code is 0

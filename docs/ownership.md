@@ -58,6 +58,7 @@ A slice `<x>`, `internal/slices/<x>`, owns:
   among them `graph_stale_test.go` and `graph_lookup_test.go` hold the graph to mutation
   check's verdict (GRAPH-34 to GRAPH-40), so a mutation task changing check's rule changes
   them too. `mutation`'s `Graph`, in its domain, is mutation's.
+- `coverage` is a slice whose feature is named for what it holds: it owns `features/floors.feature` and its steps, `features/floors*.go`, and `internal/slices/coverage/**`. `features/coverage*.feature` and `coverage*.go` stay the coverage engine's.
 - `version` has no feature file: its rows are in `cli.feature`, which with `completion.feature`
   and their steps (`cli*.go`) belongs to `internal/cli`.
 

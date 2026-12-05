@@ -243,6 +243,62 @@ itos-cc mutation run src/billing/invoice.ts
 itos-cc scrap --verbose
 ```
 
+### coverage
+
+`coverage floors` holds each Go package to a floor of its own, over the unit
+tests and a scenario command together, with no script in the project.
+
+```sh
+itos-cc coverage floors --report-only        # adopt it: print each package's figure, hold nothing
+itos-cc coverage floors                      # hold the floors itos-cc.yaml declares
+itos-cc coverage floors --scenario-command 'go test -tags scenarios ./features' --floor 70
+```
+
+```yaml
+# itos-cc.yaml
+coverage:
+  scenario_command: go test -tags scenarios ./features   # a shell line; --unit-only runs none
+  binaries: ["./cmd/..."]                                 # packages whose mains are built with coverage; ./... by default
+  default_floor: 50                                       # every package no entry matches; none: no floor
+  floors:
+    - paths: ["price", "internal/**/domain"]              # doublestar globs of a package's folder from the module root
+      floor: 60                                           # the first entry that matches wins
+```
+
+The unit tests run with `go test -coverpkg=./... -coverprofile`, so a package
+with statements and no test is in the figures at 0%. The scenario command runs
+against the module's binaries built with `go build -cover`: they are first on
+`PATH` (a step runs `quote`, not a path) and their folder is in
+`ITOS_CC_COVERAGE_BIN`, `GOCOVERDIR` names where they write, and a `go test`
+the command runs, with or without `-cover`, still delivers what the binaries it
+starts ran. The two are merged by statement block: a statement either ran counts
+once, and one only a scenario ran counts as covered. The floors are held on that
+merged coverage report, a package at a time, so a well covered package never
+hides a poor one; a figure is rounded to a tenth before it is compared (79.96%
+meets 80). Packages with no statement are left out, a package under no floor is
+shown and never fails, and when none is under a floor the command says so.
+
+```
+$ itos-cc coverage floors --scenario-command 'go test -tags scenarios ./features' --floor 50
+cmd/quote: 100.0%, 1 of 1 statements, floor 50.0%
+price: 66.7%, 2 of 3 statements, floor 50.0%
+stock: 0.0%, 0 of 2 statements, floor 50.0%
+1 of 3 packages under a floor are below it
+itos-cc: stock is at 0.0%, below its floor of 50.0% (0 of 2 statements). Test it, ...
+$ echo $?
+1
+```
+
+A pinned mise task needs nothing else:
+
+```toml
+[tools]
+"github:donvargax/itos-cc" = "<version>"
+
+[tasks.coverage]
+run = "itos-cc coverage floors"
+```
+
 ### crap
 
 `CRAP = CC² × (1 − coverage)³ + CC`. Coverage comes from each language's own

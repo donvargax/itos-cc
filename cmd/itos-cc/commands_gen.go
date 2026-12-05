@@ -8,6 +8,7 @@ import (
 
 	"github.com/donvargax/kong"
 
+	"github.com/donvargax/itos-cc/internal/slices/coverage"
 	"github.com/donvargax/itos-cc/internal/slices/crap"
 	"github.com/donvargax/itos-cc/internal/slices/dry"
 	"github.com/donvargax/itos-cc/internal/slices/graph"
@@ -30,6 +31,7 @@ import (
 // provider's error.
 func assembled(a adapters) []kong.Option {
 	return []kong.Option{
+		kong.DynamicCommand(coverage.Command.Name, coverage.Command.Help, "", coverage.Command.New()),
 		kong.DynamicCommand(crap.Command.Name, crap.Command.Help, "", crap.Command.New()),
 		kong.DynamicCommand(dry.Command.Name, dry.Command.Help, "", dry.Command.New()),
 		kong.DynamicCommand(graph.Command.Name, graph.Command.Help, "", graph.Command.New()),
@@ -39,6 +41,7 @@ func assembled(a adapters) []kong.Option {
 		kong.DynamicCommand(units.Command.Name, units.Command.Help, "", units.Command.New()),
 		kong.DynamicCommand(version.Command.Name, version.Command.Help, "", version.Command.New()),
 		kong.PostBuild(byName),
+		kong.BindToProvider(func(ctx context.Context) (coverage.Handler, error) { return coverage.NewHandler(ctx, a) }),
 		kong.BindToProvider(func(ctx context.Context) (crap.Handler, error) { return crap.NewHandler(ctx, a) }),
 		kong.BindToProvider(func(ctx context.Context) (dry.Handler, error) { return dry.NewHandler(ctx, a) }),
 		kong.BindToProvider(func(ctx context.Context) (graph.Handler, error) { return graph.NewHandler(ctx, a) }),

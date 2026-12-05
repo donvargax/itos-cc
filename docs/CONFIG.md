@@ -22,7 +22,7 @@ The mutation slice's settings adapter, `internal/slices/mutation/adapters/settin
 top-level `config` package until T-197), reads `itos-cc.yaml` (`settings.Parse`) for every
 command, and the slice's exceptions adapter writes it (`mutation except`, `mutation except
 --renew`, `mutation except --prune` and `mutation except --rehash`), reading it with `settings.Parse` first. Its keys are `version`, `exclude`, `mutation.exceptions`,
-`mutation.tests`, `mutation.copy`, `tests.go.scenarios` and `graph.levels` (`docs/CLI.md`, rule 38); the tests slice reads
+`mutation.tests`, `mutation.copy`, `tests.go.scenarios`, `graph.levels` and `coverage` (`docs/CLI.md`, rule 38); the coverage slice reads `coverage` itself (`scenario_command`, `binaries`, `default_floor` and `floors`, a list of entries with `paths` and `floor`; `coverage.ParseSettings`); the tests slice reads
 `tests.go.scenarios` itself (`domain.ParseConfig`), and the graph slice reads `graph.levels` itself (`graph.ParseLevels`): `graph.levels` lists architectural levels from the highest to the lowest, each with a `name` and `paths`, doublestar globs from the project root as `exclude`'s are; a level with no name or no paths, or a path that is no pattern, is `config.invalid` (slice-93). The loader here only lists these keys, so rule 2 holds for them. Against the rules below, the loader as it stands:
 
 | Rule | What the loader does now |

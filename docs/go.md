@@ -493,6 +493,12 @@ a `context.Context` first (decision 30); pure logic takes none.
   `internal/version`. Its `Handler` holds that version, so `NewHandler` reads nothing and never
   fails, and its `CLI`'s `Run` prints `itos-cc <version>`, or with `--json` the object of its
   version alone. `--version` before any command is the same command (`cli.Dispatch`).
+- `internal/slices/coverage` is the `coverage` group's slice (slice-96): `coverage floors`. Its
+  `domain` holds floors on the coverage domain's `Report` (`coverage.Report`), never on a language's
+  coverage file: a `Measurer` port returns the merged `Report` and the project's root, and `domain.Packages`
+  and `Hold` do the rest. `adapters/gotool` is Go's `Measurer`: `go test`, `go build -cover`, `GOCOVERDIR`
+  (with `covrun.BridgeEnv`) and `go tool covdata`, its profiles read into entries and merged by
+  `coverage.Build`. A collector for another language is a `Measurer` of its own (issue 95).
 - `internal/slices/graph` is the `graph` command's slice and the architecture graph serve
   publishes (q-86, q-95, ADR-0060), `graph/` until T-208, with no domain subpackage: its
   `Builder`, the application, keeps the parse cache and stamps of a watched build, and its tree,

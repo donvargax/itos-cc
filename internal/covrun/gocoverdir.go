@@ -134,3 +134,23 @@ func (p Plan) conversions() [][]string {
 	sort.Strings(found)
 	return p.ConvertWritten(found)
 }
+
+// BridgeEnv is the environment that makes a command run under go test write
+// the data of the -cover binaries it starts to dir: GOCOVERDIR for a command
+// that starts a binary itself, and, for each go test it runs, the bridge
+// above, which is GOFLAGS gaining go test's -exec through Executable and
+// coverDirEnv naming dir. goflags is the GOFLAGS the command would have had.
+// Without an Executable, or with one go test cannot be told, only GOCOVERDIR
+// is set.
+func BridgeEnv(dir, goflags string) []string {
+	env := []string{"GOCOVERDIR=" + dir}
+	flag := execFlag()
+	if flag == "" || strings.Contains(flag, "'") {
+		return env
+	}
+	token := "'-exec=" + flag + "'"
+	if goflags != "" {
+		token = goflags + " " + token
+	}
+	return append(env, coverDirEnv+"="+dir, "GOFLAGS="+token)
+}

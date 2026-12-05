@@ -92,6 +92,17 @@ type raw struct {
 		Tests *rawTests `yaml:"tests"`
 		Copy  []string  `yaml:"copy"`
 	} `yaml:"mutation"`
+	// Coverage is coverage floors' key, which it reads itself; it is listed
+	// here so the loader's walk accepts it.
+	Coverage *struct {
+		ScenarioCommand *string  `yaml:"scenario_command"`
+		Binaries        []string `yaml:"binaries"`
+		DefaultFloor    *float64 `yaml:"default_floor"`
+		Floors          []struct {
+			Paths []string `yaml:"paths"`
+			Floor *float64 `yaml:"floor"`
+		} `yaml:"floors"`
+	} `yaml:"coverage"`
 	// Graph is the graph command's key, which graph reads itself; it is
 	// listed here so the loader's walk accepts it.
 	Graph *struct {

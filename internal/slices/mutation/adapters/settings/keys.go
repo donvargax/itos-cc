@@ -51,6 +51,10 @@ var format = shape{keys: []listed{
 	{name: "tests", value: shape{entry: nil, keys: []listed{
 		{name: "go", value: shape{keys: plain("scenarios")}},
 	}}},
+	// coverage is read by coverage floors (coverage.ParseSettings), which
+	// holds its values; the reader only lists its keys.
+	{name: "coverage", value: shape{keys: append(plain("scenario_command", "binaries", "default_floor"),
+		listed{name: "floors", value: shape{entry: &shape{keys: plain("paths", "floor")}}})}},
 	// graph is read by the graph command (graph.ParseLevels), which holds
 	// the levels' values; the reader only lists its keys.
 	{name: "graph", value: shape{keys: []listed{

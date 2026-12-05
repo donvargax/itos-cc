@@ -2,6 +2,8 @@ package features
 
 import (
 	"fmt"
+	"os"
+	"path/filepath"
 
 	"github.com/cucumber/godog"
 )
@@ -44,8 +46,18 @@ func floorsSteps(sc *godog.ScenarioContext, w *world) {
 	})
 }
 
-// floorsWrite writes a module's files into the scenario's folder.
+// floorsWrite writes a module's files into the scenario's folder, which a
+// module an earlier step of the scenario wrote leaves empty first.
 func floorsWrite(w *world, files map[string]string) error {
+	left, err := os.ReadDir(w.dir)
+	if err != nil {
+		return err
+	}
+	for _, e := range left {
+		if err := os.RemoveAll(filepath.Join(w.dir, e.Name())); err != nil {
+			return err
+		}
+	}
 	for name, text := range files {
 		if err := w.write(name, text); err != nil {
 			return err

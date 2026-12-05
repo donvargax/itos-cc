@@ -22,6 +22,7 @@ import (
 	"github.com/donvargax/itos-cc/internal/metricsdir"
 	selport "github.com/donvargax/itos-cc/internal/selection/port"
 	selporttest "github.com/donvargax/itos-cc/internal/selection/port/porttest"
+	"github.com/donvargax/itos-cc/internal/slices/coverage/adapters/gotool"
 	"github.com/donvargax/itos-cc/internal/slices/mutation/adapters/gaptests"
 	"github.com/donvargax/itos-cc/internal/slices/mutation/adapters/settings"
 	"github.com/donvargax/itos-cc/internal/slices/mutation/adapters/snapshots"
@@ -561,7 +562,7 @@ func (m *memory) inProcessAdapters(r features.Run, stderr io.Writer) (adapters, 
 	a := adapters{
 		Settings:   settings.Reader{Source: memoryConfig{memory: m, root: root}},
 		Exceptions: func(root string) mutation.Exceptions { return memoryExceptions{memory: m, root: root} }, SourceStatus: source,
-		SnapshotReader: snapshots.Mutations{Store: observed}, Catalog: snapshots.Mutations{Store: observed}, Presence: source, Snapshots: snapshots.Mutations{Store: observed}, SourceEdits: source, TestLister: lister, GapRunner: &gaptests.Runner{Platform: runtime.GOOS, Log: stderr},
+		SnapshotReader: snapshots.Mutations{Store: observed}, Catalog: snapshots.Mutations{Store: observed}, Presence: source, Snapshots: snapshots.Mutations{Store: observed}, SourceEdits: source, TestLister: lister, GapRunner: &gaptests.Runner{Platform: runtime.GOOS, Log: stderr}, FloorsMeasure: gotool.Go{Dir: dir, Shell: gotool.Shell(runtime.GOOS)},
 		Toolchain: input, Fingerprints: input, Reach: input, History: m.history(dir),
 		Workers:      workers,
 		Dir:          dir,
