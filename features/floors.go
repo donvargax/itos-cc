@@ -1,0 +1,64 @@
+package features
+
+import (
+	"fmt"
+
+	"github.com/cucumber/godog"
+)
+
+// floorsFeature declares floors.feature's steps, which tools/bin/assemble
+// lists in steps_gen.go.
+var floorsFeature = featureFile{Name: "floors.feature", Steps: floorsSteps}
+
+func floorsSteps(sc *godog.ScenarioContext, w *world) {
+	sc.Step(`^the Go module "quotes": price has three statements, its unit test runs one, the quote binary runs two of them, one of them the unit test's, and stock has two statements and no test$`, func() error {
+		return floorsWrite(w, floorsQuotes)
+	})
+	sc.Step(`^the Go module "pooled": package a has eight statements all tested, and package b has two statements and one tested$`, func() error {
+		return floorsWrite(w, floorsPooled)
+	})
+	sc.Step(`^the Go module "failing", whose unit test fails$`, func() error {
+		return floorsWrite(w, floorsFailing)
+	})
+	sc.Step(`^each package has its name, statements, covered, percent, floor and status$`, func() error {
+		var object map[string]any
+		if err := floorsDecode(w, &object); err != nil {
+			return err
+		}
+		packages, _ := object["packages"].([]any)
+		if len(packages) == 0 {
+			return fmt.Errorf("no packages: %v\n%s", object, w.report())
+		}
+		for _, raw := range packages {
+			p, _ := raw.(map[string]any)
+			for _, key := range []string{"name", "statements", "covered", "percent", "status"} {
+				if p[key] == nil {
+					return fmt.Errorf("package lacks %s: %v", key, p)
+				}
+			}
+			if status, _ := p["status"].(string); status == "below" && p["floor"] == nil {
+				return fmt.Errorf("a package below its floor names no floor: %v", p)
+			}
+		}
+		return nil
+	})
+}
+
+// floorsWrite writes a module's files into the scenario's folder.
+func floorsWrite(w *world, files map[string]string) error {
+	for name, text := range files {
+		if err := w.write(name, text); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func floorsDecode(w *world, into *map[string]any) error {
+	object, _, err := w.lastObject()
+	if err != nil {
+		return err
+	}
+	*into = object
+	return nil
+}
