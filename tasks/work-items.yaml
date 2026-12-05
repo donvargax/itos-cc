@@ -7029,3 +7029,16 @@ items:
     status: done
     depends_on: []
     kind: slice
+  - id: slice-97
+    title: Allow Go test caching when measuring coverage
+    phase: 1
+    owner: null
+    status: todo
+    depends_on: []
+    kind: slice
+    why: >
+      Drop the unconditional -count=1 in the Go coverage plan. On the pinned Go toolchain an
+      unchanged unit test can hit its result cache and populate a fresh, identical coverprofile.
+      When the integration path uses the itos-cc -exec wrapper, a covered scenario child must still
+      produce fresh counters on a repeated measurement. Preserve the coverage figures and all
+      existing user-selected Go flags. Release this focused fix in the next patch.
