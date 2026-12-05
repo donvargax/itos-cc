@@ -49,7 +49,7 @@ func TestPrice(t *testing.T) {
 	if Price() != 1 {
 		t.Fatal("price")
 	}
-	bin := filepath.Join(t.TempDir(), "child")
+	bin := filepath.Join(t.TempDir(), "child.exe")
 	args := []string{"build", "-o", bin, "../cmd/child"}
 	if os.Getenv("GOCOVERDIR") != "" {
 		args = []string{"build", "-cover", "-o", bin, "../cmd/child"}
