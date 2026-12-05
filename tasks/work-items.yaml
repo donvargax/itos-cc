@@ -7032,8 +7032,8 @@ items:
   - id: slice-97
     title: Allow Go test caching when measuring coverage
     phase: 1
-    owner: null
-    status: todo
+    owner: donvargax
+    status: doing
     depends_on: []
     kind: slice
     why: >
