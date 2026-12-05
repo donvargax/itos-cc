@@ -235,7 +235,7 @@ func TestGoMeasuresWithTheTestsThatLoadTheChosenPackagesOrTheirOwn(t *testing.T)
 		"untested/untested.go": "package untested\n\nfunc U() {}\n",
 	})
 	sources := []string{filepath.Join(dir, "a", "a.go"), filepath.Join(dir, "untested", "untested.go")}
-	profile := "-count=1 -covermode=set -coverprofile=" + filepath.Join("/out", "coverage.out")
+	profile := "-covermode=set -coverprofile=" + filepath.Join("/out", "coverage.out")
 	got := strings.Join(goPlan(dir, "/out", sources, false).Commands[0][2:], " ")
 	want := profile + " -coverpkg=example.com/m/a,example.com/m/untested example.com/m/a example.com/m/b example.com/m/e2e example.com/m/untested"
 	if got != want {
