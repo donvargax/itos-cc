@@ -7019,21 +7019,6 @@ items:
     title: mutation reports Go gaps judged by owning tests, with work counts instead of time (oracle-gaps verdicts)
     phase: 1
     owner: donvargax
-    status: doing
+    status: done
     depends_on: []
     kind: slice
-    why: >
-      Was oracle-gaps-go.
-      The person, 2026-12-04: add a Go version of TanStack Oracles' oracle-gaps (TanStack/oracles,
-      MIT, packages/oracles) to itos-cc. A mutant is judged only by the tests that own its function
-      (first mapping: the same package's tests that cover it in a coverage profile), never by
-      wall-clock time. Verdicts are killed, survived, extra-work (no test outcome changed but the go
-      test -covermode=count work count rose), blocked (an owning test fails at baseline), crashed (a
-      panic no owning test judged), indeterminate (a cut by the clock or a flaky test) and a large
-      backstop reported as the timeout gap, none of the last five counted as kills. Each gap is a
-      line written as an agent's next step, design and wording borrowed with attribution to TanStack
-      Oracles (MIT). Report-only like all mutation (2026-11-30). Go only; today's mutation run
-      already finds sites in generic code (tree-sitter) and runs mutants in a private copy of the
-      tree, but counts timeouts and over-limit runs as kills. Done when, on a small Go fixture
-      package with a generic function, one mutant is killed, one survives, one is extra-work and one
-      is indeterminate, and the report shows each with its owning tests.
