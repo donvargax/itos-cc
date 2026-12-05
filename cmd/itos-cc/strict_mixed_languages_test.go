@@ -37,7 +37,7 @@ const (
 	mixedOutside     = "web/label.ts"       // no go.mod above it
 	mixedBeneath     = "gomod/web/label.ts" // beneath the Go module
 	mixedTypeScript  = "export function label(name: string): string {\n  return name;\n}\n"
-	mixedGoMeasuring = "go test -count=1 -covermode=set"
+	mixedGoMeasuring = "go test -covermode=set"
 )
 
 // mixedFindings is each problem of o naming file, as "rule function:line",

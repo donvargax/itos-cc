@@ -258,10 +258,7 @@ func (e Environment) prepare(ctx context.Context, plan *mutants.FreshPlan, scope
 			stage("strict-go-inventory", "failed", err)
 			return prep, err
 		}
-		producer := "go test -count=1 -covermode=set -coverprofile=coverage.out; scope=own"
-		if scope == covrun.AllTests {
-			producer = "go test -count=1 -covermode=set -coverpkg=./... -coverprofile=coverage.out ./...; scope=all-tests"
-		}
+		producer := mutants.CoverageProducer("go", scope == covrun.AllTests)
 		var supportPatterns []string
 		if cfg.Tests != nil {
 			supportPatterns = cfg.Tests.Support

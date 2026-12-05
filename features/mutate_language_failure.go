@@ -68,7 +68,7 @@ func (l *languageMutation) failureSteps(sc *godog.ScenarioContext) {
 		if err != nil {
 			return err
 		}
-		if code != 1 || strings.Contains(log, "go test -count=1 -covermode=set") {
+		if code != 1 || strings.Contains(log, "go test -covermode=set") {
 			return fmt.Errorf("fresh mixed Go evidence remeasured exit%d: %v\n%s", code, a, log)
 		}
 		return sameGoFindings(a, goOnly)

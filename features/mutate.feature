@@ -232,7 +232,7 @@ Feature: Mutation testing
     Scenario: By default a file is measured and mutated by its own tests
       Given a/a.go is tested only by e2e/e2e_test.go, which imports package a
       When I run "itos-cc mutation run a/a.go"
-      Then coverage runs "go test -count=1 -covermode=set -coverprofile=... example.com/m/a"
+      Then coverage runs "go test -covermode=set -coverprofile=... example.com/m/a"
       And its mutants are uncovered and none runs
       # coverage comes from the tests that kill mutants, so a line only
       # other tests reach is uncovered, never a false survivor

@@ -46,9 +46,9 @@ const PythonSubprocesses = "subprocesses=COVERAGE_PROCESS_START, python -m cover
 func CoverageProducer(language string, allTests bool) string {
 	switch {
 	case language == "go" && allTests:
-		return "go test -count=1 -covermode=set -coverpkg=./... -coverprofile=coverage.out ./...; scope=all-tests"
+		return "go test -covermode=set -coverpkg=./... -coverprofile=coverage.out ./...; scope=all-tests"
 	case language == "go":
-		return "go test -count=1 -covermode=set -coverprofile=coverage.out; scope=own"
+		return "go test -covermode=set -coverprofile=coverage.out; scope=own"
 	case language == "python" && allTests:
 		return "python -m coverage run --branch --source=<build root> <whole suite>; python -m coverage lcov; " + PythonSubprocesses + "; scope=all-tests"
 	case language == "python":
