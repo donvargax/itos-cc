@@ -3638,19 +3638,19 @@
       "recommendations": [
         {
           "confidence": "HIGH",
-          "text": "\"TestScenarios\" (lines 55-105) is 51 lines: split it into examples that each check one behavior"
+          "text": "\"TestScenarios\" (lines 56-106) is 51 lines: split it into examples that each check one behavior"
         },
         {
           "confidence": "MEDIUM",
-          "text": "\"TestScenarios\" (lines 55-105) takes 7 branches or loops: a test should not need logic; split the cases"
+          "text": "\"TestScenarios\" (lines 56-106) takes 7 branches or loops: a test should not need logic; split the cases"
         }
       ],
       "clusters": null,
       "details": [
         {
           "name": "TestScenarios",
-          "start_line": 55,
-          "end_line": 105,
+          "start_line": 56,
+          "end_line": 106,
           "score": 25.7,
           "smells": [
             "large",
@@ -9762,14 +9762,63 @@
       ]
     },
     {
+      "file": "internal/covrun/go_cache_test.go",
+      "language": "go",
+      "action": "AUTO_REFACTOR",
+      "pressure": 7.3,
+      "examples": 2,
+      "setup_lines": 6,
+      "average_score": 4.7,
+      "max_score": 6.7,
+      "recommendations": [
+        {
+          "confidence": "HIGH",
+          "text": "\"TestGoRepeatedWrappedMeasurementCountsTheChildAfresh\" (lines 108-138) is 31 lines: split it into examples that each check one behavior"
+        },
+        {
+          "confidence": "MEDIUM",
+          "text": "\"TestGoRepeatedWrappedMeasurementCountsTheChildAfresh\" (lines 108-138) takes 1 branch or loop: a test should not need logic; split the cases"
+        }
+      ],
+      "clusters": null,
+      "details": [
+        {
+          "name": "TestGoRepeatedUnitMeasurementIsCachedAndWritesTheSameProfile",
+          "start_line": 83,
+          "end_line": 105,
+          "score": 2.6,
+          "lines": 23,
+          "raw_lines": 23,
+          "decisions": 0,
+          "assertions": 4,
+          "mocks": 0
+        },
+        {
+          "name": "TestGoRepeatedWrappedMeasurementCountsTheChildAfresh",
+          "start_line": 108,
+          "end_line": 138,
+          "score": 6.7,
+          "smells": [
+            "large",
+            "logic"
+          ],
+          "lines": 31,
+          "raw_lines": 31,
+          "decisions": 1,
+          "assertions": 5,
+          "mocks": 0
+        }
+      ]
+    },
+    {
       "file": "internal/covrun/gocoverdir_test.go",
       "language": "go",
       "action": "LEAVE_ALONE",
-      "pressure": 0,
-      "examples": 1,
+      "pressure": 1.4,
+      "examples": 2,
       "setup_lines": 0,
-      "average_score": 1,
-      "max_score": 1,
+      "average_score": 1.7,
+      "max_score": 2.4,
       "recommendations": [],
       "clusters": null,
       "details": [
@@ -9783,6 +9832,18 @@
           "raw_lines": 15,
           "decisions": 0,
           "assertions": 1,
+          "mocks": 0
+        },
+        {
+          "name": "TestBridgeEnvSetsGOCOVERDIRAndTheExecBridgeForGoTest",
+          "start_line": 21,
+          "end_line": 42,
+          "table": true,
+          "score": 2.4,
+          "lines": 22,
+          "raw_lines": 22,
+          "decisions": 0,
+          "assertions": 3,
           "mocks": 0
         }
       ]
@@ -14231,6 +14292,138 @@
           "raw_lines": 22,
           "decisions": 0,
           "assertions": 3,
+          "mocks": 0
+        }
+      ]
+    },
+    {
+      "file": "internal/slices/coverage/adapters/gotool/gotool_test.go",
+      "language": "go",
+      "action": "LEAVE_ALONE",
+      "pressure": 0,
+      "examples": 2,
+      "setup_lines": 0,
+      "average_score": 1,
+      "max_score": 1,
+      "recommendations": [],
+      "clusters": null,
+      "details": [
+        {
+          "name": "TestShellRunsALineThroughTheSystemsShell",
+          "start_line": 5,
+          "end_line": 12,
+          "score": 1,
+          "lines": 8,
+          "raw_lines": 8,
+          "decisions": 0,
+          "assertions": 2,
+          "mocks": 0
+        },
+        {
+          "name": "TestEnvValueIsTheLastOneSet",
+          "start_line": 14,
+          "end_line": 19,
+          "score": 1,
+          "lines": 6,
+          "raw_lines": 6,
+          "decisions": 0,
+          "assertions": 1,
+          "mocks": 0
+        }
+      ]
+    },
+    {
+      "file": "internal/slices/coverage/config_test.go",
+      "language": "go",
+      "action": "LEAVE_ALONE",
+      "pressure": 0,
+      "examples": 2,
+      "setup_lines": 0,
+      "average_score": 1,
+      "max_score": 1,
+      "recommendations": [],
+      "clusters": null,
+      "details": [
+        {
+          "name": "TestParseSettingsReadsTheCoverageKey",
+          "start_line": 10,
+          "end_line": 27,
+          "score": 1,
+          "lines": 10,
+          "raw_lines": 18,
+          "decisions": 0,
+          "assertions": 2,
+          "mocks": 0
+        },
+        {
+          "name": "TestParseSettingsRefusesWhatItCannotUse",
+          "start_line": 29,
+          "end_line": 43,
+          "table": true,
+          "score": 1,
+          "lines": 9,
+          "raw_lines": 15,
+          "decisions": 0,
+          "assertions": 1,
+          "mocks": 0
+        }
+      ]
+    },
+    {
+      "file": "internal/slices/coverage/domain/floors_test.go",
+      "language": "go",
+      "action": "LEAVE_ALONE",
+      "pressure": 1.4,
+      "examples": 4,
+      "setup_lines": 0,
+      "average_score": 1.4,
+      "max_score": 1.8,
+      "recommendations": [],
+      "clusters": null,
+      "details": [
+        {
+          "name": "TestPackagesSumPiecesPerPackageAndSkipEmptyOnes",
+          "start_line": 26,
+          "end_line": 44,
+          "table": true,
+          "score": 1.8,
+          "lines": 19,
+          "raw_lines": 19,
+          "decisions": 0,
+          "assertions": 2,
+          "mocks": 0
+        },
+        {
+          "name": "TestAFigureIsRoundedToATenthBeforeItIsComparedWithItsFloor",
+          "start_line": 46,
+          "end_line": 56,
+          "score": 1,
+          "lines": 11,
+          "raw_lines": 11,
+          "decisions": 0,
+          "assertions": 2,
+          "mocks": 0
+        },
+        {
+          "name": "TestHoldTakesTheFirstMatchingFloorThenTheDefaultThenNone",
+          "start_line": 58,
+          "end_line": 75,
+          "score": 1.6,
+          "lines": 18,
+          "raw_lines": 18,
+          "decisions": 0,
+          "assertions": 3,
+          "mocks": 0
+        },
+        {
+          "name": "TestRunAsksTheMeasurerForTheScenarioCommandAndReadsItsReport",
+          "start_line": 88,
+          "end_line": 98,
+          "score": 1,
+          "lines": 11,
+          "raw_lines": 11,
+          "decisions": 0,
+          "assertions": 2,
           "mocks": 0
         }
       ]
