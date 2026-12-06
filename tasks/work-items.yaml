@@ -7056,12 +7056,7 @@ items:
     title: "fuzz run: run every Go fuzz target for a bounded time"
     phase: 1
     owner: donvargax
-    status: doing
+    status: done
     depends_on: []
     kind: slice
-    why: >
-      donvargax/itos-cc#97: a nightly job needs every Go fuzz target explored for a bounded time,
-      not only its seeds replayed; projects each keep their own shell loop for it. itos-cc fuzz run
-      lists the Fuzz targets per package, runs each alone, keeps going on failure and names each
-      failing input.
     refs: [donvargax/itos-cc#97]
