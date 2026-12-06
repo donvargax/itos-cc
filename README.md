@@ -511,6 +511,25 @@ names, operators, and the tree's shape stay. Functions are compared by the
 Jaccard similarity of their subtree fingerprints. The default threshold is
 0.82.
 
+### fuzz
+
+`fuzz run` explores every Go fuzz target of a module for a bounded time, which
+`go test` does not do on its own (it replays a target's seeds, and `go test
+-fuzz` takes one target of one package at a time). It is for a nightly job, not
+every push, and needs no loop of the project's own.
+
+```sh
+itos-cc fuzz run                                    # every target of ./..., each alone for 60s
+itos-cc fuzz run --fuzztime 30s ./internal/...      # only those packages, 30s each
+itos-cc fuzz run --findings fuzz-findings.txt --json
+```
+
+A failing target never stops the next. Each failing input is printed with its
+path, what it holds, and the line to commit it as a regression seed; `--findings
+FILE` appends a `fuzz input: PATH` line for each to a file a report can read,
+and `--json` lists them. The exit code is 1 once every target has run if any
+failed.
+
 ### mutation
 
 `mutation run` swaps operators (`<`/`<=`, `==`/`!=`, `&&`/`||`, `+`/`-`, …),

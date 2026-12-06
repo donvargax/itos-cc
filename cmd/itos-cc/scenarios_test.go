@@ -147,8 +147,7 @@ type memory struct {
 	imports      map[string]map[string][]string
 	// links are the symbolic links Link made, by path, to their targets.
 	links map[string]string
-	// fuzz is the fuzz targets of the Go module in each folder, as the
-	// scenario declared them, for the fake go tool fuzz run is given.
+	// fuzz is the fuzz targets a scenario declared, by folder, for fuzz run's fake.
 	fuzz map[string]features.Fuzz
 }
 
@@ -403,12 +402,6 @@ func (m *memory) history(dir string) mutantstest.History {
 	return mutantstest.History{Root: root, Dir: filepath.Clean(dir), Repository: repository, Working: m.files}
 }
 
-// Fuzz records the fuzz targets of the Go module in dir.
-func (m *memory) Fuzz(dir string, f features.Fuzz) error {
-	m.fuzz[filepath.Clean(dir)] = f
-	return nil
-}
-
 // Counted skips the scenario where itos-cc makes no counted run, in
 // process as it does in its own: the system decides, which the run here
 // shares.
@@ -572,7 +565,7 @@ func (m *memory) inProcessAdapters(r features.Run, stderr io.Writer) (adapters, 
 		Settings:   settings.Reader{Source: memoryConfig{memory: m, root: root}},
 		Exceptions: func(root string) mutation.Exceptions { return memoryExceptions{memory: m, root: root} }, SourceStatus: source,
 		SnapshotReader: snapshots.Mutations{Store: observed}, Catalog: snapshots.Mutations{Store: observed}, Presence: source, Snapshots: snapshots.Mutations{Store: observed}, SourceEdits: source, TestLister: lister, GapRunner: &gaptests.Runner{Platform: runtime.GOOS, Log: stderr}, FloorsMeasure: gotool.Go{Dir: dir, Shell: gotool.Shell(runtime.GOOS)},
-		Toolchain: input, Fingerprints: input, Reach: input, History: m.history(dir),
+		Toolchain: input, FuzzGo: m.fuzzToolchain(dir), FuzzFindingsFile: memoryFindings{memory: m, dir: dir}, Fingerprints: input, Reach: input, History: m.history(dir),
 		Workers:      workers,
 		Dir:          dir,
 		Tree:         &tree,

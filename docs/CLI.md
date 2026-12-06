@@ -166,6 +166,8 @@ output of the commands it runs passes as it is.
 | `coverage.build-failed`      | 1    | coverage floors | none |
 | `coverage.scenario-failed`   | 1    | coverage floors | `command` |
 | `coverage.no-module`         | 82   | coverage floors | none |
+| `fuzz.failed`                | 1    | fuzz run | `argument` (the target), `package` |
+| `fuzz.no-go`                 | 82   | fuzz run | none |
 | `gaps.go-only`               | 80   | mutation gaps | `argument` (the first source that is not Go, when the selection holds no Go source) |
 | `config.invalid`             | 80   | crap, dry, units, tests plan, coverage floors, mutation run, mutation list, mutation gaps, mutation check, mutation sample, mutation except, mutation show | `file`, and `key` for an `exclude` or `mutation.copy` glob (`exclude[1]`, `mutation.copy[0]`) |
 | `exception.no-survivor`      | 80   | mutation except | `file`, `line`, `column`                                   |
@@ -692,6 +694,18 @@ A failing unit test, build or scenario command is `coverage.tests-failed`, `cove
 exit 82. `--unit-only` with `--scenario-command` is `flags.conflict`, exit 80. `--json` gives `packages` (`name`,
 `statements`, `covered`, `percent`, `floor`, `status`: `ok`, `below` or `no-floor`), `summary` (`packages`,
 `under_floor`, `below`) and `report_only`.
+
+`fuzz run [--fuzztime DURATION] [--findings FILE] [--json] [PACKAGES...]` lists the `Fuzz` targets of each
+package (`go test -list '^Fuzz'`; the packages are `go list`'s for the arguments, `./...` by default, which
+leaves out `vendor/` and `testdata/`) and runs each alone with `go test PKG -run '^$' -fuzz '^TARGET$'
+-fuzztime` (`--fuzztime`, 60s by default). Each target prints `ok` or `FAIL`, its package, its name and its
+duration as it ends. A failing target never stops the next; its failing input, the file `go test -fuzz` wrote
+under the package's `testdata/fuzz`, is printed as `fuzz input: PATH` (from the working directory), its
+contents and `commit it as a regression seed: git add PATH`, and is `fuzz.failed`, exit 1, with `argument` (the
+target) and `package`, once every target has run. `--findings FILE` appends the `fuzz input: PATH` lines to
+FILE. The last line says how many targets in how many packages were ok or failed, or `no fuzz targets`; no go
+tool is `fuzz.no-go`, exit 82. `--json` gives `fuzztime`, `targets` (`package`, `target`, `outcome`: `ok` or
+`failed`, `duration_ms`, `inputs`: `path` and `contents`) and `summary` (`packages`, `targets`, `failed`).
 
 `mutation except --prune`, run after `mutation run`, removes each entry of
 `itos-cc.yaml` that nothing can mend, judging every entry as `mutation

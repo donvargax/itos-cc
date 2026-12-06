@@ -32,7 +32,7 @@ Feature: Fuzz: run every Go fuzz target for a bounded time
       And its standard output says "ok   example.com/fuzzed/parse FuzzParse (1s)"
       And its standard output says "3 targets in 2 packages: 3 ok, 0 failed"
 
-    @wip @slice-98 @ID-FUZZ-02 @in-process-only
+    @slice-98 @ID-FUZZ-02 @in-process-only
     Scenario: A failing target does not stop the next, its input is named, and the exit code is 1
       Given the Go module "example.com/fuzzed" has these fuzz targets:
         | package | target     | fails with                       |
@@ -48,7 +48,7 @@ Feature: Fuzz: run every Go fuzz target for a bounded time
       And its standard output says "2 targets in 2 packages: 1 ok, 1 failed"
       And the problem is "fuzz.failed", with argument "FuzzDecode"
 
-    @wip @slice-98 @ID-FUZZ-03 @in-process-only
+    @slice-98 @ID-FUZZ-03 @in-process-only
     Scenario: --json lists every target, its outcome and duration, and the failing inputs
       Given the Go module "example.com/fuzzed" has these fuzz targets:
         | package | target     | fails with                      |
@@ -69,7 +69,7 @@ Feature: Fuzz: run every Go fuzz target for a bounded time
       And its JSON output has "summary.targets" equal to 2
       And its JSON output has "summary.failed" equal to 1
 
-    @wip @slice-98 @ID-FUZZ-04 @in-process-only
+    @slice-98 @ID-FUZZ-04 @in-process-only
     Scenario: --findings appends a line for each failing input to the file
       Given the Go module "example.com/fuzzed" has these fuzz targets:
         | package | target     | fails with                      |
@@ -87,7 +87,7 @@ Feature: Fuzz: run every Go fuzz target for a bounded time
         fuzz input: codec/testdata/fuzz/FuzzDecode/0a1b2c3d
         """
 
-    @wip @slice-98 @ID-FUZZ-05 @in-process-only
+    @slice-98 @ID-FUZZ-05 @in-process-only
     Scenario: Packages named on the command line are the only ones fuzzed
       Given the Go module "example.com/fuzzed" has these fuzz targets:
         | package | target     | fails with                      |
@@ -99,7 +99,7 @@ Feature: Fuzz: run every Go fuzz target for a bounded time
       And its standard output does not say "FuzzDecode"
       And its standard output says "1 target in 1 package: 1 ok, 0 failed"
 
-    @wip @slice-98 @ID-FUZZ-06 @in-process-only
+    @slice-98 @ID-FUZZ-06 @in-process-only
     Scenario: A module with no fuzz target is fine
       Given the Go module "example.com/fuzzed" has these fuzz targets:
         | package | target | fails with |
@@ -109,7 +109,7 @@ Feature: Fuzz: run every Go fuzz target for a bounded time
 
     # The one real run: go test -fuzz itself, on a module of two targets,
     # whose failing one fails on any input but its seed, found at once.
-    @wip @slice-98 @ID-FUZZ-07 @binary-only
+    @slice-98 @ID-FUZZ-07 @binary-only
     Scenario: A real go test -fuzz finds the failing input and writes it as a seed
       Given the Go module "crashy" with a target that passes and one that fails on any input
       When I run "itos-cc fuzz run --fuzztime 1s"

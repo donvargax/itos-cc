@@ -11,6 +11,7 @@ import (
 	"github.com/donvargax/itos-cc/internal/slices/coverage"
 	"github.com/donvargax/itos-cc/internal/slices/crap"
 	"github.com/donvargax/itos-cc/internal/slices/dry"
+	"github.com/donvargax/itos-cc/internal/slices/fuzz"
 	"github.com/donvargax/itos-cc/internal/slices/graph"
 	"github.com/donvargax/itos-cc/internal/slices/mutation"
 	"github.com/donvargax/itos-cc/internal/slices/scrap"
@@ -34,6 +35,7 @@ func assembled(a adapters) []kong.Option {
 		kong.DynamicCommand(coverage.Command.Name, coverage.Command.Help, "", coverage.Command.New()),
 		kong.DynamicCommand(crap.Command.Name, crap.Command.Help, "", crap.Command.New()),
 		kong.DynamicCommand(dry.Command.Name, dry.Command.Help, "", dry.Command.New()),
+		kong.DynamicCommand(fuzz.Command.Name, fuzz.Command.Help, "", fuzz.Command.New()),
 		kong.DynamicCommand(graph.Command.Name, graph.Command.Help, "", graph.Command.New()),
 		kong.DynamicCommand(mutation.Command.Name, mutation.Command.Help, "", mutation.Command.New()),
 		kong.DynamicCommand(scrap.Command.Name, scrap.Command.Help, "", scrap.Command.New()),
@@ -44,6 +46,7 @@ func assembled(a adapters) []kong.Option {
 		kong.BindToProvider(func(ctx context.Context) (coverage.Handler, error) { return coverage.NewHandler(ctx, a) }),
 		kong.BindToProvider(func(ctx context.Context) (crap.Handler, error) { return crap.NewHandler(ctx, a) }),
 		kong.BindToProvider(func(ctx context.Context) (dry.Handler, error) { return dry.NewHandler(ctx, a) }),
+		kong.BindToProvider(func(ctx context.Context) (fuzz.Handler, error) { return fuzz.NewHandler(ctx, a) }),
 		kong.BindToProvider(func(ctx context.Context) (graph.Handler, error) { return graph.NewHandler(ctx, a) }),
 		kong.BindToProvider(func(ctx context.Context) (mutation.Handler, error) { return mutation.NewHandler(ctx, a) }),
 		kong.BindToProvider(func(ctx context.Context) (scrap.Handler, error) { return scrap.NewHandler(ctx, a) }),

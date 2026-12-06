@@ -20,6 +20,9 @@ import (
 	selport "github.com/donvargax/itos-cc/internal/selection/port"
 	"github.com/donvargax/itos-cc/internal/slices/coverage/adapters/gotool"
 	floorsdomain "github.com/donvargax/itos-cc/internal/slices/coverage/domain"
+	fuzzfindings "github.com/donvargax/itos-cc/internal/slices/fuzz/adapters/findings"
+	fuzzgotool "github.com/donvargax/itos-cc/internal/slices/fuzz/adapters/gotool"
+	fuzzdomain "github.com/donvargax/itos-cc/internal/slices/fuzz/domain"
 	"github.com/donvargax/itos-cc/internal/slices/mutation/adapters/exceptions"
 	"github.com/donvargax/itos-cc/internal/slices/mutation/adapters/freshenv"
 	"github.com/donvargax/itos-cc/internal/slices/mutation/adapters/gaptests"
@@ -84,6 +87,10 @@ type adapters struct {
 	Store snapport.Store
 	// Past is the past commits --at measures, opened from git's objects.
 	Past past.Source
+	// FuzzGo is the go tool fuzz run lists and runs fuzz targets with, and
+	// FuzzFindingsFile the file it appends failing inputs to.
+	FuzzGo           fuzzdomain.Toolchain
+	FuzzFindingsFile fuzzdomain.Findings
 	// Coverage is coverage's Measurer, which measures coverage for crap.
 	Coverage coverage.Measurer
 	// MutationCoverage supplies listed evidence and executable inventories.
@@ -115,6 +122,14 @@ type adapters struct {
 	// step summary's file among them.
 	Env func(name string) string
 }
+
+// FuzzToolchain is the go tool fuzz run runs the targets with, a slice's
+// Ports method.
+func (a adapters) FuzzToolchain() fuzzdomain.Toolchain { return a.FuzzGo }
+
+// FuzzFindings is the file fuzz run appends its failing inputs to, a slice's
+// Ports method.
+func (a adapters) FuzzFindings() fuzzdomain.Findings { return a.FuzzFindingsFile }
 
 // FloorsMeasurer measures the project coverage floors holds, a slice's
 // Ports method.
@@ -302,7 +317,7 @@ func diskAdapters(log io.Writer, hold func() (release func())) adapters {
 	reader := settings.Reader{Source: diskConfig{}}
 	return adapters{Settings: reader, SnapshotReaders: func(root string) mutation.MutationSnapshotReader {
 		return snapshots.Mutations{Store: metricsdir.Store{RootDir: root}}
-	}, Fresh: fresh, FreshWorkers: worktrees.Workers{Platform: runtime.GOOS, Owner: owner, Prepare: freshenv.CommandEnvironment}, Exceptions: func(root string) mutation.Exceptions { return exceptions.Exceptions{RootDir: root} }, SourceStatus: sources.SourceEdits{}, SnapshotReader: snapshots.Mutations{Store: metricsdir.Store{}}, Catalog: snapshots.Mutations{Store: metricsdir.Store{}}, Presence: sources.SourceEdits{}, Snapshots: snapshots.Mutations{Store: metricsdir.Store{}}, SourceEdits: sources.SourceEdits{}, TestLister: testtools.Lister{Platform: runtime.GOOS, Log: log}, GapRunner: &gaptests.Runner{Platform: runtime.GOOS, Log: log}, FloorsMeasure: gotool.Go{Dir: dir, Shell: gotool.Shell(runtime.GOOS)}, History: githistory.History{Dir: dir}, Toolchain: testtools.Toolchain{Dir: dir, Env: project.InheritedEnv()}, Fingerprints: testinputs.Fingerprints{Runtime: testinputs.CurrentRuntime()}, Reach: importgraph.Reach{}, Workers: worktrees.Workers{Platform: runtime.GOOS, Hold: hold, Dir: dir, Settings: reader}, Dir: dir, Tree: workdir.Tree{}, Surroundings: workdir.Surroundings{}, Store: metricsdir.Store{},
+	}, Fresh: fresh, FreshWorkers: worktrees.Workers{Platform: runtime.GOOS, Owner: owner, Prepare: freshenv.CommandEnvironment}, Exceptions: func(root string) mutation.Exceptions { return exceptions.Exceptions{RootDir: root} }, SourceStatus: sources.SourceEdits{}, SnapshotReader: snapshots.Mutations{Store: metricsdir.Store{}}, Catalog: snapshots.Mutations{Store: metricsdir.Store{}}, Presence: sources.SourceEdits{}, Snapshots: snapshots.Mutations{Store: metricsdir.Store{}}, SourceEdits: sources.SourceEdits{}, TestLister: testtools.Lister{Platform: runtime.GOOS, Log: log}, GapRunner: &gaptests.Runner{Platform: runtime.GOOS, Log: log}, FloorsMeasure: gotool.Go{Dir: dir, Shell: gotool.Shell(runtime.GOOS)}, FuzzGo: fuzzgotool.Go{Dir: dir, Env: project.InheritedEnv(), Log: log}, FuzzFindingsFile: fuzzfindings.File{Dir: dir}, History: githistory.History{Dir: dir}, Toolchain: testtools.Toolchain{Dir: dir, Env: project.InheritedEnv()}, Fingerprints: testinputs.Fingerprints{Runtime: testinputs.CurrentRuntime()}, Reach: importgraph.Reach{}, Workers: worktrees.Workers{Platform: runtime.GOOS, Hold: hold, Dir: dir, Settings: reader}, Dir: dir, Tree: workdir.Tree{}, Surroundings: workdir.Surroundings{}, Store: metricsdir.Store{},
 		Past:     pastCommits(dir, workdir.Git{Dir: dir}, workdir.Disk{}),
 		Coverage: measurer, MutationCoverage: measurer, CoverageCache: snapshots.CoverageCache{Store: metricsdir.Store{}}, Selection: reader,
 		Repository: countedRoot, PhysicalDir: physicalDir, Platform: countedPlatform, Origin: project.OriginAt,

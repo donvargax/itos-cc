@@ -499,6 +499,10 @@ a `context.Context` first (decision 30); pure logic takes none.
   and `Hold` do the rest. `adapters/gotool` is Go's `Measurer`: `go test`, `go build -cover`, `GOCOVERDIR`
   (with `covrun.BridgeEnv`) and `go tool covdata`, its profiles read into entries and merged by
   `coverage.Build`. A collector for another language is a `Measurer` of its own (issue 95).
+- `internal/slices/fuzz` is the `fuzz` group's slice (slice-98): `fuzz run`. Its `domain` lists the targets of
+  each package and runs each alone through a `Toolchain` port, never stopping at a failing one; `domain/porttest`
+  is its own fake of the port. `adapters/gotool` is Go's `Toolchain` (`go list`, `go test -list`, `go test
+  -fuzz`, reading the failing input go says it wrote); `adapters/findings` is the file `--findings` appends to.
 - `internal/slices/graph` is the `graph` command's slice and the architecture graph serve
   publishes (q-86, q-95, ADR-0060), `graph/` until T-208, with no domain subpackage: its
   `Builder`, the application, keeps the parse cache and stamps of a watched build, and its tree,
