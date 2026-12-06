@@ -7055,8 +7055,8 @@ items:
   - id: slice-98
     title: "fuzz run: run every Go fuzz target for a bounded time"
     phase: 1
-    owner: null
-    status: todo
+    owner: donvargax
+    status: doing
     depends_on: []
     kind: slice
     why: >
