@@ -7052,3 +7052,16 @@ items:
       c7459309 https://github.com/donvargax/itos-cc/actions/runs/47557707417/job/145791714588.
       Investigate why the second mutant alternates and make this scenario deterministic while
       preserving its check of the intended alternating mutant.
+  - id: slice-98
+    title: "fuzz run: run every Go fuzz target for a bounded time"
+    phase: 1
+    owner: null
+    status: todo
+    depends_on: []
+    kind: slice
+    why: >
+      donvargax/itos-cc#97: a nightly job needs every Go fuzz target explored for a bounded time,
+      not only its seeds replayed; projects each keep their own shell loop for it. itos-cc fuzz run
+      lists the Fuzz targets per package, runs each alone, keeps going on failure and names each
+      failing input.
+    refs: [donvargax/itos-cc#97]
