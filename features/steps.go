@@ -103,6 +103,11 @@ type Driver interface {
 	// the files' import adjacency, which the world does before each run.
 	// Declarations upsert by directory and Command; other commands remain.
 	Tests(dir string, t Tests) error
+	// Fuzz declares what the Go module in dir's fuzz targets do, for the
+	// in-process driver's fake go tool, before a run of fuzz run runs them.
+	// The binary driver runs the real go tool on real files and refuses
+	// it: a scenario that declares one is the in-process driver's.
+	Fuzz(dir string, f Fuzz) error
 	// Tools observes independently declared installed entries and interpreter
 	// import capability; it never derives availability from test outcomes.
 	Tools(ctx context.Context, dir string, setup ToolSetup) error

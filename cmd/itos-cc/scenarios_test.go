@@ -147,6 +147,9 @@ type memory struct {
 	imports      map[string]map[string][]string
 	// links are the symbolic links Link made, by path, to their targets.
 	links map[string]string
+	// fuzz is the fuzz targets of the Go module in each folder, as the
+	// scenario declared them, for the fake go tool fuzz run is given.
+	fuzz map[string]features.Fuzz
 }
 
 // repo is independent staged/committed Git state owned by the History fake.
@@ -157,7 +160,7 @@ var _ features.Driver = (*memory)(nil)
 func newMemory(t *testing.T) *memory {
 	return &memory{
 		t: t, files: map[string]string{}, dirs: map[string]bool{}, repos: map[string]*repo{},
-		coverage: map[string]features.Coverage{}, listed: map[string]*features.ListedTests{}, tests: map[string]map[string]features.Tests{}, versions: map[string]uint64{}, readVersions: map[string]uint64{}, toolSetup: map[mutantstest.PytestProbe]bool{}, imports: map[string]map[string][]string{}, links: map[string]string{},
+		coverage: map[string]features.Coverage{}, listed: map[string]*features.ListedTests{}, tests: map[string]map[string]features.Tests{}, versions: map[string]uint64{}, readVersions: map[string]uint64{}, toolSetup: map[mutantstest.PytestProbe]bool{}, imports: map[string]map[string][]string{}, links: map[string]string{}, fuzz: map[string]features.Fuzz{},
 	}
 }
 
@@ -398,6 +401,12 @@ func (m *memory) Head(ctx context.Context, dir string) (string, error) {
 func (m *memory) history(dir string) mutantstest.History {
 	root, repository := m.repoOf(filepath.Clean(dir))
 	return mutantstest.History{Root: root, Dir: filepath.Clean(dir), Repository: repository, Working: m.files}
+}
+
+// Fuzz records the fuzz targets of the Go module in dir.
+func (m *memory) Fuzz(dir string, f features.Fuzz) error {
+	m.fuzz[filepath.Clean(dir)] = f
+	return nil
 }
 
 // Counted skips the scenario where itos-cc makes no counted run, in

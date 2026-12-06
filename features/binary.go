@@ -353,6 +353,12 @@ const quickRun = 100 * time.Millisecond
 // baseline sets cannot be told from the sentence's.
 func quickRunsOn(goos string) bool { return goos != "windows" }
 
+// Fuzz refuses a declaration: the binary driver runs the real go tool on
+// the real files a scenario writes.
+func (binary) Fuzz(string, Fuzz) error {
+	return fmt.Errorf("the binary driver runs the real go tool; a scenario declaring fuzz targets is @in-process-only")
+}
+
 // Counted skips the scenario where itos-cc makes no counted run.
 func (binary) Counted() error {
 	if !CountedOn(runtime.GOOS) {
