@@ -326,6 +326,8 @@ linters:
               desc: "a slice's code links no fake (T-250): a port's fake enters only through _test.go files; never loosen this one"
             - pkg: github.com/donvargax/itos-cc/internal/slices/tests/domain/porttest
               desc: "a slice's code links no fake: the tests domain's Files fake enters only through _test.go files; never loosen this one"
+            - pkg: github.com/donvargax/itos-cc/internal/slices/fuzz/domain/porttest
+              desc: "a slice's code links no fake: the fuzz domain's Toolchain fake enters only through _test.go files; never loosen this one"
         # graph, the architecture graph's slice (ADR-0051, q-95), its code and
         # tests: the graph command, its UI on internal/cli as every slice's
         # is, reads whole projects through selection's tree, lang's

@@ -220,7 +220,7 @@ func TestTheModelNamesEveryCommandInOrder(t *testing.T) {
 	for _, node := range parser.Model.Children {
 		names = append(names, node.Name)
 	}
-	if want := []string{"coverage", "crap", "dry", "graph", "mutation", "scrap", "serve", "tests", "units", "version"}; !slices.Equal(names, want) {
+	if want := []string{"coverage", "crap", "dry", "fuzz", "graph", "mutation", "scrap", "serve", "tests", "units", "version"}; !slices.Equal(names, want) {
 		t.Errorf("the model's commands are %q, want %q", names, want)
 	}
 	for name, cmd := range legacy {
