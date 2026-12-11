@@ -47,7 +47,8 @@ type Measurer interface {
 	// Measure runs the scenario command of req, when it names one, against
 	// the project's binaries built with coverage, and the unit tests only
 	// when req.Units says so. Output that says why a failed run failed goes
-	// to log. A failed run is TestsFailed, BuildFailed or ScenarioFailed.
+	// to log. A failed run is TestsFailed, BuildFailed, ScenarioFailed or
+	// NoScenarioCounters.
 	Measure(ctx context.Context, req Request, log io.Writer) (Measured, error)
 }
 
@@ -67,6 +68,14 @@ func (e ScenarioFailed) Error() string {
 	return fmt.Sprintf("the scenario command %q failed: %v", e.Command, e.Err)
 }
 func (e ScenarioFailed) Unwrap() error { return e.Err }
+
+// NoScenarioCounters is a scenario command that passed and left no coverage
+// data in the folder its binaries write to.
+type NoScenarioCounters struct{ Command string }
+
+func (e NoScenarioCounters) Error() string {
+	return fmt.Sprintf("the scenario command %q ran and no binary wrote coverage data", e.Command)
+}
 
 // BuildFailed is the build of the binaries a scenario command runs, which failed.
 type BuildFailed struct{ Err error }

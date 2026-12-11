@@ -228,7 +228,7 @@ Feature: Coverage floors
       And its error output says "FAIL"
       And the exit code is 1
 
-    @slice-102 @ID-FLR-17 @binary-only @wip
+    @slice-102 @ID-FLR-17 @binary-only
     Scenario: A scenario command that passes and wrote no coverage data fails the run, naming what counts
       Given the Go module "quotes": price has three statements, the quote binary runs two of them and its unit test runs one of those, and stock has two statements and no test
       When I run "itos-cc coverage floors --scenario-command 'exit 0'"
@@ -239,7 +239,7 @@ Feature: Coverage floors
       And its standard output does not say "price"
       And the exit code is 1
 
-    @slice-102 @ID-FLR-18 @binary-only @wip
+    @slice-102 @ID-FLR-18 @binary-only
     Scenario: A binary the scenario test builds with plain go build writes nothing, and --report-only does not excuse it
       Given the Go module "uncounted": its scenario test builds the binary with plain go build, so no counter is written
       When I run "itos-cc coverage floors --report-only --scenario-command 'go test -tags scenarios ./features'"
@@ -247,7 +247,7 @@ Feature: Coverage floors
       And its standard output does not say "0.0%"
       And the exit code is 1
 
-    @slice-102 @ID-FLR-19 @binary-only @wip
+    @slice-102 @ID-FLR-19 @binary-only
     Scenario: With --count scenarios,units a scenario command that wrote no coverage data still fails the run
       Given the Go module "quotes": price has three statements, the quote binary runs two of them and its unit test runs one of those, and stock has two statements and no test
       When I run "itos-cc coverage floors --count scenarios,units --scenario-command 'exit 0'"

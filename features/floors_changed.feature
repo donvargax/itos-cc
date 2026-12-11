@@ -121,7 +121,7 @@ Feature: Coverage changed
       And its standard output does not say "coverage.scenario_command"
       And the exit code is 0
 
-    @slice-102 @ID-CHG-09 @binary-only @wip
+    @slice-102 @ID-CHG-09 @binary-only
     Scenario: A scenario command that passes and wrote no coverage data fails the run, naming what counts
       Given the Go module "pr": its commit tagged "base" holds Add, and the change adds Double, which a scenario runs, and Triple, which none does
       When I run "itos-cc coverage changed --base base --scenario-command 'exit 0'"

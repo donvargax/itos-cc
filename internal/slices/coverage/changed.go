@@ -61,6 +61,7 @@ A pinned workflow step needs no script:
 			"coverage.no-repository    the project is in no git repository",
 			"coverage.build-failed     the binaries could not be built with coverage",
 			"coverage.scenario-failed  the scenario command failed: command",
+			"coverage.no-scenario-counters  the scenario command passed and no binary wrote coverage data: command",
 			"coverage.no-module        no Go module in the working directory",
 			"config.invalid            itos-cc.yaml's coverage key cannot be used: file, key",
 			"coverage.tests-failed     the unit tests failed (--count units): their output on stderr",
@@ -68,7 +69,7 @@ A pinned workflow step needs no script:
 		},
 		Exits: []cli.Exit{
 			{Code: 0, Meaning: "the changed lines were measured, whatever they report"},
-			{Code: cli.CodeNo, Meaning: "the build or the scenario command failed"},
+			{Code: cli.CodeNo, Meaning: "the build or the scenario command failed, or the scenario command wrote no coverage data"},
 			{Code: cli.CodeUsage, Meaning: "a usage or config error, no scenario command, or a --base that is no commit"},
 			{Code: cli.CodeEnvironment, Meaning: "no go tool, no Go module here, or no git repository"},
 		},

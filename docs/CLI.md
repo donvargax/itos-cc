@@ -164,6 +164,7 @@ output of the commands it runs passes as it is.
 | `coverage.below-floor`       | 1    | coverage floors | `argument` (the package), `measured`, `required` |
 | `coverage.build-failed`      | 1    | coverage floors, coverage changed | none |
 | `coverage.scenario-failed`   | 1    | coverage floors, coverage changed | `command` |
+| `coverage.no-scenario-counters` | 1 | coverage floors, coverage changed | `command` |
 | `coverage.tests-failed`      | 1    | coverage floors, coverage changed | none (only with `--count` including `units`) |
 | `coverage.no-module`         | 82   | coverage floors, coverage changed | none |
 | `coverage.no-scenario-command` | 80 | coverage floors, coverage changed | none |
@@ -700,7 +701,10 @@ with `argument` (the package), `measured` and `required`; the last line says `al
 meet it`, `no package is under a floor`, or how many are below. `--report-only` holds no floor and exits 0.
 A failing unit test (`--count` including `units`), build or scenario command is `coverage.tests-failed`,
 `coverage.build-failed` or `coverage.scenario-failed`, exit 1, with the
-tool's own output on stderr; no module is `coverage.no-module`, exit 82. `--unit-only` is gone: `--count units` does what it did. `--json` gives `packages` (`name`,
+tool's own output on stderr. A scenario command that passes while no binary wrote coverage data is
+`coverage.no-scenario-counters`, exit 1, also under `--report-only`: only a binary built with `go build -cover`
+while `GOCOVERDIR` is set, or one itos-cc built (first on `PATH`, named in `ITOS_CC_COVERAGE_BIN`), writes it,
+and code a `go test` runs in its own process is not counted; no module is `coverage.no-module`, exit 82. `--unit-only` is gone: `--count units` does what it did. `--json` gives `packages` (`name`,
 `statements`, `covered`, `percent`, `floor`, `status`: `ok`, `below` or `no-floor`), `summary` (`packages`,
 `under_floor`, `below`) and `report_only`.
 

@@ -171,7 +171,7 @@ func (g Go) unit(ctx context.Context, tmp string, log io.Writer) ([]coverage.Ent
 }
 
 // scenario runs the scenario command against the binaries built with
-// coverage, and reads what they wrote, nil when they ran nothing.
+// coverage, and reads what they wrote; none written is NoScenarioCounters.
 func (g Go) scenario(ctx context.Context, tmp string, req domain.Request, log io.Writer) ([]coverage.Entry, error) {
 	bin, data := filepath.Join(tmp, "bin"), filepath.Join(tmp, "cover")
 	for _, d := range []string{bin, data} {
@@ -195,7 +195,7 @@ func (g Go) scenario(ctx context.Context, tmp string, req domain.Request, log io
 		return nil, domain.ScenarioFailed{Command: req.ScenarioCommand, Err: err}
 	}
 	if entries, _ := os.ReadDir(data); len(entries) == 0 {
-		return nil, nil
+		return nil, domain.NoScenarioCounters{Command: req.ScenarioCommand}
 	}
 	profile := filepath.Join(tmp, "scenario.out")
 	var said bytes.Buffer

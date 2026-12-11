@@ -59,7 +59,10 @@ its floor. Each package below its floor is a problem naming it, its figure
 and its floor. When none is, the command says every package under a floor
 meets it, or that none is under one. --report-only holds no floor and
 exits 0, so a project can adopt the measurement before it declares floors. A
-failing build or scenario command fails the command, with what it said.
+failing build or scenario command fails the command, with what it said; so does one that
+passes and leaves no coverage data, even with --report-only: only a binary built with go
+build -cover while GOCOVERDIR is set, or one itos-cc built (first on PATH, named in
+ITOS_CC_COVERAGE_BIN), writes it, and code a go test runs in its own process is not counted.
 
 A pinned mise task needs no script:
 
@@ -73,6 +76,7 @@ A pinned mise task needs no script:
 			"coverage.below-floor      a package is below its floor: argument (the package), measured, required",
 			"coverage.build-failed     the binaries could not be built with coverage",
 			"coverage.scenario-failed  the scenario command failed: command",
+			"coverage.no-scenario-counters  the scenario command passed and no binary wrote coverage data: command",
 			"coverage.no-module        no Go module in the working directory",
 			"config.invalid            itos-cc.yaml's coverage key cannot be used: file, key",
 			"coverage.tests-failed     the unit tests failed (--count units): their output on stderr",
@@ -80,7 +84,7 @@ A pinned mise task needs no script:
 		},
 		Exits: []cli.Exit{
 			{Code: 0, Meaning: "every package under a floor meets it, or --report-only"},
-			{Code: cli.CodeNo, Meaning: "a package is below its floor, or a unit test (--count units), the build or the scenario command failed"},
+			{Code: cli.CodeNo, Meaning: "a package is below its floor, or a unit test (--count units), the build or the scenario command failed or wrote no coverage data"},
 			{Code: cli.CodeUsage, Meaning: "a usage or config error, or no scenario command"},
 			{Code: cli.CodeEnvironment, Meaning: "no go tool, or no Go module here"},
 		},
@@ -193,7 +197,11 @@ func failure(err error) *cli.Problem {
 	var tests domain.TestsFailed
 	var build domain.BuildFailed
 	var scenario domain.ScenarioFailed
+	var empty domain.NoScenarioCounters
 	switch {
+	case errors.As(err, &empty):
+		return cli.NewProblem(cli.CodeNo, "coverage.no-scenario-counters", fmt.Sprintf("the scenario command %q ran and no binary wrote coverage data", empty.Command),
+			"Only a binary built with go build -cover while GOCOVERDIR is set, or a binary itos-cc built (first on PATH, named in ITOS_CC_COVERAGE_BIN), is counted; code a go test runs in its own process is not.").With("command", empty.Command)
 	case errors.As(err, &scenario):
 		return cli.NewProblem(cli.CodeNo, "coverage.scenario-failed", fmt.Sprintf("the scenario command %q %s", scenario.Command, ended(scenario.Err)),
 			"Fix the scenarios; their output is above.").With("command", scenario.Command)
