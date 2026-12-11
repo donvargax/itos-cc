@@ -7060,3 +7060,19 @@ items:
     depends_on: []
     kind: slice
     refs: [donvargax/itos-cc#97]
+  - id: slice-99
+    title: "tests plan --no-importers: a pull request plans the smoke set and what the change names, no importer expansion"
+    phase: 1
+    owner: null
+    status: todo
+    depends_on: []
+    kind: slice
+    why: >
+      donvargax/itos-cc#113: in a project whose command package imports almost everything, a
+      non-test change selects the whole test sets of every importing package, and a pull request ran
+      up to 42 minutes or hit go test's 45-minute timeout. An opt-in flag turns the importer
+      expansion off, so a pull request plans the smoke set, the scenarios and Test functions the
+      diff changes, a _test.go change's package, and the trailers; main's full run catches breaks in
+      importers. Default behaviour unchanged; --full ignores the flag; --json reports importers
+      false.
+    refs: [donvargax/itos-cc#113]
