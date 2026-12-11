@@ -7076,3 +7076,19 @@ items:
       importers. Default behaviour unchanged; --full ignores the flag; --json reports importers
       false.
     refs: [donvargax/itos-cc#113]
+  - id: slice-100
+    title: "coverage changed: annotate a pull request's uncovered changed lines (workflow annotations and a step summary)"
+    phase: 1
+    owner: null
+    status: todo
+    depends_on: []
+    kind: slice
+    why: >
+      donvargax/itos-cc#110: GitHub's coverage view on pull requests needs Team or Enterprise Cloud,
+      and a self-hosted SonarQube adds a server and a third set of thresholds. itos-cc already has
+      the merged coverage and the diff, so it intersects them and reports each changed line no test
+      covers: under GitHub Actions as ::warning annotations, worst first and under the per-step cap,
+      with the full list as a step-summary table; elsewhere as text, and --json. Report-only: it
+      never fails the job. Built as a model trial: a stronger model writes the skeleton and failing
+      domain tests, cheaper ones fill the domain functions.
+    refs: [donvargax/itos-cc#110]
