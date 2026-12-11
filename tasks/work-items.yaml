@@ -7076,3 +7076,15 @@ items:
     depends_on: []
     kind: slice
     refs: [donvargax/itos-cc#110]
+  - id: slice-101
+    title: "coverage: hold per-package floors against scenario coverage only"
+    phase: 1
+    owner: null
+    status: todo
+    depends_on: []
+    kind: slice
+    why: >
+      The person, 2026-12-11: "yes, drop unit-test coverage from the per-package floors"; "we are
+      already getting coverage with e2e tests and that is the only one that actually matters". A
+      floor unit tests can satisfy pulls toward example unit tests written to raise a number.
+    refs: [donvargax/itos-cc#115]
