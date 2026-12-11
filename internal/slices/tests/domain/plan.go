@@ -81,8 +81,11 @@ type PlanInput struct {
 	// Importers are the packages that import each package; it is called
 	// once, when a changed source file needs it.
 	Importers func() (map[string][]string, error)
-	Timings   Timings
-	Shards    int
+	// NoImporters leaves out the expansion of a changed source file to the
+	// tests of its package and of the packages that import it; Full ignores it.
+	NoImporters bool
+	Timings     Timings
+	Shards      int
 }
 
 // ScenarioItem is a scenario a plan runs, where it is and what named it.
@@ -127,7 +130,10 @@ type Job struct {
 type Plan struct {
 	Full    bool     `json:"full"`
 	Reasons []string `json:"reasons"`
-	Jobs    []Job    `json:"jobs"`
+	// Importers is whether a changed source file selects the tests of the
+	// packages that import it: false only when --no-importers was on.
+	Importers bool  `json:"importers"`
+	Jobs      []Job `json:"jobs"`
 }
 
 var idPattern = regexp.MustCompile(`\bID-[A-Za-z0-9]+-[0-9]+\b`)
@@ -217,7 +223,7 @@ func MakePlan(in PlanInput) Plan {
 	if full {
 		c.everything(in)
 	}
-	plan := Plan{Full: full, Reasons: []string{}, Jobs: []Job{}}
+	plan := Plan{Full: full, Reasons: []string{}, Importers: in.Full || !in.NoImporters, Jobs: []Job{}}
 	if full && !in.Full {
 		plan.Reasons = c.reasons
 	}

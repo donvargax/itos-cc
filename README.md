@@ -1525,7 +1525,7 @@ folder's package (the step definitions) changed, that package never being a unit
 job; a `Test` function added or changed in a `_test.go` file; a package's tests
 when a `_test.go` change falls outside any test function; and, for a changed
 non-test Go file of package P, the tests of P and of every package that imports
-it, directly or not, test imports included (`go list -test -deps`). A `sources`
+it, directly or not, test imports included (`go list -test -deps`), which `--no-importers` turns off, so a pull request plans the smoke set and what its change names (`--full` ignores it, and `--json` says `"importers": false` when it is on). A `sources`
 entry names what selected a test: `smoke`, `trailer <sha>` or `diff <path>`.
 `itos-cc tests plan --full` plans the whole suite. The plan falls back to the
 whole suite, with a reason each, when FROM is no commit git can read, a trailer

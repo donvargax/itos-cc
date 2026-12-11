@@ -106,6 +106,8 @@ func (c *collector) codeChange(in PlanInput, change Change, source string) {
 		for id := range c.live {
 			c.scenario(id, source)
 		}
+	case impact.Source && in.NoImporters:
+		// a changed source file names no test by itself
 	case impact.Source:
 		c.importers(in, impact.Package, source)
 	default:

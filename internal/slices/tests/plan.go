@@ -14,13 +14,14 @@ import (
 // Plan is tests plan's command line: the range, or all, the shards and the
 // timings.
 type Plan struct {
-	Range    []string `arg:"" optional:"" name:"FROM TO" help:"the commits of the change: FROM..TO, whose trailers and diff select tests; a FROM git cannot read plans the full suite"`
-	Full     bool     `name:"full" help:"plan the whole suite, every live scenario and every package"`
-	Shards   int      `placeholder:"N" default:"1" help:"split each kind of job into N jobs, balanced by the timings"`
-	Timings  string   `placeholder:"FILE" help:"the timings file tests report writes, to balance the shards; one that is not there balances by count"`
-	Features string   `placeholder:"DIR" default:"features" help:"the folder of the feature files, from the project root"`
-	SmokeTag string   `name:"smoke-tag" placeholder:"TAG" default:"@smoke" help:"the tag of the scenarios that are the smoke set"`
-	JSON     bool     `name:"json" help:"print one JSON object on stdout instead of text (shape below)"`
+	Range       []string `arg:"" optional:"" name:"FROM TO" help:"the commits of the change: FROM..TO, whose trailers and diff select tests; a FROM git cannot read plans the full suite"`
+	Full        bool     `name:"full" help:"plan the whole suite, every live scenario and every package"`
+	NoImporters bool     `name:"no-importers" help:"a changed non-test Go file selects no tests by itself, so a pull request plans the smoke set and what the change names; --full ignores it"`
+	Shards      int      `placeholder:"N" default:"1" help:"split each kind of job into N jobs, balanced by the timings"`
+	Timings     string   `placeholder:"FILE" help:"the timings file tests report writes, to balance the shards; one that is not there balances by count"`
+	Features    string   `placeholder:"DIR" default:"features" help:"the folder of the feature files, from the project root"`
+	SmokeTag    string   `name:"smoke-tag" placeholder:"TAG" default:"@smoke" help:"the tag of the scenarios that are the smoke set"`
+	JSON        bool     `name:"json" help:"print one JSON object on stdout instead of text (shape below)"`
 }
 
 // Contract is what the plan's help says beyond its flags.
@@ -41,7 +42,8 @@ smoke set, and the tests the range FROM..TO selects, from git alone.
     function added or changed in a _test.go file; a package's tests when a
     _test.go change falls outside any test function; and, for a changed
     non-test Go file of package P, the tests of P and of every package that
-    imports it, directly or not, test imports included (go list -test -deps);
+    imports it, directly or not, test imports included (go list -test -deps),
+    unless --no-importers is given: then such a file selects nothing by itself;
   - the smoke set: every live scenario tagged @smoke (--smoke-tag) and every Go
     test whose doc comment holds the line //itoscc:smoke. No file lists it.
 
@@ -49,7 +51,9 @@ The plan is the full suite, with a reason for each cause, when FROM is no
 commit git can read (a new branch's all-zero SHA, a rev outside the clone), a
 trailer names a test the plan cannot read, an ID is no live scenario, or
 go.mod, go.sum or a file under .github/workflows/ changed. A TO git cannot
-read is an error. --full plans the whole suite at once.
+read is an error. --full plans the whole suite at once and ignores
+--no-importers, which suits a pull request's quick set: the smoke set and what
+the change names, main's full run catching a break in an importer.
 
 --shards N splits each kind of job into N jobs, balanced by --timings, longest
 first, unknown tests at the median, or by count without it; scenarios are
@@ -74,7 +78,7 @@ the command comes from a template, which itos-cc.yaml can set:
 @IDs ('@smoke,@ID-CART-07'; with --full the shard's own @IDs), {ids} the IDs
 without @ and separated by spaces, {report} the job's report file. Without --json, each job
 is a line, its name and its command, then the reasons.`,
-		JSON: `"full": whether the plan is the whole suite; "reasons": why it is, when it fell back;
+		JSON: `"full": whether the plan is the whole suite; "reasons": why it is, when it fell back; "importers": false when --no-importers was on, else true;
    "jobs": each with "name" (<language>-<kind>-<n>), "language", "kind" (scenarios or unit),
    "shard" ({"index", "of"}), "scenarios" (id, file, sources) or "tests" (package, name, "" for
    the whole package or a catch-all, "except" the tests a catch-all leaves out, sources,
@@ -103,10 +107,12 @@ is a line, its name and its command, then the reasons.`,
 type PlanQuery struct {
 	From, To string
 	Full     bool
-	Shards   int
-	Timings  string
-	Features string
-	SmokeTag string
+	// NoImporters turns off the importer expansion of a changed source file.
+	NoImporters bool
+	Shards      int
+	Timings     string
+	Features    string
+	SmokeTag    string
 }
 
 // ErrBadQuery is a query no plan answers: its words are the problem's.
@@ -130,7 +136,7 @@ func (h Handler) Plan(ctx context.Context, q PlanQuery) (domain.Plan, error) {
 	if language == nil {
 		return domain.Plan{}, ErrNoLanguage
 	}
-	in := domain.PlanInput{Full: q.Full, Language: language, Suite: language.Suite(), SmokeTag: q.SmokeTag, Features: project.Features, Packages: project.Packages, Shards: q.Shards}
+	in := domain.PlanInput{Full: q.Full, Language: language, Suite: language.Suite(), SmokeTag: q.SmokeTag, Features: project.Features, Packages: project.Packages, Shards: q.Shards, NoImporters: q.NoImporters}
 	text, _, err := h.Files.Read(ctx, domain.ConfigFile)
 	if err != nil {
 		return domain.Plan{}, err
@@ -177,7 +183,7 @@ func (h Handler) Plan(ctx context.Context, q PlanQuery) (domain.Plan, error) {
 // Run makes the plan the command line names, through h and with the context
 // cmd made, and returns the exit code the UI gives what it found.
 func (c Plan) Run(ctx context.Context, ui *cli.UI, h Handler) int {
-	q := PlanQuery{Full: c.Full, Shards: c.Shards, Timings: c.Timings, Features: c.Features, SmokeTag: c.SmokeTag}
+	q := PlanQuery{Full: c.Full, NoImporters: c.NoImporters, Shards: c.Shards, Timings: c.Timings, Features: c.Features, SmokeTag: c.SmokeTag}
 	switch {
 	case c.Full && len(c.Range) > 0, !c.Full && len(c.Range) != 2, c.Shards < 1:
 		return ui.Emit(c.JSON, domain.Plan{}, []*cli.Problem{cli.NewProblem(cli.CodeUsage, "plan.args",

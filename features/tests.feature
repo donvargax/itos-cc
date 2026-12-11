@@ -911,7 +911,7 @@ Feature: Tests: which tests a project's CI runs, whatever the language
     And its JSON output has "jobs.1.tests.4" equal to null
     And its JSON output has "jobs.1.command" equal to "itoscc_status=0; go test ./billing || itoscc_status=1; go test ./ledger || itoscc_status=1; go test ./pay || itoscc_status=1; go test ./tax || itoscc_status=1; [ \"$itoscc_status\" = 0 ]"
 
-  @ID-TESTS-510 @slice-99 @wip
+  @ID-TESTS-510 @slice-99
   Scenario: With --no-importers a changed source file plans the smoke set and no importer
     Given a Go project of a cart feature and two packages
     And "billing/billing.go" holds:
@@ -984,9 +984,12 @@ Feature: Tests: which tests a project's CI runs, whatever the language
     And its JSON output has "importers" equal to false
     And its JSON output has "jobs.0.scenarios.0.sources.0" equal to "smoke"
     And its JSON output has "jobs.0.scenarios.1" equal to null
-    And its JSON output has "jobs.1" equal to null
+    And its JSON output has "jobs.1.tests.0.name" equal to "TestInvoiceTotal"
+    And its JSON output has "jobs.1.tests.0.sources.0" equal to "smoke"
+    And its JSON output has "jobs.1.tests.1" equal to null
+    And its JSON output has "jobs.2" equal to null
 
-  @ID-TESTS-511 @slice-99 @wip
+  @ID-TESTS-511 @slice-99
   Scenario: With --no-importers a changed Test function plans that function and the smoke set
     Given a Go project of a cart feature and two packages
     And "billing/billing_test.go" holds:
@@ -1018,7 +1021,7 @@ Feature: Tests: which tests a project's CI runs, whatever the language
     And its JSON output has "jobs.1.tests.3" equal to null
     And its JSON output has "jobs.2" equal to null
 
-  @ID-TESTS-512 @slice-99 @wip
+  @ID-TESTS-512 @slice-99
   Scenario: --full ignores --no-importers
     Given a Go project of a cart feature and two packages
     When I run "itos-cc tests plan --full --no-importers --json"
