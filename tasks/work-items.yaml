@@ -7079,8 +7079,8 @@ items:
   - id: slice-100
     title: "coverage changed: annotate a pull request's uncovered changed lines (workflow annotations and a step summary)"
     phase: 1
-    owner: null
-    status: todo
+    owner: donvargax
+    status: doing
     depends_on: []
     kind: slice
     why: >
