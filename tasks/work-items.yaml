@@ -7063,8 +7063,8 @@ items:
   - id: slice-99
     title: "tests plan --no-importers: a pull request plans the smoke set and what the change names, no importer expansion"
     phase: 1
-    owner: null
-    status: todo
+    owner: donvargax
+    status: doing
     depends_on: []
     kind: slice
     why: >
