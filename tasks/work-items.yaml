@@ -7079,8 +7079,8 @@ items:
   - id: slice-101
     title: "coverage: hold per-package floors against scenario coverage only"
     phase: 1
-    owner: null
-    status: todo
+    owner: donvargax
+    status: doing
     depends_on: []
     kind: slice
     why: >
