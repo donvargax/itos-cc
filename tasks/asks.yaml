@@ -528,3 +528,4 @@ questions:
     item: "slice-101"
     question: "Should the per-package floors of coverage floors and coverage changed count scenario coverage only, dropping unit-test coverage?"
     answer: "Person 2026-12-11, \"yes, drop unit-test coverage from the per-package floors\"; \"we are already getting coverage with e2e tests and that is the only one that actually matters\". Floors and changed count what the scenarios reach alone; the module unit tests are not run for them."
+    decision: 71

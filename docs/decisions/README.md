@@ -72,5 +72,6 @@ file and leaves this list, which itos decision record writes.
 - [ADR-0068: itos-cc.yaml refuses unknown keys, reads a missing version as 1 and accepts x- keys](0068-itos-cc-yaml-refuses-unknown-keys-reads-a-missing-version-as-1-and-accepts-x-keys.md)
 - [ADR-0069: A red nightly means the run failed, not that survivors remain](0069-a-red-nightly-means-the-run-failed-not-that-survivors-remain.md)
 - [ADR-0070: anti-slop lints, itos-cc does the cross-file and whole-repo analysis](0070-anti-slop-lints-itos-cc-does-the-cross-file-and-whole-repo-analysis.md)
+- [ADR-0071: Per-package floors count scenario coverage only](0071-per-package-floors-count-scenario-coverage-only.md)
 
 <!-- itos:decisions:end -->
