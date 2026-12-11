@@ -7091,14 +7091,10 @@ items:
     status: done
     depends_on: []
     kind: slice
-  - id: cd-off-prs
+  - id: T-257
     title: CD runs on pushes to main, not on pull requests
     phase: 1
     owner: null
     status: todo
     depends_on: []
-    kind: idea
-    why: >
-      The person, 2026-12-11: PR CI is the fastest, main CI only slightly slower, CD tests
-      everything and gates the release. cd.yml's three-OS matrix no longer starts on a pull request;
-      the workflow headers and the README say so.
+    kind: task

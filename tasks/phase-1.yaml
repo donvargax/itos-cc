@@ -7899,3 +7899,12 @@
     push working, with a warning naming the target; only a branch with no upstream refuses. itos
     upgrade rewrites itos.yaml's pin and checksums; the workflows' itos launcher pins stay unless
     itos upgrade changes them.
+- id: T-257
+  type: ci
+  title: CD runs on pushes to main, not on pull requests
+  why: >
+    The person, 2026-12-11: PR CI is the fastest, main CI only slightly slower, CD tests everything
+    and gates the release. cd.yml's three-OS matrix no longer starts on a pull request; the workflow
+    headers and the README say so.
+  done_when:
+    - run: "! grep -q '^  pull_request:' .github/workflows/cd.yml"
