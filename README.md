@@ -299,6 +299,16 @@ A pinned mise task needs nothing else:
 run = "itos-cc coverage floors"
 ```
 
+`coverage changed --base REF` shows a pull request's changed lines that no test covers, over the same merged
+coverage, with no coverage service: under GitHub Actions each range is a `::warning` annotation on the Files
+changed view (worst first, no more than the 10 GitHub shows for a step) and every range is a table in
+`$GITHUB_STEP_SUMMARY`; elsewhere it prints the ranges as text, and `--json` gives them all. It is report-only
+and exits 0.
+
+```yaml
+- run: itos-cc coverage changed --base origin/${{ github.base_ref }}
+```
+
 ### crap
 
 `CRAP = CC² × (1 − coverage)³ + CC`. Coverage comes from each language's own

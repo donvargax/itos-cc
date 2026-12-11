@@ -162,16 +162,18 @@ output of the commands it runs passes as it is.
 | `plan.no-git`                | 82   | tests plan | none |
 | `plan.no-language`           | 80   | tests plan | none |
 | `coverage.below-floor`       | 1    | coverage floors | `argument` (the package), `measured`, `required` |
-| `coverage.tests-failed`      | 1    | coverage floors | none |
-| `coverage.build-failed`      | 1    | coverage floors | none |
-| `coverage.scenario-failed`   | 1    | coverage floors | `command` |
-| `coverage.no-module`         | 82   | coverage floors | none |
+| `coverage.tests-failed`      | 1    | coverage floors, coverage changed | none |
+| `coverage.build-failed`      | 1    | coverage floors, coverage changed | none |
+| `coverage.scenario-failed`   | 1    | coverage floors, coverage changed | `command` |
+| `coverage.no-module`         | 82   | coverage floors, coverage changed | none |
+| `coverage.bad-base`          | 80   | coverage changed | `flag` (`--base`) |
+| `coverage.no-repository`     | 82   | coverage changed | none |
 | `coverage.bad-base`          | 80   | coverage changed | `flag` (`--base`) |
 | `coverage.no-repository`     | 82   | coverage changed | none |
 | `fuzz.failed`                | 1    | fuzz run | `argument` (the target), `package` |
 | `fuzz.no-go`                 | 82   | fuzz run | none |
 | `gaps.go-only`               | 80   | mutation gaps | `argument` (the first source that is not Go, when the selection holds no Go source) |
-| `config.invalid`             | 80   | crap, dry, units, tests plan, coverage floors, mutation run, mutation list, mutation gaps, mutation check, mutation sample, mutation except, mutation show | `file`, and `key` for an `exclude` or `mutation.copy` glob (`exclude[1]`, `mutation.copy[0]`) |
+| `config.invalid`             | 80   | crap, dry, units, tests plan, coverage floors, coverage changed, mutation run, mutation list, mutation gaps, mutation check, mutation sample, mutation except, mutation show | `file`, and `key` for an `exclude` or `mutation.copy` glob (`exclude[1]`, `mutation.copy[0]`) |
 | `exception.no-survivor`      | 80   | mutation except | `file`, `line`, `column`                                   |
 | `exception.excluded`         | 80   | mutation except | `file`                                                     |
 | `exception.identity-stale`   | 80   | mutation except | `file`, `function`, `identity`, `why` (`changed`, with `hash` the function's hash now, or `gone`) |
@@ -696,6 +698,20 @@ A failing unit test, build or scenario command is `coverage.tests-failed`, `cove
 exit 82. `--unit-only` with `--scenario-command` is `flags.conflict`, exit 80. `--json` gives `packages` (`name`,
 `statements`, `covered`, `percent`, `floor`, `status`: `ok`, `below` or `no-floor`), `summary` (`packages`,
 `under_floor`, `below`) and `report_only`.
+
+`coverage changed --base REF [--scenario-command CMD | --unit-only] [--json]` measures the module as `coverage
+floors` does, then intersects the merged report with the lines the working tree adds or changes against the
+merge base of `REF` and `HEAD` (`git diff -U0`) and reports each changed line that holds a statement no test
+ran, as ranges of consecutive lines per file, worst first: the most lines, then file and line. It is
+report-only and exits 0 whenever it could measure. Under `GITHUB_ACTIONS=true` each range is a `::warning`
+workflow annotation (`file`, `line`, `endLine`, `title`), no more than 10 for a step, and the last line says how
+many were annotated; where `GITHUB_STEP_SUMMARY` names a file, a Markdown table of every range is appended to
+it. Elsewhere each range is a line `file:first-last: N changed lines no test covers`, then a line giving the
+ranges, lines and files, or `no changed line is uncovered`. `--json` gives `base`, `ranges` (`file`, `start`,
+`end`, `lines`) and `summary` (`ranges`, `lines`, `files`), and prints no annotation. A `REF` that is no commit is
+`coverage.bad-base`, exit 80, with `flag`; no git repository is `coverage.no-repository`, exit 82; either stops
+the run before any test runs. The failures of `coverage floors` (tests, build, scenario command, module) are
+the same, exit 1 or 82. `--unit-only` with `--scenario-command` is `flags.conflict`, exit 80.
 
 `fuzz run [--fuzztime DURATION] [--findings FILE] [--json] [PACKAGES...]` lists the `Fuzz` targets of each
 package (`go test -list '^Fuzz'`; the packages are `go list`'s for the arguments, `./...` by default, which
