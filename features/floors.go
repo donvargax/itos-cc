@@ -13,11 +13,14 @@ import (
 var floorsFeature = featureFile{Name: "floors.feature", Steps: floorsSteps}
 
 func floorsSteps(sc *godog.ScenarioContext, w *world) {
-	sc.Step(`^the Go module "quotes": price has three statements, its unit test runs one, the quote binary runs two of them, one of them the unit test's, and stock has two statements and no test$`, func() error {
+	sc.Step(`^the Go module "quotes": price has three statements, the quote binary runs two of them and its unit test runs one of those, and stock has two statements and no test$`, func() error {
 		return floorsWrite(w, floorsQuotes)
 	})
-	sc.Step(`^the Go module "pooled": package a has eight statements all tested, and package b has two statements and one tested$`, func() error {
+	sc.Step(`^the Go module "pooled": the pool binary runs all eight statements of package a and one of the two of package b, and unit tests run every statement of both$`, func() error {
 		return floorsWrite(w, floorsPooled)
+	})
+	sc.Step(`^the Go module "mixed": package tested has two statements that only its unit test runs, and package reached has two that only the reach binary runs$`, func() error {
+		return floorsWrite(w, floorsMixed)
 	})
 	sc.Step(`^the Go module "failing", whose unit test fails$`, func() error {
 		return floorsWrite(w, floorsFailing)

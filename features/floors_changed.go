@@ -12,10 +12,10 @@ import (
 var floorsChangedFeature = featureFile{Name: "floors_changed.feature", Steps: floorsChangedSteps}
 
 func floorsChangedSteps(sc *godog.ScenarioContext, w *world) {
-	sc.Step(`^the Go module "pr": its commit tagged "base" holds Add, and the change adds Double, which a test runs, and Triple, which none does$`, func() error {
+	sc.Step(`^the Go module "pr": its commit tagged "base" holds Add, and the change adds Double, which a scenario runs, and Triple, which none does$`, func() error {
 		return floorsChangedRepo(w, floorsChangedBase, floorsChangedPR)
 	})
-	sc.Step(`^the Go module "wide": its commit tagged "base" holds Add, and the change adds twelve functions that no test runs, each alone on a line$`, func() error {
+	sc.Step(`^the Go module "wide": its commit tagged "base" holds Add, and the change adds twelve functions that no scenario runs, each alone on a line$`, func() error {
 		return floorsChangedRepo(w, floorsChangedBase, floorsChangedWide)
 	})
 	sc.Step(`^(its standard output|the file "([^"]*)") holds (\d+) lines? starting with "([^"]*)"$`, func(_, name string, want int, prefix string) error {

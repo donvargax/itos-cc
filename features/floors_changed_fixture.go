@@ -6,8 +6,12 @@ import (
 )
 
 // The Go modules of floors_changed.feature. Each holds a base commit whose
-// one function, Add, a test runs, and a change over it. None has a
+// one function, Add, a scenario's binary runs, and a change over it. None has a
 // dependency, so each builds with no network.
+
+// floorsChangedConfig names the scenario command every module of this feature
+// is measured by.
+const floorsChangedConfig = "coverage:\n  scenario_command: go test -tags scenarios ./features\n"
 
 // floorsChangedBase is the module at the base commit: calc.go's lines 1 to 4.
 var floorsChangedBase = map[string]string{
@@ -17,20 +21,18 @@ var floorsChangedBase = map[string]string{
 // Add adds b to a.
 func Add(a, b int) int { return a + b }
 `,
-	"calc/calc_test.go": `package calc
+	"itos-cc.yaml": floorsChangedConfig,
+	"cmd/calc/main.go": `package main
 
-import "testing"
+import "example.com/pr/calc"
 
-func TestAdd(t *testing.T) {
-	if Add(1, 2) != 3 {
-		t.Fatal("Add(1, 2) is not 3")
-	}
-}
+func main() { calc.Add(1, 2) }
 `,
+	"features/features_test.go": floorsScenarioTest("calc"),
 }
 
-// floorsChangedPR adds Double, lines 7 to 9, which its test runs, and
-// Triple, lines 12 to 14, which no test runs; go's block for it starts after
+// floorsChangedPR adds Double, lines 7 to 9, which the binary runs, and
+// Triple, lines 12 to 14, which none does; go's block for it starts after
 // the opening brace, so its uncovered lines are 13 and 14.
 var floorsChangedPR = map[string]string{
 	"calc/calc.go": `package calc
@@ -48,27 +50,20 @@ func Triple(n int) int {
 	return n * 3
 }
 `,
-	"calc/calc_test.go": `package calc
+	"cmd/calc/main.go": `package main
 
-import "testing"
+import "example.com/pr/calc"
 
-func TestAdd(t *testing.T) {
-	if Add(1, 2) != 3 {
-		t.Fatal("Add(1, 2) is not 3")
-	}
-}
-
-func TestDouble(t *testing.T) {
-	if Double(2) != 4 {
-		t.Fatal("Double(2) is not 4")
-	}
+func main() {
+	calc.Add(1, 2)
+	calc.Double(2)
 }
 `,
 }
 
 // floorsChangedWide adds a package of twelve one-line functions, F1 on
 // line 4 and each next three lines below the last, F12 on line 37, with no
-// test: twelve ranges of one line each.
+// scenario: twelve ranges of one line each.
 var floorsChangedWide = map[string]string{
 	"wide/wide.go": func() string {
 		var b strings.Builder

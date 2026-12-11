@@ -1,15 +1,16 @@
 Feature: Coverage floors
   "Does every package hold its own floor?" itos-cc coverage floors runs a Go
-  project's unit tests and, when asked, its scenario command, then holds each
-  package to a floor of its own. The unit tests run with go test -coverprofile
-  and -coverpkg=./..., so a package with statements and no test is in the
-  profile at 0%. The scenario command runs against the project's own binaries,
-  built once with go build -cover into a folder the command puts first on PATH
-  and names in ITOS_CC_COVERAGE_BIN, with GOCOVERDIR set to the folder the
-  binaries write to; go test's own -exec replacement of GOCOVERDIR is bridged,
-  so a go test that launches a binary reaches the measurement too. The two
-  profiles are merged by statement block: a statement either run hits counts
-  once, and a statement only a scenario ran counts as covered.
+  project's scenario command, then holds each package to a floor of its own,
+  on what the scenarios reached alone. The command runs against the project's
+  own binaries, built once with go build -cover into a folder the command puts
+  first on PATH and names in ITOS_CC_COVERAGE_BIN, with GOCOVERDIR set to the
+  folder the binaries write to; go test's own -exec replacement of GOCOVERDIR
+  is bridged, so a go test that launches a binary reaches the measurement too.
+  A statement counts as covered when a scenario's binary ran it. The
+  module's unit tests are not run and not counted: a package only its unit
+  tests reach is at 0%, as one with no test is, and a statement no scenario
+  reaches is listed at 0% too. With no scenario command, from itos-cc.yaml or
+  --scenario-command, the command refuses and names the setting.
 
   Where the language lives. Floors are held on the coverage domain's Report,
   never on a coverage file: the command reads no Go cover profile. How a
@@ -35,15 +36,15 @@ Feature: Coverage floors
   first entry that matches a package gives its floor, and default_floor is
   the floor of every package no entry matches; with none, such a package has no
   floor. --floor, --scenario-command and --report-only override the file's
-  keys, and --unit-only runs no scenario command. With --report-only no floor is held: the figures are printed and the
+  keys. With --report-only no floor is held: the figures are printed and the
   exit code is 0.
 
-  Rule: Each package is held to its floor, on unit tests and scenarios together
+  Rule: Each package is held to its floor, on what the scenarios reach alone
 
     # smoke: a scenario's child process reaches the merged figure
     @slice-96 @ID-FLR-01 @binary-only @smoke
-    Scenario: A statement only a scenario's binary runs counts, and one both run counts once
-      Given the Go module "quotes": price has three statements, its unit test runs one, the quote binary runs two of them, one of them the unit test's, and stock has two statements and no test
+    Scenario: A statement a scenario's binary runs counts, and its unit test adds nothing
+      Given the Go module "quotes": price has three statements, the quote binary runs two of them and its unit test runs one of those, and stock has two statements and no test
       And the file "itos-cc.yaml":
         """
         coverage:
@@ -52,10 +53,6 @@ Feature: Coverage floors
             - paths: ["price"]
               floor: 60
         """
-      When I run "itos-cc coverage floors --unit-only"
-      Then the problem is "coverage.below-floor", with argument "price"
-      And its error output says "price is at 33.3%, below its floor of 60.0% (1 of 3 statements)"
-      And the exit code is 1
       When I run "itos-cc coverage floors"
       Then its standard output says "price"
       And its standard output says "66.7%"
@@ -65,12 +62,13 @@ Feature: Coverage floors
       And its standard output says "all 1 package under a floor meet it"
       And the exit code is 0
 
-    @slice-96 @ID-FLR-02 @binary-only
+    @slice-96 @ID-FLR-02 @wip @binary-only
     Scenario: A well covered package does not hide one below its floor
-      Given the Go module "pooled": package a has eight statements all tested, and package b has two statements and one tested
+      Given the Go module "pooled": the pool binary runs all eight statements of package a and one of the two of package b, and unit tests run every statement of both
       And the file "itos-cc.yaml":
         """
         coverage:
+          scenario_command: go test -tags scenarios ./features
           default_floor: 80
         """
       When I run "itos-cc coverage floors"
@@ -80,12 +78,13 @@ Feature: Coverage floors
       And its standard output says "100.0%"
       And the exit code is 1
 
-    @slice-96 @ID-FLR-03 @binary-only
+    @slice-96 @ID-FLR-03 @wip @binary-only
     Scenario: No package under any floor passes and says so
-      Given the Go module "pooled": package a has eight statements all tested, and package b has two statements and one tested
+      Given the Go module "pooled": the pool binary runs all eight statements of package a and one of the two of package b, and unit tests run every statement of both
       And the file "itos-cc.yaml":
         """
         coverage:
+          scenario_command: go test -tags scenarios ./features
           floors:
             - paths: ["internal/**/domain"]
               floor: 90
@@ -97,11 +96,12 @@ Feature: Coverage floors
       And the exit code is 0
 
     @slice-96 @ID-FLR-04 @binary-only
-    Scenario: A package with statements and no test is below its floor, and one with no statement is left out
-      Given the Go module "quotes": price has three statements, its unit test runs one, the quote binary runs two of them, one of them the unit test's, and stock has two statements and no test
+    Scenario: A package with statements no scenario reaches is below its floor, and one with no statement is left out
+      Given the Go module "quotes": price has three statements, the quote binary runs two of them and its unit test runs one of those, and stock has two statements and no test
       And the file "itos-cc.yaml":
         """
         coverage:
+          scenario_command: go test -tags scenarios ./features
           default_floor: 20
         """
       When I run "itos-cc coverage floors"
@@ -111,29 +111,24 @@ Feature: Coverage floors
 
     @slice-96 @ID-FLR-05 @binary-only
     Scenario: Report only prints the figures and holds no floor
-      Given the Go module "quotes": price has three statements, its unit test runs one, the quote binary runs two of them, one of them the unit test's, and stock has two statements and no test
-      When I run "itos-cc coverage floors --report-only --floor 90"
+      Given the Go module "quotes": price has three statements, the quote binary runs two of them and its unit test runs one of those, and stock has two statements and no test
+      When I run "itos-cc coverage floors --report-only --floor 90 --scenario-command 'go test -tags scenarios ./features'"
       Then its standard output says "price"
-      And its standard output says "33.3%"
+      And its standard output says "66.7%"
       And its standard output says "report only: no floor is held"
       And the exit code is 0
 
     @slice-96 @ID-FLR-06 @binary-only
     Scenario: The figures in --json
-      Given the Go module "quotes": price has three statements, its unit test runs one, the quote binary runs two of them, one of them the unit test's, and stock has two statements and no test
-      When I run "itos-cc coverage floors --json --floor 20"
+      Given the Go module "quotes": price has three statements, the quote binary runs two of them and its unit test runs one of those, and stock has two statements and no test
+      When I run "itos-cc coverage floors --json --floor 20 --scenario-command 'go test -tags scenarios ./features'"
       Then stdout is one object with "schema": 1, "ok", "packages", "summary"
       And each package has its name, statements, covered, percent, floor and status
       And the exit code is 1
 
     @slice-96 @ID-FLR-07 @binary-only
-    Scenario: A failing unit test or scenario command is reported as it failed
-      Given the Go module "failing", whose unit test fails
-      When I run "itos-cc coverage floors"
-      Then the problem is "coverage.tests-failed"
-      And its error output says "FAIL"
-      And the exit code is 1
-      Given the Go module "quotes": price has three statements, its unit test runs one, the quote binary runs two of them, one of them the unit test's, and stock has two statements and no test
+    Scenario: A failing scenario command is reported as it failed
+      Given the Go module "quotes": price has three statements, the quote binary runs two of them and its unit test runs one of those, and stock has two statements and no test
       When I run "itos-cc coverage floors --scenario-command 'exit 3'"
       Then the problem is "coverage.scenario-failed"
       And its error output says "exited 3"
@@ -141,8 +136,48 @@ Feature: Coverage floors
 
     @slice-96 @ID-FLR-08 @binary-only
     Scenario: A scenario command that is a go test with -cover still reaches the measurement
-      Given the Go module "quotes": price has three statements, its unit test runs one, the quote binary runs two of them, one of them the unit test's, and stock has two statements and no test
+      Given the Go module "quotes": price has three statements, the quote binary runs two of them and its unit test runs one of those, and stock has two statements and no test
       When I run "itos-cc coverage floors --scenario-command 'go test -cover -tags scenarios ./features'"
       Then its standard output says "price: 66.7%, 2 of 3 statements"
       And its standard output says "cmd/quote: 100.0%, 1 of 1 statements"
       And the exit code is 0
+
+    @slice-101 @ID-FLR-09 @wip @binary-only
+    Scenario: A package only its unit tests reach is at 0% and fails its floor, and one a scenario reaches passes
+      Given the Go module "mixed": package tested has two statements that only its unit test runs, and package reached has two that only the reach binary runs
+      And the file "itos-cc.yaml":
+        """
+        coverage:
+          scenario_command: go test -tags scenarios ./features
+          default_floor: 50
+        """
+      When I run "itos-cc coverage floors"
+      Then the problem is "coverage.below-floor", with argument "tested"
+      And its error output says "tested is at 0.0%, below its floor of 50.0% (0 of 2 statements)"
+      And its error output does not say "reached is at"
+      And its standard output says "reached: 100.0%, 2 of 2 statements"
+      And the exit code is 1
+
+    @slice-101 @ID-FLR-10 @wip @binary-only
+    Scenario: The module's unit tests are not run
+      Given the Go module "failing", whose unit test fails
+      When I run "itos-cc coverage floors --report-only --scenario-command 'exit 0'"
+      Then its standard output says "p: 0.0%, 0 of 1 statements"
+      And its error output does not say "FAIL"
+      And the exit code is 0
+
+    @slice-101 @ID-FLR-11 @wip @binary-only
+    Scenario: With no scenario command the run is refused, naming the setting
+      Given the Go module "quotes": price has three statements, the quote binary runs two of them and its unit test runs one of those, and stock has two statements and no test
+      When I run "itos-cc coverage floors"
+      Then the problem is "coverage.no-scenario-command"
+      And its error output says "coverage.scenario_command"
+      And its standard output does not say "price"
+      And the exit code is 80
+
+    @slice-101 @ID-FLR-12 @wip @binary-only
+    Scenario: --unit-only is no longer a flag
+      Given the Go module "quotes": price has three statements, the quote binary runs two of them and its unit test runs one of those, and stock has two statements and no test
+      When I run "itos-cc coverage floors --unit-only"
+      Then the problem is "flags.unknown", with flag "--unit-only"
+      And the exit code is 80

@@ -1,17 +1,18 @@
 Feature: Coverage changed
-  "Which lines of this pull request does no test cover?" itos-cc coverage
+  "Which lines of this pull request does no scenario cover?" itos-cc coverage
   changed --base REF measures a Go project's coverage as coverage floors does
-  (the unit tests, and the scenario command when one is named, merged by
-  statement block), then keeps the lines the working tree adds or changes
+  (what its scenario command's binaries ran, and no unit test), then keeps the lines the working tree adds or changes
   against REF's merge base with HEAD, read from git diff -U0, and reports
-  those no test runs, as ranges of consecutive lines per file, worst first:
+  those no scenario runs, as ranges of consecutive lines per file, worst first:
   the largest range first, then by file and line. A line that holds no
   statement, a comment or a blank line, is never reported, and a deleted line
   is no changed line.
 
   It is report-only: it never holds a floor and exits 0 whenever it could
   measure, however many ranges it reports. A base that is no commit, or a
-  folder that is no git repository, stops it before any test runs.
+  folder that is no git repository, stops it before any test runs. With no
+  scenario command, from itos-cc.yaml or --scenario-command, it refuses and
+  names the setting.
 
   Under GitHub Actions (GITHUB_ACTIONS=true) each range is a ::warning
   workflow annotation on the pull request's Files changed view, with file,
@@ -26,7 +27,7 @@ Feature: Coverage changed
     # smoke: a pull request's uncovered function is annotated, and the summary lists it
     @slice-100 @ID-CHG-01 @binary-only @smoke
     Scenario: A pull request that adds one covered and one uncovered function gets one annotation and a summary table
-      Given the Go module "pr": its commit tagged "base" holds Add, and the change adds Double, which a test runs, and Triple, which none does
+      Given the Go module "pr": its commit tagged "base" holds Add, and the change adds Double, which a scenario runs, and Triple, which none does
       And "summary.md" holds:
         """
         an earlier step's summary
@@ -42,7 +43,7 @@ Feature: Coverage changed
 
     @slice-100 @ID-CHG-02 @binary-only
     Scenario: With more ranges than the cap the annotations stop at the cap and the summary lists them all
-      Given the Go module "wide": its commit tagged "base" holds Add, and the change adds twelve functions that no test runs, each alone on a line
+      Given the Go module "wide": its commit tagged "base" holds Add, and the change adds twelve functions that no scenario runs, each alone on a line
       And "summary.md" holds:
         """
         an earlier step's summary
@@ -58,7 +59,7 @@ Feature: Coverage changed
 
     @slice-100 @ID-CHG-03 @binary-only
     Scenario: Outside GitHub Actions the ranges are text and the run exits 0
-      Given the Go module "pr": its commit tagged "base" holds Add, and the change adds Double, which a test runs, and Triple, which none does
+      Given the Go module "pr": its commit tagged "base" holds Add, and the change adds Double, which a scenario runs, and Triple, which none does
       When itos-cc runs with "coverage changed --base base" and the environment "GITHUB_ACTIONS=;GITHUB_STEP_SUMMARY="
       Then its standard output says "calc/calc.go:13-14: 2 changed lines no test covers"
       And its standard output says "1 range of uncovered changed lines (2 lines) in 1 file"
@@ -68,7 +69,7 @@ Feature: Coverage changed
 
     @slice-100 @ID-CHG-04 @binary-only
     Scenario: Nothing changed after the base reports no range
-      Given the Go module "pr": its commit tagged "base" holds Add, and the change adds Double, which a test runs, and Triple, which none does
+      Given the Go module "pr": its commit tagged "base" holds Add, and the change adds Double, which a scenario runs, and Triple, which none does
       When I run "itos-cc coverage changed --base HEAD"
       Then its standard output says "no changed line is uncovered"
       And its standard output does not say "calc/calc.go"
@@ -76,7 +77,7 @@ Feature: Coverage changed
 
     @slice-100 @ID-CHG-05 @binary-only
     Scenario: The ranges in --json
-      Given the Go module "pr": its commit tagged "base" holds Add, and the change adds Double, which a test runs, and Triple, which none does
+      Given the Go module "pr": its commit tagged "base" holds Add, and the change adds Double, which a scenario runs, and Triple, which none does
       When I run "itos-cc coverage changed --base base --json"
       Then stdout is one object with "schema": 1, "ok", "base", "ranges", "summary"
       And the ranges are calc/calc.go 13 to 14, 2 lines
@@ -85,9 +86,23 @@ Feature: Coverage changed
 
     @slice-100 @ID-CHG-06 @binary-only
     Scenario: A base that is no commit stops the run before any test runs
-      Given the Go module "pr": its commit tagged "base" holds Add, and the change adds Double, which a test runs, and Triple, which none does
+      Given the Go module "pr": its commit tagged "base" holds Add, and the change adds Double, which a scenario runs, and Triple, which none does
       When I run "itos-cc coverage changed --base no-such-ref"
       Then the problem is "coverage.bad-base", with flag "--base"
       And its error output says "no-such-ref"
+      And its standard output does not say "changed line"
+      And the exit code is 80
+
+    @slice-101 @ID-CHG-07 @wip @binary-only
+    Scenario: With no scenario command the run is refused, naming the setting
+      Given the Go module "pr": its commit tagged "base" holds Add, and the change adds Double, which a scenario runs, and Triple, which none does
+      And the file "itos-cc.yaml":
+        """
+        coverage:
+          default_floor: 50
+        """
+      When I run "itos-cc coverage changed --base base"
+      Then the problem is "coverage.no-scenario-command"
+      And its error output says "coverage.scenario_command"
       And its standard output does not say "changed line"
       And the exit code is 80

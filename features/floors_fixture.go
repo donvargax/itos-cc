@@ -13,6 +13,8 @@ const floorsGoMod = "module example.com/%s\n\ngo 1.22\n"
 // floorsQuotes: price holds three statements, one a function. Its unit test
 // runs Quote; the quote binary, which a go test of ./features launches, runs
 // Quote and Label. stock has two statements and no test, and kinds has none.
+// Only the binary counts toward a floor: the unit test is there to show it
+// does not.
 var floorsQuotes = map[string]string{
 	"go.mod": fmt.Sprintf(floorsGoMod, "quotes"),
 	"price/price.go": `package price
@@ -82,14 +84,30 @@ func TestQuote(t *testing.T) {
 `,
 }
 
-// floorsPooled: package a holds eight statements, all run by its test, and
-// b two, of which its test runs one: the pooled figure is 90%.
+// floorsPooled: package a holds eight statements, all run by the pool
+// binary, and b two, of which the binary runs one: the pooled figure would be
+// 90%. A unit test of each runs all of it, and counts for nothing.
 var floorsPooled = map[string]string{
 	"go.mod":      fmt.Sprintf(floorsGoMod, "pooled"),
 	"a/a.go":      floorsFuncs("a", "F", 8),
 	"a/a_test.go": floorsCalls("a", "F", 8),
 	"b/b.go":      floorsFuncs("b", "G", 2),
-	"b/b_test.go": floorsCalls("b", "G", 1),
+	"b/b_test.go": floorsCalls("b", "G", 2),
+	"cmd/pool/main.go": "package main\n\nimport (\n\t\"example.com/pooled/a\"\n\t\"example.com/pooled/b\"\n)\n\nfunc main() {\n" +
+		floorsMainCalls("a", "F", 8) + floorsMainCalls("b", "G", 1) + "}\n",
+	"features/features_test.go": floorsScenarioTest("pool"),
+}
+
+// floorsMixed: tested holds two statements, both run by its unit test and by
+// no binary; reached holds two, both run by the reach binary and by no unit
+// test.
+var floorsMixed = map[string]string{
+	"go.mod":                    fmt.Sprintf(floorsGoMod, "mixed"),
+	"tested/tested.go":          floorsFuncs("tested", "T", 2),
+	"tested/tested_test.go":     floorsCalls("tested", "T", 2),
+	"reached/reached.go":        floorsFuncs("reached", "R", 2),
+	"cmd/reach/main.go":         "package main\n\nimport \"example.com/mixed/reached\"\n\nfunc main() {\n" + floorsMainCalls("reached", "R", 2) + "}\n",
+	"features/features_test.go": floorsScenarioTest("reach"),
 }
 
 // floorsFailing: one package whose test fails.
@@ -118,4 +136,35 @@ func floorsCalls(name, prefix string, n int) string {
 	}
 	b.WriteString("}\n")
 	return b.String()
+}
+
+// floorsMainCalls is the lines of a main that call prefix1... n functions of
+// the package name.
+func floorsMainCalls(name, prefix string, n int) string {
+	var b strings.Builder
+	for i := 1; i <= n; i++ {
+		fmt.Fprintf(&b, "\t%s.%s%d(1)\n", name, prefix, i)
+	}
+	return b.String()
+}
+
+// floorsScenarioTest is a scenarios-tagged go test, the scenario command of
+// a fixture, that runs the binary bin found on PATH.
+func floorsScenarioTest(bin string) string {
+	return `//go:build scenarios
+
+package features
+
+import (
+	"os/exec"
+	"testing"
+)
+
+// TestBinary runs the covered binary, found on PATH.
+func TestBinary(t *testing.T) {
+	if out, err := exec.Command("` + bin + `").CombinedOutput(); err != nil {
+		t.Fatalf("%v: %s", err, out)
+	}
+}
+`
 }
