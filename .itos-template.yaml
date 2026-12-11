@@ -5,7 +5,7 @@
 # commit each of the template's branches was at. itos-template update reads
 # it; edit it only to change what an update renders.
 version: 1
-template: https://github.com/donvargax/go-template-itos.git
+template: https://github.com/donvargaxdev/go-template-itos.git
 release: v0.2.0
 stack: go
 features:
