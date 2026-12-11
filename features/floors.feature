@@ -12,6 +12,13 @@ Feature: Coverage floors
   reaches is listed at 0% too. With no scenario command, from itos-cc.yaml or
   --scenario-command, the command refuses and names the setting.
 
+  --count takes a list of what counts: scenarios, the default, units, or
+  scenarios,units. With units in the list the module's unit tests run with
+  go test -coverpkg=./... and their counters are merged by statement block
+  with the scenarios', a statement either ran counting once. --count units
+  alone needs no scenario command, and runs none. There is no itos-cc.yaml
+  key for it: only the flag adds the unit tests.
+
   Where the language lives. Floors are held on the coverage domain's Report,
   never on a coverage file: the command reads no Go cover profile. How a
   language is measured, its tools, its profile format and the folder its
@@ -181,3 +188,42 @@ Feature: Coverage floors
       When I run "itos-cc coverage floors --unit-only"
       Then the problem is "flags.unknown", with flag "--unit-only"
       And the exit code is 80
+
+    @slice-101 @ID-FLR-13 @binary-only
+    Scenario: With --count scenarios,units the package only its unit tests reach passes again
+      Given the Go module "mixed": package tested has two statements that only its unit test runs, and package reached has two that only the reach binary runs
+      And the file "itos-cc.yaml":
+        """
+        coverage:
+          scenario_command: go test -tags scenarios ./features
+          default_floor: 50
+        """
+      When I run "itos-cc coverage floors --count scenarios,units"
+      Then its standard output says "tested: 100.0%, 2 of 2 statements"
+      And its standard output says "reached: 100.0%, 2 of 2 statements"
+      And the exit code is 0
+
+    @slice-101 @ID-FLR-14 @binary-only
+    Scenario: --count units alone needs no scenario command and counts the unit tests only
+      Given the Go module "quotes": price has three statements, the quote binary runs two of them and its unit test runs one of those, and stock has two statements and no test
+      When I run "itos-cc coverage floors --count units"
+      Then its standard output says "price: 33.3%, 1 of 3 statements"
+      And its standard output says "stock: 0.0%, 0 of 2 statements"
+      And its standard output does not say "cmd/quote: 100.0%"
+      And the exit code is 0
+
+    @slice-101 @ID-FLR-15 @binary-only
+    Scenario: With scenarios in the list and no scenario command the run is still refused
+      Given the Go module "quotes": price has three statements, the quote binary runs two of them and its unit test runs one of those, and stock has two statements and no test
+      When I run "itos-cc coverage floors --count scenarios,units"
+      Then the problem is "coverage.no-scenario-command"
+      And its error output says "coverage.scenario_command"
+      And the exit code is 80
+
+    @slice-101 @ID-FLR-16 @binary-only
+    Scenario: With units in the list a failing unit test is reported as it failed
+      Given the Go module "failing", whose unit test fails
+      When I run "itos-cc coverage floors --count units"
+      Then the problem is "coverage.tests-failed"
+      And its error output says "FAIL"
+      And the exit code is 1

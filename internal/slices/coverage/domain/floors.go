@@ -18,11 +18,15 @@ import (
 	"github.com/donvargax/itos-cc/internal/coverage"
 )
 
-// Request is what to measure: the scenario command, when there is one, and
-// the go package patterns whose main packages it runs.
+// Request is what to measure: the scenario command, when scenarios count,
+// whether the unit tests count too, and the go package patterns whose main
+// packages the command runs.
 type Request struct {
 	ScenarioCommand string
-	Binaries        []string
+	// Units adds the module's unit tests, run and counted; without it no
+	// unit test runs.
+	Units    bool
+	Binaries []string
 }
 
 // Measured is what a Measurer measured: the project's root, an absolute
@@ -40,12 +44,18 @@ type Measured struct {
 // is measured with go test and go tool covdata, in the gotool adapter; a
 // collector of another language is a Measurer of its own (issue 95).
 type Measurer interface {
-	// Measure runs the scenario command of req against the project's
-	// binaries built with coverage; the unit tests are neither run nor
-	// counted. Output that says why a failed run failed goes to log. A failed
-	// run is BuildFailed or ScenarioFailed.
+	// Measure runs the scenario command of req, when it names one, against
+	// the project's binaries built with coverage, and the unit tests only
+	// when req.Units says so. Output that says why a failed run failed goes
+	// to log. A failed run is TestsFailed, BuildFailed or ScenarioFailed.
 	Measure(ctx context.Context, req Request, log io.Writer) (Measured, error)
 }
+
+// TestsFailed is a unit test run that failed, or could not build.
+type TestsFailed struct{ Err error }
+
+func (e TestsFailed) Error() string { return "the unit tests failed: " + e.Err.Error() }
+func (e TestsFailed) Unwrap() error { return e.Err }
 
 // ScenarioFailed is a scenario command that failed.
 type ScenarioFailed struct {
@@ -75,6 +85,9 @@ type Floor struct {
 // Settings are itos-cc.yaml's coverage key, as flags may override it.
 type Settings struct {
 	ScenarioCommand string
+	// Units counts the unit tests too (--count units); false, no unit test
+	// runs.
+	Units bool
 	// Binaries are the go package patterns whose main packages are built
 	// with coverage for the scenario command; "./..." when none.
 	Binaries []string
@@ -186,7 +199,7 @@ func floorOf(name string, floors []Floor, def *float64) *float64 {
 // Run measures the project through m and returns its packages, merged. A
 // failed run is returned as m gave it.
 func Run(ctx context.Context, m Measurer, s Settings, log io.Writer) ([]Package, error) {
-	req := Request{ScenarioCommand: s.ScenarioCommand, Binaries: s.Binaries}
+	req := Request{ScenarioCommand: s.ScenarioCommand, Units: s.Units, Binaries: s.Binaries}
 	measured, err := m.Measure(ctx, req, log)
 	if err != nil {
 		return nil, err

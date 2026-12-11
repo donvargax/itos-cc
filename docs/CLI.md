@@ -164,6 +164,7 @@ output of the commands it runs passes as it is.
 | `coverage.below-floor`       | 1    | coverage floors | `argument` (the package), `measured`, `required` |
 | `coverage.build-failed`      | 1    | coverage floors, coverage changed | none |
 | `coverage.scenario-failed`   | 1    | coverage floors, coverage changed | `command` |
+| `coverage.tests-failed`      | 1    | coverage floors, coverage changed | none (only with `--count` including `units`) |
 | `coverage.no-module`         | 82   | coverage floors, coverage changed | none |
 | `coverage.no-scenario-command` | 80 | coverage floors, coverage changed | none |
 | `coverage.bad-base`          | 80   | coverage changed | `flag` (`--base`) |
@@ -677,14 +678,17 @@ that never ended) and `uncovered` (no owner; nothing ran). A last line `gaps: N 
 `owning_tests`, `work_baseline`, `work_mutant` and `next_step`, and `summary`. The design and wording are
 borrowed from oracle-gaps in TanStack Oracles (MIT); its notice is in `THIRD_PARTY_NOTICES`.
 
-`coverage floors [--scenario-command CMD] [--floor PERCENT] [--report-only] [--json]` holds each Go package to a floor
+`coverage floors [--scenario-command CMD] [--count LIST] [--floor PERCENT] [--report-only] [--json]` holds each Go package to a floor
 on scenario coverage alone (decision 71). It runs `coverage.scenario_command` or `--scenario-command`, a shell line,
 against the module's main packages (`coverage.binaries`, `./...` by default) built with `go build -cover` into a
 folder that is first on `PATH` and named in `ITOS_CC_COVERAGE_BIN`, with `GOCOVERDIR` set to where they write and,
 for each `go test` the line runs, itos-cc's exec bridge (`GOFLAGS` gaining `-exec`), so a go test that replaces
-`GOCOVERDIR` still delivers what the binaries it starts ran. The module's unit tests are not run and not counted:
+`GOCOVERDIR` still delivers what the binaries it starts ran. `--count` is a comma list of what counts: `scenarios`
+(the default), `units`, or `scenarios,units`, which adds `go test -coverpkg=./...` over the module and merges its
+counters by statement block, as before (there is no `itos-cc.yaml` key for it; a bad entry is `flags.value-invalid`).
+Without `units`, the module's unit tests are not run and not counted:
 the module is compiled with coverage and no test run (`go test -coverpkg=./... -run '^$'`) only to list every
-statement at 0 hits, so a package only its unit tests reach, or no scenario reaches, is at 0%. With no scenario
+statement at 0 hits, so a package only its unit tests reach, or no scenario reaches, is at 0%. With `scenarios` counted and no scenario
 command in either place the run is refused, `coverage.no-scenario-command`, exit 80, before anything runs. The
 command holds floors on the coverage domain's report and reads no cover profile (other languages' collectors
 are issue 95, not this command). Floors are per package, never pooled: `coverage.floors` entries, each with
@@ -694,13 +698,13 @@ to a tenth before the comparison. A package with no statement is skipped. Each p
 C of S statements, floor F%` (or `no floor`), then each one below its floor is `coverage.below-floor`, exit 1,
 with `argument` (the package), `measured` and `required`; the last line says `all N packages under a floor
 meet it`, `no package is under a floor`, or how many are below. `--report-only` holds no floor and exits 0.
-A failing build or scenario command is `coverage.build-failed` or `coverage.scenario-failed`, exit 1, with the
-tool's own output on stderr; no module is `coverage.no-module`, exit 82. `--unit-only` is gone, there being no
-unit run to turn off. `--json` gives `packages` (`name`,
+A failing unit test (`--count` including `units`), build or scenario command is `coverage.tests-failed`,
+`coverage.build-failed` or `coverage.scenario-failed`, exit 1, with the
+tool's own output on stderr; no module is `coverage.no-module`, exit 82. `--unit-only` is gone: `--count units` does what it did. `--json` gives `packages` (`name`,
 `statements`, `covered`, `percent`, `floor`, `status`: `ok`, `below` or `no-floor`), `summary` (`packages`,
 `under_floor`, `below`) and `report_only`.
 
-`coverage changed --base REF [--scenario-command CMD] [--json]` measures the module as `coverage
+`coverage changed --base REF [--scenario-command CMD] [--count LIST] [--json]` measures the module as `coverage
 floors` does, then intersects the merged report with the lines the working tree adds or changes against the
 merge base of `REF` and `HEAD` (`git diff -U0`) and reports each changed line that holds a statement no test
 ran, as ranges of consecutive lines per file, worst first: the most lines, then file and line. It is

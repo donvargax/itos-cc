@@ -20,9 +20,10 @@ const (
 
 // Changed is coverage changed's command line.
 type Changed struct {
-	Base            string `name:"base" required:"" placeholder:"REF" help:"the branch, tag or commit the pull request is against, such as origin/main; its merge base with HEAD is what the changed lines are counted from"`
-	ScenarioCommand string `name:"scenario-command" placeholder:"CMD" help:"the command, a shell line, that runs the scenarios against the project's binaries built with coverage; overrides coverage.scenario_command"`
-	JSON            bool   `name:"json" help:"print one JSON object on stdout instead of text (shape below)"`
+	Base            string   `name:"base" required:"" placeholder:"REF" help:"the branch, tag or commit the pull request is against, such as origin/main; its merge base with HEAD is what the changed lines are counted from"`
+	ScenarioCommand string   `name:"scenario-command" placeholder:"CMD" help:"the command, a shell line, that runs the scenarios against the project's binaries built with coverage; overrides coverage.scenario_command"`
+	Count           []string `name:"count" sep:"," enum:"scenarios,units" default:"scenarios" placeholder:"LIST" help:"what counts toward the figures: scenarios (the default), units, or scenarios,units; without units no unit test runs"`
+	JSON            bool     `name:"json" help:"print one JSON object on stdout instead of text (shape below)"`
 }
 
 // Contract is what coverage changed's help says beyond its flags.
@@ -62,6 +63,7 @@ A pinned workflow step needs no script:
 			"coverage.scenario-failed  the scenario command failed: command",
 			"coverage.no-module        no Go module in the working directory",
 			"config.invalid            itos-cc.yaml's coverage key cannot be used: file, key",
+			"coverage.tests-failed     the unit tests failed (--count units): their output on stderr",
 			"coverage.no-scenario-command  no scenario command: coverage.scenario_command or --scenario-command is needed",
 		},
 		Exits: []cli.Exit{
@@ -103,11 +105,8 @@ func (c Changed) Run(ctx context.Context, ui *cli.UI, h Handler) int {
 	if err != nil {
 		return ui.Emit(c.JSON, out, ui.Problems(err))
 	}
-	if c.ScenarioCommand != "" {
-		settings.ScenarioCommand = c.ScenarioCommand
-	}
-	if settings.ScenarioCommand == "" {
-		return ui.Emit(c.JSON, out, []*cli.Problem{noScenarioCommand()})
+	if p := applyCount(&settings, c.ScenarioCommand, c.Count); p != nil {
+		return ui.Emit(c.JSON, out, []*cli.Problem{p})
 	}
 	ranges, err := domain.Changed(ctx, h.Measurer, h.Diff, settings, c.Base, ui.Stderr)
 	if err != nil {

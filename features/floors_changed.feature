@@ -12,7 +12,8 @@ Feature: Coverage changed
   measure, however many ranges it reports. A base that is no commit, or a
   folder that is no git repository, stops it before any test runs. With no
   scenario command, from itos-cc.yaml or --scenario-command, it refuses and
-  names the setting.
+  names the setting. --count takes what counts, as in coverage floors:
+  scenarios, the default, units, or scenarios,units.
 
   Under GitHub Actions (GITHUB_ACTIONS=true) each range is a ::warning
   workflow annotation on the pull request's Files changed view, with file,
@@ -106,3 +107,16 @@ Feature: Coverage changed
       And its error output says "coverage.scenario_command"
       And its standard output does not say "changed line"
       And the exit code is 80
+
+    @slice-101 @ID-CHG-08 @binary-only
+    Scenario: With --count units the unit tests count and no scenario command is needed
+      Given the Go module "pr": its commit tagged "base" holds Add, and the change adds Double, which a scenario runs, and Triple, which none does
+      And the file "itos-cc.yaml":
+        """
+        coverage:
+          default_floor: 50
+        """
+      When I run "itos-cc coverage changed --base base --count units"
+      Then its standard output says "calc/calc.go:13-14: 2 changed lines no test covers"
+      And its standard output does not say "coverage.scenario_command"
+      And the exit code is 0

@@ -274,7 +274,10 @@ delivers what the binaries it starts ran. Only what they ran counts: the
 module's unit tests are not run for the floors, so a package only they reach is
 at 0%, as is one with statements no scenario reaches. With no scenario command,
 in `itos-cc.yaml` or `--scenario-command`, the command refuses and names the
-setting. The floors are held on that coverage report, a package at a time, so a
+setting. `--count scenarios,units` adds the unit tests, run with
+`go test -coverpkg=./...` and merged by statement block, and `--count units` counts
+them alone with no scenario command; there is no itos-cc.yaml key for it, so a
+project opts in on the command line. The floors are held on that coverage report, a package at a time, so a
 well covered package never hides a poor one; a figure is rounded to a tenth
 before it is compared (79.96% meets 80). Packages with no statement are left
 out, a package under no floor is shown and never fails, and when none is under

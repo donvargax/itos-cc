@@ -197,7 +197,7 @@ func Changed(ctx context.Context, m Measurer, d Diff, s Settings, base string, l
 	if err != nil {
 		return nil, err
 	}
-	measured, err := m.Measure(ctx, Request{ScenarioCommand: s.ScenarioCommand, Binaries: s.Binaries}, log)
+	measured, err := m.Measure(ctx, Request{ScenarioCommand: s.ScenarioCommand, Units: s.Units, Binaries: s.Binaries}, log)
 	if err != nil {
 		return nil, err
 	}

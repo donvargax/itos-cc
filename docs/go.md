@@ -498,7 +498,7 @@ a `context.Context` first (decision 30); pure logic takes none.
   coverage file: a `Measurer` port returns the merged `Report` and the project's root, and `domain.Packages`
   and `Hold` do the rest. `adapters/gotool` is Go's `Measurer`: `go build -cover`, `GOCOVERDIR`
   (with `covrun.BridgeEnv`) and `go tool covdata` for what the scenarios ran, and `go test -coverpkg=./...
-  -run '^$'` only to list every statement at 0 hits (no unit test runs or counts, decision 71), both read into
+  -run '^$'` only to list every statement at 0 hits (no unit test runs or counts unless `--count` includes `units`, which runs `go test -coverpkg=./...` and merges it, decision 71), both read into
   entries and merged by `coverage.Build`. `coverage floors` and `coverage changed` refuse with no scenario command. A collector for another language is a `Measurer` of its own (issue 95).
 - `internal/slices/fuzz` is the `fuzz` group's slice (slice-98): `fuzz run`. Its `domain` lists the targets of
   each package and runs each alone through a `Toolchain` port, never stopping at a failing one; `domain/porttest`

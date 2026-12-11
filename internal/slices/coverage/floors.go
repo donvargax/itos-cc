@@ -14,6 +14,7 @@ import (
 // Floors is coverage floors' command line.
 type Floors struct {
 	ScenarioCommand string   `name:"scenario-command" placeholder:"CMD" help:"the command, a shell line, that runs the scenarios against the project's binaries built with coverage; overrides coverage.scenario_command"`
+	Count           []string `name:"count" sep:"," enum:"scenarios,units" default:"scenarios" placeholder:"LIST" help:"what counts toward the figures: scenarios (the default), units, or scenarios,units; without units no unit test runs"`
 	Floor           *float64 `name:"floor" placeholder:"PERCENT" help:"the floor of every package no coverage.floors entry matches; overrides coverage.default_floor"`
 	ReportOnly      bool     `name:"report-only" help:"print each package's figures and hold no floor, exiting 0"`
 	JSON            bool     `name:"json" help:"print one JSON object on stdout instead of text (shape below)"`
@@ -74,11 +75,12 @@ A pinned mise task needs no script:
 			"coverage.scenario-failed  the scenario command failed: command",
 			"coverage.no-module        no Go module in the working directory",
 			"config.invalid            itos-cc.yaml's coverage key cannot be used: file, key",
+			"coverage.tests-failed     the unit tests failed (--count units): their output on stderr",
 			"coverage.no-scenario-command  no scenario command: coverage.scenario_command or --scenario-command is needed",
 		},
 		Exits: []cli.Exit{
 			{Code: 0, Meaning: "every package under a floor meets it, or --report-only"},
-			{Code: cli.CodeNo, Meaning: "a package is below its floor, or the build or the scenario command failed"},
+			{Code: cli.CodeNo, Meaning: "a package is below its floor, or a unit test (--count units), the build or the scenario command failed"},
 			{Code: cli.CodeUsage, Meaning: "a usage or config error, or no scenario command"},
 			{Code: cli.CodeEnvironment, Meaning: "no go tool, or no Go module here"},
 		},
@@ -114,11 +116,8 @@ func (c Floors) Run(ctx context.Context, ui *cli.UI, h Handler) int {
 	if err != nil {
 		return ui.Emit(c.JSON, out, ui.Problems(err))
 	}
-	if c.ScenarioCommand != "" {
-		settings.ScenarioCommand = c.ScenarioCommand
-	}
-	if settings.ScenarioCommand == "" {
-		return ui.Emit(c.JSON, out, []*cli.Problem{noScenarioCommand()})
+	if p := applyCount(&settings, c.ScenarioCommand, c.Count); p != nil {
+		return ui.Emit(c.JSON, out, []*cli.Problem{p})
 	}
 	packages, err := domain.Run(ctx, h.Measurer, settings, ui.Stderr)
 	if err != nil {
@@ -191,12 +190,15 @@ func belowFloor(p domain.Package) *cli.Problem {
 // failure words an error of a run as a problem: what the tests, the build or
 // the scenario command did, or why the go tool could not run.
 func failure(err error) *cli.Problem {
+	var tests domain.TestsFailed
 	var build domain.BuildFailed
 	var scenario domain.ScenarioFailed
 	switch {
 	case errors.As(err, &scenario):
 		return cli.NewProblem(cli.CodeNo, "coverage.scenario-failed", fmt.Sprintf("the scenario command %q %s", scenario.Command, ended(scenario.Err)),
 			"Fix the scenarios; their output is above.").With("command", scenario.Command)
+	case errors.As(err, &tests):
+		return cli.NewProblem(cli.CodeNo, "coverage.tests-failed", "the unit tests failed ("+ended(tests.Err)+")", "Fix them; the go test output is above.")
 	case errors.As(err, &build):
 		return cli.NewProblem(cli.CodeNo, "coverage.build-failed", "the binaries could not be built with coverage ("+ended(build.Err)+")", "Fix the build; its output is above.")
 	case errors.Is(err, domain.ErrNoModule):
@@ -214,6 +216,33 @@ func ended(err error) string {
 		return fmt.Sprintf("exited %d", exit.ExitCode())
 	}
 	return err.Error()
+}
+
+// applyCount settles what counts: scenarios, units or both, the list of
+// --count. Without units no unit test runs; with scenarios and no scenario
+// command, from flag or settings, the run is refused naming the setting;
+// with units alone the scenario command is dropped.
+func applyCount(settings *domain.Settings, flag string, count []string) *cli.Problem {
+	scenarios := false
+	for _, what := range count {
+		switch what {
+		case "scenarios":
+			scenarios = true
+		case "units":
+			settings.Units = true
+		}
+	}
+	if !scenarios {
+		settings.ScenarioCommand = ""
+		return nil
+	}
+	if flag != "" {
+		settings.ScenarioCommand = flag
+	}
+	if settings.ScenarioCommand == "" {
+		return noScenarioCommand()
+	}
+	return nil
 }
 
 // noScenarioCommand is the refusal of a run with no scenario command: only

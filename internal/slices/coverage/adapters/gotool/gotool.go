@@ -61,13 +61,13 @@ func run(cmd *exec.Cmd, out *bytes.Buffer) error {
 	return cmd.Run()
 }
 
-// Measure is the Go measurement. It lists the module's statements at 0 hits
-// (statements), then builds the main packages of
-// req.Binaries with go build -cover into a folder, puts it first on PATH and
+// Measure is the Go measurement. With req.Units it runs the module's unit tests
+// with go test -coverpkg=./... and counts them; without, it lists the module's
+// statements at 0 hits (statements) and runs no test. With a scenario command
+// it then builds the main packages of req.Binaries with go build -cover into a folder, puts it first on PATH and
 // names it in BinEnv, sets GOCOVERDIR to a folder of its own, and runs the
 // scenario command, whose binaries' data becomes a profile with go tool
-// covdata textfmt. The module's unit tests are not run and not counted. Both
-// are read here, into the entries the coverage domain's Build turns into a
+// covdata textfmt. The profiles are read here, into the entries the coverage domain's Build turns into a
 // Report by piece: the Report is all that leaves this package.
 func (g Go) Measure(ctx context.Context, req domain.Request, log io.Writer) (domain.Measured, error) {
 	root, err := filepath.Abs(g.Dir)
@@ -83,15 +83,28 @@ func (g Go) Measure(ctx context.Context, req domain.Request, log io.Writer) (dom
 		return domain.Measured{}, err
 	}
 	defer os.RemoveAll(tmp) //nolint:errcheck // scratch
-	statements, err := g.statements(ctx, tmp, log)
-	if err != nil {
-		return domain.Measured{}, err
+	var reports [][]coverage.Entry
+	if req.Units {
+		unit, err := g.unit(ctx, tmp, log)
+		if err != nil {
+			return domain.Measured{}, err
+		}
+		reports = append(reports, unit)
+	} else {
+		statements, err := g.statements(ctx, tmp, log)
+		if err != nil {
+			return domain.Measured{}, err
+		}
+		reports = append(reports, statements)
 	}
-	scenario, err := g.scenario(ctx, tmp, req, log)
-	if err != nil {
-		return domain.Measured{}, err
+	if req.ScenarioCommand != "" {
+		scenario, err := g.scenario(ctx, tmp, req, log)
+		if err != nil {
+			return domain.Measured{}, err
+		}
+		reports = append(reports, scenario)
 	}
-	return domain.Measured{Root: root, Report: coverage.Build(ctx, covrun.Disk{}, sources, root, statements, scenario)}, nil
+	return domain.Measured{Root: root, Report: coverage.Build(ctx, covrun.Disk{}, sources, root, reports...)}, nil
 }
 
 // statements lists every statement of the module at 0 hits, so a package no
@@ -142,6 +155,19 @@ func (g Go) sources(ctx context.Context) ([]string, error) {
 		}
 	}
 	return files, nil
+}
+
+// unit runs the module's unit tests, only for --count units, and reads the
+// profile they wrote; a package with statements and no test is in it at 0%.
+func (g Go) unit(ctx context.Context, tmp string, log io.Writer) ([]coverage.Entry, error) {
+	profile := filepath.Join(tmp, "unit.out")
+	var out bytes.Buffer
+	cmd := g.command(ctx, "go", g.env(), "test", "-coverpkg=./...", "-coverprofile="+profile, "./...")
+	if err := run(cmd, &out); err != nil {
+		_, _ = log.Write(out.Bytes())
+		return nil, domain.TestsFailed{Err: err}
+	}
+	return readProfile(profile, coverage.InProcess)
 }
 
 // scenario runs the scenario command against the binaries built with
