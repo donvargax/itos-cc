@@ -1,9 +1,13 @@
 package domain
 
 import (
+	"cmp"
 	"context"
 	"errors"
 	"io"
+	"path/filepath"
+	"slices"
+	"strings"
 )
 
 // AnnotationCap is the most workflow annotations GitHub shows for one step,
@@ -72,7 +76,21 @@ type Range struct {
 // Deleted file has none, whatever its hunks say; hunks may come in any
 // order and overlap.
 func (c Change) ChangedLines() []int {
-	return nil
+	if c.Deleted {
+		return nil
+	}
+	seen := map[int]bool{}
+	var lines []int
+	for _, h := range c.Hunks {
+		for i := 0; i < h.Count; i++ {
+			if n := h.Start + i; !seen[n] {
+				seen[n] = true
+				lines = append(lines, n)
+			}
+		}
+	}
+	slices.Sort(lines)
+	return lines
 }
 
 // UncoveredLines are the changed lines of changes that m measured and no
@@ -85,7 +103,25 @@ func (c Change) ChangedLines() []int {
 // feature file, a Markdown file), is never one of them, and a covered line
 // is not. Line.File is the Change's Path, as given.
 func UncoveredLines(m Measured, changes []Change) []Line {
-	return nil
+	seen := map[Line]bool{}
+	var lines []Line
+	for _, c := range changes {
+		file := filepath.Join(m.Root, filepath.FromSlash(c.Path))
+		for _, n := range c.ChangedLines() {
+			covered, measured := m.Report.LineCovered(file, n)
+			if l := (Line{File: c.Path, Line: n}); measured && !covered && !seen[l] {
+				seen[l] = true
+				lines = append(lines, l)
+			}
+		}
+	}
+	slices.SortFunc(lines, func(a, b Line) int {
+		if c := strings.Compare(a.File, b.File); c != 0 {
+			return c
+		}
+		return cmp.Compare(a.Line, b.Line)
+	})
+	return lines
 }
 
 // Ranges are lines merged into Ranges: each run of consecutive line
@@ -94,14 +130,43 @@ func UncoveredLines(m Measured, changes []Change) []Line {
 // never merge, and a gap of one line or more splits a run. The result is
 // sorted by File (as strings compare) and then Start; nil for no line.
 func Ranges(lines []Line) []Range {
-	return nil
+	sorted := slices.Clone(lines)
+	slices.SortFunc(sorted, func(a, b Line) int {
+		if c := strings.Compare(a.File, b.File); c != 0 {
+			return c
+		}
+		return cmp.Compare(a.Line, b.Line)
+	})
+	var out []Range
+	for i, l := range sorted {
+		if i > 0 && sorted[i-1] == l {
+			continue
+		}
+		if n := len(out); n > 0 && out[n-1].File == l.File && out[n-1].End+1 == l.Line {
+			out[n-1].End = l.Line
+			out[n-1].Lines++
+			continue
+		}
+		out = append(out, Range{File: l.File, Start: l.Line, End: l.Line, Lines: 1})
+	}
+	return out
 }
 
 // Worst is ranges worst first, as a new slice that leaves ranges as it was:
 // the range with the most Lines first; of equal size, by File (as strings
 // compare) and then Start, so the order is the same on every run.
 func Worst(ranges []Range) []Range {
-	return nil
+	out := slices.Clone(ranges)
+	slices.SortFunc(out, func(a, b Range) int {
+		if c := cmp.Compare(b.Lines, a.Lines); c != 0 {
+			return c
+		}
+		if c := strings.Compare(a.File, b.File); c != 0 {
+			return c
+		}
+		return cmp.Compare(a.Start, b.Start)
+	})
+	return out
 }
 
 // Fit is the first limit of ranges, and how many of them it leaves out: with
@@ -109,7 +174,13 @@ func Worst(ranges []Range) []Range {
 // length or more it is all of ranges and 0; a limit of 0, or a negative one,
 // shows none and leaves them all out.
 func Fit(ranges []Range, limit int) (shown []Range, left int) {
-	return nil, 0
+	if limit <= 0 {
+		return nil, len(ranges)
+	}
+	if limit >= len(ranges) {
+		return ranges, 0
+	}
+	return ranges[:limit], len(ranges) - limit
 }
 
 // Changed is the ranges of changed lines that no test covers, worst first
@@ -122,5 +193,13 @@ func Fit(ranges []Range, limit int) (shown []Range, left int) {
 // uncovered is an empty result and a nil error; a change set with no
 // measured line is not a failure.
 func Changed(ctx context.Context, m Measurer, d Diff, s Settings, base string, log io.Writer) ([]Range, error) {
-	return nil, nil
+	changes, err := d.Changes(ctx, base)
+	if err != nil {
+		return nil, err
+	}
+	measured, err := m.Measure(ctx, Request{ScenarioCommand: s.ScenarioCommand, Binaries: s.Binaries}, log)
+	if err != nil {
+		return nil, err
+	}
+	return Worst(Ranges(UncoveredLines(measured, changes))), nil
 }
