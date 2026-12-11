@@ -7087,8 +7087,8 @@ items:
   - id: slice-102
     title: coverage floors says when the scenario command wrote no coverage data
     phase: 1
-    owner: null
-    status: todo
+    owner: donvargax
+    status: doing
     depends_on: []
     kind: slice
     why: >
