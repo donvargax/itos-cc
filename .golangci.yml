@@ -622,6 +622,17 @@ linters:
           deny:
             - pkg: github.com/donvargax/itos-cc
               desc: "the gotool adapter imports only the coverage floors domain, the coverage engine it builds its report with, and the go tool's environment (slice-96); no UI, other adapters or fakes"
+        gitdiff:
+          list-mode: lax
+          files:
+            - "**/internal/slices/coverage/adapters/gitdiff/**"
+            - "!$test"
+          allow:
+            - github.com/donvargax/itos-cc/internal/slices/coverage/domain$
+            - github.com/donvargax/itos-cc/internal/project$
+          deny:
+            - pkg: github.com/donvargax/itos-cc
+              desc: "the gitdiff adapter imports only the coverage domain and the project's git helpers (slice-100); no UI, other adapters or fakes"
         gaptests:
           list-mode: lax
           files:
