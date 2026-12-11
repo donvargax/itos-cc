@@ -900,6 +900,7 @@ Feature: Tests: which tests a project's CI runs, whatever the language
     When I run "itos-cc tests plan HEAD~1 HEAD --json"
     Then it exits with code 0
     And its JSON output has "full" equal to false
+    And its JSON output has "importers" equal to true
     And its JSON output has "jobs.0.scenarios.1" equal to null
     And its JSON output has "jobs.1.tests.0.package" equal to "./billing"
     And its JSON output has "jobs.1.tests.0.sources.0" equal to "diff billing/billing.go"
@@ -909,6 +910,122 @@ Feature: Tests: which tests a project's CI runs, whatever the language
     And its JSON output has "jobs.1.tests.3.package" equal to "./tax"
     And its JSON output has "jobs.1.tests.4" equal to null
     And its JSON output has "jobs.1.command" equal to "itoscc_status=0; go test ./billing || itoscc_status=1; go test ./ledger || itoscc_status=1; go test ./pay || itoscc_status=1; go test ./tax || itoscc_status=1; [ \"$itoscc_status\" = 0 ]"
+
+  @ID-TESTS-510 @slice-99 @wip
+  Scenario: With --no-importers a changed source file plans the smoke set and no importer
+    Given a Go project of a cart feature and two packages
+    And "billing/billing.go" holds:
+      """
+      package billing
+
+      func Total() int { return 1 }
+      """
+    And "tax/tax.go" holds:
+      """
+      package tax
+
+      import "example.com/shop/billing"
+
+      func Rate() int { return billing.Total() }
+      """
+    And "ledger/ledger.go" holds:
+      """
+      package ledger
+
+      import "example.com/shop/tax"
+
+      func Sum() int { return tax.Rate() }
+      """
+    And "ledger/ledger_test.go" holds:
+      """
+      package ledger
+
+      import "testing"
+
+      func TestSum(t *testing.T) {}
+      """
+    And "pay/pay_test.go" holds:
+      """
+      package pay
+
+      import (
+      	"testing"
+
+      	"example.com/shop/billing"
+      )
+
+      func TestPay(t *testing.T) { _ = billing.Total() }
+      """
+    And "other/other_test.go" holds:
+      """
+      package other
+
+      import "testing"
+
+      func TestOther(t *testing.T) {}
+      """
+    And everything is committed with the message:
+      """
+      feat: add the billing code
+      """
+    And "billing/billing.go" holds:
+      """
+      package billing
+
+      func Total() int { return 2 }
+      """
+    And everything is committed with the message:
+      """
+      fix: total two
+      """
+    When I run "itos-cc tests plan HEAD~1 HEAD --no-importers --json"
+    Then it exits with code 0
+    And its JSON output has "full" equal to false
+    And its JSON output has "importers" equal to false
+    And its JSON output has "jobs.0.scenarios.0.sources.0" equal to "smoke"
+    And its JSON output has "jobs.0.scenarios.1" equal to null
+    And its JSON output has "jobs.1" equal to null
+
+  @ID-TESTS-511 @slice-99 @wip
+  Scenario: With --no-importers a changed Test function plans that function and the smoke set
+    Given a Go project of a cart feature and two packages
+    And "billing/billing_test.go" holds:
+      """
+      package billing
+
+      import "testing"
+
+      //itoscc:smoke
+      func TestInvoiceTotal(t *testing.T) {}
+
+      func TestRefund(t *testing.T) { t.Log("refund") }
+
+      func TestVoid(t *testing.T) {}
+      """
+    And everything is committed with the message:
+      """
+      test: refund and void
+      """
+    When I run "itos-cc tests plan HEAD~1 HEAD --no-importers --json"
+    Then it exits with code 0
+    And its JSON output has "full" equal to false
+    And its JSON output has "importers" equal to false
+    And its JSON output has "jobs.1.tests.0.name" equal to "TestInvoiceTotal"
+    And its JSON output has "jobs.1.tests.0.sources.0" equal to "smoke"
+    And its JSON output has "jobs.1.tests.1.name" equal to "TestRefund"
+    And its JSON output has "jobs.1.tests.1.sources.0" equal to "diff billing/billing_test.go"
+    And its JSON output has "jobs.1.tests.2.name" equal to "TestVoid"
+    And its JSON output has "jobs.1.tests.3" equal to null
+    And its JSON output has "jobs.2" equal to null
+
+  @ID-TESTS-512 @slice-99 @wip
+  Scenario: --full ignores --no-importers
+    Given a Go project of a cart feature and two packages
+    When I run "itos-cc tests plan --full --no-importers --json"
+    Then it exits with code 0
+    And its JSON output has "full" equal to true
+    And its JSON output has "importers" equal to true
+    And its JSON output has "jobs.1.command" equal to "itoscc_status=0; go test ./billing || itoscc_status=1; go test ./tax || itoscc_status=1; [ \"$itoscc_status\" = 0 ]"
 
   @ID-TESTS-508 @slice-92
   Scenario: A change to go.mod, go.sum or a workflow plans the full suite, with its reason
