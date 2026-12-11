@@ -91,8 +91,8 @@ func TestRunAsksTheMeasurerForTheScenarioCommandAndReadsItsReport(t *testing.T) 
 	if err != nil || len(got) != 1 || f.req.ScenarioCommand != "go test ./f" || f.req.Binaries[0] != "./cmd/..." {
 		t.Fatalf("got %+v, %v, request %+v", got, err, f.req)
 	}
-	boom := TestsFailed{Err: errors.New("exit 1")}
-	if _, err := Run(context.Background(), &fakeMeasurer{err: boom}, Settings{}, io.Discard); !errors.As(err, &TestsFailed{}) {
+	boom := ScenarioFailed{Command: "x", Err: errors.New("exit 1")}
+	if _, err := Run(context.Background(), &fakeMeasurer{err: boom}, Settings{}, io.Discard); !errors.As(err, &ScenarioFailed{}) {
 		t.Fatalf("a failed run is returned as it failed: %v", err)
 	}
 }

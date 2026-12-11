@@ -496,9 +496,10 @@ a `context.Context` first (decision 30); pure logic takes none.
 - `internal/slices/coverage` is the `coverage` group's slice (slice-96): `coverage floors`. Its
   `domain` holds floors on the coverage domain's `Report` (`coverage.Report`), never on a language's
   coverage file: a `Measurer` port returns the merged `Report` and the project's root, and `domain.Packages`
-  and `Hold` do the rest. `adapters/gotool` is Go's `Measurer`: `go test`, `go build -cover`, `GOCOVERDIR`
-  (with `covrun.BridgeEnv`) and `go tool covdata`, its profiles read into entries and merged by
-  `coverage.Build`. A collector for another language is a `Measurer` of its own (issue 95).
+  and `Hold` do the rest. `adapters/gotool` is Go's `Measurer`: `go build -cover`, `GOCOVERDIR`
+  (with `covrun.BridgeEnv`) and `go tool covdata` for what the scenarios ran, and `go test -coverpkg=./...
+  -run '^$'` only to list every statement at 0 hits (no unit test runs or counts, decision 71), both read into
+  entries and merged by `coverage.Build`. `coverage floors` and `coverage changed` refuse with no scenario command. A collector for another language is a `Measurer` of its own (issue 95).
 - `internal/slices/fuzz` is the `fuzz` group's slice (slice-98): `fuzz run`. Its `domain` lists the targets of
   each package and runs each alone through a `Toolchain` port, never stopping at a failing one; `domain/porttest`
   is its own fake of the port. `adapters/gotool` is Go's `Toolchain` (`go list`, `go test -list`, `go test

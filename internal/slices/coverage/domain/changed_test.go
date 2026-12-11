@@ -274,11 +274,11 @@ func TestChangedStopsAtABadBaseBeforeMeasuring(t *testing.T) {
 }
 
 func TestChangedReturnsAFailedMeasurementAsItWas(t *testing.T) {
-	failed := domain.TestsFailed{Err: errors.New("exit 1")}
+	failed := domain.ScenarioFailed{Command: "x", Err: errors.New("exit 1")}
 	got, err := domain.Changed(context.Background(), &porttest.Measurer{Err: failed},
 		&porttest.Diff{Result: []domain.Change{{Path: "a.go", Hunks: []domain.Hunk{{Start: 1, Count: 1}}}}}, domain.Settings{}, "base", nil)
-	var tests domain.TestsFailed
+	var tests domain.ScenarioFailed
 	if !errors.As(err, &tests) || got != nil {
-		t.Errorf("Changed = %v, %v; want no range and TestsFailed", got, err)
+		t.Errorf("Changed = %v, %v; want no range and ScenarioFailed", got, err)
 	}
 }

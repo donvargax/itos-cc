@@ -1,6 +1,6 @@
 // Package coverage is the coverage command group, a slice named for it: its
-// one command so far, floors, runs a Go module's unit tests and scenario
-// command and holds each package to a floor of its own. Run assembles the
+// one command so far, floors, runs a Go module's scenario command
+// and holds each package to a floor of its own. Run assembles the
 // settings from itos-cc.yaml's coverage key and the command line, hands them
 // to the domain, and words what came back; the Toolchain port runs the go
 // tool.
@@ -21,23 +21,23 @@ import (
 // top-level help lists it by, and a fresh command line for each parser.
 var Command = cli.Declaration{
 	Name: "coverage",
-	Help: "hold each Go package to a coverage floor over unit tests and scenarios together",
+	Help: "hold each Go package to a coverage floor over what its scenarios reach",
 	New:  func() any { return &CLI{} },
 }
 
 // CLI is one invocation's coverage group and its subcommands.
 type CLI struct {
-	Floors  Floors  `cmd:"" help:"run the unit tests and a scenario command, merge their coverage by statement, and hold each package to its floor"`
-	Changed Changed `cmd:"" help:"report the lines a pull request changes that no test covers, as workflow annotations and a step summary"`
+	Floors  Floors  `cmd:"" help:"run the scenario command against binaries built with coverage, and hold each package to its floor"`
+	Changed Changed `cmd:"" help:"report the lines a pull request changes that no scenario covers, as workflow annotations and a step summary"`
 }
 
 // Contract is the group's description and examples.
 func (CLI) Contract() cli.Contract {
 	return cli.Contract{About: `
 Measures a Go module's coverage per package and holds each package to a floor,
-with no script of the project's own: coverage floors runs the unit tests,
-and the scenario command against the project's binaries built with coverage,
-and merges both by statement block.`, Examples: []string{
+with no script of the project's own: coverage floors runs the scenario command
+against the project's binaries built with coverage, and counts what they ran:
+the unit tests are neither run nor counted.`, Examples: []string{
 		"itos-cc coverage floors --report-only",
 		"itos-cc coverage floors --scenario-command 'go test -tags scenarios ./features'",
 		"itos-cc coverage changed --base origin/main",

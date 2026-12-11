@@ -61,15 +61,14 @@ func run(cmd *exec.Cmd, out *bytes.Buffer) error {
 	return cmd.Run()
 }
 
-// Measure is the Go measurement. It runs go test over the whole module with
-// -coverpkg=./..., so a package with statements and no test is in its
-// profile at 0%; then, with a scenario command, it builds the main packages
-// of req.Binaries with go build -cover into a folder, puts it first on PATH
-// and names it in BinEnv, sets GOCOVERDIR to a folder of its own, and runs
-// the command, whose binaries' data becomes a profile with go tool covdata
-// textfmt. Both profiles are read here, into the entries the coverage
-// domain's Build merges by piece: the Report is all that leaves this
-// package.
+// Measure is the Go measurement. It lists the module's statements at 0 hits
+// (statements), then builds the main packages of
+// req.Binaries with go build -cover into a folder, puts it first on PATH and
+// names it in BinEnv, sets GOCOVERDIR to a folder of its own, and runs the
+// scenario command, whose binaries' data becomes a profile with go tool
+// covdata textfmt. The module's unit tests are not run and not counted. Both
+// are read here, into the entries the coverage domain's Build turns into a
+// Report by piece: the Report is all that leaves this package.
 func (g Go) Measure(ctx context.Context, req domain.Request, log io.Writer) (domain.Measured, error) {
 	root, err := filepath.Abs(g.Dir)
 	if err != nil {
@@ -84,19 +83,44 @@ func (g Go) Measure(ctx context.Context, req domain.Request, log io.Writer) (dom
 		return domain.Measured{}, err
 	}
 	defer os.RemoveAll(tmp) //nolint:errcheck // scratch
-	unit, err := g.unit(ctx, tmp, log)
+	statements, err := g.statements(ctx, tmp, log)
 	if err != nil {
 		return domain.Measured{}, err
 	}
-	reports := [][]coverage.Entry{unit}
-	if req.ScenarioCommand != "" {
-		scenario, err := g.scenario(ctx, tmp, req, log)
-		if err != nil {
-			return domain.Measured{}, err
-		}
-		reports = append(reports, scenario)
+	scenario, err := g.scenario(ctx, tmp, req, log)
+	if err != nil {
+		return domain.Measured{}, err
 	}
-	return domain.Measured{Root: root, Report: coverage.Build(ctx, covrun.Disk{}, sources, root, reports...)}, nil
+	return domain.Measured{Root: root, Report: coverage.Build(ctx, covrun.Disk{}, sources, root, statements, scenario)}, nil
+}
+
+// statements lists every statement of the module at 0 hits, so a package no
+// scenario's binary links is in the Report at 0%. go test -coverpkg=./...
+// -run '^$' compiles each package with coverage and runs no test; the counts
+// it wrote, which an init or a TestMain may have raised, are set to 0 here, so
+// nothing a unit test binary ran counts.
+func (g Go) statements(ctx context.Context, tmp string, log io.Writer) ([]coverage.Entry, error) {
+	profile := filepath.Join(tmp, "statements.out")
+	var out bytes.Buffer
+	cmd := g.command(ctx, "go", g.env(), "test", "-coverpkg=./...", "-run", "^$", "-coverprofile="+profile, "./...")
+	if err := run(cmd, &out); err != nil {
+		_, _ = log.Write(out.Bytes())
+		return nil, domain.BuildFailed{Err: err}
+	}
+	text, err := os.ReadFile(profile) //nolint:gosec // the profile go wrote in scratch
+	if err != nil {
+		return nil, err
+	}
+	lines := strings.Split(string(text), "\n")
+	for i, line := range lines {
+		if at := strings.LastIndexByte(line, ' '); at > 0 && !strings.HasPrefix(line, "mode:") {
+			lines[i] = line[:at] + " 0"
+		}
+	}
+	if err := os.WriteFile(profile, []byte(strings.Join(lines, "\n")), 0o600); err != nil {
+		return nil, err
+	}
+	return readProfile(profile, coverage.InProcess)
 }
 
 // sources is every non-test Go file of the module, absolute, and fails with
@@ -118,18 +142,6 @@ func (g Go) sources(ctx context.Context) ([]string, error) {
 		}
 	}
 	return files, nil
-}
-
-// unit runs the module's unit tests and reads the profile they wrote.
-func (g Go) unit(ctx context.Context, tmp string, log io.Writer) ([]coverage.Entry, error) {
-	profile := filepath.Join(tmp, "unit.out")
-	var out bytes.Buffer
-	cmd := g.command(ctx, "go", g.env(), "test", "-coverpkg=./...", "-coverprofile="+profile, "./...")
-	if err := run(cmd, &out); err != nil {
-		_, _ = log.Write(out.Bytes())
-		return nil, domain.TestsFailed{Err: err}
-	}
-	return readProfile(profile, coverage.InProcess)
 }
 
 // scenario runs the scenario command against the binaries built with

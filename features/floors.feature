@@ -62,7 +62,7 @@ Feature: Coverage floors
       And its standard output says "all 1 package under a floor meet it"
       And the exit code is 0
 
-    @slice-96 @ID-FLR-02 @wip @binary-only
+    @slice-96 @ID-FLR-02 @binary-only
     Scenario: A well covered package does not hide one below its floor
       Given the Go module "pooled": the pool binary runs all eight statements of package a and one of the two of package b, and unit tests run every statement of both
       And the file "itos-cc.yaml":
@@ -78,7 +78,7 @@ Feature: Coverage floors
       And its standard output says "100.0%"
       And the exit code is 1
 
-    @slice-96 @ID-FLR-03 @wip @binary-only
+    @slice-96 @ID-FLR-03 @binary-only
     Scenario: No package under any floor passes and says so
       Given the Go module "pooled": the pool binary runs all eight statements of package a and one of the two of package b, and unit tests run every statement of both
       And the file "itos-cc.yaml":
@@ -142,7 +142,7 @@ Feature: Coverage floors
       And its standard output says "cmd/quote: 100.0%, 1 of 1 statements"
       And the exit code is 0
 
-    @slice-101 @ID-FLR-09 @wip @binary-only
+    @slice-101 @ID-FLR-09 @binary-only
     Scenario: A package only its unit tests reach is at 0% and fails its floor, and one a scenario reaches passes
       Given the Go module "mixed": package tested has two statements that only its unit test runs, and package reached has two that only the reach binary runs
       And the file "itos-cc.yaml":
@@ -158,7 +158,7 @@ Feature: Coverage floors
       And its standard output says "reached: 100.0%, 2 of 2 statements"
       And the exit code is 1
 
-    @slice-101 @ID-FLR-10 @wip @binary-only
+    @slice-101 @ID-FLR-10 @binary-only
     Scenario: The module's unit tests are not run
       Given the Go module "failing", whose unit test fails
       When I run "itos-cc coverage floors --report-only --scenario-command 'exit 0'"
@@ -166,7 +166,7 @@ Feature: Coverage floors
       And its error output does not say "FAIL"
       And the exit code is 0
 
-    @slice-101 @ID-FLR-11 @wip @binary-only
+    @slice-101 @ID-FLR-11 @binary-only
     Scenario: With no scenario command the run is refused, naming the setting
       Given the Go module "quotes": price has three statements, the quote binary runs two of them and its unit test runs one of those, and stock has two statements and no test
       When I run "itos-cc coverage floors"
@@ -175,7 +175,7 @@ Feature: Coverage floors
       And its standard output does not say "price"
       And the exit code is 80
 
-    @slice-101 @ID-FLR-12 @wip @binary-only
+    @slice-101 @ID-FLR-12 @binary-only
     Scenario: --unit-only is no longer a flag
       Given the Go module "quotes": price has three statements, the quote binary runs two of them and its unit test runs one of those, and stock has two statements and no test
       When I run "itos-cc coverage floors --unit-only"

@@ -1,6 +1,6 @@
 // Package domain is the coverage floors command's rules: what a Go cover
-// profile says of each package, the profiles of the unit tests and of the
-// scenarios merged by statement block, and each package held to its floor.
+// profile says of each package, the profile of the scenarios, and each
+// package held to its floor.
 // It reads no file and runs nothing: the Toolchain port does.
 package domain
 
@@ -27,8 +27,7 @@ type Request struct {
 
 // Measured is what a Measurer measured: the project's root, an absolute
 // folder, and its coverage as the coverage domain's Report, absolute source
-// paths each with the pieces the unit tests and the scenarios covered,
-// merged by piece, a piece either ran covered once.
+// paths each with the pieces the scenarios covered.
 type Measured struct {
 	Root   string
 	Report *coverage.Report
@@ -41,18 +40,12 @@ type Measured struct {
 // is measured with go test and go tool covdata, in the gotool adapter; a
 // collector of another language is a Measurer of its own (issue 95).
 type Measurer interface {
-	// Measure runs the unit tests, then the scenario command of req when it
-	// names one, against the project's binaries built with coverage. Output
-	// that says why a failed run failed goes to log. A failed run is
-	// TestsFailed, BuildFailed or ScenarioFailed.
+	// Measure runs the scenario command of req against the project's
+	// binaries built with coverage; the unit tests are neither run nor
+	// counted. Output that says why a failed run failed goes to log. A failed
+	// run is BuildFailed or ScenarioFailed.
 	Measure(ctx context.Context, req Request, log io.Writer) (Measured, error)
 }
-
-// TestsFailed is a unit test run that failed, or could not build.
-type TestsFailed struct{ Err error }
-
-func (e TestsFailed) Error() string { return "the unit tests failed: " + e.Err.Error() }
-func (e TestsFailed) Unwrap() error { return e.Err }
 
 // ScenarioFailed is a scenario command that failed.
 type ScenarioFailed struct {

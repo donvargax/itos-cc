@@ -93,7 +93,7 @@ Feature: Coverage changed
       And its standard output does not say "changed line"
       And the exit code is 80
 
-    @slice-101 @ID-CHG-07 @wip @binary-only
+    @slice-101 @ID-CHG-07 @binary-only
     Scenario: With no scenario command the run is refused, naming the setting
       Given the Go module "pr": its commit tagged "base" holds Add, and the change adds Double, which a scenario runs, and Triple, which none does
       And the file "itos-cc.yaml":

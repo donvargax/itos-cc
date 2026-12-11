@@ -22,7 +22,6 @@ const (
 type Changed struct {
 	Base            string `name:"base" required:"" placeholder:"REF" help:"the branch, tag or commit the pull request is against, such as origin/main; its merge base with HEAD is what the changed lines are counted from"`
 	ScenarioCommand string `name:"scenario-command" placeholder:"CMD" help:"the command, a shell line, that runs the scenarios against the project's binaries built with coverage; overrides coverage.scenario_command"`
-	UnitOnly        bool   `name:"unit-only" help:"run the unit tests alone, whatever coverage.scenario_command says"`
 	JSON            bool   `name:"json" help:"print one JSON object on stdout instead of text (shape below)"`
 }
 
@@ -30,18 +29,19 @@ type Changed struct {
 func (Changed) Contract() cli.Contract {
 	return cli.Contract{
 		About: `
-Measures the Go module's coverage as coverage floors does (the unit tests,
-and the scenario command when one is named, merged by statement block), then
+Measures the Go module's coverage as coverage floors does (what the
+scenario command's binaries ran, and no unit test), then
 intersects it with the lines the working tree adds or changes against --base's
 merge base with HEAD, read from git diff -U0, and reports each changed line
-that holds a statement no test ran, as ranges of consecutive lines per file,
+that holds a statement no scenario ran, as ranges of consecutive lines per file,
 worst first: the range with the most lines first, then by file and line. A
 blank line, a comment, a deleted line and a file the coverage has no figures
 for are never reported.
 
 It is report-only: it holds no floor and exits 0 whenever it could measure,
 however many ranges it reports. A --base that is no commit, or a folder in no
-git repository, stops it before any test runs.
+git repository, stops it before any test runs; so does a run with no scenario
+command, from coverage.scenario_command or --scenario-command.
 
 Under GitHub Actions (GITHUB_ACTIONS=true) each range is a ::warning workflow
 annotation, which the pull request's Files changed view shows on its lines,
@@ -58,17 +58,16 @@ A pinned workflow step needs no script:
 		Rules: []string{
 			"coverage.bad-base         --base is no commit of this repository's history: flag",
 			"coverage.no-repository    the project is in no git repository",
-			"coverage.tests-failed     the unit tests failed: their output on stderr",
 			"coverage.build-failed     the binaries could not be built with coverage",
 			"coverage.scenario-failed  the scenario command failed: command",
 			"coverage.no-module        no Go module in the working directory",
 			"config.invalid            itos-cc.yaml's coverage key cannot be used: file, key",
-			"flags.conflict            --unit-only with --scenario-command: flag",
+			"coverage.no-scenario-command  no scenario command: coverage.scenario_command or --scenario-command is needed",
 		},
 		Exits: []cli.Exit{
 			{Code: 0, Meaning: "the changed lines were measured, whatever they report"},
-			{Code: cli.CodeNo, Meaning: "a unit test, the build or the scenario command failed"},
-			{Code: cli.CodeUsage, Meaning: "a usage or config error, or a --base that is no commit"},
+			{Code: cli.CodeNo, Meaning: "the build or the scenario command failed"},
+			{Code: cli.CodeUsage, Meaning: "a usage or config error, no scenario command, or a --base that is no commit"},
 			{Code: cli.CodeEnvironment, Meaning: "no go tool, no Go module here, or no git repository"},
 		},
 		Examples: []string{
@@ -96,10 +95,6 @@ type changedResult struct {
 // the step summary's table too where GITHUB_STEP_SUMMARY names a file.
 func (c Changed) Run(ctx context.Context, ui *cli.UI, h Handler) int {
 	out := changedResult{Base: c.Base, Ranges: []domain.Range{}}
-	if c.UnitOnly && c.ScenarioCommand != "" {
-		return ui.Emit(c.JSON, out, []*cli.Problem{cli.NewProblem(cli.CodeUsage, "flags.conflict", "--unit-only runs no scenario command, and --scenario-command names one",
-			"Take one of them off.").With("flag", "--unit-only")})
-	}
 	text, err := h.Config(ctx)
 	if err != nil {
 		return ui.Emit(c.JSON, out, ui.Problems(err))
@@ -108,11 +103,11 @@ func (c Changed) Run(ctx context.Context, ui *cli.UI, h Handler) int {
 	if err != nil {
 		return ui.Emit(c.JSON, out, ui.Problems(err))
 	}
-	switch {
-	case c.UnitOnly:
-		settings.ScenarioCommand = ""
-	case c.ScenarioCommand != "":
+	if c.ScenarioCommand != "" {
 		settings.ScenarioCommand = c.ScenarioCommand
+	}
+	if settings.ScenarioCommand == "" {
+		return ui.Emit(c.JSON, out, []*cli.Problem{noScenarioCommand()})
 	}
 	ranges, err := domain.Changed(ctx, h.Measurer, h.Diff, settings, c.Base, ui.Stderr)
 	if err != nil {
