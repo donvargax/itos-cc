@@ -23,21 +23,30 @@ Feature: Coverage changed
 
   Rule: Uncovered changed lines are reported as ranges, never failing the run
 
-    @slice-100 @ID-CHG-01 @binary-only @wip
+    # smoke: a pull request's uncovered function is annotated, and the summary lists it
+    @slice-100 @ID-CHG-01 @binary-only @smoke
     Scenario: A pull request that adds one covered and one uncovered function gets one annotation and a summary table
       Given the Go module "pr": its commit tagged "base" holds Add, and the change adds Double, which a test runs, and Triple, which none does
+      And "summary.md" holds:
+        """
+        an earlier step's summary
+        """
       When itos-cc runs with "coverage changed --base base" and the environment "GITHUB_ACTIONS=true;GITHUB_STEP_SUMMARY=summary.md"
       Then its standard output holds 1 line starting with "::warning"
-      And its standard output says "::warning file=calc/calc.go,line=12,endLine=14,title=Uncovered changed lines::No test covers these 3 changed lines"
+      And its standard output says "::warning file=calc/calc.go,line=13,endLine=14,title=Uncovered changed lines::No test covers these 2 changed lines"
       And its standard output does not say "line=7"
-      And its standard output says "1 range of uncovered changed lines (3 lines) in 1 file"
-      And the file "summary.md" says "| `calc/calc.go` | 12-14 | 3 |"
+      And its standard output says "1 range of uncovered changed lines (2 lines) in 1 file"
+      And the file "summary.md" says "| `calc/calc.go` | 13-14 | 2 |"
       And the file "summary.md" holds 1 line starting with "| `"
       And the exit code is 0
 
-    @slice-100 @ID-CHG-02 @binary-only @wip
+    @slice-100 @ID-CHG-02 @binary-only
     Scenario: With more ranges than the cap the annotations stop at the cap and the summary lists them all
       Given the Go module "wide": its commit tagged "base" holds Add, and the change adds twelve functions that no test runs, each alone on a line
+      And "summary.md" holds:
+        """
+        an earlier step's summary
+        """
       When itos-cc runs with "coverage changed --base base" and the environment "GITHUB_ACTIONS=true;GITHUB_STEP_SUMMARY=summary.md"
       Then its standard output holds 10 lines starting with "::warning"
       And its standard output says "::warning file=wide/wide.go,line=4,endLine=4,"
@@ -47,17 +56,17 @@ Feature: Coverage changed
       And the file "summary.md" says "| `wide/wide.go` | 37 | 1 |"
       And the exit code is 0
 
-    @slice-100 @ID-CHG-03 @binary-only @wip
+    @slice-100 @ID-CHG-03 @binary-only
     Scenario: Outside GitHub Actions the ranges are text and the run exits 0
       Given the Go module "pr": its commit tagged "base" holds Add, and the change adds Double, which a test runs, and Triple, which none does
       When itos-cc runs with "coverage changed --base base" and the environment "GITHUB_ACTIONS=;GITHUB_STEP_SUMMARY="
-      Then its standard output says "calc/calc.go:12-14: 3 changed lines no test covers"
-      And its standard output says "1 range of uncovered changed lines (3 lines) in 1 file"
+      Then its standard output says "calc/calc.go:13-14: 2 changed lines no test covers"
+      And its standard output says "1 range of uncovered changed lines (2 lines) in 1 file"
       And its standard output does not say "::warning"
       And its standard output does not say "calc/calc.go:7"
       And the exit code is 0
 
-    @slice-100 @ID-CHG-04 @binary-only @wip
+    @slice-100 @ID-CHG-04 @binary-only
     Scenario: Nothing changed after the base reports no range
       Given the Go module "pr": its commit tagged "base" holds Add, and the change adds Double, which a test runs, and Triple, which none does
       When I run "itos-cc coverage changed --base HEAD"
@@ -65,16 +74,16 @@ Feature: Coverage changed
       And its standard output does not say "calc/calc.go"
       And the exit code is 0
 
-    @slice-100 @ID-CHG-05 @binary-only @wip
+    @slice-100 @ID-CHG-05 @binary-only
     Scenario: The ranges in --json
       Given the Go module "pr": its commit tagged "base" holds Add, and the change adds Double, which a test runs, and Triple, which none does
       When I run "itos-cc coverage changed --base base --json"
       Then stdout is one object with "schema": 1, "ok", "base", "ranges", "summary"
-      And the ranges are calc/calc.go 12 to 14, 3 lines
-      And the summary counts 1 range, 3 lines and 1 file
+      And the ranges are calc/calc.go 13 to 14, 2 lines
+      And the summary counts 1 range, 2 lines and 1 file
       And the exit code is 0
 
-    @slice-100 @ID-CHG-06 @binary-only @wip
+    @slice-100 @ID-CHG-06 @binary-only
     Scenario: A base that is no commit stops the run before any test runs
       Given the Go module "pr": its commit tagged "base" holds Add, and the change adds Double, which a test runs, and Triple, which none does
       When I run "itos-cc coverage changed --base no-such-ref"

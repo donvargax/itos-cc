@@ -27,7 +27,8 @@ var Command = cli.Declaration{
 
 // CLI is one invocation's coverage group and its subcommands.
 type CLI struct {
-	Floors Floors `cmd:"" help:"run the unit tests and a scenario command, merge their coverage by statement, and hold each package to its floor"`
+	Floors  Floors  `cmd:"" help:"run the unit tests and a scenario command, merge their coverage by statement, and hold each package to its floor"`
+	Changed Changed `cmd:"" help:"report the lines a pull request changes that no test covers, as workflow annotations and a step summary"`
 }
 
 // Contract is the group's description and examples.
@@ -39,6 +40,7 @@ and the scenario command against the project's binaries built with coverage,
 and merges both by statement block.`, Examples: []string{
 		"itos-cc coverage floors --report-only",
 		"itos-cc coverage floors --scenario-command 'go test -tags scenarios ./features'",
+		"itos-cc coverage changed --base origin/main",
 	}}
 }
 
@@ -49,6 +51,12 @@ type Handler struct {
 	Measurer domain.Measurer
 	// Config is the text of itos-cc.yaml, nil when there is no file.
 	Config func(ctx context.Context) ([]byte, error)
+	// Diff is what coverage changed's pull request changed, Env the
+	// environment variable lookup it reads GITHUB_ACTIONS and
+	// GITHUB_STEP_SUMMARY with, and Summary the file the latter names.
+	Diff    domain.Diff
+	Env     func(name string) string
+	Summary domain.Appender
 }
 
 // Ports are what the coverage group reaches the world through, which cmd's
@@ -56,9 +64,12 @@ type Handler struct {
 type Ports interface {
 	FloorsMeasurer() domain.Measurer
 	CoverageConfig(ctx context.Context) ([]byte, error)
+	ChangedDiff() domain.Diff
+	ChangedEnv() func(name string) string
+	ChangedSummary() domain.Appender
 }
 
 // NewHandler is the handler over p's ports.
 func NewHandler(_ context.Context, p Ports) (Handler, error) {
-	return Handler{Measurer: p.FloorsMeasurer(), Config: p.CoverageConfig}, nil
+	return Handler{Measurer: p.FloorsMeasurer(), Config: p.CoverageConfig, Diff: p.ChangedDiff(), Env: p.ChangedEnv(), Summary: p.ChangedSummary()}, nil
 }

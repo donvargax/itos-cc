@@ -75,6 +75,8 @@ type adapters struct {
 	Reach        mutation.Reach
 	// FloorsMeasure measures the project coverage floors holds.
 	FloorsMeasure floorsdomain.Measurer
+	// ChangedDiff is what coverage changed's pull request changed.
+	ChangedDiffer floorsdomain.Diff
 	// Dir is the working directory, absolute, which the UI names the files
 	// a person reads from; "" when it cannot be told.
 	Dir string
@@ -134,6 +136,18 @@ func (a adapters) FuzzFindings() fuzzdomain.Findings { return a.FuzzFindingsFile
 // FloorsMeasurer measures the project coverage floors holds, a slice's
 // Ports method.
 func (a adapters) FloorsMeasurer() floorsdomain.Measurer { return a.FloorsMeasure }
+
+// ChangedDiff is the project's changes against a base, a slice's Ports
+// method.
+func (a adapters) ChangedDiff() floorsdomain.Diff { return a.ChangedDiffer }
+
+// ChangedEnv is the environment lookup coverage changed reads, a slice's
+// Ports method.
+func (a adapters) ChangedEnv() func(string) string { return a.Env }
+
+// ChangedSummary is the file a step summary is appended to, a slice's Ports
+// method: the project's files.
+func (a adapters) ChangedSummary() floorsdomain.Appender { return a.Files }
 
 // CoverageConfig is the text of itos-cc.yaml in the project's folder, nil when
 // there is none, a slice's Ports method: coverage floors reads its coverage

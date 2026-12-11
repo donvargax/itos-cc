@@ -30,7 +30,8 @@ func TestAdd(t *testing.T) {
 }
 
 // floorsChangedPR adds Double, lines 7 to 9, which its test runs, and
-// Triple, lines 12 to 14, which no test runs.
+// Triple, lines 12 to 14, which no test runs; go's block for it starts after
+// the opening brace, so its uncovered lines are 13 and 14.
 var floorsChangedPR = map[string]string{
 	"calc/calc.go": `package calc
 
