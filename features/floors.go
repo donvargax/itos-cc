@@ -25,6 +25,9 @@ func floorsSteps(sc *godog.ScenarioContext, w *world) {
 	sc.Step(`^the Go module "failing", whose unit test fails$`, func() error {
 		return floorsWrite(w, floorsFailing)
 	})
+	sc.Step(`^the Go module "uncounted": its scenario test builds the binary with plain go build, so no counter is written$`, func() error {
+		return floorsWrite(w, floorsUncounted)
+	})
 	sc.Step(`^each package has its name, statements, covered, percent, floor and status$`, func() error {
 		var object map[string]any
 		if err := floorsDecode(w, &object); err != nil {

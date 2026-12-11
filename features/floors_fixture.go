@@ -110,11 +110,43 @@ var floorsMixed = map[string]string{
 	"features/features_test.go": floorsScenarioTest("reach"),
 }
 
-// floorsFailing: one package whose test fails.
+// floorsFailing: one package whose test fails, and the run binary, which a
+// go test of ./features launches and which runs its one statement.
 var floorsFailing = map[string]string{
-	"go.mod":      fmt.Sprintf(floorsGoMod, "failing"),
-	"p/p.go":      floorsFuncs("p", "F", 1),
-	"p/p_test.go": "package p\n\nimport \"testing\"\n\nfunc TestF(t *testing.T) { t.Fatal(\"broken\") }\n",
+	"go.mod":                    fmt.Sprintf(floorsGoMod, "failing"),
+	"p/p.go":                    floorsFuncs("p", "F", 1),
+	"p/p_test.go":               "package p\n\nimport \"testing\"\n\nfunc TestF(t *testing.T) { t.Fatal(\"broken\") }\n",
+	"cmd/run/main.go":           "package main\n\nimport \"example.com/failing/p\"\n\nfunc main() {\n" + floorsMainCalls("p", "F", 1) + "}\n",
+	"features/features_test.go": floorsScenarioTest("run"),
+}
+
+// floorsUncounted: one package a binary runs, but the scenario test builds its
+// own copy of the binary with plain go build, so no counter is written.
+var floorsUncounted = map[string]string{
+	"go.mod":          fmt.Sprintf(floorsGoMod, "uncounted"),
+	"p/p.go":          floorsFuncs("p", "U", 1),
+	"cmd/own/main.go": "package main\n\nimport \"example.com/uncounted/p\"\n\nfunc main() {\n" + floorsMainCalls("p", "U", 1) + "}\n",
+	"features/features_test.go": `//go:build scenarios
+
+package features
+
+import (
+	"os/exec"
+	"path/filepath"
+	"testing"
+)
+
+// TestOwnBuild builds the binary without -cover and runs it.
+func TestOwnBuild(t *testing.T) {
+	bin := filepath.Join(t.TempDir(), "own")
+	if out, err := exec.Command("go", "build", "-o", bin, "../cmd/own").CombinedOutput(); err != nil {
+		t.Fatalf("%v: %s", err, out)
+	}
+	if out, err := exec.Command(bin).CombinedOutput(); err != nil {
+		t.Fatalf("%v: %s", err, out)
+	}
+}
+`,
 }
 
 // floorsFuncs is package name with n one-statement functions prefix1...

@@ -120,3 +120,12 @@ Feature: Coverage changed
       Then its standard output says "calc/calc.go:13-14: 2 changed lines no test covers"
       And its standard output does not say "coverage.scenario_command"
       And the exit code is 0
+
+    @slice-102 @ID-CHG-09 @binary-only @wip
+    Scenario: A scenario command that passes and wrote no coverage data fails the run, naming what counts
+      Given the Go module "pr": its commit tagged "base" holds Add, and the change adds Double, which a scenario runs, and Triple, which none does
+      When I run "itos-cc coverage changed --base base --scenario-command 'exit 0'"
+      Then the problem is "coverage.no-scenario-counters"
+      And its error output says "go build -cover"
+      And its standard output does not say "changed line"
+      And the exit code is 1

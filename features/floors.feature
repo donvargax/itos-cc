@@ -168,8 +168,8 @@ Feature: Coverage floors
     @slice-101 @ID-FLR-10 @binary-only
     Scenario: The module's unit tests are not run
       Given the Go module "failing", whose unit test fails
-      When I run "itos-cc coverage floors --report-only --scenario-command 'exit 0'"
-      Then its standard output says "p: 0.0%, 0 of 1 statements"
+      When I run "itos-cc coverage floors --report-only --scenario-command 'go test -tags scenarios ./features'"
+      Then its standard output says "p: 100.0%, 1 of 1 statements"
       And its error output does not say "FAIL"
       And the exit code is 0
 
@@ -226,4 +226,30 @@ Feature: Coverage floors
       When I run "itos-cc coverage floors --count units"
       Then the problem is "coverage.tests-failed"
       And its error output says "FAIL"
+      And the exit code is 1
+
+    @slice-102 @ID-FLR-17 @binary-only @wip
+    Scenario: A scenario command that passes and wrote no coverage data fails the run, naming what counts
+      Given the Go module "quotes": price has three statements, the quote binary runs two of them and its unit test runs one of those, and stock has two statements and no test
+      When I run "itos-cc coverage floors --scenario-command 'exit 0'"
+      Then the problem is "coverage.no-scenario-counters"
+      And its error output says "go build -cover"
+      And its error output says "GOCOVERDIR"
+      And its error output says "ITOS_CC_COVERAGE_BIN"
+      And its standard output does not say "price"
+      And the exit code is 1
+
+    @slice-102 @ID-FLR-18 @binary-only @wip
+    Scenario: A binary the scenario test builds with plain go build writes nothing, and --report-only does not excuse it
+      Given the Go module "uncounted": its scenario test builds the binary with plain go build, so no counter is written
+      When I run "itos-cc coverage floors --report-only --scenario-command 'go test -tags scenarios ./features'"
+      Then the problem is "coverage.no-scenario-counters"
+      And its standard output does not say "0.0%"
+      And the exit code is 1
+
+    @slice-102 @ID-FLR-19 @binary-only @wip
+    Scenario: With --count scenarios,units a scenario command that wrote no coverage data still fails the run
+      Given the Go module "quotes": price has three statements, the quote binary runs two of them and its unit test runs one of those, and stock has two statements and no test
+      When I run "itos-cc coverage floors --count scenarios,units --scenario-command 'exit 0'"
+      Then the problem is "coverage.no-scenario-counters"
       And the exit code is 1
