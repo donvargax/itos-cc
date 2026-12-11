@@ -133,12 +133,16 @@ package features
 import (
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"testing"
 )
 
 // TestOwnBuild builds the binary without -cover and runs it.
 func TestOwnBuild(t *testing.T) {
 	bin := filepath.Join(t.TempDir(), "own")
+	if runtime.GOOS == "windows" {
+		bin += ".exe"
+	}
 	if out, err := exec.Command("go", "build", "-o", bin, "../cmd/own").CombinedOutput(); err != nil {
 		t.Fatalf("%v: %s", err, out)
 	}
