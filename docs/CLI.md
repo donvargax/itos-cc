@@ -166,6 +166,8 @@ output of the commands it runs passes as it is.
 | `coverage.build-failed`      | 1    | coverage floors | none |
 | `coverage.scenario-failed`   | 1    | coverage floors | `command` |
 | `coverage.no-module`         | 82   | coverage floors | none |
+| `coverage.bad-base`          | 80   | coverage changed | `flag` (`--base`) |
+| `coverage.no-repository`     | 82   | coverage changed | none |
 | `fuzz.failed`                | 1    | fuzz run | `argument` (the target), `package` |
 | `fuzz.no-go`                 | 82   | fuzz run | none |
 | `gaps.go-only`               | 80   | mutation gaps | `argument` (the first source that is not Go, when the selection holds no Go source) |
