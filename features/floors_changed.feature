@@ -1,0 +1,84 @@
+Feature: Coverage changed
+  "Which lines of this pull request does no test cover?" itos-cc coverage
+  changed --base REF measures a Go project's coverage as coverage floors does
+  (the unit tests, and the scenario command when one is named, merged by
+  statement block), then keeps the lines the working tree adds or changes
+  against REF's merge base with HEAD, read from git diff -U0, and reports
+  those no test runs, as ranges of consecutive lines per file, worst first:
+  the largest range first, then by file and line. A line that holds no
+  statement, a comment or a blank line, is never reported, and a deleted line
+  is no changed line.
+
+  It is report-only: it never holds a floor and exits 0 whenever it could
+  measure, however many ranges it reports. A base that is no commit, or a
+  folder that is no git repository, stops it before any test runs.
+
+  Under GitHub Actions (GITHUB_ACTIONS=true) each range is a ::warning
+  workflow annotation on the pull request's Files changed view, with file,
+  line, endLine and title properties, worst first and no more than ten, the
+  most GitHub shows a step; the verdict line says how many were annotated.
+  Wherever GITHUB_STEP_SUMMARY names a file, a Markdown table of every range,
+  past the ten too, is appended to it. Elsewhere each range is a text line,
+  file:first-last, and --json prints one object with every range.
+
+  Rule: Uncovered changed lines are reported as ranges, never failing the run
+
+    @slice-100 @ID-CHG-01 @binary-only @wip
+    Scenario: A pull request that adds one covered and one uncovered function gets one annotation and a summary table
+      Given the Go module "pr": its commit tagged "base" holds Add, and the change adds Double, which a test runs, and Triple, which none does
+      When itos-cc runs with "coverage changed --base base" and the environment "GITHUB_ACTIONS=true;GITHUB_STEP_SUMMARY=summary.md"
+      Then its standard output holds 1 line starting with "::warning"
+      And its standard output says "::warning file=calc/calc.go,line=12,endLine=14,title=Uncovered changed lines::No test covers these 3 changed lines"
+      And its standard output does not say "line=7"
+      And its standard output says "1 range of uncovered changed lines (3 lines) in 1 file"
+      And the file "summary.md" says "| `calc/calc.go` | 12-14 | 3 |"
+      And the file "summary.md" holds 1 line starting with "| `"
+      And the exit code is 0
+
+    @slice-100 @ID-CHG-02 @binary-only @wip
+    Scenario: With more ranges than the cap the annotations stop at the cap and the summary lists them all
+      Given the Go module "wide": its commit tagged "base" holds Add, and the change adds twelve functions that no test runs, each alone on a line
+      When itos-cc runs with "coverage changed --base base" and the environment "GITHUB_ACTIONS=true;GITHUB_STEP_SUMMARY=summary.md"
+      Then its standard output holds 10 lines starting with "::warning"
+      And its standard output says "::warning file=wide/wide.go,line=4,endLine=4,"
+      And its standard output does not say "line=34,"
+      And its standard output says "10 of 12 ranges are annotated"
+      And the file "summary.md" holds 12 lines starting with "| `"
+      And the file "summary.md" says "| `wide/wide.go` | 37 | 1 |"
+      And the exit code is 0
+
+    @slice-100 @ID-CHG-03 @binary-only @wip
+    Scenario: Outside GitHub Actions the ranges are text and the run exits 0
+      Given the Go module "pr": its commit tagged "base" holds Add, and the change adds Double, which a test runs, and Triple, which none does
+      When itos-cc runs with "coverage changed --base base" and the environment "GITHUB_ACTIONS=;GITHUB_STEP_SUMMARY="
+      Then its standard output says "calc/calc.go:12-14: 3 changed lines no test covers"
+      And its standard output says "1 range of uncovered changed lines (3 lines) in 1 file"
+      And its standard output does not say "::warning"
+      And its standard output does not say "calc/calc.go:7"
+      And the exit code is 0
+
+    @slice-100 @ID-CHG-04 @binary-only @wip
+    Scenario: Nothing changed after the base reports no range
+      Given the Go module "pr": its commit tagged "base" holds Add, and the change adds Double, which a test runs, and Triple, which none does
+      When I run "itos-cc coverage changed --base HEAD"
+      Then its standard output says "no changed line is uncovered"
+      And its standard output does not say "calc/calc.go"
+      And the exit code is 0
+
+    @slice-100 @ID-CHG-05 @binary-only @wip
+    Scenario: The ranges in --json
+      Given the Go module "pr": its commit tagged "base" holds Add, and the change adds Double, which a test runs, and Triple, which none does
+      When I run "itos-cc coverage changed --base base --json"
+      Then stdout is one object with "schema": 1, "ok", "base", "ranges", "summary"
+      And the ranges are calc/calc.go 12 to 14, 3 lines
+      And the summary counts 1 range, 3 lines and 1 file
+      And the exit code is 0
+
+    @slice-100 @ID-CHG-06 @binary-only @wip
+    Scenario: A base that is no commit stops the run before any test runs
+      Given the Go module "pr": its commit tagged "base" holds Add, and the change adds Double, which a test runs, and Triple, which none does
+      When I run "itos-cc coverage changed --base no-such-ref"
+      Then the problem is "coverage.bad-base", with flag "--base"
+      And its error output says "no-such-ref"
+      And its standard output does not say "changed line"
+      And the exit code is 80

@@ -16,6 +16,7 @@ var stepped = []featureFile{
 	dryFeature,
 	fileSelectionFeature,
 	floorsFeature,
+	floorsChangedFeature,
 	fuzzFeature,
 	graphFeature,
 	historyFeature,
