@@ -10,8 +10,9 @@ name: CI
 # skipped when the scope job finds the push's range prose-only (T-122); the
 # viewer job runs the viewer's type check and Vitest tests when the range
 # touches viewer/ (T-205), and the ci job waits for it.
-# Everything else is cd.yml's, which starts on the same push as a run of its
-# own: the binary driver's whole suite, macOS and Windows, the native T-80
+# Everything else is cd.yml's, which starts on the same push to main as a run
+# of its own, and on no pull request (T-257), so a PR's checks are this
+# workflow's alone: the binary driver's whole suite, macOS and Windows, the native T-80
 # and T-82 runs, the real language tools, and the release, so a green run of
 # this workflow publishes nothing.
 on:

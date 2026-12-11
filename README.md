@@ -1764,15 +1764,17 @@ touches code ([docs/go.md](docs/go.md), Quality checks); none was moved or turne
 
 ## CI
 
-Every push to `main` and every pull request starts two workflows side by side, as two separate
-runs ([decision 48](docs/decisions/0048-ci-is-a-fast-linux-push-gate-and-cd-runs-the-full-suite-on-every-system-and-cuts-the-release.md)):
+Every push to `main` starts two workflows side by side, as two separate runs, and a pull request
+starts `ci.yml` alone, so its checks come back fast and everything on every system waits for
+`main` (T-257; [decision 48](docs/decisions/0048-ci-is-a-fast-linux-push-gate-and-cd-runs-the-full-suite-on-every-system-and-cuts-the-release.md)):
 
 - [`ci.yml`](.github/workflows/ci.yml) is the push gate, the run `itos push`, `itos ci watch` and
   `itos work done` wait on. It runs on Linux alone and ends in a few minutes: the commit rules
   and `itos.yaml`'s plan (`itos ci run`, whose one scenario run takes the smoke set and the
   scenarios the push's range names through both drivers), and the Go tests of every package,
   the in-process driver's whole suite among them. It cuts no release.
-- [`cd.yml`](.github/workflows/cd.yml) runs everything: the same commit rules and plan, every
+- [`cd.yml`](.github/workflows/cd.yml) runs on pushes to `main` only, never on a pull request, and
+  runs everything: the same commit rules and plan, every
   Go test on Linux, macOS and Windows, every scenario through both drivers, the native mutation
   and snapshot scenario runs, the tests that need the real TypeScript, Python and Kotlin
   tools, and, in its `dart` job on Linux alone, the Dart scenarios with the Flutter the root
@@ -1799,9 +1801,9 @@ of new items.
 Renovate lands each update on `main` through a pull request of its own
 ([`.github/renovate.json5`](.github/renovate.json5)). Neither workflow runs on a push to a
 `renovate/` branch, so Renovate opens the pull request as soon as it makes the branch, once the
-release's 7-day wait is over, and both workflows run on it. When `main` moves on, Renovate rebases
+release's 7-day wait is over, and `ci.yml` runs on it. When `main` moves on, Renovate rebases
 the branch and the checks run again. Renovate merges the pull request once every check on its head
-is green, `cd.yml`'s Windows and macOS jobs included, with GitHub's rebase merge, so the commit
+is green, which is `ci.yml`'s alone (`cd.yml` runs after the merge, on `main`), with GitHub's rebase merge, so the commit
 lands on `main` with the message Renovate wrote and its `Task:` footer alone in the last
 paragraph. The repository does not allow GitHub's auto-merge, so Renovate's own run does the merge:
 an update lands at the first run of the Renovate workflow in donvargax/github-admin after its

@@ -1,9 +1,12 @@
 name: CD
 
-# The full suite after every push, and the release (T-127, decision 48).
+# The full suite after every push to main, and the release (T-127, decision
+# 48). It never runs on a pull request (T-257): a PR's checks are ci.yml's,
+# on Linux alone, so they come back fast, and everything on every system
+# waits for main, where this workflow gates the release.
 # ci.yml is the push gate itos push, itos ci watch and itos work done wait
 # on, on Linux alone so it ends in a few minutes. This workflow starts on the
-# same push, in parallel, as a run of its own: never called from ci.yml,
+# same push to main, in parallel, as a run of its own: never called from ci.yml,
 # which would keep that run open until this one ended, and never chained
 # after it by workflow_run, which starts only once CI ends and runs in the
 # default branch's context. It runs everything ci.yml ran before the split:
@@ -28,7 +31,6 @@ name: CD
 on:
   push:
     branches: [main]
-  pull_request:
 
 # actions: read lets itos ci range find the last green runs of ci.yml and of
 # this workflow.
@@ -56,7 +58,7 @@ jobs:
   ci:
     runs-on: ubuntu-latest
     env:
-      TO: ${{ github.event.pull_request.head.sha || github.sha }}
+      TO: ${{ github.sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -81,10 +83,9 @@ jobs:
       - uses: donvargax/itos@d02a769a8ea00030f5b385c06428485c23063318 # v7.4.0
       - name: Range
         env:
-          BASE: ${{ github.event.pull_request.base.sha }}
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          out=$(itos ci range --json --head "$TO" --base "$BASE")
+          out=$(itos ci range --json --head "$TO")
           from=$(jq -er '.from | strings' <<<"$out")
           echo "FROM=$from"
           echo "FROM=$from" >> "$GITHUB_ENV"
@@ -112,12 +113,11 @@ jobs:
       - name: Scope
         id: scope
         env:
-          TO: ${{ github.event.pull_request.head.sha || github.sha }}
-          BASE: ${{ github.event.pull_request.base.sha }}
+          TO: ${{ github.sha }}
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           yq '.ci.range.github.workflow = "cd.yml"' itos.yaml > "$RUNNER_TEMP/itos-cd.yaml"
-          out=$(itos --config "$RUNNER_TEMP/itos-cd.yaml" ci range --json --head "$TO" --base "$BASE")
+          out=$(itos --config "$RUNNER_TEMP/itos-cd.yaml" ci range --json --head "$TO")
           from=$(jq -er '.from | strings' <<<"$out")
           echo "FROM=$from"
           docs_only=false
