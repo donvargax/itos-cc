@@ -7088,11 +7088,6 @@ items:
     title: coverage floors says when the scenario command wrote no coverage data
     phase: 1
     owner: donvargax
-    status: doing
+    status: done
     depends_on: []
     kind: slice
-    why: >
-      A scenario command that passes while no binary wrote coverage data (a binary built without
-      -cover, or code a go test runs in its own process) listed every package at 0% and exited 0.
-      coverage floors and changed now fail with coverage.no-scenario-counters, also under
-      --report-only, and say what counts.
