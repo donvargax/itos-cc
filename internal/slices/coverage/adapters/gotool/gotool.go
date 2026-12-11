@@ -130,7 +130,7 @@ func (g Go) statements(ctx context.Context, tmp string, log io.Writer) ([]covera
 			lines[i] = line[:at] + " 0"
 		}
 	}
-	if err := os.WriteFile(profile, []byte(strings.Join(lines, "\n")), 0o600); err != nil {
+	if err := os.WriteFile(profile, []byte(strings.Join(lines, "\n")), 0o600); err != nil { //nolint:gosec // the profile in scratch
 		return nil, err
 	}
 	return readProfile(profile, coverage.InProcess)
