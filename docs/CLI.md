@@ -157,6 +157,7 @@ output of the commands it runs passes as it is.
 | `report.unknown-format`      | 80   | tests report | `file` (the report, or standard input) |
 | `report.args`                | 80   | tests report | `file` (the argument or flag) |
 | `timings.invalid`            | 80   | tests report, tests plan | `file` (the timings file) |
+| `checks.invalid`             | 80   | tests plan | `file` (the --prior-checks file) |
 | `plan.args`                  | 80   | tests plan | none |
 | `plan.bad-rev`               | 80   | tests plan | `rev` (TO) |
 | `plan.no-git`                | 82   | tests plan | none |

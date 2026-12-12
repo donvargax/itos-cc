@@ -26,6 +26,8 @@ type Report struct {
 	Input      []string `arg:"" optional:"" name:"FILE" help:"the report to read, - or none for standard input; with --nightly-red, JOB=FILE for each job"`
 	Format     string   `placeholder:"go|cucumber" help:"how the report is written (default: told from its first character)"`
 	Timings    string   `placeholder:"FILE" help:"merge the run's times into this timings file, creating it when it is missing"`
+	Passed     string   `placeholder:"FILE" help:"write the checks the run passed to this file: the schema 1 checks file tests plan --prior-checks reads"`
+	Features   string   `placeholder:"DIR" default:"features" help:"the folder of the feature files, from the project root, which --passed reads to count the rows of an outline"`
 	Summary    string   `placeholder:"FILE" help:"append the Markdown summary to this file, as well as to $GITHUB_STEP_SUMMARY"`
 	NightlyRed bool     `name:"nightly-red" help:"print the issue body of a red nightly: each JOB=FILE's failing tests, a section per job"`
 	JSON       bool     `name:"json" help:"print one JSON object on stdout instead of text (shape below)"`
@@ -45,6 +47,17 @@ reasons, and a table of timings, slowest first.
 times of other tests there; the plan reads the same file. The Markdown step
 summary, the counts, each failing and skipped test and the 10 slowest, is
 appended to $GITHUB_STEP_SUMMARY when it is set, and to --summary FILE.
+
+--passed FILE writes the checks the run passed, for tests plan --prior-checks:
+{"schema":1,"checks":[{"kind":"unit","package":"./pkg","name":"TestA"},
+{"kind":"scenario","id":"@ID-X-01"}]}, one file for the one report read. A Go
+test is a check when it is a top-level test that ended in pass, named by its
+package from the module's go.mod and its name: a subtest, a package, a skip, a
+failure and a test the report never saw end are none. A scenario is a check by
+its @ID tag when every row of it passed: the one of a scenario, each Examples
+row of an outline, counted in the live feature files of the checkout (--features).
+A row that is missing, skipped, failed or repeated does not count, and a
+partial scenario is none. Run it in the checkout the tests ran in.
 
 --nightly-red prints, with no title, the issue body of a red nightly: a
 ## section for each JOB=FILE, listing the job's failing tests with their
@@ -73,6 +86,7 @@ test's package is its ./ path from the module.`,
 		Examples: []string{
 			"go test -json ./... | itos-cc tests report --timings .ci/timings.json",
 			"itos-cc tests report go-scenarios-1.cucumber.json --summary summary.md",
+			"itos-cc tests report go-unit-1.json --passed passed.json",
 			"itos-cc tests report --nightly-red go-scenarios-1=go-scenarios-1.cucumber.json go-unit-1=go-unit-1.json",
 		},
 	}
@@ -127,6 +141,20 @@ func (h Handler) Merge(ctx context.Context, file string, run domain.Run) error {
 	}
 	timings.Merge(run)
 	return h.Files.Write(ctx, file, timings.Encode())
+}
+
+// WritePassed writes the checks run passed to file. A scenario's rows are
+// counted in the feature files under features.
+func (h Handler) WritePassed(ctx context.Context, file, features string, run domain.Run) error {
+	var found []domain.Feature
+	if run.Format == domain.FormatCucumber {
+		project, err := domain.ReadProject(ctx, h.Files, h.Languages, features)
+		if err != nil {
+			return err
+		}
+		found = project.Features
+	}
+	return h.Files.Write(ctx, file, run.Passed(found).Encode())
 }
 
 // Summarize appends run's Markdown summary to each file, once each.
@@ -240,6 +268,11 @@ func (c Report) Run(ctx context.Context, ui *cli.UI, h Handler) int {
 	if c.Timings != "" && run.Format == domain.FormatGo {
 		if _, found, err := h.Files.Read(ctx, "go.mod"); err == nil && !found {
 			_, _ = io.WriteString(ui.Stderr, noModuleNote)
+		}
+	}
+	if c.Passed != "" {
+		if err := h.WritePassed(ctx, c.Passed, c.Features, run); err != nil {
+			return ui.Emit(c.JSON, nil, ui.Problems(err))
 		}
 	}
 	var problems []*cli.Problem

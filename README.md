@@ -1528,7 +1528,7 @@ feature file needs a `//itoscc:smoke` test in every package with a unit test.
 `--json` prints the counts and the problems. There is no smoke file: itos-cc
 reads no `smoke.yaml`.
 
-`itos-cc tests plan FROM TO [--shards N] [--timings FILE]`
+`itos-cc tests plan FROM TO [--shards N] [--timings FILE] [--prior-checks FILE]`
 plans the tests a change runs, from git alone: the smoke set (every live
 `@smoke` scenario, or the tag of `--smoke-tag`, and every Go test whose doc
 comment holds the line `//itoscc:smoke`; no file lists it), plus the tests
@@ -1560,6 +1560,22 @@ else command go "$@"; fi; }`. Never pass it through `GOFLAGS`, which reaches
 every `go` a test starts (`go env` and `go build` take `-json` too). A flag no
 other go command takes, such as `-count=1`, may go in `GOFLAGS`.
 
+`--prior-checks FILE` leaves out the tests that already passed, so a caller can run
+exactly the remaining checks. It reads the checks file `tests report --passed` writes
+(below) and removes those unit tests and scenarios from the plan, whatever selected
+them (smoke, the diff, a trailer, `--full`), before the jobs are balanced and their
+commands are written. A package selected whole keeps its other tests, as `go test
+-skip` for the ones that passed (the test's `except` in `--json`), and is no job when
+every test of it passed; the smoke scenarios run by their IDs, not by the smoke tag,
+once one of them is left out; a plan with nothing left has `"jobs": []`. A check the
+plan does not select changes nothing, and a file with no checks is as no flag. A file
+that is not there or is not a schema 1 checks file is `checks.invalid`.
+This command does not know where a check passed: the caller matches each check to the
+Git tree it ran on and to an equivalent environment (Go version, GOOS, GOARCH, cgo,
+GOFLAGS, `go test` environment and timeout), and gives only the matching ones, as one
+file in the same envelope. Static checks, a pull request's smoke validation and
+the full CD run stay the caller's: CD simply omits the flag.
+
 `itos-cc tests report [FILE|-]` reads a test run's report, `go test -json` or
 a Cucumber JSON report (godog's, Cucumber.js's, behave's, Cucumber-JVM's),
 told apart by its first character unless `--format go|cucumber` says. It
@@ -1575,6 +1591,17 @@ unknown format. Run it in the module's checkout: without a `go.mod` in the
 working directory, Go tests are keyed by import path, not the `./pkg` names the
 plan uses, so no timing matches; it says so on stderr when it reads
 `go test -json` with `--timings`.
+
+`--passed FILE` writes the checks the run passed, the evidence for `tests plan
+--prior-checks`: `{"schema":1,"checks":[{"kind":"unit","package":"./pkg","name":"TestA"},
+{"kind":"scenario","id":"@ID-X-01"}]}`, replacing the file, for the one report read.
+Run it in the checkout the tests ran in. A Go test is a check only as a top-level test
+that ended in pass, by its `./` package from the module and its name: no package, no
+subtest, no skip, failure or test that never ended. A scenario is a check by its `@ID`
+tag only when every row of it passed: a plain scenario is one row, an outline one per
+`Examples` row, counted in the checkout's live feature files (`--features DIR`, default
+`features`) and told apart by their line in the report. A missing, skipped, failed or
+repeated row, and an ID that is no live scenario there, is no check.
 
 ## The architecture viewer
 

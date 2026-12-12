@@ -279,3 +279,42 @@ func TestMakePlanGivesAFullyTimedPackageItsCatchAllToo(t *testing.T) {
 		t.Errorf("catch-all = %+v", catchAll)
 	}
 }
+
+func TestMakePlanLeavesOutPriorChecksBeforeTheJobsAreBalanced(t *testing.T) {
+	in := planInput()
+	in.Full = true
+	in.Shards = 2
+	in.Prior = domain.CheckSet{Schema: 1, Checks: []domain.TestCheck{
+		{Kind: "scenario", ID: "@ID-CART-01"}, {Kind: "unit", Package: "./cart", Name: "TestAdd"}, {Kind: "unit", Package: "./nowhere", Name: "TestAdd"}}}
+	plan := domain.MakePlan(in)
+	var scenarios, units []string
+	for _, job := range plan.Jobs {
+		scenarios = append(scenarios, scenarioIDs(job)...)
+		for _, test := range job.Tests {
+			units = append(units, test.Package+" "+test.Name+" "+strings.Join(test.Except, ","))
+		}
+	}
+	slices.Sort(scenarios)
+	if want := []string{"@ID-CART-02", "@ID-PAY-01"}; !slices.Equal(scenarios, want) {
+		t.Errorf("scenarios = %q, want %q", scenarios, want)
+	}
+	if want := []string{"./cart  TestAdd"}; !slices.Equal(units, want) {
+		t.Errorf("units = %q, want %q", units, want)
+	}
+	in.Prior.Checks = append(in.Prior.Checks, domain.TestCheck{Kind: "unit", Package: "./cart", Name: "TestOther"})
+	for _, job := range domain.MakePlan(in).Jobs {
+		for _, test := range job.Tests {
+			if test.Package == "./cart" {
+				t.Errorf("./cart, every test of it passed, is still planned: %+v", test)
+			}
+		}
+	}
+}
+
+func TestMakePlanWithEverythingPassedHasNoJobsAndNotNull(t *testing.T) {
+	in := planInput()
+	in.Prior = domain.CheckSet{Schema: 1, Checks: []domain.TestCheck{{Kind: "scenario", ID: "@ID-CART-01"}, {Kind: "unit", Package: "./cart", Name: "TestAdd"}}}
+	if plan := domain.MakePlan(in); plan.Jobs == nil || len(plan.Jobs) != 0 {
+		t.Errorf("jobs = %#v, want an empty list", plan.Jobs)
+	}
+}

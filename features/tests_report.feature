@@ -281,8 +281,9 @@ Feature: Tests report: one reader for go test -json and Cucumber JSON
   # and name; a subtest, a package, a skip, a failure and a test that never
   # finished (no result event) are no check, and a parent whose subtest passed
   # but which failed itself has no partial credit. The file is
-  # {"schema":1,"checks":[...]}, sorted, one object a check.
-  @ID-TESTS-600 @slice-103 @wip
+  # {"schema":1,"checks":[...]}, sorted, one object a check, replacing the
+  # file's text.
+  @ID-TESTS-600 @slice-103
   Scenario: --passed writes the completed top-level Go tests by module-relative package and name
     Given "go.mod" holds:
       """
@@ -310,6 +311,10 @@ Feature: Tests report: one reader for go test -json and Cucumber JSON
       {"Action":"pass","Package":"example.com/shop/tax","Test":"TestRate","Elapsed":0.01}
       {"Action":"pass","Package":"example.com/shop/tax","Elapsed":0.02}
       """
+    And "passed.json" holds:
+      """
+      {"schema":1,"checks":[{"kind":"unit","package":"./old","name":"TestStale"}]}
+      """
     When I run "itos-cc tests report unit.json --passed passed.json"
     Then it exits with code 0
     And its standard output says "Skipped (1):"
@@ -323,7 +328,7 @@ Feature: Tests report: one reader for go test -json and Cucumber JSON
   # row, an outline one per Examples row, told apart by their line in the report).
   # A row that is missing, skipped or failed, a row repeated, an ID that is no
   # live scenario in the checkout: no credit for it.
-  @ID-TESTS-601 @slice-103 @wip
+  @ID-TESTS-601 @slice-103
   Scenario: --passed credits a Cucumber scenario only when every example row of it passed
     Given "features/cart.feature" holds:
       """
@@ -372,6 +377,10 @@ Feature: Tests report: one reader for go test -json and Cucumber JSON
         {"id":"cart;sizing;;3","keyword":"Scenario Outline","name":"Sizing","type":"scenario","line":14,"tags":[{"name":"@ID-CART-05"}],"steps":[
           {"keyword":"When ","name":"I add 2 items","result":{"status":"skipped","duration":0}}]}
       ]}]
+      """
+    And "passed.json" holds:
+      """
+      {"schema":1,"checks":[{"kind":"unit","package":"./old","name":"TestStale"}]}
       """
     When I run "itos-cc tests report one.json --passed passed.json"
     Then it exits with code 0

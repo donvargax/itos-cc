@@ -19,6 +19,7 @@ type Plan struct {
 	NoImporters bool     `name:"no-importers" help:"a changed non-test Go file selects no tests by itself, so a pull request plans the smoke set and what the change names; --full ignores it"`
 	Shards      int      `placeholder:"N" default:"1" help:"split each kind of job into N jobs, balanced by the timings"`
 	Timings     string   `placeholder:"FILE" help:"the timings file tests report writes, to balance the shards; one that is not there balances by count"`
+	PriorChecks string   `name:"prior-checks" placeholder:"FILE" help:"the checks file tests report --passed writes: the unit tests and scenarios in it that the plan selects are left out, before the shards are balanced"`
 	Features    string   `placeholder:"DIR" default:"features" help:"the folder of the feature files, from the project root"`
 	SmokeTag    string   `name:"smoke-tag" placeholder:"TAG" default:"@smoke" help:"the tag of the scenarios that are the smoke set"`
 	JSON        bool     `name:"json" help:"print one JSON object on stdout instead of text (shape below)"`
@@ -74,6 +75,20 @@ the command comes from a template, which itos-cc.yaml can set:
     go:
       scenarios: go test ./features -godog.tags={tags} -godog.format=cucumber:{report}
 
+--prior-checks FILE leaves out what already passed: it reads the checks file
+tests report --passed writes (schema 1: {"schema":1,"checks":[{"kind":"unit",
+"package":"./pkg","name":"TestA"},{"kind":"scenario","id":"@ID-X-01"}]}) and
+removes those unit tests and scenarios from the plan, whatever selected them,
+before the jobs are balanced and their commands written. A package selected
+whole keeps its other tests (go test -skip for the ones that passed, listed as
+the test's "except") and is no job when all of its tests passed; the smoke
+scenarios run by their IDs, not their tag, once one of them is left out. A check
+the plan does not select changes nothing, and a plan with nothing left has no
+jobs. The caller decides which checks apply: this command does not know the
+tree or the environment they passed in, so give it only checks that passed on
+the same tree in an equivalent environment, and run the checks of any other kind
+yourself.
+
 {tags} is the shell-quoted, comma-joined godog tags, the smoke tag and the named
 @IDs ('@smoke,@ID-CART-07'; with --full the shard's own @IDs), {ids} the IDs
 without @ and separated by spaces, {report} the job's report file. Without --json, each job
@@ -89,6 +104,7 @@ is a line, its name and its command, then the reasons.`,
 			"plan.no-git        the project is in no git repository, and the range needs one",
 			"plan.no-language   the project is of no language a plan reads (Go: a go.mod at the root)",
 			"timings.invalid    the timings file is not timings: file",
+			"checks.invalid     the --prior-checks file is not there, or is not a schema 1 checks file: file",
 			"config.invalid     the tests key of itos-cc.yaml cannot be read: file",
 		},
 		Exits: []cli.Exit{
@@ -99,6 +115,7 @@ is a line, its name and its command, then the reasons.`,
 		Examples: []string{
 			"itos-cc tests plan --full --shards 4 --timings .ci/timings.json --json",
 			"itos-cc tests plan origin/main HEAD --json",
+			"itos-cc tests plan origin/main HEAD --no-importers --prior-checks matched.json --json",
 		},
 	}
 }
@@ -111,6 +128,7 @@ type PlanQuery struct {
 	NoImporters bool
 	Shards      int
 	Timings     string
+	PriorChecks string
 	Features    string
 	SmokeTag    string
 }
@@ -157,6 +175,18 @@ func (h Handler) Plan(ctx context.Context, q PlanQuery) (domain.Plan, error) {
 	} else {
 		in.Timings, _ = domain.ParseTimings(nil)
 	}
+	if q.PriorChecks != "" {
+		text, found, err := h.Files.Read(ctx, q.PriorChecks)
+		if err != nil {
+			return domain.Plan{}, err
+		}
+		if !found {
+			return domain.Plan{}, fmt.Errorf("%w: it is not there", domain.ErrChecks)
+		}
+		if in.Prior, err = domain.ParseCheckSet(text); err != nil {
+			return domain.Plan{}, err
+		}
+	}
 	if !q.Full {
 		commits, err := h.History.Commits(ctx, q.From, q.To)
 		switch {
@@ -183,7 +213,7 @@ func (h Handler) Plan(ctx context.Context, q PlanQuery) (domain.Plan, error) {
 // Run makes the plan the command line names, through h and with the context
 // cmd made, and returns the exit code the UI gives what it found.
 func (c Plan) Run(ctx context.Context, ui *cli.UI, h Handler) int {
-	q := PlanQuery{Full: c.Full, NoImporters: c.NoImporters, Shards: c.Shards, Timings: c.Timings, Features: c.Features, SmokeTag: c.SmokeTag}
+	q := PlanQuery{Full: c.Full, NoImporters: c.NoImporters, Shards: c.Shards, Timings: c.Timings, PriorChecks: c.PriorChecks, Features: c.Features, SmokeTag: c.SmokeTag}
 	switch {
 	case c.Full && len(c.Range) > 0, !c.Full && len(c.Range) != 2, c.Shards < 1:
 		return ui.Emit(c.JSON, domain.Plan{}, []*cli.Problem{cli.NewProblem(cli.CodeUsage, "plan.args",
@@ -222,6 +252,9 @@ func problemOfPlan(err error, q PlanQuery) *cli.Problem {
 	case errors.Is(err, domain.ErrTimings):
 		return cli.NewProblem(cli.CodeUsage, "timings.invalid", fmt.Sprintf("%s is not a timings file: %v", q.Timings, err),
 			"Write it with 'itos-cc tests report --timings FILE', or remove it to balance by count.").With("file", q.Timings)
+	case errors.Is(err, domain.ErrChecks):
+		return cli.NewProblem(cli.CodeUsage, "checks.invalid", fmt.Sprintf("%s is not a checks file: %v", q.PriorChecks, err),
+			"Write it with 'itos-cc tests report --passed FILE', or leave out --prior-checks.").With("file", q.PriorChecks)
 	case errors.Is(err, domain.ErrConfig):
 		return cli.NewProblem(cli.CodeUsage, "config.invalid", fmt.Sprintf("%s: %s", domain.ConfigFile, strings.TrimPrefix(err.Error(), domain.ErrConfig.Error()+": ")),
 			"Set tests.<language>.scenarios to a command with the placeholders {tags}, {ids} and {report}.").With("file", domain.ConfigFile)

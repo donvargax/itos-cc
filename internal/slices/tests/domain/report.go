@@ -48,8 +48,11 @@ type Result struct {
 	Name     string
 	ID       string
 	File     string
-	Status   Status
-	Seconds  float64
+	// Row tells a scenario's rows apart: an outline's example rows, a plain
+	// scenario's one.
+	Row     string
+	Status  Status
+	Seconds float64
 	// Reason is why a skipped test was skipped.
 	Reason string
 	// Failure is the first lines of what a failed test said.
@@ -288,6 +291,8 @@ type cucumberFeature struct {
 }
 
 type cucumberElement struct {
+	ID      string `json:"id"`
+	Line    int    `json:"line"`
 	Keyword string `json:"keyword"`
 	Name    string `json:"name"`
 	Type    string `json:"type"`
@@ -325,7 +330,7 @@ func readCucumber(data []byte) (Run, error) {
 			}
 			scenarioAt := len(run.Log)
 			run.Log = append(run.Log, "  "+keyword+": "+el.Name)
-			result := Result{Scenario: true, Name: el.Name, File: f.URI, Status: StatusPassed}
+			result := Result{Scenario: true, Name: el.Name, File: f.URI, Row: fmt.Sprintf("%s:%d:%s", f.URI, el.Line, el.ID), Status: StatusPassed}
 			for _, t := range el.Tags {
 				if result.ID == "" && strings.HasPrefix(t.Name, "@ID-") {
 					result.ID = t.Name

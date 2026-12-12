@@ -18,6 +18,9 @@ type Scenario struct {
 	// Start and End are its first and last line, from 1: its tags to its
 	// last step or table.
 	Start, End int
+	// Rows is how many scenarios of a run stand for it: 1, or for an outline
+	// the rows of its Examples tables.
+	Rows int
 	// Tags are all its tags, its own, its rule's and its feature's, in that
 	// order of reading, with their @.
 	Tags []string
@@ -90,6 +93,9 @@ func ParseFeature(file string, text []byte) Feature {
 	var pending, featureTags, ruleTags []string
 	pendingStart := 0
 	fence := ""
+	// examples is whether the lines are an Examples table, header the
+	// seen header row of it, outline whether the last scenario is one.
+	var examples, header bool
 	lines := strings.Split(string(text), "\n")
 	// starts are the first lines of what a scenario's lines end before: each
 	// scenario, Rule and Background.
@@ -132,9 +138,22 @@ func ParseFeature(file string, text []byte) Feature {
 			starts = append(starts, n+1)
 		case isScenario(line):
 			f.add(first, n+1, pending, featureTags, ruleTags)
+			examples = false
+			if isOutline(line) {
+				f.Scenarios[len(f.Scenarios)-1].Rows = 0
+			}
 			starts = append(starts, first)
 			pending = nil
+		case strings.HasPrefix(line, "Examples:") || strings.HasPrefix(line, "Scenarios:"):
+			examples, header, pending = true, false, nil
+		case examples && strings.HasPrefix(line, "|"):
+			if !header {
+				header = true
+			} else if len(f.Scenarios) > 0 {
+				f.Scenarios[len(f.Scenarios)-1].Rows++
+			}
 		case line != "" && !strings.HasPrefix(line, "#"):
+			examples = false
 			// A step, a table, Examples: tags before one belong to no
 			// scenario.
 			pending = nil
@@ -166,7 +185,7 @@ func ParseFeature(file string, text []byte) Feature {
 
 func (f *Feature) add(start, line int, own, feature, rule []string) {
 	all := append(append(append([]string{}, feature...), rule...), own...)
-	scenario := Scenario{Start: start, Line: line, Live: true, Tags: all}
+	scenario := Scenario{Start: start, Line: line, Live: true, Rows: 1, Tags: all}
 	for _, tag := range all {
 		if tag == wip {
 			scenario.Live = false
@@ -201,4 +220,9 @@ func tagsOf(line string) []string {
 		}
 	}
 	return tags
+}
+
+// isOutline is whether line starts a scenario outline.
+func isOutline(line string) bool {
+	return strings.HasPrefix(line, "Scenario Outline:") || strings.HasPrefix(line, "Scenario Template:")
 }

@@ -86,6 +86,9 @@ type PlanInput struct {
 	NoImporters bool
 	Timings     Timings
 	Shards      int
+	// Prior are the checks that already passed on this tree: whatever the
+	// plan selects of them is left out before the jobs are balanced.
+	Prior CheckSet
 }
 
 // ScenarioItem is a scenario a plan runs, where it is and what named it.
@@ -156,8 +159,11 @@ type collector struct {
 	smoked    map[string]bool
 	whole     map[string][]string
 	tests     map[TestRef][]string
-	reasons   []string
-	imports   map[string][]string
+	// except are, for a package selected whole, its tests that already
+	// passed, which its job leaves out.
+	except  map[string][]string
+	reasons []string
+	imports map[string][]string
 }
 
 func (c *collector) reason(format string, args ...any) {
@@ -201,7 +207,7 @@ func (c *collector) named(ids []string, source, where string) {
 // commits' trailers name and what the diff of the range reaches, the whole
 // suite when the input says so or when something they name cannot be read.
 func MakePlan(in PlanInput) Plan {
-	c := &collector{live: map[string]string{}, scenarios: map[string][]string{}, smoked: map[string]bool{}, whole: map[string][]string{}, tests: map[TestRef][]string{}}
+	c := &collector{live: map[string]string{}, scenarios: map[string][]string{}, smoked: map[string]bool{}, whole: map[string][]string{}, tests: map[TestRef][]string{}, except: map[string][]string{}}
 	for _, f := range in.Features {
 		for _, s := range f.Scenarios {
 			if s.Live && s.ID != "" {
@@ -223,11 +229,14 @@ func MakePlan(in PlanInput) Plan {
 	if full {
 		c.everything(in)
 	}
+	c.subtract(in)
 	plan := Plan{Full: full, Reasons: []string{}, Importers: in.Full || !in.NoImporters, Jobs: []Job{}}
 	if full && !in.Full {
 		plan.Reasons = c.reasons
 	}
-	plan.Jobs = c.jobs(in, full)
+	if jobs := c.jobs(in, full); jobs != nil {
+		plan.Jobs = jobs
+	}
 	return plan
 }
 
@@ -270,6 +279,48 @@ func (c *collector) trailers(in PlanInput) {
 					c.reason("%s: Test trailer %q is not a package and a test name", where, t.Value)
 				}
 			}
+		}
+	}
+}
+
+// subtract leaves out what in.Prior says already passed: a scenario, a named
+// test, and for a package selected whole the tests of it that passed, the
+// package itself when all of its tests did. Passed smoke scenarios take the
+// smoke tag from the rest, which the job then names by their IDs.
+func (c *collector) subtract(in PlanInput) {
+	units, ids := in.Prior.Units(), in.Prior.Scenarios()
+	smokeLeft := false
+	for id := range c.scenarios {
+		if ids[id] {
+			smokeLeft = smokeLeft || c.smoked[id]
+			delete(c.scenarios, id)
+			delete(c.smoked, id)
+		}
+	}
+	if smokeLeft {
+		clear(c.smoked)
+	}
+	for ref := range c.tests {
+		if units[ref] {
+			delete(c.tests, ref)
+		}
+	}
+	for _, p := range in.Packages {
+		if _, whole := c.whole[p.Name]; !whole {
+			continue
+		}
+		var passed []string
+		for _, name := range p.Tests {
+			if units[TestRef{Package: p.Name, Name: name}] {
+				passed = append(passed, name)
+			}
+		}
+		switch {
+		case len(passed) == 0:
+		case len(passed) == len(p.Tests):
+			delete(c.whole, p.Name)
+		default:
+			c.except[p.Name] = passed
 		}
 	}
 }
@@ -393,7 +444,11 @@ func (c *collector) units(in PlanInput, full bool) map[string]unit {
 		if len(timed) == 0 {
 			continue
 		}
+		credited := c.except[p]
 		for _, name := range timed {
+			if slices.Contains(credited, name) {
+				continue
+			}
 			key := p + " " + name
 			raw[key] = weight{in.Timings.Go.Unit[key], true}
 			out[key] = unit{
@@ -401,12 +456,13 @@ func (c *collector) units(in PlanInput, full bool) map[string]unit {
 				refs:  []UnitTest{{TestRef: TestRef{Package: p, Name: name}}},
 			}
 		}
-		{
+		except := slices.Compact(slices.Sorted(slices.Values(append(slices.Clone(timed), credited...))))
+		if len(credited) == 0 || in.untimedLeft(p, except) {
 			raw[p+" "] = weight{}
 			catchAll[p+" "] = true
 			out[p+" "] = unit{
-				items: []TestItem{{Package: p, Except: timed, Sources: c.whole[p]}},
-				refs:  []UnitTest{{TestRef: TestRef{Package: p}, Except: timed}},
+				items: []TestItem{{Package: p, Except: except, Sources: c.whole[p]}},
+				refs:  []UnitTest{{TestRef: TestRef{Package: p}, Except: except}},
 			}
 		}
 		packages[p] = false
@@ -433,8 +489,8 @@ func (c *collector) units(in PlanInput, full bool) map[string]unit {
 		var u unit
 		u.weight = resolved[p]
 		if sources, whole := c.whole[p]; whole {
-			u.items = []TestItem{{Package: p, Sources: unionSources(sources, c.testSources(p)), Weight: u.weight}}
-			u.refs = []UnitTest{{TestRef: TestRef{Package: p}}}
+			u.items = []TestItem{{Package: p, Except: c.except[p], Sources: unionSources(sources, c.testSources(p)), Weight: u.weight}}
+			u.refs = []UnitTest{{TestRef: TestRef{Package: p}, Except: c.except[p]}}
 		} else {
 			tests := c.testsOf(p)
 			for _, t := range tests {
@@ -466,6 +522,20 @@ func (in PlanInput) timedTests(pkg string) (timed []string) {
 	}
 	slices.Sort(timed)
 	return timed
+}
+
+// untimedLeft is whether the package has a test that is none of except.
+func (in PlanInput) untimedLeft(pkg string, except []string) bool {
+	for _, p := range in.Packages {
+		if p.Name == pkg {
+			for _, name := range p.Tests {
+				if !slices.Contains(except, name) {
+					return true
+				}
+			}
+		}
+	}
+	return false
 }
 
 func (c *collector) testsOf(pkg string) []TestRef {

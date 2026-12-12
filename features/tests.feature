@@ -1088,7 +1088,7 @@ Feature: Tests: which tests a project's CI runs, whatever the language
   # none of them is credited; after that the rest are named by their IDs. A check
   # naming nothing the plan selects changes nothing; a plan with nothing left has
   # "jobs": [].
-  @ID-TESTS-602 @slice-103 @wip
+  @ID-TESTS-602 @slice-103
   Scenario: A passed smoke scenario and unit test are left out of a quick range, and the same name in another package still runs
     Given a Go project of a cart feature and two packages
     And everything is committed with the message:
@@ -1115,7 +1115,7 @@ Feature: Tests: which tests a project's CI runs, whatever the language
     And its JSON output has "jobs.1.command" equal to "go test ./tax -run '^(TestRate)$'"
     And its JSON output has "jobs.2" equal to null
 
-  @ID-TESTS-603 @slice-103 @wip
+  @ID-TESTS-603 @slice-103
   Scenario: --full runs only the uncredited test of a package once, with the timed tests and the catch-all balanced after the subtraction
     Given a Go project of a cart feature and two packages
     And "billing/extra_test.go" holds:
@@ -1148,7 +1148,7 @@ Feature: Tests: which tests a project's CI runs, whatever the language
     And its JSON output has "jobs.3.command" equal to "go test ./tax"
     And its JSON output has "jobs.4" equal to null
 
-  @ID-TESTS-604 @slice-103 @wip
+  @ID-TESTS-604 @slice-103
   Scenario: A package the diff selects whole runs its remaining tests, in a range and with --full without timings
     Given a Go project of a cart feature and two packages
     And "billing/billing_test.go" holds:
@@ -1184,7 +1184,7 @@ Feature: Tests: which tests a project's CI runs, whatever the language
     Then it exits with code 0
     And its JSON output has "jobs.1.command" equal to "itoscc_status=0; go test ./billing -skip '^(TestInvoiceTotal)$' || itoscc_status=1; go test ./tax || itoscc_status=1; [ \"$itoscc_status\" = 0 ]"
 
-  @ID-TESTS-605 @slice-103 @wip
+  @ID-TESTS-605 @slice-103
   Scenario: A custom scenario command names exactly the remaining IDs once some of the smoke set passed
     Given a Go project of a cart feature and two packages
     And "features/cart.feature" holds:
@@ -1229,7 +1229,7 @@ Feature: Tests: which tests a project's CI runs, whatever the language
     And its JSON output has "jobs.0.scenarios.2" equal to null
     And its JSON output has "jobs.0.command" equal to "make scenarios IDS=\"ID-CART-02 ID-CART-03\" TAGS='@ID-CART-02,@ID-CART-03' OUT=go-scenarios-1.cucumber.json"
 
-  @ID-TESTS-606 @slice-103 @wip
+  @ID-TESTS-606 @slice-103
   Scenario: With every selected check passed no job is left, and empty or unrelated checks change nothing
     Given a Go project of a cart feature and two packages
     And "all.json" holds:
