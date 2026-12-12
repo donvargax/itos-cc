@@ -1258,3 +1258,99 @@ Feature: Tests: which tests a project's CI runs, whatever the language
     And its JSON output has "jobs.0.command" equal to "go test ./features -godog.tags='@smoke' -godog.format=cucumber:go-scenarios-1.cucumber.json"
     And its JSON output has "jobs.1.command" equal to "go test ./billing -run '^(TestInvoiceTotal)$'"
     And its JSON output has "jobs.2" equal to null
+
+  # bug-18 (donvargax/itos-cc#117): a Go package's Example with an Output comment
+  # and its Fuzz seeds run under go test but are no Test function, so with every
+  # Test of the package credited the package was dropped and they never ran.
+  # The package's runnable Examples and Fuzz functions count as its tests when
+  # the credit is subtracted: only a check naming one (the top-level name the Go
+  # JSON reports, a seed being its subtest) credits it. Whole-package selection,
+  # named and smoke selection, and schema 1 are untouched. The cart packages are
+  # credited in full, with the cart's scenarios, so only ./pkg is left in the plan. Decisions 601, 636, 644
+  # and 645: count only actual matching checks.
+  @ID-TESTS-607 @slice-103 @bug-18 @wip
+  Scenario: --full with credit for TestA alone still runs the package's Example and Fuzz seed once, and nothing once all three passed
+    Given a Go project of a cart feature and two packages
+    And "pkg/pkg_test.go" holds:
+      """
+      package pkg
+
+      import "testing"
+
+      func TestA(t *testing.T) {}
+
+      func ExampleHello() {
+      	// Output:
+      }
+
+      func FuzzSeed(f *testing.F) {
+      	f.Add(1)
+      	f.Fuzz(func(t *testing.T, n int) {})
+      }
+      """
+    And "only-a.json" holds:
+      """
+      {"schema":1,"checks":[{"kind":"scenario","id":"@ID-CART-01"},{"kind":"scenario","id":"@ID-CART-02"},{"kind":"scenario","id":"@ID-CART-03"},{"kind":"unit","package":"./billing","name":"TestInvoiceTotal"},{"kind":"unit","package":"./billing","name":"TestRefund"},{"kind":"unit","package":"./tax","name":"TestRate"},{"kind":"unit","package":"./pkg","name":"TestA"}]}
+      """
+    And "all-three.json" holds:
+      """
+      {"schema":1,"checks":[{"kind":"scenario","id":"@ID-CART-01"},{"kind":"scenario","id":"@ID-CART-02"},{"kind":"scenario","id":"@ID-CART-03"},{"kind":"unit","package":"./billing","name":"TestInvoiceTotal"},{"kind":"unit","package":"./billing","name":"TestRefund"},{"kind":"unit","package":"./tax","name":"TestRate"},{"kind":"unit","package":"./pkg","name":"TestA"},{"kind":"unit","package":"./pkg","name":"ExampleHello"},{"kind":"unit","package":"./pkg","name":"FuzzSeed"}]}
+      """
+    When I run "itos-cc tests plan --full --prior-checks only-a.json --json"
+    Then it exits with code 0
+    And its JSON output has "jobs.0.tests.0.package" equal to "./pkg"
+    And its JSON output has "jobs.0.tests.0.name" equal to ""
+    And its JSON output has "jobs.0.tests.0.except.0" equal to "TestA"
+    And its JSON output has "jobs.0.tests.0.except.1" equal to null
+    And its JSON output has "jobs.0.tests.1" equal to null
+    And its JSON output has "jobs.0.command" equal to "go test ./pkg -skip '^(TestA)$'"
+    And its JSON output has "jobs.1" equal to null
+    When I run "itos-cc tests plan --full --prior-checks all-three.json --json"
+    Then it exits with code 0
+    And its JSON output has "jobs" equal to []
+
+  # A package of ordinary tests fully credited stays empty (the cart's billing and
+  # tax above, credited in full). With timings, TestB is split out as its own timed job, TestA is
+  # credited, and the untimed example and seed stay in the catch-all, which skips
+  # both named tests: each of the three remaining runs once.
+  @ID-TESTS-608 @slice-103 @bug-18 @wip
+  Scenario: A mixed package with timings and shards runs TestB, the Example and the Fuzz seed once each
+    Given a Go project of a cart feature and two packages
+    And "pkg/pkg_test.go" holds:
+      """
+      package pkg
+
+      import "testing"
+
+      func TestA(t *testing.T) {}
+
+      func TestB(t *testing.T) {}
+
+      func ExampleHello() {
+      	// Output:
+      }
+
+      func FuzzSeed(f *testing.F) {
+      	f.Add(1)
+      	f.Fuzz(func(t *testing.T, n int) {})
+      }
+      """
+    And "times.json" holds:
+      """
+      {"schema": 1, "go": {"unit": {"./pkg TestB": 900}}}
+      """
+    And "only-a.json" holds:
+      """
+      {"schema":1,"checks":[{"kind":"scenario","id":"@ID-CART-01"},{"kind":"scenario","id":"@ID-CART-02"},{"kind":"scenario","id":"@ID-CART-03"},{"kind":"unit","package":"./billing","name":"TestInvoiceTotal"},{"kind":"unit","package":"./billing","name":"TestRefund"},{"kind":"unit","package":"./tax","name":"TestRate"},{"kind":"unit","package":"./pkg","name":"TestA"}]}
+      """
+    When I run "itos-cc tests plan --full --shards 2 --timings times.json --prior-checks only-a.json --json"
+    Then it exits with code 0
+    And its JSON output has "jobs.0.tests.0.package" equal to "./pkg"
+    And its JSON output has "jobs.0.tests.0.name" equal to "TestB"
+    And its JSON output has "jobs.0.command" equal to "go test ./pkg -run '^(TestB)$'"
+    And its JSON output has "jobs.1.tests.0.package" equal to "./pkg"
+    And its JSON output has "jobs.1.tests.0.name" equal to ""
+    And its JSON output has "jobs.1.tests.0.except.0" equal to "TestA"
+    And its JSON output has "jobs.1.tests.0.except.1" equal to "TestB"
+    And its JSON output has "jobs.1.command" equal to "go test ./pkg -skip '^(TestA|TestB)$'"
+    And its JSON output has "jobs.2" equal to null
