@@ -7103,10 +7103,7 @@ items:
     title: "tests report and plan: reuse completed tests across CI runs"
     phase: 1
     owner: donvargax
-    status: doing
+    status: done
     depends_on: []
     kind: slice
-    why: >
-      Report the tests that passed and let a caller plan the remaining checks on the same tested
-      tree in an equivalent environment.
     refs: [donvargax/itos-cc#116]
