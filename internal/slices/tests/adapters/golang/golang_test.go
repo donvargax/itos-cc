@@ -122,3 +122,20 @@ func TestSmokeTestsSurviveGofmt(t *testing.T) {
 		t.Errorf("after gofmt, SmokeTests = %q in\n%s", got, formatted)
 	}
 }
+
+func TestOthersAreTheExamplesWithAnOutputCommentAndTheFuzzFunctions(t *testing.T) {
+	text := "package a\nimport \"testing\"\n" +
+		"func ExampleRuns() {\n\t// Output:\n}\n" +
+		"func ExampleT_M_second() {\n\t// Unordered output: x\n}\n" +
+		"func ExampleCompiledOnly() {}\n" +
+		"func FuzzSeed(f *testing.F) {}\n" +
+		"func Fuzzlower(f *testing.F) {}\n" +
+		"func FuzzWrong(t *testing.T) {}\n"
+	packages, _, err := (golang.Language{}).Packages(t.Context(), porttest.Files{"go.mod": "module m\n", "a/a_test.go": text})
+	if err != nil || len(packages) != 1 {
+		t.Fatalf("packages %v, %v", packages, err)
+	}
+	if want := []string{"ExampleRuns", "ExampleT_M_second", "FuzzSeed"}; !slices.Equal(packages[0].Others, want) {
+		t.Errorf("others %v, want %v", packages[0].Others, want)
+	}
+}

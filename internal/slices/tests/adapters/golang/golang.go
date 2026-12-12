@@ -6,6 +6,7 @@ package golang
 import (
 	"context"
 	"go/ast"
+	"go/doc"
 	"go/parser"
 	"go/token"
 	"path"
@@ -46,6 +47,7 @@ func (Language) Packages(ctx context.Context, files domain.Files) ([]domain.Pack
 	}
 	tests := map[string][]string{}
 	smoke := map[string][]string{}
+	others := map[string][]string{}
 	for _, name := range names {
 		if !strings.HasSuffix(name, "_test.go") || slices.ContainsFunc(modules, func(m string) bool { return strings.HasPrefix(name, m) }) {
 			continue
@@ -64,13 +66,16 @@ func (Language) Packages(ctx context.Context, files domain.Files) ([]domain.Pack
 		}
 		tests[pkg] = append(tests[pkg], testsIn(name, text)...)
 		smoke[pkg] = append(smoke[pkg], SmokeTests(name, text)...)
+		others[pkg] = append(others[pkg], othersIn(name, text)...)
 	}
 	var packages []domain.Package
 	for pkg, found := range tests {
 		slices.Sort(found)
 		marked := smoke[pkg]
 		slices.Sort(marked)
-		packages = append(packages, domain.Package{Name: pkg, Tests: slices.Compact(found), Smoke: slices.Compact(marked)})
+		extra := others[pkg]
+		slices.Sort(extra)
+		packages = append(packages, domain.Package{Name: pkg, Tests: slices.Compact(found), Smoke: slices.Compact(marked), Others: slices.Compact(extra)})
 	}
 	slices.SortFunc(packages, func(a, b domain.Package) int { return strings.Compare(a.Name, b.Name) })
 	return packages, true, nil
@@ -95,8 +100,47 @@ func testsIn(name string, text []byte) []string {
 	return tests
 }
 
+// othersIn are the runnable checks of a _test.go file's text that go test runs
+// besides its Test functions: the Examples with an output comment (an empty
+// one too; one with none is only compiled) and the Fuzz functions, whose seeds
+// run as subtests. Go's JSON reports each by its top-level name, which is the
+// name a check credits.
+func othersIn(name string, text []byte) []string {
+	file, _ := parser.ParseFile(token.NewFileSet(), name, text, parser.SkipObjectResolution|parser.ParseComments)
+	if file == nil {
+		return nil
+	}
+	var others []string
+	for _, ex := range doc.Examples(file) {
+		if ex.Output == "" && !ex.EmptyOutput {
+			continue
+		}
+		full := "Example" + ex.Name
+		if ex.Suffix != "" {
+			full += "_" + ex.Suffix
+		}
+		others = append(others, full)
+	}
+	for _, decl := range file.Decls {
+		if fn, ok := decl.(*ast.FuncDecl); ok && fn.Recv == nil && isFuzz(fn) {
+			others = append(others, fn.Name.Name)
+		}
+	}
+	return others
+}
+
+// isFuzz is a top-level function named Fuzz and a name that does not begin
+// with a lowercase letter, taking one *testing.F.
+func isFuzz(fn *ast.FuncDecl) bool {
+	return isTestingFunc(fn, "Fuzz", "F")
+}
+
 func isTest(fn *ast.FuncDecl) bool {
-	rest, ok := strings.CutPrefix(fn.Name.Name, "Test")
+	return isTestingFunc(fn, "Test", "T")
+}
+
+func isTestingFunc(fn *ast.FuncDecl, prefix, param string) bool {
+	rest, ok := strings.CutPrefix(fn.Name.Name, prefix)
 	if !ok {
 		return false
 	}
@@ -112,7 +156,7 @@ func isTest(fn *ast.FuncDecl) bool {
 		return false
 	}
 	sel, ok := star.X.(*ast.SelectorExpr)
-	return ok && sel.Sel.Name == "T"
+	return ok && sel.Sel.Name == param
 }
 
 // SmokeDirective is the line of a Test function's doc comment that puts it in

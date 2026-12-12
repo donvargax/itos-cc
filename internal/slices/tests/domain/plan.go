@@ -310,14 +310,16 @@ func (c *collector) subtract(in PlanInput) {
 			continue
 		}
 		var passed []string
-		for _, name := range p.Tests {
+		all := append(slices.Clone(p.Tests), p.Others...)
+		for _, name := range all {
 			if units[TestRef{Package: p.Name, Name: name}] {
 				passed = append(passed, name)
 			}
 		}
+		slices.Sort(passed)
 		switch {
 		case len(passed) == 0:
-		case len(passed) == len(p.Tests):
+		case len(passed) == len(all):
 			delete(c.whole, p.Name)
 		default:
 			c.except[p.Name] = passed
@@ -524,11 +526,12 @@ func (in PlanInput) timedTests(pkg string) (timed []string) {
 	return timed
 }
 
-// untimedLeft is whether the package has a test that is none of except.
+// untimedLeft is whether the package has a test, example or fuzz function
+// that is none of except.
 func (in PlanInput) untimedLeft(pkg string, except []string) bool {
 	for _, p := range in.Packages {
 		if p.Name == pkg {
-			for _, name := range p.Tests {
+			for _, name := range append(slices.Clone(p.Tests), p.Others...) {
 				if !slices.Contains(except, name) {
 					return true
 				}

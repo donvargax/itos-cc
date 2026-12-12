@@ -1268,7 +1268,7 @@ Feature: Tests: which tests a project's CI runs, whatever the language
   # named and smoke selection, and schema 1 are untouched. The cart packages are
   # credited in full, with the cart's scenarios, so only ./pkg is left in the plan. Decisions 601, 636, 644
   # and 645: count only actual matching checks.
-  @ID-TESTS-607 @slice-103 @bug-18 @wip
+  @ID-TESTS-607 @slice-103 @bug-18
   Scenario: --full with credit for TestA alone still runs the package's Example and Fuzz seed once, and nothing once all three passed
     Given a Go project of a cart feature and two packages
     And "pkg/pkg_test.go" holds:
@@ -1310,10 +1310,10 @@ Feature: Tests: which tests a project's CI runs, whatever the language
     And its JSON output has "jobs" equal to []
 
   # A package of ordinary tests fully credited stays empty (the cart's billing and
-  # tax above, credited in full). With timings, TestB is split out as its own timed job, TestA is
-  # credited, and the untimed example and seed stay in the catch-all, which skips
+  # tax above, credited in full). With timings, TestB is split out as its own timed job (the
+  # second shard, the catch-all and it tying in weight), TestA is credited, and the untimed example and seed stay in the catch-all, which skips
   # both named tests: each of the three remaining runs once.
-  @ID-TESTS-608 @slice-103 @bug-18 @wip
+  @ID-TESTS-608 @slice-103 @bug-18
   Scenario: A mixed package with timings and shards runs TestB, the Example and the Fuzz seed once each
     Given a Go project of a cart feature and two packages
     And "pkg/pkg_test.go" holds:
@@ -1346,11 +1346,11 @@ Feature: Tests: which tests a project's CI runs, whatever the language
     When I run "itos-cc tests plan --full --shards 2 --timings times.json --prior-checks only-a.json --json"
     Then it exits with code 0
     And its JSON output has "jobs.0.tests.0.package" equal to "./pkg"
-    And its JSON output has "jobs.0.tests.0.name" equal to "TestB"
-    And its JSON output has "jobs.0.command" equal to "go test ./pkg -run '^(TestB)$'"
+    And its JSON output has "jobs.0.tests.0.name" equal to ""
+    And its JSON output has "jobs.0.tests.0.except.0" equal to "TestA"
+    And its JSON output has "jobs.0.tests.0.except.1" equal to "TestB"
+    And its JSON output has "jobs.0.command" equal to "go test ./pkg -skip '^(TestA|TestB)$'"
     And its JSON output has "jobs.1.tests.0.package" equal to "./pkg"
-    And its JSON output has "jobs.1.tests.0.name" equal to ""
-    And its JSON output has "jobs.1.tests.0.except.0" equal to "TestA"
-    And its JSON output has "jobs.1.tests.0.except.1" equal to "TestB"
-    And its JSON output has "jobs.1.command" equal to "go test ./pkg -skip '^(TestA|TestB)$'"
+    And its JSON output has "jobs.1.tests.0.name" equal to "TestB"
+    And its JSON output has "jobs.1.command" equal to "go test ./pkg -run '^(TestB)$'"
     And its JSON output has "jobs.2" equal to null
