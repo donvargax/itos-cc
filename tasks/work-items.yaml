@@ -7110,8 +7110,8 @@ items:
   - id: bug-18
     title: "tests plan: keep runnable Go examples and fuzz seeds after subtracting prior passes"
     phase: 1
-    owner: null
-    status: todo
+    owner: donvargax
+    status: doing
     depends_on: []
     kind: bug
     why: >
