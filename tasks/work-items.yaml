@@ -7106,3 +7106,17 @@ items:
     depends_on: []
     kind: slice
     refs: [donvargax/itos-cc#116]
+  - id: bug-18
+    title: "tests plan: keep runnable Go examples and fuzz seeds after subtracting prior passes"
+    phase: 1
+    owner: null
+    status: todo
+    depends_on: []
+    kind: bug
+    why: >
+      On v0.65.0 a package with TestA, Example with Output, and FuzzSeed with a seed is dropped from
+      tests plan --full --prior-checks after only TestA passes. Run remaining checks exactly once,
+      including with timings and mixed packages. Leave no jobs when all selected work really passed.
+      Preserve schema 1 and named and smoke selection. Prove it with real Go execution of the
+      emitted commands.
+    refs: [donvargax/itos-cc#117]
