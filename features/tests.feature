@@ -1075,3 +1075,186 @@ Feature: Tests: which tests a project's CI runs, whatever the language
     And its standard output does not say "--issue"
     And its standard output does not say "Done when"
     And its standard output says "diff of FROM..TO"
+
+  # slice-103: tests plan --prior-checks FILE reads the schema 1 checks tests report
+  # --passed wrote, and subtracts them from the plan before it is balanced or
+  # rendered: a check is the package and test name of a unit test or a scenario ID,
+  # whatever nominated it (smoke, the diff, a trailer, --full). The caller, not
+  # this command, matches a check to the tree and the environment it ran in.
+  # Decisions: a package selected whole with some of its tests passed keeps its
+  # unlisted tests and runs go test -skip for the passed ones (the Except of the
+  # job's test); one with every listed test passed, and a scenario or test with
+  # nothing left, leaves no job. Smoke scenarios run by the smoke tag only while
+  # none of them is credited; after that the rest are named by their IDs. A check
+  # naming nothing the plan selects changes nothing; a plan with nothing left has
+  # "jobs": [].
+  @ID-TESTS-602 @slice-103 @wip
+  Scenario: A passed smoke scenario and unit test are left out of a quick range, and the same name in another package still runs
+    Given a Go project of a cart feature and two packages
+    And everything is committed with the message:
+      """
+      feat: empty the cart
+
+      Scenarios: ID-CART-01, ID-CART-02
+      Test: ./billing TestInvoiceTotal
+      Test: ./tax TestRate
+      """
+    And "matched.json" holds:
+      """
+      {"schema":1,"checks":[{"kind":"scenario","id":"@ID-CART-01"},{"kind":"unit","package":"./billing","name":"TestInvoiceTotal"},{"kind":"unit","package":"./billing","name":"TestRate"}]}
+      """
+    When I run "itos-cc tests plan HEAD~1 HEAD --no-importers --prior-checks matched.json --json"
+    Then it exits with code 0
+    And its JSON output has "full" equal to false
+    And its JSON output has "jobs.0.scenarios.0.id" equal to "@ID-CART-02"
+    And its JSON output has "jobs.0.scenarios.1" equal to null
+    And its JSON output has "jobs.0.command" equal to "go test ./features -godog.tags='@ID-CART-02' -godog.format=cucumber:go-scenarios-1.cucumber.json"
+    And its JSON output has "jobs.1.tests.0.package" equal to "./tax"
+    And its JSON output has "jobs.1.tests.0.name" equal to "TestRate"
+    And its JSON output has "jobs.1.tests.1" equal to null
+    And its JSON output has "jobs.1.command" equal to "go test ./tax -run '^(TestRate)$'"
+    And its JSON output has "jobs.2" equal to null
+
+  @ID-TESTS-603 @slice-103 @wip
+  Scenario: --full runs only the uncredited test of a package once, with the timed tests and the catch-all balanced after the subtraction
+    Given a Go project of a cart feature and two packages
+    And "billing/extra_test.go" holds:
+      """
+      package billing
+
+      import "testing"
+
+      func TestExtra(t *testing.T) {}
+      """
+    And "times.json" holds:
+      """
+      {"schema": 1, "go": {"unit": {"./billing TestInvoiceTotal": 900, "./billing TestRefund": 900}, "packages": {"./tax": 1}}}
+      """
+    And "matched.json" holds:
+      """
+      {"schema":1,"checks":[{"kind":"unit","package":"./billing","name":"TestInvoiceTotal"},{"kind":"unit","package":"./billing","name":"TestRefund"}]}
+      """
+    When I run "itos-cc tests plan --full --shards 2 --timings times.json --prior-checks matched.json --json"
+    Then it exits with code 0
+    And its JSON output has "jobs.2.name" equal to "go-unit-1"
+    And its JSON output has "jobs.2.tests.0.package" equal to "./billing"
+    And its JSON output has "jobs.2.tests.0.name" equal to ""
+    And its JSON output has "jobs.2.tests.0.except.0" equal to "TestInvoiceTotal"
+    And its JSON output has "jobs.2.tests.0.except.1" equal to "TestRefund"
+    And its JSON output has "jobs.2.tests.1" equal to null
+    And its JSON output has "jobs.2.command" equal to "go test ./billing -skip '^(TestInvoiceTotal|TestRefund)$'"
+    And its JSON output has "jobs.3.name" equal to "go-unit-2"
+    And its JSON output has "jobs.3.tests.0.package" equal to "./tax"
+    And its JSON output has "jobs.3.command" equal to "go test ./tax"
+    And its JSON output has "jobs.4" equal to null
+
+  @ID-TESTS-604 @slice-103 @wip
+  Scenario: A package the diff selects whole runs its remaining tests, in a range and with --full without timings
+    Given a Go project of a cart feature and two packages
+    And "billing/billing_test.go" holds:
+      """
+      package billing
+
+      import "testing"
+
+      //itoscc:smoke
+      func TestInvoiceTotal(t *testing.T) {}
+
+      func TestRefund(t *testing.T) {}
+
+      func helper() int { return 1 }
+      """
+    And everything is committed with the message:
+      """
+      test: add a helper
+      """
+    And "matched.json" holds:
+      """
+      {"schema":1,"checks":[{"kind":"unit","package":"./billing","name":"TestInvoiceTotal"}]}
+      """
+    When I run "itos-cc tests plan HEAD~1 HEAD --no-importers --prior-checks matched.json --json"
+    Then it exits with code 0
+    And its JSON output has "jobs.1.tests.0.package" equal to "./billing"
+    And its JSON output has "jobs.1.tests.0.name" equal to ""
+    And its JSON output has "jobs.1.tests.0.except.0" equal to "TestInvoiceTotal"
+    And its JSON output has "jobs.1.tests.0.sources.0" equal to "diff billing/billing_test.go"
+    And its JSON output has "jobs.1.command" equal to "go test ./billing -skip '^(TestInvoiceTotal)$'"
+    And its JSON output has "jobs.2" equal to null
+    When I run "itos-cc tests plan --full --prior-checks matched.json --json"
+    Then it exits with code 0
+    And its JSON output has "jobs.1.command" equal to "itoscc_status=0; go test ./billing -skip '^(TestInvoiceTotal)$' || itoscc_status=1; go test ./tax || itoscc_status=1; [ \"$itoscc_status\" = 0 ]"
+
+  @ID-TESTS-605 @slice-103 @wip
+  Scenario: A custom scenario command names exactly the remaining IDs once some of the smoke set passed
+    Given a Go project of a cart feature and two packages
+    And "features/cart.feature" holds:
+      """
+      Feature: Cart
+
+        @ID-CART-01 @smoke
+        Scenario: Adding an item
+          When I add an item
+
+        @ID-CART-02 @smoke
+        Scenario: Removing an item
+          When I remove an item
+
+        @ID-CART-03 @smoke
+        Scenario: Emptying the cart
+          When I empty the cart
+      """
+    And "itos-cc.yaml" holds:
+      """
+      tests:
+        go:
+          scenarios: make scenarios IDS="{ids}" TAGS={tags} OUT={report}
+      """
+    And everything is committed with the message:
+      """
+      test: more smoke
+      """
+    And everything is committed with the message:
+      """
+      docs: nothing else
+      """
+    And "matched.json" holds:
+      """
+      {"schema":1,"checks":[{"kind":"scenario","id":"@ID-CART-01"}]}
+      """
+    When I run "itos-cc tests plan HEAD~1 HEAD --no-importers --prior-checks matched.json --json"
+    Then it exits with code 0
+    And its JSON output has "jobs.0.scenarios.0.id" equal to "@ID-CART-02"
+    And its JSON output has "jobs.0.scenarios.0.sources.0" equal to "smoke"
+    And its JSON output has "jobs.0.scenarios.1.id" equal to "@ID-CART-03"
+    And its JSON output has "jobs.0.scenarios.2" equal to null
+    And its JSON output has "jobs.0.command" equal to "make scenarios IDS=\"ID-CART-02 ID-CART-03\" TAGS='@ID-CART-02,@ID-CART-03' OUT=go-scenarios-1.cucumber.json"
+
+  @ID-TESTS-606 @slice-103 @wip
+  Scenario: With every selected check passed no job is left, and empty or unrelated checks change nothing
+    Given a Go project of a cart feature and two packages
+    And "all.json" holds:
+      """
+      {"schema":1,"checks":[{"kind":"scenario","id":"@ID-CART-01"},{"kind":"unit","package":"./billing","name":"TestInvoiceTotal"}]}
+      """
+    And "none.json" holds:
+      """
+      {"schema":1,"checks":[]}
+      """
+    And "other.json" holds:
+      """
+      {"schema":1,"checks":[{"kind":"scenario","id":"@ID-CART-99"},{"kind":"unit","package":"./tax","name":"TestNope"},{"kind":"unit","package":"./billing","name":"TestRefund"}]}
+      """
+    When I run "itos-cc tests plan HEAD HEAD --no-importers --prior-checks all.json --json"
+    Then it exits with code 0
+    And its JSON output has "full" equal to false
+    And its JSON output has "jobs" equal to []
+    When I run "itos-cc tests plan HEAD HEAD --no-importers --prior-checks none.json --json"
+    Then it exits with code 0
+    And its JSON output has "jobs.0.command" equal to "go test ./features -godog.tags='@smoke' -godog.format=cucumber:go-scenarios-1.cucumber.json"
+    And its JSON output has "jobs.1.command" equal to "go test ./billing -run '^(TestInvoiceTotal)$'"
+    And its JSON output has "jobs.2" equal to null
+    When I run "itos-cc tests plan HEAD HEAD --no-importers --prior-checks other.json --json"
+    Then it exits with code 0
+    And its JSON output has "jobs.0.command" equal to "go test ./features -godog.tags='@smoke' -godog.format=cucumber:go-scenarios-1.cucumber.json"
+    And its JSON output has "jobs.1.command" equal to "go test ./billing -run '^(TestInvoiceTotal)$'"
+    And its JSON output has "jobs.2" equal to null

@@ -274,3 +274,120 @@ Feature: Tests report: one reader for go test -json and Cucumber JSON
       """
       TestParent/a
       """
+
+  # slice-103: --passed writes the checks a run completed, the evidence a caller
+  # passes to tests plan --prior-checks. One file is read per call. Decisions:
+  # only a top-level Go test that ended in pass counts, by module-relative package
+  # and name; a subtest, a package, a skip, a failure and a test that never
+  # finished (no result event) are no check, and a parent whose subtest passed
+  # but which failed itself has no partial credit. The file is
+  # {"schema":1,"checks":[...]}, sorted, one object a check.
+  @ID-TESTS-600 @slice-103 @wip
+  Scenario: --passed writes the completed top-level Go tests by module-relative package and name
+    Given "go.mod" holds:
+      """
+      module example.com/shop
+      """
+    And "unit.json" holds:
+      """
+      {"Action":"run","Package":"example.com/shop/billing","Test":"TestPass"}
+      {"Action":"run","Package":"example.com/shop/billing","Test":"TestPass/child"}
+      {"Action":"pass","Package":"example.com/shop/billing","Test":"TestPass/child","Elapsed":0.01}
+      {"Action":"pass","Package":"example.com/shop/billing","Test":"TestPass","Elapsed":0.02}
+      {"Action":"run","Package":"example.com/shop/billing","Test":"TestParent"}
+      {"Action":"run","Package":"example.com/shop/billing","Test":"TestParent/a"}
+      {"Action":"pass","Package":"example.com/shop/billing","Test":"TestParent/a","Elapsed":0.01}
+      {"Action":"fail","Package":"example.com/shop/billing","Test":"TestParent","Elapsed":0.02}
+      {"Action":"run","Package":"example.com/shop/billing","Test":"TestSkip"}
+      {"Action":"output","Package":"example.com/shop/billing","Test":"TestSkip","Output":"    billing_test.go:20: needs a database\n"}
+      {"Action":"skip","Package":"example.com/shop/billing","Test":"TestSkip","Elapsed":0}
+      {"Action":"run","Package":"example.com/shop/billing","Test":"TestFail"}
+      {"Action":"fail","Package":"example.com/shop/billing","Test":"TestFail","Elapsed":0.01}
+      {"Action":"run","Package":"example.com/shop/billing","Test":"TestUnfinished"}
+      {"Action":"output","Package":"example.com/shop/billing","Test":"TestUnfinished","Output":"=== RUN   TestUnfinished\n"}
+      {"Action":"fail","Package":"example.com/shop/billing","Elapsed":0.05}
+      {"Action":"run","Package":"example.com/shop/tax","Test":"TestRate"}
+      {"Action":"pass","Package":"example.com/shop/tax","Test":"TestRate","Elapsed":0.01}
+      {"Action":"pass","Package":"example.com/shop/tax","Elapsed":0.02}
+      """
+    When I run "itos-cc tests report unit.json --passed passed.json"
+    Then it exits with code 0
+    And its standard output says "Skipped (1):"
+    And the JSON file "passed.json" is:
+      """
+      {"schema":1,"checks":[{"kind":"unit","package":"./billing","name":"TestPass"},{"kind":"unit","package":"./tax","name":"TestRate"}]}
+      """
+
+  # Decisions: a scenario is a check by its ID tag, complete only when every row
+  # of it in the checkout's live feature file passed (a plain scenario is one
+  # row, an outline one per Examples row, told apart by their line in the report).
+  # A row that is missing, skipped or failed, a row repeated, an ID that is no
+  # live scenario in the checkout: no credit for it.
+  @ID-TESTS-601 @slice-103 @wip
+  Scenario: --passed credits a Cucumber scenario only when every example row of it passed
+    Given "features/cart.feature" holds:
+      """
+      Feature: Cart
+
+        @ID-CART-01
+        Scenario: Adding an item
+          When I add an item
+
+        @ID-CART-05
+        Scenario Outline: Sizing
+          When I add <n> items
+
+          Examples:
+            | n |
+            | 1 |
+            | 2 |
+      """
+    And "one.json" holds:
+      """
+      [{"uri":"features/cart.feature","id":"cart","keyword":"Feature","name":"Cart","elements":[
+        {"id":"cart;adding-an-item","keyword":"Scenario","name":"Adding an item","type":"scenario","line":4,"tags":[{"name":"@ID-CART-01"}],"steps":[
+          {"keyword":"When ","name":"I add an item","result":{"status":"passed","duration":1000}}]},
+        {"id":"cart;sizing;;2","keyword":"Scenario Outline","name":"Sizing","type":"scenario","line":13,"tags":[{"name":"@ID-CART-05"}],"steps":[
+          {"keyword":"When ","name":"I add 1 items","result":{"status":"passed","duration":1000}}]},
+        {"id":"cart;sizing;;3","keyword":"Scenario Outline","name":"Sizing","type":"scenario","line":14,"tags":[{"name":"@ID-CART-05"}],"steps":[
+          {"keyword":"When ","name":"I add 2 items","result":{"status":"failed","duration":1000,"error_message":"boom"}}]}
+      ]}]
+      """
+    And "both.json" holds:
+      """
+      [{"uri":"features/cart.feature","id":"cart","keyword":"Feature","name":"Cart","elements":[
+        {"id":"cart;sizing;;2","keyword":"Scenario Outline","name":"Sizing","type":"scenario","line":13,"tags":[{"name":"@ID-CART-05"}],"steps":[
+          {"keyword":"When ","name":"I add 1 items","result":{"status":"passed","duration":1000}}]},
+        {"id":"cart;sizing;;3","keyword":"Scenario Outline","name":"Sizing","type":"scenario","line":14,"tags":[{"name":"@ID-CART-05"}],"steps":[
+          {"keyword":"When ","name":"I add 2 items","result":{"status":"passed","duration":1000}}]}
+      ]}]
+      """
+    And "repeated.json" holds:
+      """
+      [{"uri":"features/cart.feature","id":"cart","keyword":"Feature","name":"Cart","elements":[
+        {"id":"cart;sizing;;2","keyword":"Scenario Outline","name":"Sizing","type":"scenario","line":13,"tags":[{"name":"@ID-CART-05"}],"steps":[
+          {"keyword":"When ","name":"I add 1 items","result":{"status":"passed","duration":1000}}]},
+        {"id":"cart;sizing;;2","keyword":"Scenario Outline","name":"Sizing","type":"scenario","line":13,"tags":[{"name":"@ID-CART-05"}],"steps":[
+          {"keyword":"When ","name":"I add 1 items","result":{"status":"passed","duration":1000}}]},
+        {"id":"cart;sizing;;3","keyword":"Scenario Outline","name":"Sizing","type":"scenario","line":14,"tags":[{"name":"@ID-CART-05"}],"steps":[
+          {"keyword":"When ","name":"I add 2 items","result":{"status":"skipped","duration":0}}]}
+      ]}]
+      """
+    When I run "itos-cc tests report one.json --passed passed.json"
+    Then it exits with code 0
+    And the JSON file "passed.json" is:
+      """
+      {"schema":1,"checks":[{"kind":"scenario","id":"@ID-CART-01"}]}
+      """
+    When I run "itos-cc tests report both.json --passed passed.json"
+    Then it exits with code 0
+    And the JSON file "passed.json" is:
+      """
+      {"schema":1,"checks":[{"kind":"scenario","id":"@ID-CART-05"}]}
+      """
+    When I run "itos-cc tests report repeated.json --passed passed.json"
+    Then it exits with code 0
+    And the JSON file "passed.json" is:
+      """
+      {"schema":1,"checks":[]}
+      """

@@ -6,7 +6,9 @@
 package features
 
 import (
+	"encoding/json"
 	"fmt"
+	"reflect"
 	"strings"
 
 	"github.com/cucumber/godog"
@@ -29,6 +31,23 @@ func testsReportSteps(sc *godog.ScenarioContext, w *world) {
 	})
 	sc.Step(`^the file "([^"]*)" says:$`, func(name string, text *godog.DocString) error {
 		return w.fileSays(name, text.Content)
+	})
+	sc.Step(`^the JSON file "([^"]*)" is:$`, func(name string, want *godog.DocString) error {
+		got, err := w.readIn(w.dir, name)
+		if err != nil {
+			return fmt.Errorf("%s cannot be read: %w\n%s", name, err, w.report())
+		}
+		var gotValue, wantValue any
+		if err := json.Unmarshal(got, &gotValue); err != nil {
+			return fmt.Errorf("%s is not JSON: %w\n%s", name, err, got)
+		}
+		if err := json.Unmarshal([]byte(want.Content), &wantValue); err != nil {
+			return fmt.Errorf("the expected text is not JSON: %w", err)
+		}
+		if !reflect.DeepEqual(gotValue, wantValue) {
+			return fmt.Errorf("%s holds:\n%s\nnot:\n%s\n%s", name, got, want.Content, w.report())
+		}
+		return nil
 	})
 	sc.Step(`^the file "([^"]*)" does not say:$`, func(name string, text *godog.DocString) error {
 		got, err := w.readIn(w.dir, name)
