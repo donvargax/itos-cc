@@ -903,26 +903,6 @@
       }
     },
     {
-      "score": 0.952,
-      "language": "go",
-      "left": {
-        "file": "internal/slices/tests/plan.go",
-        "start_line": 28,
-        "end_line": 104,
-        "namespace": "github.com/donvargax/itos-cc/internal/slices/tests.Plan",
-        "name": "Contract",
-        "nodes": 112
-      },
-      "right": {
-        "file": "internal/slices/tests/smoke.go",
-        "start_line": 20,
-        "end_line": 51,
-        "namespace": "github.com/donvargax/itos-cc/internal/slices/tests.Check",
-        "name": "Contract",
-        "nodes": 104
-      }
-    },
-    {
       "score": 0.951,
       "language": "go",
       "left": {
@@ -940,6 +920,26 @@
         "namespace": "github.com/donvargax/itos-cc/internal/slices/scrap.CLI",
         "name": "Contract",
         "nodes": 108
+      }
+    },
+    {
+      "score": 0.951,
+      "language": "go",
+      "left": {
+        "file": "internal/slices/scrap/scrap.go",
+        "start_line": 62,
+        "end_line": 103,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/scrap.CLI",
+        "name": "Contract",
+        "nodes": 108
+      },
+      "right": {
+        "file": "internal/slices/tests/plan.go",
+        "start_line": 29,
+        "end_line": 121,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/tests.Plan",
+        "name": "Contract",
+        "nodes": 116
       }
     },
     {
@@ -1000,26 +1000,6 @@
         "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation.List",
         "name": "Contract",
         "nodes": 108
-      }
-    },
-    {
-      "score": 0.922,
-      "language": "go",
-      "left": {
-        "file": "internal/slices/tests/report.go",
-        "start_line": 35,
-        "end_line": 79,
-        "namespace": "github.com/donvargax/itos-cc/internal/slices/tests.Report",
-        "name": "Contract",
-        "nodes": 96
-      },
-      "right": {
-        "file": "internal/slices/units/units.go",
-        "start_line": 54,
-        "end_line": 85,
-        "namespace": "github.com/donvargax/itos-cc/internal/slices/units.CLI",
-        "name": "Contract",
-        "nodes": 110
       }
     },
     {
@@ -1192,6 +1172,46 @@
         "namespace": "github.com/donvargax/itos-cc/internal/slices/dry.CLI",
         "name": "Contract",
         "nodes": 112
+      },
+      "right": {
+        "file": "internal/slices/tests/plan.go",
+        "start_line": 29,
+        "end_line": 121,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/tests.Plan",
+        "name": "Contract",
+        "nodes": 116
+      }
+    },
+    {
+      "score": 0.906,
+      "language": "go",
+      "left": {
+        "file": "internal/slices/dry/dry.go",
+        "start_line": 66,
+        "end_line": 123,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/dry.CLI",
+        "name": "Contract",
+        "nodes": 112
+      },
+      "right": {
+        "file": "internal/slices/units/units.go",
+        "start_line": 54,
+        "end_line": 85,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/units.CLI",
+        "name": "Contract",
+        "nodes": 110
+      }
+    },
+    {
+      "score": 0.906,
+      "language": "go",
+      "left": {
+        "file": "internal/slices/tests/plan.go",
+        "start_line": 29,
+        "end_line": 121,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/tests.Plan",
+        "name": "Contract",
+        "nodes": 116
       },
       "right": {
         "file": "internal/slices/units/units.go",
@@ -1806,40 +1826,40 @@
       "score": 0.875,
       "language": "go",
       "left": {
-        "file": "internal/slices/scrap/scrap.go",
-        "start_line": 62,
-        "end_line": 103,
-        "namespace": "github.com/donvargax/itos-cc/internal/slices/scrap.CLI",
-        "name": "Contract",
-        "nodes": 108
-      },
-      "right": {
         "file": "internal/slices/tests/plan.go",
-        "start_line": 28,
-        "end_line": 104,
+        "start_line": 29,
+        "end_line": 121,
         "namespace": "github.com/donvargax/itos-cc/internal/slices/tests.Plan",
         "name": "Contract",
-        "nodes": 112
+        "nodes": 116
+      },
+      "right": {
+        "file": "internal/slices/tests/smoke.go",
+        "start_line": 20,
+        "end_line": 51,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/tests.Check",
+        "name": "Contract",
+        "nodes": 104
       }
     },
     {
       "score": 0.875,
       "language": "go",
       "left": {
-        "file": "internal/slices/scrap/scrap.go",
-        "start_line": 62,
-        "end_line": 103,
-        "namespace": "github.com/donvargax/itos-cc/internal/slices/scrap.CLI",
-        "name": "Contract",
-        "nodes": 108
-      },
-      "right": {
         "file": "internal/slices/tests/report.go",
-        "start_line": 35,
-        "end_line": 79,
+        "start_line": 37,
+        "end_line": 93,
         "namespace": "github.com/donvargax/itos-cc/internal/slices/tests.Report",
         "name": "Contract",
-        "nodes": 96
+        "nodes": 98
+      },
+      "right": {
+        "file": "internal/slices/units/units.go",
+        "start_line": 54,
+        "end_line": 85,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/units.CLI",
+        "name": "Contract",
+        "nodes": 110
       }
     },
     {
@@ -1880,6 +1900,26 @@
         "namespace": "github.com/donvargax/itos-cc/internal/slices/tests.Smoke",
         "name": "Contract",
         "nodes": 35
+      }
+    },
+    {
+      "score": 0.873,
+      "language": "go",
+      "left": {
+        "file": "internal/slices/fuzz/run.go",
+        "start_line": 24,
+        "end_line": 57,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/fuzz.Run",
+        "name": "Contract",
+        "nodes": 118
+      },
+      "right": {
+        "file": "internal/slices/tests/report.go",
+        "start_line": 37,
+        "end_line": 93,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/tests.Report",
+        "name": "Contract",
+        "nodes": 98
       }
     },
     {
@@ -2063,26 +2103,6 @@
       }
     },
     {
-      "score": 0.862,
-      "language": "go",
-      "left": {
-        "file": "internal/slices/fuzz/run.go",
-        "start_line": 24,
-        "end_line": 57,
-        "namespace": "github.com/donvargax/itos-cc/internal/slices/fuzz.Run",
-        "name": "Contract",
-        "nodes": 118
-      },
-      "right": {
-        "file": "internal/slices/tests/plan.go",
-        "start_line": 28,
-        "end_line": 104,
-        "namespace": "github.com/donvargax/itos-cc/internal/slices/tests.Plan",
-        "name": "Contract",
-        "nodes": 112
-      }
-    },
-    {
       "score": 0.861,
       "language": "go",
       "left": {
@@ -2220,46 +2240,6 @@
         "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation.Show",
         "name": "Contract",
         "nodes": 102
-      }
-    },
-    {
-      "score": 0.851,
-      "language": "go",
-      "left": {
-        "file": "internal/slices/coverage/changed.go",
-        "start_line": 30,
-        "end_line": 82,
-        "namespace": "github.com/donvargax/itos-cc/internal/slices/coverage.Changed",
-        "name": "Contract",
-        "nodes": 134
-      },
-      "right": {
-        "file": "internal/slices/tests/report.go",
-        "start_line": 35,
-        "end_line": 79,
-        "namespace": "github.com/donvargax/itos-cc/internal/slices/tests.Report",
-        "name": "Contract",
-        "nodes": 96
-      }
-    },
-    {
-      "score": 0.851,
-      "language": "go",
-      "left": {
-        "file": "internal/slices/coverage/floors.go",
-        "start_line": 24,
-        "end_line": 97,
-        "namespace": "github.com/donvargax/itos-cc/internal/slices/coverage.Floors",
-        "name": "Contract",
-        "nodes": 132
-      },
-      "right": {
-        "file": "internal/slices/tests/report.go",
-        "start_line": 35,
-        "end_line": 79,
-        "namespace": "github.com/donvargax/itos-cc/internal/slices/tests.Report",
-        "name": "Contract",
-        "nodes": 96
       }
     },
     {
@@ -2483,6 +2463,26 @@
       }
     },
     {
+      "score": 0.844,
+      "language": "go",
+      "left": {
+        "file": "internal/slices/tests/report.go",
+        "start_line": 37,
+        "end_line": 93,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/tests.Report",
+        "name": "Contract",
+        "nodes": 98
+      },
+      "right": {
+        "file": "internal/slices/tests/smoke.go",
+        "start_line": 20,
+        "end_line": 51,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/tests.Check",
+        "name": "Contract",
+        "nodes": 104
+      }
+    },
+    {
       "score": 0.843,
       "language": "go",
       "left": {
@@ -2666,6 +2666,26 @@
       "score": 0.836,
       "language": "go",
       "left": {
+        "file": "internal/slices/coverage/changed.go",
+        "start_line": 30,
+        "end_line": 82,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/coverage.Changed",
+        "name": "Contract",
+        "nodes": 134
+      },
+      "right": {
+        "file": "internal/slices/tests/plan.go",
+        "start_line": 29,
+        "end_line": 121,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/tests.Plan",
+        "name": "Contract",
+        "nodes": 116
+      }
+    },
+    {
+      "score": 0.836,
+      "language": "go",
+      "left": {
         "file": "internal/slices/coverage/floors.go",
         "start_line": 24,
         "end_line": 97,
@@ -2686,60 +2706,40 @@
       "score": 0.836,
       "language": "go",
       "left": {
-        "file": "internal/slices/dry/dry.go",
-        "start_line": 66,
-        "end_line": 123,
-        "namespace": "github.com/donvargax/itos-cc/internal/slices/dry.CLI",
+        "file": "internal/slices/coverage/floors.go",
+        "start_line": 24,
+        "end_line": 97,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/coverage.Floors",
         "name": "Contract",
-        "nodes": 112
+        "nodes": 132
       },
       "right": {
         "file": "internal/slices/tests/plan.go",
-        "start_line": 28,
-        "end_line": 104,
+        "start_line": 29,
+        "end_line": 121,
         "namespace": "github.com/donvargax/itos-cc/internal/slices/tests.Plan",
         "name": "Contract",
-        "nodes": 112
+        "nodes": 116
       }
     },
     {
       "score": 0.836,
       "language": "go",
       "left": {
-        "file": "internal/slices/dry/dry.go",
-        "start_line": 66,
-        "end_line": 123,
-        "namespace": "github.com/donvargax/itos-cc/internal/slices/dry.CLI",
+        "file": "internal/slices/mutation/run_contract.go",
+        "start_line": 6,
+        "end_line": 624,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation.Run",
         "name": "Contract",
-        "nodes": 112
+        "nodes": 184
       },
       "right": {
-        "file": "internal/slices/tests/report.go",
-        "start_line": 35,
-        "end_line": 79,
-        "namespace": "github.com/donvargax/itos-cc/internal/slices/tests.Report",
-        "name": "Contract",
-        "nodes": 96
-      }
-    },
-    {
-      "score": 0.836,
-      "language": "go",
-      "left": {
         "file": "internal/slices/tests/plan.go",
-        "start_line": 28,
-        "end_line": 104,
+        "start_line": 29,
+        "end_line": 121,
         "namespace": "github.com/donvargax/itos-cc/internal/slices/tests.Plan",
         "name": "Contract",
-        "nodes": 112
-      },
-      "right": {
-        "file": "internal/slices/units/units.go",
-        "start_line": 54,
-        "end_line": 85,
-        "namespace": "github.com/donvargax/itos-cc/internal/slices/units.CLI",
-        "name": "Contract",
-        "nodes": 110
+        "nodes": 116
       }
     },
     {
@@ -2766,20 +2766,20 @@
       "score": 0.833,
       "language": "go",
       "left": {
-        "file": "internal/slices/fuzz/run.go",
-        "start_line": 24,
-        "end_line": 57,
-        "namespace": "github.com/donvargax/itos-cc/internal/slices/fuzz.Run",
+        "file": "internal/slices/crap/crap.go",
+        "start_line": 73,
+        "end_line": 114,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/crap.CLI",
         "name": "Contract",
-        "nodes": 118
+        "nodes": 128
       },
       "right": {
         "file": "internal/slices/tests/report.go",
-        "start_line": 35,
-        "end_line": 79,
+        "start_line": 37,
+        "end_line": 93,
         "namespace": "github.com/donvargax/itos-cc/internal/slices/tests.Report",
         "name": "Contract",
-        "nodes": 96
+        "nodes": 98
       }
     },
     {
@@ -2880,26 +2880,6 @@
         "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation.List",
         "name": "Contract",
         "nodes": 108
-      }
-    },
-    {
-      "score": 0.833,
-      "language": "go",
-      "left": {
-        "file": "internal/slices/tests/report.go",
-        "start_line": 35,
-        "end_line": 79,
-        "namespace": "github.com/donvargax/itos-cc/internal/slices/tests.Report",
-        "name": "Contract",
-        "nodes": 96
-      },
-      "right": {
-        "file": "internal/slices/tests/smoke.go",
-        "start_line": 20,
-        "end_line": 51,
-        "namespace": "github.com/donvargax/itos-cc/internal/slices/tests.Check",
-        "name": "Contract",
-        "nodes": 104
       }
     },
     {
@@ -3054,12 +3034,72 @@
         "nodes": 78
       },
       "right": {
+        "file": "internal/slices/tests/report.go",
+        "start_line": 37,
+        "end_line": 93,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/tests.Report",
+        "name": "Contract",
+        "nodes": 98
+      }
+    },
+    {
+      "score": 0.828,
+      "language": "go",
+      "left": {
+        "file": "internal/slices/graph/command.go",
+        "start_line": 34,
+        "end_line": 66,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/graph.CLI",
+        "name": "Contract",
+        "nodes": 78
+      },
+      "right": {
         "file": "internal/slices/tests/smoke.go",
         "start_line": 20,
         "end_line": 51,
         "namespace": "github.com/donvargax/itos-cc/internal/slices/tests.Check",
         "name": "Contract",
         "nodes": 104
+      }
+    },
+    {
+      "score": 0.828,
+      "language": "go",
+      "left": {
+        "file": "internal/slices/scrap/scrap.go",
+        "start_line": 62,
+        "end_line": 103,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/scrap.CLI",
+        "name": "Contract",
+        "nodes": 108
+      },
+      "right": {
+        "file": "internal/slices/tests/report.go",
+        "start_line": 37,
+        "end_line": 93,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/tests.Report",
+        "name": "Contract",
+        "nodes": 98
+      }
+    },
+    {
+      "score": 0.828,
+      "language": "go",
+      "left": {
+        "file": "internal/slices/tests/report.go",
+        "start_line": 37,
+        "end_line": 93,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/tests.Report",
+        "name": "Contract",
+        "nodes": 98
+      },
+      "right": {
+        "file": "internal/slices/version/version.go",
+        "start_line": 39,
+        "end_line": 49,
+        "namespace": "github.com/donvargax/itos-cc/internal/slices/version.CLI",
+        "name": "Contract",
+        "nodes": 78
       }
     },
     {
@@ -3200,26 +3240,6 @@
         "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation.Run",
         "name": "Contract",
         "nodes": 184
-      }
-    },
-    {
-      "score": 0.824,
-      "language": "go",
-      "left": {
-        "file": "internal/slices/crap/crap.go",
-        "start_line": 73,
-        "end_line": 114,
-        "namespace": "github.com/donvargax/itos-cc/internal/slices/crap.CLI",
-        "name": "Contract",
-        "nodes": 128
-      },
-      "right": {
-        "file": "internal/slices/tests/plan.go",
-        "start_line": 28,
-        "end_line": 104,
-        "namespace": "github.com/donvargax/itos-cc/internal/slices/tests.Plan",
-        "name": "Contract",
-        "nodes": 112
       }
     },
     {
@@ -3423,19 +3443,19 @@
         },
         {
           "file": "internal/slices/tests/plan.go",
-          "start_line": 28,
-          "end_line": 104,
+          "start_line": 29,
+          "end_line": 121,
           "namespace": "github.com/donvargax/itos-cc/internal/slices/tests.Plan",
           "name": "Contract",
-          "nodes": 112
+          "nodes": 116
         },
         {
           "file": "internal/slices/tests/report.go",
-          "start_line": 35,
-          "end_line": 79,
+          "start_line": 37,
+          "end_line": 93,
           "namespace": "github.com/donvargax/itos-cc/internal/slices/tests.Report",
           "name": "Contract",
-          "nodes": 96
+          "nodes": 98
         },
         {
           "file": "internal/slices/tests/smoke.go",
