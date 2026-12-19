@@ -14,7 +14,7 @@ import (
 	"slices"
 	"strings"
 
-	"go.yaml.in/yaml/v3"
+	"go.yaml.in/yaml/v4"
 
 	mutants "github.com/donvargax/itos-cc/internal/slices/mutation/domain"
 )
