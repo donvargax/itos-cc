@@ -7118,8 +7118,8 @@ items:
   - id: bug-19
     title: "mutation run: enforce explicit changed-line coverage under --report-only"
     phase: 1
-    owner: null
-    status: todo
+    owner: donvargax
+    status: doing
     depends_on: []
     kind: bug
     why: >
