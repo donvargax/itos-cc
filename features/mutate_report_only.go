@@ -69,36 +69,7 @@ func (q *strictMutation) reportOnlySteps(sc *godog.ScenarioContext) {
 		}
 		return reportSurvivorLines(out, identity)
 	})
-	sc.Step(`^the JSON report identifies the uncovered line$`, func() error {
-		a, err := w.json()
-		if err != nil {
-			return err
-		}
-		want := []string{fmt.Sprintf("mutation.uncovered-statement %s:%d", q.file, q.changed.addedLine)}
-		if a["ok"] != true || !slices.Equal(strictChangedFacts(a), want) {
-			return fmt.Errorf("missing changed-line finding %v: %s", want, w.report())
-		}
-		type controlRun struct {
-			flags string
-			exit  int
-		}
-		controls := []controlRun{{"", 1}}
-		if err := w.d.Counted(); err == nil {
-			controls = append(controls, controlRun{"--count 1 --seed 4813e48", 1}, controlRun{"--report-only --count 1 --seed 4813e48", 0})
-		} else if !errors.Is(err, godog.ErrSkip) {
-			return err
-		}
-		for _, control := range controls {
-			a, log, code, err := q.capture("mutation run --workers 1 --since base --fail-uncovered=lines --json " + control.flags + " " + q.file)
-			if err != nil {
-				return err
-			}
-			if code != control.exit || a["ok"] != (control.exit == 0) || !slices.Equal(strictChangedFacts(a), want) {
-				return fmt.Errorf("changed-line control %q exit %d: %v\n%s", control.flags, code, a, log)
-			}
-		}
-		return nil
-	})
+	sc.Step(`^the JSON report identifies the uncovered line$`, q.reportOnlyUncoveredVisible)
 	sc.Step(`^the JSON report identifies the baseline failure and the command exits non-zero$`, func() error {
 		if err := q.reportOnlyFailure("mutation.baseline-failed"); err != nil {
 			return err
@@ -255,6 +226,42 @@ func (q *strictMutation) reportOnlyCoveredChange() error {
 	return q.s.commit("change the covered line")
 }
 
+// reportOnlyUncoveredVisible is a report with no coverage check asked for: it
+// passes and lists the changed line's mutant as uncovered. The strict
+// controls ask for the check on the same change.
+func (q *strictMutation) reportOnlyUncoveredVisible() error {
+	w := q.m.w
+	a, err := w.json()
+	if err != nil {
+		return err
+	}
+	listed := false
+	for _, file := range objectList(a, "files") {
+		for _, m := range objectList(file, "mutants") {
+			listed = listed || (file["file"] == q.file && m["line"] == float64(q.changed.addedLine) && m["outcome"] == "uncovered")
+		}
+	}
+	if a["ok"] != true || len(strictChangedFacts(a)) != 0 || !listed {
+		return fmt.Errorf("want a passing report listing %s:%d as uncovered: %s", q.file, q.changed.addedLine, w.report())
+	}
+	controls := []string{""}
+	if err := w.d.Counted(); err == nil {
+		controls = append(controls, "--count 1 --seed 4813e48")
+	} else if !errors.Is(err, godog.ErrSkip) {
+		return err
+	}
+	for _, control := range controls {
+		a, log, code, err := q.capture("mutation run --workers 1 --since base --fail-uncovered=lines --json " + control + " " + q.file)
+		if err != nil {
+			return err
+		}
+		if code != 1 || a["ok"] != false || !q.onAddedLine(a) {
+			return fmt.Errorf("changed-line control %q exit %d: %v\n%s", control, code, a, log)
+		}
+	}
+	return nil
+}
+
 // reportOnlyUncoveredFailed is a report that fails on the added line no test
 // reaches, and on nothing else of coverage.
 func (q *strictMutation) reportOnlyUncoveredFailed() error {
@@ -263,11 +270,20 @@ func (q *strictMutation) reportOnlyUncoveredFailed() error {
 	if err != nil {
 		return err
 	}
-	want := []string{fmt.Sprintf("mutation.uncovered-statement %s:%d", q.file, q.changed.addedLine)}
-	if a["ok"] != false || !slices.Equal(strictChangedFacts(a), want) {
-		return fmt.Errorf("want a failed report with %v: %s", want, w.report())
+	if a["ok"] != false || !q.onAddedLine(a) {
+		return fmt.Errorf("want a failed report naming %s:%d: %s", q.file, q.changed.addedLine, w.report())
 	}
 	return nil
+}
+
+// onAddedLine is whether the coverage findings of a name the added line as an
+// uncovered statement, and name no other line. A counted run's draw decides
+// whether its uncovered mutant is among them.
+func (q *strictMutation) onAddedLine(a map[string]any) bool {
+	at := fmt.Sprintf(" %s:%d", q.file, q.changed.addedLine)
+	facts := strictChangedFacts(a)
+	other := slices.ContainsFunc(facts, func(f string) bool { return !strings.HasSuffix(f, at) })
+	return slices.Contains(facts, "mutation.uncovered-statement"+at) && !other
 }
 
 func (q *strictMutation) reportOnlyChanged() error {
@@ -278,7 +294,8 @@ func (q *strictMutation) reportOnlyChanged() error {
 		return err
 	}
 	e := q.changed
-	if err := q.s.replace(q.file, e.added[0], e.added[1]); err != nil {
+	// The added line holds a mutant, so a run with no coverage check names it.
+	if err := q.s.replace(q.file, e.added[0], strings.Replace(e.added[1], "n = 5", "n = 1", 1)); err != nil {
 		return err
 	}
 	if err := q.s.commit("add uncovered changed line"); err != nil {

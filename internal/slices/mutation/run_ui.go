@@ -197,7 +197,7 @@ func (c Run) Run(ctx context.Context, ui *cli.UI, h Handler, given cli.Written) 
 		Annotate:            !c.NoAnnotate,
 		Progress:            selectionProgress{Progress: Progress{Log: ui.Stderr, Rel: ui.Rel, QuietSurvivors: c.ReportOnly}, ui: ui},
 	})
-	p := &Presentation{UI: ui, JSON: c.JSON, ReportOnly: c.ReportOnly, Root: found.Root, Tree: h.Tree}
+	p := &Presentation{UI: ui, JSON: c.JSON, ReportOnly: c.ReportOnly, ChangedLines: linesOnly, Root: found.Root, Tree: h.Tree}
 	result.NotBuilt = p.sayNotBuilt(found.NotBuilt)
 	switch {
 	case found.Gaps != nil:

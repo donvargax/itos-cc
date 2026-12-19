@@ -86,7 +86,7 @@ type Run struct {
 	NoAnnotate          bool        `name:"no-annotate" help:"do not write the summary comment into source files"`
 	Since               string      `placeholder:"REF" help:"judge only the functions the commits since REF changed (git diff REF...HEAD)"`
 	FailUncovered       *cli.Choice `enum:"functions,lines" help:"fail on uncovered mutants, executable Go coverage blocks and executable Python, TypeScript, Kotlin and Dart lines; =lines, with --since, only on the lines the range changed"`
-	ReportOnly          bool        `help:"report survivors and uncovered findings without failing a completed run"`
+	ReportOnly          bool        `help:"report survivors and uncovered findings without failing a completed run; an explicit --fail-uncovered=lines still fails"`
 	FailFast            bool        `help:"stop at the first actionable failure, cancelling the work still running; Linux and macOS"`
 	Count               int         `placeholder:"N" help:"judge at most N committed mutation sites freshly, drawn across the whole selection; Linux and macOS"`
 	Seed                string      `placeholder:"TEXT" help:"with --count, seed the draw with TEXT instead of the HEAD commit's id"`

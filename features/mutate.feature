@@ -7222,21 +7222,21 @@ Feature: Mutation testing
     @slice-81 @ID-MUT-434
     Scenario: A changed line with no test coverage stays visible in a report
       Given a committed change adding an executable line the tests do not reach
-      When I run mutation run with --report-only --since base --fail-uncovered=lines --json on that change
+      When I run mutation run with --report-only --since base --json on that change
       Then the JSON report identifies the uncovered line
       And the exit code is 0
 
-    # bug-19 (#121) separates the two choices in ID-MUT-434. Once live,
-    # 434 keeps exit 0 without --fail-uncovered. An explicit line check
+    # bug-19 (#121) separates the two choices in ID-MUT-434: 434 keeps
+    # exit 0 without --fail-uncovered. An explicit line check
     # still fails on a missed changed line, even when survivors are advisory.
-    @wip @bug-19 @ID-MUT-444
+    @bug-19 @ID-MUT-444
     Scenario: An explicit changed-line check fails a report-only run
       Given a committed change adding an executable line the tests do not reach
       When I run mutation run with --report-only --since base --fail-uncovered=lines --json on that change
       Then the failed JSON report names the uncovered file and line
       And the exit code is 1
 
-    @wip @bug-19 @ID-MUT-445
+    @bug-19 @ID-MUT-445
     Scenario: An explicit changed-line check fails a counted report-only run
       Given a committed change adding an executable line the tests do not reach
       And itos-cc makes counted runs on this system
@@ -7244,7 +7244,7 @@ Feature: Mutation testing
       Then the failed JSON report names the uncovered file and line
       And the exit code is 1
 
-    @wip @bug-19 @ID-MUT-446
+    @bug-19 @ID-MUT-446
     Scenario: A covered survivor stays advisory when changed-line coverage is required
       Given a committed change with one selectable mutant that survives on a covered line
       When I run mutation run with --report-only --count 1 --since base --fail-uncovered=lines --json on that change

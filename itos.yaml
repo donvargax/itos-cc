@@ -196,11 +196,10 @@ ci:
 # is judged (no agent mutates this code on its machine, and the nightly
 # records once a day), so a check reading .metrics/mutate/ (mutation
 # check) would fail every Go push. --report-only (T-253): a surviving
-# mutant and an uncovered line are printed for the review in a few weeks,
-# not repaired per push, and fail nothing; a baseline, preparation, trial
-# or coverage failure still fails the push. --fail-uncovered=lines holds
-# the report to the lines the range adds or changes (itos-cc's =lines): old
-# uncovered code beside a change is not the range's. --seed {base} draws
+# mutant is printed for the review in a few weeks, not repaired per push,
+# and uncovered lines fail nothing; a baseline, preparation or trial
+# failure still fails the push. No --fail-uncovered: since bug-19 an
+# explicit =lines fails under --report-only too. --seed {base} draws
 # the site by the range's start, not HEAD (itos-cc's default seed). A range
 # with no site passes. Both jobs set up what any drawn site needs, as
 # nightly.yml does: Go, Node and npm ci in viewer/, without which a viewer
@@ -211,4 +210,4 @@ ci:
 proof:
   code:
     paths: ["**/*.go", "viewer/src/**/*.ts"]
-    check: "go run ./cmd/itos-cc mutation run --report-only --count 1 --since {base} --seed {base} --fail-uncovered=lines --json"
+    check: "go run ./cmd/itos-cc mutation run --report-only --count 1 --since {base} --seed {base} --json"

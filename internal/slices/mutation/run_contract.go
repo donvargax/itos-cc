@@ -395,8 +395,9 @@ same snapshot judges them whole. --fail-uncovered alone is
 --fail-fast runs too; without --since it is flags.conflict.
 
 --report-only exits 0 when a completed run finds only survivors, flaky mutants
-or uncovered mutants or statements. The same applies to --count and
-changed-line findings. Each unexcepted survivor and each flaky mutant (rule
+or uncovered mutants or statements, --count runs too. An explicit
+--fail-uncovered=lines is the exception: an uncovered mutant or statement on a
+changed line still fails the run, and survivors stay reports. Each unexcepted survivor and each flaky mutant (rule
 mutation.flaky, with its outcomes, a sign of a nondeterministic test) gets its
 own line, on stderr with --json. The JSON
 keeps the finding records in "problems" and includes "itos_proof" on success.
@@ -606,7 +607,7 @@ Each line keeps its coverage's sources, "in-process" and "integration".`,
 			"interrupted               SIGINT or SIGTERM stopped the run, whose report keeps what it finished",
 		},
 		Exits: []cli.Exit{
-			{Code: 0, Meaning: "every mutant that ran was killed, or --report-only completed with just survivor, flaky or uncovered findings"},
+			{Code: 0, Meaning: "every mutant that ran was killed, or --report-only completed with just survivor, flaky or (without --fail-uncovered=lines) uncovered findings"},
 			{Code: 1, Meaning: "a mutant survived or is flaky, a mutant is uncovered with --fail-uncovered or named by --site, coverage measured nothing where it has mutants to judge, an exception is stale, a file's tests fail before any mutant, the list command of mutation.tests failed, a selection of listed tests fails without any mutant, or with --count or --site a preparation step failed or a selected mutant is not judged"},
 			{Code: cli.CodeUsage, Meaning: "a usage or config error: a bad flag or path, a --since ref that is no commit, --since with --changed, --fail-uncovered=lines without --since, a --count or --repeat below 1, --seed or --repeat without --count or --site, committed content --count cannot judge, a --site that names no mutant, or an itos-cc.yaml that cannot be read"},
 			{Code: cli.CodeEnvironment, Meaning: "--changed or --since outside a git repository; with --fail-uncovered, a coverage tool missing where it has mutants to judge; --count or --site outside a Git repository with a commit, on Windows, or with a required tool missing; a --site in a file only another system builds; --fail-fast on Windows"},

@@ -122,7 +122,9 @@ included, prints the object too, with `"ok": false` and its problems:
 9457's `status` gives each problem its own (decision 34); the run exits with the
 first of its failures' codes in the order above. A completed
 `mutation run --report-only` can report survivor, flaky and uncovered findings in
-`problems` with `"ok": true` and exit 0. Each finding retains its usual `exit`
+`problems` with `"ok": true` and exit 0. With an explicit `--fail-uncovered=lines`
+the uncovered findings (`mutation.uncovered`, `mutation.uncovered-statement`)
+still fail the run. Each finding retains its usual `exit`
 value. The other keys besides
 `message` and `fix` are the problem's subject. A subject key is never
 named `rule`, `message`, `fix` or `exit`: these are reserved, and

@@ -1360,14 +1360,15 @@ Mutation testing runs in three places, never on an agent's machine (AGENTS.md, q
 - The code proof, `itos.yaml`'s `proof.code`, in the ci jobs of `ci.yml` and `cd.yml` on every
   push whose range touches a Go file or `viewer/src`'s TypeScript (T-187): the itos-cc built
   from the pushed tree runs `mutation run --report-only --count 1 --since {base} --seed {base}
-  --fail-uncovered=lines --json`, one site of the range's changed functions judged freshly with
-  no cache, seeded by the range's start so a repair push re-judges what failed, and strict
-  coverage of the lines the range adds or changes. A range with no site passes. Its listed
+  --json`, one site of the range's changed functions judged freshly with
+  no cache, seeded by the range's start so a repair push re-judges what failed. A range with no
+  site passes. Its listed
   tests are the scenarios `TestScenarios` runs (`tools/bin/listed-scenarios`, above), since a
   counted run fails closed on a listed test with no per-ID coverage data. It is report-only
-  (T-253): a survivor or an uncovered line is printed for the review in a few weeks, not
-  repaired per push, and fails nothing; a baseline, preparation, trial or coverage failure still
-  fails the push. The exceptions in `itos-cc.yaml` stay as they are.
+  (T-253): a survivor is printed for the review in a few weeks, not repaired per push, and
+  fails nothing, and uncovered lines fail nothing; a baseline, preparation or trial failure
+  still fails the push. It passes no `--fail-uncovered`, as an explicit `=lines` fails under
+  `--report-only` too (bug-19). The exceptions in `itos-cc.yaml` stay as they are.
 - `cd.yml`'s sample job on every push that is not prose alone, on Linux (T-188): `mutation
   sample --count 10` re-runs ten recorded kills or survivors of `.metrics/mutate/`, seeded by
   the HEAD commit, and fails when an outcome differs from the one recorded, so a kill gone stale

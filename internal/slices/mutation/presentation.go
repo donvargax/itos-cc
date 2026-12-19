@@ -19,23 +19,29 @@ type Presentation struct {
 	UI         *cli.UI
 	JSON       bool
 	ReportOnly bool
-	Root       string
-	Tree       selport.Tree
-	Problems   []*cli.Problem
+	// ChangedLines is an explicit --fail-uncovered=lines, whose uncovered
+	// findings fail under --report-only too.
+	ChangedLines bool
+	Root         string
+	Tree         selport.Tree
+	Problems     []*cli.Problem
 }
 
 func (p *Presentation) report(problem *cli.Problem) { p.Problems = append(p.Problems, problem) }
 
 // reportFindings keeps the usual finding records and removes their effect on
-// the exit status (flaky ones too) after a completed report-only run.
+// the exit status (flaky ones too) after a completed report-only run. With
+// ChangedLines the uncovered ones still fail (bug-19).
 func (p *Presentation) reportFindings(completed bool) {
 	if !p.ReportOnly || !completed {
 		return
 	}
 	for _, problem := range p.Problems {
 		switch problem.Rule {
-		case "mutation.survived", "mutation.flaky", "mutation.uncovered", "mutation.uncovered-statement":
+		case "mutation.survived", "mutation.flaky":
 			problem.Advisory = true
+		case "mutation.uncovered", "mutation.uncovered-statement":
+			problem.Advisory = !p.ChangedLines
 		}
 	}
 }
