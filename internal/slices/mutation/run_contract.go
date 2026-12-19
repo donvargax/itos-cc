@@ -395,11 +395,10 @@ same snapshot judges them whole. --fail-uncovered alone is
 --fail-fast runs too; without --since it is flags.conflict.
 
 --report-only exits 0 when a completed run finds only survivors, flaky mutants
-or uncovered mutants or statements, --count runs too. An explicit
---fail-uncovered=lines is the exception: an uncovered mutant or statement on a
-changed line still fails the run, and survivors stay reports. Each unexcepted survivor and each flaky mutant (rule
-mutation.flaky, with its outcomes, a sign of a nondeterministic test) gets its
-own line, on stderr with --json. The JSON
+or uncovered mutants or statements, --count runs too; an explicit
+--fail-uncovered=lines still fails uncovered changed lines. Each unexcepted
+survivor and each flaky mutant (rule mutation.flaky, with its outcomes, a sign
+of a nondeterministic test) gets its own line, on stderr with --json. The JSON
 keeps the finding records in "problems" and includes "itos_proof" on success.
 Failed baselines, missing coverage evidence, failed trials and other errors
 still fail the command, as does a run that stops early.
