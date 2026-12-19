@@ -20,6 +20,8 @@ func (q *strictMutation) reportOnlySteps(sc *godog.ScenarioContext) {
 	sc.Step(`^a committed change adding an executable line the tests do not reach$`, func() error {
 		return q.reportOnlyChanged()
 	})
+	sc.Step(`^a committed change with one selectable mutant that survives on a covered line$`, q.reportOnlyCoveredChange)
+	sc.Step(`^the failed JSON report names the uncovered file and line$`, q.reportOnlyUncoveredFailed)
 	sc.Step(`^a project whose original tests fail before mutation$`, q.reportOnlyBaseline)
 	sc.Step(`^a committed project whose configured test list command fails$`, func() error {
 		return q.reportOnlyCounted(true)
@@ -223,6 +225,49 @@ func (q *strictMutation) reportOnlyCounted(listFails bool) error {
 		return err
 	}
 	return q.s.commit("report-only fixture")
+}
+
+// reportOnlyCoveredChange commits a change, after "base", to the one line of
+// Compare, whose test covers it and lets its mutant survive.
+func (q *strictMutation) reportOnlyCoveredChange() error {
+	if err := q.m.w.d.Counted(); err != nil {
+		return err
+	}
+	if err := q.reportOnlyProject(false); err != nil {
+		return err
+	}
+	w := q.m.w
+	if err := q.s.replace(q.file, "n > 5", "n > 100"); err != nil {
+		return err
+	}
+	if err := w.git("init", "-q", "-b", "main"); err != nil {
+		return err
+	}
+	if err := q.s.commit("base"); err != nil {
+		return err
+	}
+	if err := w.git("tag", "base"); err != nil {
+		return err
+	}
+	if err := q.s.replace(q.file, "n > 100", "n > 5"); err != nil {
+		return err
+	}
+	return q.s.commit("change the covered line")
+}
+
+// reportOnlyUncoveredFailed is a report that fails on the added line no test
+// reaches, and on nothing else of coverage.
+func (q *strictMutation) reportOnlyUncoveredFailed() error {
+	w := q.m.w
+	a, err := w.json()
+	if err != nil {
+		return err
+	}
+	want := []string{fmt.Sprintf("mutation.uncovered-statement %s:%d", q.file, q.changed.addedLine)}
+	if a["ok"] != false || !slices.Equal(strictChangedFacts(a), want) {
+		return fmt.Errorf("want a failed report with %v: %s", want, w.report())
+	}
+	return nil
 }
 
 func (q *strictMutation) reportOnlyChanged() error {
