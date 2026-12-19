@@ -7119,10 +7119,7 @@ items:
     title: "mutation run: enforce explicit changed-line coverage under --report-only"
     phase: 1
     owner: donvargax
-    status: doing
+    status: done
     depends_on: []
     kind: bug
-    why: >
-      A caller needs survivors reported while uncovered changed executable lines still fail when
-      explicitly requested. Keep the default report-only exit status.
     refs: [donvargax/itos-cc#121]
