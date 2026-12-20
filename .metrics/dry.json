@@ -2935,8 +2935,8 @@
       },
       "right": {
         "file": "internal/slices/mutation/presentation.go",
-        "start_line": 246,
-        "end_line": 252,
+        "start_line": 252,
+        "end_line": 258,
         "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation",
         "name": "repointFirst",
         "nodes": 36
@@ -4886,8 +4886,8 @@
         },
         {
           "file": "internal/slices/mutation/presentation.go",
-          "start_line": 246,
-          "end_line": 252,
+          "start_line": 252,
+          "end_line": 258,
           "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation",
           "name": "repointFirst",
           "nodes": 36
