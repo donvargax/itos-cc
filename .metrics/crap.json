@@ -7544,8 +7544,8 @@
       "start_line": 34,
       "end_line": 67,
       "complexity": 13,
-      "coverage": 73.9,
-      "crap": 16
+      "coverage": 78.3,
+      "crap": 14.7
     },
     {
       "namespace": "github.com/donvargax/itos-cc/internal/processes",
