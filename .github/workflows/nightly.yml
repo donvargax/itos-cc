@@ -16,8 +16,8 @@ name: Nightly
 #
 # One job cannot finish the repository within GitHub's six hours, so the
 # mutate job is a matrix of disjoint path groups, each with that limit to
-# itself (T-258). The plan job holds the groups and fails when a source is in
-# none of them; mutate-publish then puts every group's JSON report into one
+# itself (T-258). The plan job holds the groups and fails when a package or a
+# source is in none of them, and the night's commit then says it is partial; mutate-publish then puts every group's JSON report into one
 # artifact, mutation-reports, and commits their results together.
 #
 # Beside it, on runners of their own: the processes-machine job runs the
@@ -75,16 +75,23 @@ jobs:
           )
           echo "groups=$groups" >> "$GITHUB_OUTPUT"
 
-      # A source no group names would drop out of the night unseen. mutation
-      # list, which runs no test, names every source with a site, after
-      # itos-cc.yaml's exclude. The mutate jobs run even when this fails.
+      # A package or source no group names would drop out of the night unseen.
+      # go list names every Go package's files, a package with no mutation site
+      # among them, less what itos-cc.yaml's exclude leaves out (features/ and
+      # the porttest folders); mutation list, which runs no test, names every
+      # source with a site, the viewer's too. The mutate jobs run even when
+      # this fails.
       - name: Every source is in a group
         env:
           MUTATION_GROUPS: ${{ steps.groups.outputs.groups }}
         shell: bash
         run: |
           go run ./cmd/itos-cc mutation list --json > "$RUNNER_TEMP/sites.json"
-          jq -r '.sites[].file' "$RUNNER_TEMP/sites.json" | sort -u > "$RUNNER_TEMP/files"
+          go list -f '{{range .GoFiles}}{{$.Dir}}/{{.}}{{"\n"}}{{end}}{{range .CgoFiles}}{{$.Dir}}/{{.}}{{"\n"}}{{end}}' ./... > "$RUNNER_TEMP/go-files"
+          {
+            jq -r '.sites[].file' "$RUNNER_TEMP/sites.json"
+            sed -e '/^$/d' -e "s|^$PWD/||" "$RUNNER_TEMP/go-files" | sed -E '\#^features/|(^|/)porttest/#d'
+          } | sort -u > "$RUNNER_TEMP/files"
           # Unquoted, so the globs expand as they do for mutation run.
           paths=()
           for path in $(jq -r '.[].paths' <<< "$MUTATION_GROUPS"); do paths+=("$path"); done
@@ -230,12 +237,14 @@ jobs:
           path: ${{ runner.temp }}/groups/*.json
 
       # The subject says how far the night got (T-46): the whole repository
-      # only when every group's exit status is 0 or 1.
+      # only when the plan job passed, so the groups hold every source, and
+      # every group's exit status is 0 or 1.
       - name: Commit .metrics/mutate/
         if: ${{ always() }}
         env:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           MUTATION_GROUPS: ${{ needs.plan.outputs.groups }}
+          PLAN: ${{ needs.plan.result }}
         shell: bash
         run: |
           if [ "$GITHUB_REF" != refs/heads/main ]; then
@@ -243,6 +252,9 @@ jobs:
             exit 0
           fi
           cut=""
+          if [ "$PLAN" != success ]; then
+            cut+="- the plan job, $PLAN, so a source may be in no group"$'\n'
+          fi
           for name in $(jq -r '.[].name' <<< "$MUTATION_GROUPS"); do
             status=$(cat "$RUNNER_TEMP/groups/$name.status" 2>/dev/null || echo unknown)
             case "$status" in
@@ -272,7 +284,7 @@ jobs:
             how="It finished over the whole repository."
           else
             subject="chore: record partial nightly mutation results"
-            how="These groups were cut off before they finished, so this is what they judged"$'\n\n'"${cut%$'\n'}"
+            how="It did not judge the whole repository, so this is what it judged"$'\n\n'"${cut%$'\n'}"
           fi
           echo "$subject"
           cat > "$RUNNER_TEMP/message" <<EOF

@@ -1376,12 +1376,12 @@ Mutation testing runs in three places, never on an agent's machine (AGENTS.md, q
 - The nightly mutation workflow, `nightly.yml`, over the whole repository, committing
   `.metrics/mutate/` back. One job cannot finish it in GitHub's six hours, so `mutate` is a
   matrix of disjoint path groups (T-258), written once in the `plan` job, which fails when a
-  source with a mutation site is in none: a new source directory goes in one of them. Each group
+  Go package or a source with a mutation site is in none: a new source directory goes in one of them. Each group
   has 330 minutes, and one that fails or is cut off leaves the others running. `mutate-publish`
   puts each group's JSON report, `<group>.json`, into one artifact, `mutation-reports`, and
   commits the groups' results together: "chore: record the nightly mutation results" when every
-  group finished, else "chore: record partial nightly mutation results", naming those that did
-  not, with what they judged. The run is `mutation run --report-only`, so a night whose only
+  group finished and `plan` passed, else "chore: record partial nightly mutation results", naming the groups that
+  did not finish, or `plan`, with what was judged. The run is `mutation run --report-only`, so a night whose only
   findings are survivors or uncovered code is green and prints them, and red means a run or
   another step failed (T-229, T-253).
 

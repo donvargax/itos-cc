@@ -1371,8 +1371,8 @@ is written to run `itos-cc mutation run --report-only --no-annotate --json` at 0
 so a night whose only findings are survivors is green, and to commit
 `.metrics/mutate/` back whether or not the job passes; copy them as a starting
 point. The whole repository takes longer than one job may run, so it runs as a
-matrix of jobs, each given its own group of paths, and fails when a source is
-in no group. A last job puts every group's JSON report, `<group>.json`, into
+matrix of jobs, each given its own group of paths, and fails when a package
+or source is in no group. A last job puts every group's JSON report, `<group>.json`, into
 one artifact, `mutation-reports`, and commits their results together. Each job
 interrupts its run before the job's time limit, and mutation run keeps what it
 finished, so a night with a group cut off commits that, under a subject that
