@@ -7908,3 +7908,21 @@
     headers and the README say so.
   done_when:
     - run: "! grep -q '^  pull_request:' .github/workflows/cd.yml"
+- id: T-258
+  type: ci
+  title: Run Nightly mutation in parallel groups and publish their reports together
+  why: >
+    Run 51018845720 stopped after 330 minutes with only 6360 of 10577 trials visible. Four nights
+    stopped at that deadline at different sites. Fix bug-20 in CI. Split the full Nightly mutation
+    run across a matrix of disjoint package groups that fit under the 360-minute job limit. Fail
+    when any eligible package has no group. Keep all sources, including viewer and tools, normal
+    kill reuse, existing exceptions, tests, deadlines and report-only semantics. Preserve
+    independent group results on failure. Publish one artifact containing one JSON report per group.
+    Today people read JSON in the job log. No repository program consumes that JSON. People will
+    read the group files together from the artifact. The commit step reads status, and must use the
+    group outcomes to distinguish partial results. Commit the combined .metrics/mutate/ changes once
+    on main, including removals and available partial results. Later runs and the CD sample still
+    read those snapshots. Verify a green full Nightly on main, the reports, snapshot commit and
+    elapsed time.
+  done_when:
+    - run: go tool actionlint .github/workflows/nightly.yml
