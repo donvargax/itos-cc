@@ -161,7 +161,7 @@ build-tagged file holds only a call one OS lacks, with no mutation site: `intern
   holds each domain package to 80% statement coverage from its own tests.
 - **Mutation measures the spec.** A surviving mutant is a missing scenario or unobservable code,
   never a missing unit test. Mutation proof is off for this repository's pushes (decision 40), and
-  its nightly run does not yet finish over the whole repository (T-46); no agent runs it locally
+  its nightly run judges the whole repository in groups (T-258); no agent runs it locally
   (`AGENTS.md`).
 - **Assertions can fail.** `tools/bin/step-strictness` edits a scenario's expectation, sees the
   step fail and restores it, a local check, never a gate.
@@ -175,7 +175,7 @@ build-tagged file holds only a call one OS lacks, with no mutation site: `intern
 | Push | itos's `pre-push`, then `tools/hooks/pre-push` (T-177) | `go vet ./...` on the rebased working tree, compiling every package and its tests | `itos push` rebases first, so two pushes that each compiled alone but clash together are refused before main breaks; seconds, `tools/bin/pre-push-check` proves it |
 | Push gate | `ci.yml`, Linux | the ci job: the commit rules and `itos.yaml`'s `ci.steps`; the test job: every package's Go tests, the in-process suite among them | what itos push and itos work done wait on; minutes (decision 48) |
 | Full suite | `cd.yml`, Linux, macOS, Windows | the ci job again, every Go test on three systems, every scenario through both drivers, the real language tools (`languages`, `dart`), then the release | slow and cross-system; the only workflow that cuts a release |
-| Nightly | `nightly.yml` | a whole mutation run committing `.metrics/mutate/`, or what it judged when cut off at 330 minutes; beside it, crap, dry and scrap over the whole repository committing their snapshots, with no threshold (T-190) | the costliest check; no run finishes yet (T-46); it runs report-only, so survivors alone leave it green and red is a failure (T-229, T-253) |
+| Nightly | `nightly.yml` | a whole mutation run in parallel path groups, their reports in one artifact and `.metrics/mutate/` committed once, with what a group cut off at 330 minutes judged (T-258); beside it, crap, dry and scrap over the whole repository committing their snapshots, with no threshold (T-190) | the costliest check; one job could not finish it (T-46); it runs report-only, so survivors alone leave it green and red is a failure (T-229, T-253) |
 | By hand | `refactor-proof.yml` | baseline and refactored binaries compared over the whole binary suite and listed edge cases | once, at a refactor's end |
 
 `ci.steps` runs in cost order and stops at the first failure: `itos config check`,

@@ -1370,10 +1370,13 @@ nightly job, [`.github/workflows/nightly.yml`](.github/workflows/nightly.yml),
 is written to run `itos-cc mutation run --report-only --no-annotate --json` at 09:00 UTC,
 so a night whose only findings are survivors is green, and to commit
 `.metrics/mutate/` back whether or not the job passes; copy them as a starting
-point. It interrupts the run before the
-job's time limit, and mutation run keeps what it finished, so a night cut off
-commits that, under a subject that says it is partial. No whole run of this
-repository finishes within a job's time limit yet (T-46). This repository's
+point. The whole repository takes longer than one job may run, so it runs as a
+matrix of jobs, each given its own group of paths, and fails when a source is
+in no group. A last job puts every group's JSON report, `<group>.json`, into
+one artifact, `mutation-reports`, and commits their results together. Each job
+interrupts its run before the job's time limit, and mutation run keeps what it
+finished, so a night with a group cut off commits that, under a subject that
+says it is partial (T-46). This repository's
 mutants are meant to be killed by its scenarios run in process, which its
 [`itos-cc.yaml`](itos-cc.yaml) lists as `mutation.tests` (T-184): a mutant
 its package's tests leave alive runs the scenarios that reach its line.
@@ -1842,7 +1845,7 @@ tree (T-187), which logs what it judged, as `Code proof summary: judged=1; unit=
 that it has no summary when the range holds no site; `cd.yml`'s sample job re-runs ten recorded
 mutation results on every push that is not prose alone (T-188); and
 [`nightly.yml`](.github/workflows/nightly.yml), the nightly mutation run, judges the whole
-repository and commits `.metrics/mutate/`, while its snapshots job runs `itos-cc crap`, `dry` and
+repository in parallel groups and commits `.metrics/mutate/`, while its snapshots job runs `itos-cc crap`, `dry` and
 `scrap` over the whole repository and commits `.metrics/crap.json`, `.metrics/dry.json` and
 `.metrics/scrap.json`, with no threshold, so `serve` has them in every clone (T-190).
 CI's golangci-lint covers the whole module, `./...`.

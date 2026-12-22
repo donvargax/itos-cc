@@ -1374,14 +1374,19 @@ Mutation testing runs in three places, never on an agent's machine (AGENTS.md, q
   the HEAD commit, and fails when an outcome differs from the one recorded, so a kill gone stale
   while its function stayed unchanged is caught. `ci.yml` runs no sample, to stay fast.
 - The nightly mutation workflow, `nightly.yml`, over the whole repository, committing
-  `.metrics/mutate/` back: a run interrupted at 330 minutes commits what it judged as "chore:
-  record partial nightly mutation results", one that finished "chore: record the nightly mutation
-  results" (T-46's run 39930716718 judged all 8378 mutants in 4 h 22 min). The run is
-  `mutation run --report-only`, so a night whose only findings are survivors or uncovered code is
-  green and prints them, and red means the run or another step failed (T-229, T-253).
+  `.metrics/mutate/` back. One job cannot finish it in GitHub's six hours, so `mutate` is a
+  matrix of disjoint path groups (T-258), written once in the `plan` job, which fails when a
+  source with a mutation site is in none: a new source directory goes in one of them. Each group
+  has 330 minutes, and one that fails or is cut off leaves the others running. `mutate-publish`
+  puts each group's JSON report, `<group>.json`, into one artifact, `mutation-reports`, and
+  commits the groups' results together: "chore: record the nightly mutation results" when every
+  group finished, else "chore: record partial nightly mutation results", naming those that did
+  not, with what they judged. The run is `mutation run --report-only`, so a night whose only
+  findings are survivors or uncovered code is green and prints them, and red means a run or
+  another step failed (T-229, T-253).
 
 `nightly.yml` also records the other snapshots (T-190). Its snapshots job, on a runner of its own
-so the mutation run's 330 minutes are untouched, runs `itos-cc crap`, `dry` and `scrap` over the
+so the mutation groups' 330 minutes are untouched, runs `itos-cc crap`, `dry` and `scrap` over the
 whole repository with the itos-cc built from the tree, and commits `.metrics/crap.json`,
 `.metrics/dry.json` and `.metrics/scrap.json` back as "chore: record the nightly crap, dry and
 scrap snapshots", so `serve`'s CRAP bands and duplicates, and scrap's comparison with its previous
