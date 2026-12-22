@@ -7,13 +7,13 @@
     {
       "namespace": "RoutedEdge",
       "name": "RoutedEdge",
-      "hash": "79eb542ad0fde5a9",
+      "hash": "0ea38f06dc360a3b",
       "start_line": 9,
-      "end_line": 39,
+      "end_line": 43,
       "killed": 0,
       "survived": 0,
-      "uncovered": 14,
-      "sites": 14,
+      "uncovered": 17,
+      "sites": 17,
       "mutants": [
         {
           "line": 11,
@@ -49,80 +49,104 @@
         },
         {
           "line": 23,
-          "column": 20,
-          "offset": 422,
+          "column": 23,
+          "offset": 425,
           "original": "?.",
           "replacement": ".",
           "outcome": "uncovered"
         },
         {
           "line": 23,
+          "column": 100,
+          "offset": 502,
+          "original": "??",
+          "replacement": "||",
+          "outcome": "uncovered"
+        },
+        {
+          "line": 24,
+          "column": 20,
+          "offset": 528,
+          "original": "?.",
+          "replacement": ".",
+          "outcome": "uncovered"
+        },
+        {
+          "line": 24,
           "column": 27,
-          "offset": 429,
+          "offset": 535,
           "original": "===",
           "replacement": "!==",
           "outcome": "uncovered"
         },
         {
-          "line": 23,
+          "line": 24,
           "column": 52,
-          "offset": 454,
+          "offset": 560,
           "original": ">",
           "replacement": ">=",
           "outcome": "uncovered"
         },
         {
-          "line": 23,
+          "line": 24,
           "column": 54,
-          "offset": 456,
+          "offset": 562,
           "original": "1",
           "replacement": "0",
           "outcome": "uncovered"
         },
         {
-          "line": 23,
+          "line": 24,
           "column": 98,
-          "offset": 500,
+          "offset": 606,
           "original": "&&",
           "replacement": "||",
           "outcome": "uncovered"
         },
         {
-          "line": 23,
+          "line": 24,
           "column": 112,
-          "offset": 514,
+          "offset": 620,
           "original": ">",
           "replacement": ">=",
           "outcome": "uncovered"
         },
         {
-          "line": 23,
+          "line": 24,
           "column": 114,
-          "offset": 516,
+          "offset": 622,
           "original": "1",
           "replacement": "0",
           "outcome": "uncovered"
         },
         {
-          "line": 27,
-          "column": 13,
-          "offset": 664,
+          "line": 28,
+          "column": 16,
+          "offset": 773,
           "original": "&&",
           "replacement": "||",
           "outcome": "uncovered"
         },
         {
-          "line": 30,
+          "line": 31,
+          "column": 13,
+          "offset": 832,
+          "original": "&&",
+          "replacement": "||",
+          "outcome": "uncovered"
+        },
+        {
+          "line": 34,
           "column": 42,
-          "offset": 753,
+          "offset": 921,
           "original": "?.",
           "replacement": ".",
           "outcome": "uncovered"
         },
         {
-          "line": 30,
+          "line": 34,
           "column": 49,
-          "offset": 760,
+          "offset": 928,
           "original": "??",
           "replacement": "||",
           "outcome": "uncovered"

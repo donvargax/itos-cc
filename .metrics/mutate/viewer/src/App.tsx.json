@@ -36,13 +36,13 @@
     {
       "namespace": "App",
       "name": "Canvas",
-      "hash": "fb97ba6cf0a9e322",
+      "hash": "7e0b6dfa61e45ba2",
       "start_line": 29,
-      "end_line": 209,
+      "end_line": 210,
       "killed": 0,
       "survived": 0,
-      "uncovered": 76,
-      "sites": 76,
+      "uncovered": 78,
+      "sites": 78,
       "mutants": [
         {
           "line": 33,
@@ -269,9 +269,25 @@
           "outcome": "uncovered"
         },
         {
+          "line": 111,
+          "column": 78,
+          "offset": 2734,
+          "original": ">",
+          "replacement": ">=",
+          "outcome": "uncovered"
+        },
+        {
+          "line": 111,
+          "column": 80,
+          "offset": 2736,
+          "original": "0",
+          "replacement": "1",
+          "outcome": "uncovered"
+        },
+        {
           "line": 112,
           "column": 28,
-          "offset": 2755,
+          "offset": 2794,
           "original": "?.",
           "replacement": ".",
           "outcome": "uncovered"
@@ -279,7 +295,7 @@
         {
           "line": 112,
           "column": 35,
-          "offset": 2762,
+          "offset": 2801,
           "original": "===",
           "replacement": "!==",
           "outcome": "uncovered"
@@ -287,7 +303,7 @@
         {
           "line": 112,
           "column": 46,
-          "offset": 2773,
+          "offset": 2812,
           "original": "&&",
           "replacement": "||",
           "outcome": "uncovered"
@@ -295,7 +311,7 @@
         {
           "line": 112,
           "column": 67,
-          "offset": 2794,
+          "offset": 2833,
           "original": "===",
           "replacement": "!==",
           "outcome": "uncovered"
@@ -303,7 +319,7 @@
         {
           "line": 114,
           "column": 35,
-          "offset": 2914,
+          "offset": 2953,
           "original": "+",
           "replacement": "-",
           "outcome": "uncovered"
@@ -311,7 +327,7 @@
         {
           "line": 122,
           "column": 11,
-          "offset": 3109,
+          "offset": 3148,
           "original": "!",
           "replacement": "",
           "outcome": "uncovered"
@@ -319,7 +335,7 @@
         {
           "line": 123,
           "column": 48,
-          "offset": 3174,
+          "offset": 3213,
           "original": "===",
           "replacement": "!==",
           "outcome": "uncovered"
@@ -327,7 +343,7 @@
         {
           "line": 124,
           "column": 12,
-          "offset": 3194,
+          "offset": 3233,
           "original": "?.",
           "replacement": ".",
           "outcome": "uncovered"
@@ -335,7 +351,7 @@
         {
           "line": 135,
           "column": 9,
-          "offset": 3373,
+          "offset": 3412,
           "original": "!",
           "replacement": "",
           "outcome": "uncovered"
@@ -343,7 +359,7 @@
         {
           "line": 135,
           "column": 14,
-          "offset": 3378,
+          "offset": 3417,
           "original": "||",
           "replacement": "&&",
           "outcome": "uncovered"
@@ -351,7 +367,7 @@
         {
           "line": 135,
           "column": 23,
-          "offset": 3387,
+          "offset": 3426,
           "original": "===",
           "replacement": "!==",
           "outcome": "uncovered"
@@ -359,7 +375,7 @@
         {
           "line": 135,
           "column": 32,
-          "offset": 3396,
+          "offset": 3435,
           "original": "||",
           "replacement": "&&",
           "outcome": "uncovered"
@@ -367,7 +383,7 @@
         {
           "line": 135,
           "column": 41,
-          "offset": 3405,
+          "offset": 3444,
           "original": "===",
           "replacement": "!==",
           "outcome": "uncovered"
@@ -375,7 +391,7 @@
         {
           "line": 136,
           "column": 40,
-          "offset": 3464,
+          "offset": 3503,
           "original": "?.",
           "replacement": ".",
           "outcome": "uncovered"
@@ -383,7 +399,7 @@
         {
           "line": 136,
           "column": 49,
-          "offset": 3473,
+          "offset": 3512,
           "original": "??",
           "replacement": "||",
           "outcome": "uncovered"
@@ -391,7 +407,7 @@
         {
           "line": 137,
           "column": 16,
-          "offset": 3499,
+          "offset": 3538,
           "original": "===",
           "replacement": "!==",
           "outcome": "uncovered"
@@ -399,7 +415,7 @@
         {
           "line": 137,
           "column": 27,
-          "offset": 3510,
+          "offset": 3549,
           "original": "&&",
           "replacement": "||",
           "outcome": "uncovered"
@@ -407,7 +423,7 @@
         {
           "line": 137,
           "column": 49,
-          "offset": 3532,
+          "offset": 3571,
           "original": "!==",
           "replacement": "===",
           "outcome": "uncovered"
@@ -415,7 +431,7 @@
         {
           "line": 144,
           "column": 17,
-          "offset": 3701,
+          "offset": 3740,
           "original": "===",
           "replacement": "!==",
           "outcome": "uncovered"
@@ -423,7 +439,7 @@
         {
           "line": 145,
           "column": 17,
-          "offset": 3737,
+          "offset": 3776,
           "original": "===",
           "replacement": "!==",
           "outcome": "uncovered"
@@ -431,7 +447,7 @@
         {
           "line": 145,
           "column": 29,
-          "offset": 3749,
+          "offset": 3788,
           "original": "&&",
           "replacement": "||",
           "outcome": "uncovered"
@@ -439,7 +455,7 @@
         {
           "line": 145,
           "column": 41,
-          "offset": 3761,
+          "offset": 3800,
           "original": "?.",
           "replacement": ".",
           "outcome": "uncovered"
@@ -447,7 +463,7 @@
         {
           "line": 145,
           "column": 48,
-          "offset": 3768,
+          "offset": 3807,
           "original": "===",
           "replacement": "!==",
           "outcome": "uncovered"
@@ -455,7 +471,7 @@
         {
           "line": 151,
           "column": 13,
-          "offset": 3964,
+          "offset": 4003,
           "original": "&&",
           "replacement": "||",
           "outcome": "uncovered"
@@ -463,7 +479,7 @@
         {
           "line": 151,
           "column": 16,
-          "offset": 3967,
+          "offset": 4006,
           "original": "!",
           "replacement": "",
           "outcome": "uncovered"
@@ -471,7 +487,7 @@
         {
           "line": 152,
           "column": 7,
-          "offset": 4077,
+          "offset": 4116,
           "original": "!",
           "replacement": "",
           "outcome": "uncovered"
@@ -479,7 +495,7 @@
         {
           "line": 152,
           "column": 12,
-          "offset": 4082,
+          "offset": 4121,
           "original": "||",
           "replacement": "&&",
           "outcome": "uncovered"
@@ -487,7 +503,7 @@
         {
           "line": 152,
           "column": 15,
-          "offset": 4085,
+          "offset": 4124,
           "original": "!",
           "replacement": "",
           "outcome": "uncovered"
@@ -495,7 +511,7 @@
         {
           "line": 152,
           "column": 24,
-          "offset": 4094,
+          "offset": 4133,
           "original": "||",
           "replacement": "&&",
           "outcome": "uncovered"
@@ -503,7 +519,7 @@
         {
           "line": 152,
           "column": 33,
-          "offset": 4103,
+          "offset": 4142,
           "original": "===",
           "replacement": "!==",
           "outcome": "uncovered"
@@ -511,7 +527,7 @@
         {
           "line": 155,
           "column": 41,
-          "offset": 4238,
+          "offset": 4277,
           "original": "?.",
           "replacement": ".",
           "outcome": "uncovered"
@@ -519,7 +535,7 @@
         {
           "line": 155,
           "column": 50,
-          "offset": 4247,
+          "offset": 4286,
           "original": "??",
           "replacement": "||",
           "outcome": "uncovered"
@@ -527,7 +543,7 @@
         {
           "line": 155,
           "column": 53,
-          "offset": 4250,
+          "offset": 4289,
           "original": "0",
           "replacement": "1",
           "outcome": "uncovered"
@@ -535,7 +551,7 @@
         {
           "line": 160,
           "column": 18,
-          "offset": 4355,
+          "offset": 4394,
           "original": ">",
           "replacement": ">=",
           "outcome": "uncovered"
@@ -543,7 +559,7 @@
         {
           "line": 160,
           "column": 20,
-          "offset": 4357,
+          "offset": 4396,
           "original": "1",
           "replacement": "0",
           "outcome": "uncovered"
@@ -551,7 +567,7 @@
         {
           "line": 160,
           "column": 22,
-          "offset": 4359,
+          "offset": 4398,
           "original": "&&",
           "replacement": "||",
           "outcome": "uncovered"
@@ -559,7 +575,7 @@
         {
           "line": 161,
           "column": 75,
-          "offset": 4438,
+          "offset": 4477,
           "original": "===",
           "replacement": "!==",
           "outcome": "uncovered"
@@ -567,7 +583,7 @@
         {
           "line": 166,
           "column": 83,
-          "offset": 4634,
+          "offset": 4673,
           "original": "===",
           "replacement": "!==",
           "outcome": "uncovered"
@@ -575,7 +591,7 @@
         {
           "line": 173,
           "column": 54,
-          "offset": 4883,
+          "offset": 4922,
           "original": "?.",
           "replacement": ".",
           "outcome": "uncovered"
@@ -583,71 +599,71 @@
         {
           "line": 176,
           "column": 54,
-          "offset": 4995,
+          "offset": 5034,
           "original": "0",
           "replacement": "1",
           "outcome": "uncovered"
         },
         {
-          "line": 191,
+          "line": 192,
           "column": 32,
-          "offset": 5623,
-          "original": "false",
-          "replacement": "true",
-          "outcome": "uncovered"
-        },
-        {
-          "line": 194,
-          "column": 31,
-          "offset": 5810,
+          "offset": 5723,
           "original": "false",
           "replacement": "true",
           "outcome": "uncovered"
         },
         {
           "line": 195,
-          "column": 29,
-          "offset": 5845,
+          "column": 31,
+          "offset": 5910,
           "original": "false",
           "replacement": "true",
           "outcome": "uncovered"
         },
         {
-          "line": 197,
+          "line": 196,
+          "column": 29,
+          "offset": 5945,
+          "original": "false",
+          "replacement": "true",
+          "outcome": "uncovered"
+        },
+        {
+          "line": 198,
           "column": 44,
-          "offset": 5921,
+          "offset": 6021,
           "original": "true",
           "replacement": "false",
           "outcome": "uncovered"
         },
         {
-          "line": 200,
+          "line": 201,
           "column": 40,
-          "offset": 6016,
+          "offset": 6116,
           "original": "false",
           "replacement": "true",
           "outcome": "uncovered"
         },
         {
-          "line": 203,
+          "line": 204,
           "column": 33,
-          "offset": 6170,
+          "offset": 6270,
           "original": "===",
           "replacement": "!==",
           "outcome": "uncovered"
         },
         {
-          "line": 203,
+          "line": 204,
           "column": 37,
-          "offset": 6174,
+          "offset": 6274,
           "original": "0",
           "replacement": "1",
           "outcome": "uncovered"
         },
         {
-          "line": 203,
+          "line": 204,
           "column": 39,
-          "offset": 6176,
+          "offset": 6276,
           "original": "&&",
           "replacement": "||",
           "outcome": "uncovered"
@@ -658,15 +674,15 @@
       "namespace": "App",
       "name": "miniColor",
       "hash": "2b7f937808a9f511",
-      "start_line": 211,
-      "end_line": 214,
+      "start_line": 212,
+      "end_line": 215,
       "killed": 0,
       "survived": 0,
       "uncovered": 6,
       "sites": 6,
       "mutants": [
         {
-          "line": 212,
+          "line": 213,
           "column": 37,
           "offset": 81,
           "original": "?.",
@@ -674,7 +690,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 213,
+          "line": 214,
           "column": 12,
           "offset": 101,
           "original": "===",
@@ -682,7 +698,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 213,
+          "line": 214,
           "column": 51,
           "offset": 140,
           "original": "-",
@@ -690,7 +706,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 213,
+          "line": 214,
           "column": 53,
           "offset": 142,
           "original": "1",
@@ -698,7 +714,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 213,
+          "line": 214,
           "column": 56,
           "offset": 145,
           "original": "/",
@@ -706,7 +722,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 213,
+          "line": 214,
           "column": 61,
           "offset": 150,
           "original": "*",
@@ -719,8 +735,8 @@
       "namespace": "App",
       "name": "App",
       "hash": "51b8d0dab409b5c3",
-      "start_line": 216,
-      "end_line": 222,
+      "start_line": 217,
+      "end_line": 223,
       "killed": 0,
       "survived": 0,
       "uncovered": 0,

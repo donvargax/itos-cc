@@ -3,22 +3,22 @@
   "file": "viewer/src/api.ts",
   "language": "typescript",
   "tests": {
-    "viewer/src/model.test.ts": "4471452ef797dc998a6e4a210359de60208df73aad205dd3786bd95bd1f61e67"
+    "viewer/src/model.test.ts": "597a2abe5b5e808228f4659c59bfea8f29bfb359563b07235f305f1e7778a719"
   },
   "units": [
     {
       "namespace": "api",
       "name": "fetchGraph",
       "hash": "5a69b6a3b5b22478",
-      "start_line": 76,
-      "end_line": 80,
+      "start_line": 78,
+      "end_line": 82,
       "killed": 0,
       "survived": 0,
       "uncovered": 1,
       "sites": 1,
       "mutants": [
         {
-          "line": 78,
+          "line": 80,
           "column": 7,
           "offset": 93,
           "original": "!",
@@ -31,15 +31,15 @@
       "namespace": "api",
       "name": "fetchSource",
       "hash": "a726c30e3d3ccb83",
-      "start_line": 82,
-      "end_line": 86,
+      "start_line": 84,
+      "end_line": 88,
       "killed": 0,
       "survived": 0,
       "uncovered": 1,
       "sites": 1,
       "mutants": [
         {
-          "line": 84,
+          "line": 86,
           "column": 7,
           "offset": 188,
           "original": "!",
@@ -52,15 +52,15 @@
       "namespace": "api",
       "name": "subscribe",
       "hash": "ce0b3034030363a8",
-      "start_line": 91,
-      "end_line": 97,
+      "start_line": 93,
+      "end_line": 99,
       "killed": 0,
       "survived": 0,
       "uncovered": 2,
       "sites": 2,
       "mutants": [
         {
-          "line": 94,
+          "line": 96,
           "column": 34,
           "offset": 272,
           "original": "true",
@@ -68,7 +68,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 95,
+          "line": 97,
           "column": 35,
           "offset": 313,
           "original": "false",
@@ -81,15 +81,15 @@
       "namespace": "api",
       "name": "repoOf",
       "hash": "4bc9d39e4e3a16f6",
-      "start_line": 100,
-      "end_line": 102,
+      "start_line": 102,
+      "end_line": 104,
       "killed": 0,
       "survived": 0,
       "uncovered": 1,
       "sites": 1,
       "mutants": [
         {
-          "line": 101,
+          "line": 103,
           "column": 24,
           "offset": 61,
           "original": "0",

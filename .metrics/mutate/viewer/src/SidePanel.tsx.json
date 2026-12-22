@@ -182,13 +182,13 @@
     {
       "namespace": "SidePanel",
       "name": "SidePanel",
-      "hash": "a84b71c9fd1de464",
+      "hash": "6d824dc51833ff30",
       "start_line": 23,
-      "end_line": 65,
+      "end_line": 70,
       "killed": 0,
       "survived": 0,
-      "uncovered": 12,
-      "sites": 12,
+      "uncovered": 13,
+      "sites": 13,
       "mutants": [
         {
           "line": 27,
@@ -256,32 +256,40 @@
         },
         {
           "line": 45,
+          "column": 31,
+          "offset": 901,
+          "original": "+",
+          "replacement": "-",
+          "outcome": "uncovered"
+        },
+        {
+          "line": 50,
           "column": 23,
-          "offset": 872,
+          "offset": 1057,
           "original": ">",
           "replacement": ">=",
           "outcome": "uncovered"
         },
         {
-          "line": 45,
+          "line": 50,
           "column": 25,
-          "offset": 874,
+          "offset": 1059,
           "original": "0",
           "replacement": "1",
           "outcome": "uncovered"
         },
         {
-          "line": 45,
+          "line": 50,
           "column": 27,
-          "offset": 876,
+          "offset": 1061,
           "original": "&&",
           "replacement": "||",
           "outcome": "uncovered"
         },
         {
-          "line": 56,
+          "line": 61,
           "column": 27,
-          "offset": 1168,
+          "offset": 1353,
           "original": "+",
           "replacement": "-",
           "outcome": "uncovered"
@@ -292,15 +300,15 @@
       "namespace": "SidePanel",
       "name": "NodePanel",
       "hash": "aaa6897af10fc0a4",
-      "start_line": 67,
-      "end_line": 149,
+      "start_line": 72,
+      "end_line": 154,
       "killed": 0,
       "survived": 0,
       "uncovered": 44,
       "sites": 44,
       "mutants": [
         {
-          "line": 70,
+          "line": 75,
           "column": 39,
           "offset": 282,
           "original": "??",
@@ -308,7 +316,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 76,
+          "line": 81,
           "column": 29,
           "offset": 474,
           "original": "&&",
@@ -316,7 +324,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 78,
+          "line": 83,
           "column": 10,
           "offset": 556,
           "original": "&&",
@@ -324,7 +332,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 83,
+          "line": 88,
           "column": 26,
           "offset": 709,
           "original": "?.",
@@ -332,7 +340,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 83,
+          "line": 88,
           "column": 36,
           "offset": 719,
           "original": "1",
@@ -340,7 +348,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 83,
+          "line": 88,
           "column": 39,
           "offset": 722,
           "original": "??",
@@ -348,7 +356,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 96,
+          "line": 101,
           "column": 20,
           "offset": 1210,
           "original": ">",
@@ -356,7 +364,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 96,
+          "line": 101,
           "column": 22,
           "offset": 1212,
           "original": "0",
@@ -364,7 +372,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 96,
+          "line": 101,
           "column": 24,
           "offset": 1214,
           "original": "&&",
@@ -372,7 +380,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 108,
+          "line": 113,
           "column": 10,
           "offset": 1552,
           "original": "&&",
@@ -380,7 +388,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 108,
+          "line": 113,
           "column": 25,
           "offset": 1567,
           "original": ">",
@@ -388,7 +396,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 108,
+          "line": 113,
           "column": 27,
           "offset": 1569,
           "original": "0",
@@ -396,7 +404,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 108,
+          "line": 113,
           "column": 29,
           "offset": 1571,
           "original": "&&",
@@ -404,7 +412,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 109,
+          "line": 114,
           "column": 25,
           "offset": 1632,
           "original": "?.",
@@ -412,7 +420,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 109,
+          "line": 114,
           "column": 34,
           "offset": 1641,
           "original": "??",
@@ -420,7 +428,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 109,
+          "line": 114,
           "column": 37,
           "offset": 1644,
           "original": "0",
@@ -428,7 +436,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 109,
+          "line": 114,
           "column": 40,
           "offset": 1647,
           "original": ">",
@@ -436,7 +444,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 109,
+          "line": 114,
           "column": 42,
           "offset": 1649,
           "original": "0",
@@ -444,7 +452,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 109,
+          "line": 114,
           "column": 44,
           "offset": 1651,
           "original": "&&",
@@ -452,7 +460,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 110,
+          "line": 115,
           "column": 24,
           "offset": 1731,
           "original": "?.",
@@ -460,7 +468,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 110,
+          "line": 115,
           "column": 33,
           "offset": 1740,
           "original": "??",
@@ -468,7 +476,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 110,
+          "line": 115,
           "column": 36,
           "offset": 1743,
           "original": "0",
@@ -476,7 +484,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 110,
+          "line": 115,
           "column": 39,
           "offset": 1746,
           "original": ">",
@@ -484,7 +492,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 110,
+          "line": 115,
           "column": 41,
           "offset": 1748,
           "original": "0",
@@ -492,7 +500,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 110,
+          "line": 115,
           "column": 43,
           "offset": 1750,
           "original": "&&",
@@ -500,7 +508,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 111,
+          "line": 116,
           "column": 24,
           "offset": 1828,
           "original": ">",
@@ -508,7 +516,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 111,
+          "line": 116,
           "column": 26,
           "offset": 1830,
           "original": "0",
@@ -516,7 +524,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 111,
+          "line": 116,
           "column": 28,
           "offset": 1832,
           "original": "&&",
@@ -524,7 +532,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 116,
+          "line": 121,
           "column": 21,
           "offset": 1975,
           "original": ">",
@@ -532,7 +540,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 116,
+          "line": 121,
           "column": 23,
           "offset": 1977,
           "original": "0",
@@ -540,7 +548,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 116,
+          "line": 121,
           "column": 25,
           "offset": 1979,
           "original": "&&",
@@ -548,7 +556,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 128,
+          "line": 133,
           "column": 26,
           "offset": 2349,
           "original": "0",
@@ -556,7 +564,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 129,
+          "line": 134,
           "column": 31,
           "offset": 2400,
           "original": "+",
@@ -564,7 +572,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 129,
+          "line": 134,
           "column": 83,
           "offset": 2452,
           "original": "===",
@@ -572,7 +580,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 132,
+          "line": 137,
           "column": 33,
           "offset": 2586,
           "original": ">",
@@ -580,7 +588,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 132,
+          "line": 137,
           "column": 35,
           "offset": 2588,
           "original": "0",
@@ -588,7 +596,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 132,
+          "line": 137,
           "column": 37,
           "offset": 2590,
           "original": "&&",
@@ -596,7 +604,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 136,
+          "line": 141,
           "column": 39,
           "offset": 2778,
           "original": "!==",
@@ -604,7 +612,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 136,
+          "line": 141,
           "column": 48,
           "offset": 2787,
           "original": "&&",
@@ -612,7 +620,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 136,
+          "line": 141,
           "column": 58,
           "offset": 2797,
           "original": ">=",
@@ -620,7 +628,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 137,
+          "line": 142,
           "column": 43,
           "offset": 2878,
           "original": ">",
@@ -628,7 +636,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 137,
+          "line": 142,
           "column": 45,
           "offset": 2880,
           "original": "0",
@@ -636,7 +644,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 139,
+          "line": 144,
           "column": 28,
           "offset": 3007,
           "original": "&&",
@@ -644,7 +652,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 146,
+          "line": 151,
           "column": 13,
           "offset": 3169,
           "original": "&&",
@@ -657,8 +665,8 @@
       "namespace": "SidePanel",
       "name": "Routes",
       "hash": "27a5c6db20c424aa",
-      "start_line": 151,
-      "end_line": 160,
+      "start_line": 156,
+      "end_line": 165,
       "killed": 0,
       "survived": 0,
       "uncovered": 0,
@@ -669,15 +677,15 @@
       "namespace": "SidePanel",
       "name": "SourceView",
       "hash": "56cae1d0d4e77731",
-      "start_line": 162,
-      "end_line": 194,
+      "start_line": 167,
+      "end_line": 199,
       "killed": 0,
       "survived": 0,
       "uncovered": 11,
       "sites": 11,
       "mutants": [
         {
-          "line": 171,
+          "line": 176,
           "column": 12,
           "offset": 409,
           "original": "===",
@@ -685,7 +693,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 173,
+          "line": 178,
           "column": 25,
           "offset": 532,
           "original": "1",
@@ -693,7 +701,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 173,
+          "line": 178,
           "column": 38,
           "offset": 545,
           "original": "-",
@@ -701,7 +709,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 174,
+          "line": 179,
           "column": 51,
           "offset": 601,
           "original": "+",
@@ -709,7 +717,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 181,
+          "line": 186,
           "column": 27,
           "offset": 776,
           "original": "-",
@@ -717,7 +725,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 181,
+          "line": 186,
           "column": 29,
           "offset": 778,
           "original": "1",
@@ -725,7 +733,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 182,
+          "line": 187,
           "column": 26,
           "offset": 826,
           "original": "+",
@@ -733,7 +741,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 183,
+          "line": 188,
           "column": 28,
           "offset": 858,
           "original": ">=",
@@ -741,7 +749,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 183,
+          "line": 188,
           "column": 41,
           "offset": 871,
           "original": "&&",
@@ -749,7 +757,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 183,
+          "line": 188,
           "column": 46,
           "offset": 876,
           "original": "<=",
@@ -757,7 +765,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 187,
+          "line": 192,
           "column": 18,
           "offset": 1036,
           "original": "||",
@@ -770,15 +778,15 @@
       "namespace": "SidePanel",
       "name": "short",
       "hash": "d98f6ae3fca3cdbd",
-      "start_line": 196,
-      "end_line": 198,
+      "start_line": 201,
+      "end_line": 203,
       "killed": 0,
       "survived": 0,
       "uncovered": 2,
       "sites": 2,
       "mutants": [
         {
-          "line": 197,
+          "line": 202,
           "column": 52,
           "offset": 88,
           "original": "1",
@@ -786,7 +794,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 197,
+          "line": 202,
           "column": 65,
           "offset": 101,
           "original": "||",

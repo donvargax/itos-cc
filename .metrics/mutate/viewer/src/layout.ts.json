@@ -3,7 +3,7 @@
   "file": "viewer/src/layout.ts",
   "language": "typescript",
   "tests": {
-    "viewer/src/model.test.ts": "4471452ef797dc998a6e4a210359de60208df73aad205dd3786bd95bd1f61e67"
+    "viewer/src/model.test.ts": "597a2abe5b5e808228f4659c59bfea8f29bfb359563b07235f305f1e7778a719"
   },
   "units": [
     {

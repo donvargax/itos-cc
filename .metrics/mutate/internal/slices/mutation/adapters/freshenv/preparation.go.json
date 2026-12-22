@@ -4,7 +4,7 @@
   "language": "go",
   "tests": {
     "cmd/itos-cc/adapters_test.go": "323f6e6241b03e4826bc6d38fcfb0e8abfa170380149ab41b9699a3b2709a00a",
-    "cmd/itos-cc/cli_test.go": "7ff0837ac4bb2207b69a06be4e1f3771d5c9eff57df08434f7419c48f08e8e48",
+    "cmd/itos-cc/cli_test.go": "265dec7c38c37880f5114715573b0513e7dabf1c30597d9c31c9a2e87f0772e8",
     "cmd/itos-cc/coverage_test.go": "832d9e7290e4308e493b8f624ca98a7c10cb4eb3cc6306350b2a1c04956edbd7",
     "cmd/itos-cc/crap_unloaded_test.go": "a845f25efab51b46bafe064c8f1470c3b4158fbb9bf5324e3ae4dcc2510e217d",
     "cmd/itos-cc/except_renew_test.go": "4e4d9ca80a25a7b435d3de62b62854975420e09cb7d3d128d1634d79d231099e",
@@ -61,7 +61,7 @@
     "cmd/itos-cc/mutation_inputs_binding_test.go": "543c1eba0ee84a7849089575c359be16e1a2c8f30e6afa077f809fd56466e15b",
     "cmd/itos-cc/mutation_orphan_catalog_retained_test.go": "c9eec73135fbfa6343267dd358503e67d00ddfdf1ef51a05e3060a318af32f01",
     "cmd/itos-cc/mutation_orphans_test.go": "aa188cd1ddae22ad06d063dbc619d6364f9dbcc4012769678b7a6fa7d39e040f",
-    "cmd/itos-cc/mutation_parser_test.go": "8da46c61251cc69500b4e967dab08364d353cc0b38614e8557de0d7dc293cc95",
+    "cmd/itos-cc/mutation_parser_test.go": "1c77f90d126ebcec1aafde956b5b4fb2d2485e8c8642a7d02aa76a3c4fec0461",
     "cmd/itos-cc/mutation_platform_test.go": "311feaef0fb79d49fb3942147175eb24441bfa9d034602aadbc8bfaac19fb65c",
     "cmd/itos-cc/mutation_read_binding_test.go": "85ebd07d3c69bc0490d628c7a6d4393c8d44fd46d82469a580459d680d9d27ee",
     "cmd/itos-cc/mutation_removed_sites_test.go": "873d2e56bfe47a22f994fc64e3fe30cd776418129a41cdb7b56bcace4c32d847",
@@ -80,6 +80,7 @@
     "cmd/itos-cc/scenarios_exceptions_test.go": "8c7941582bcae4403b6e622c1913e93e1508f59c8de03d878bf4093f24bbcf5f",
     "cmd/itos-cc/scenarios_executable_test.go": "1986fd201e388a839e53f7fd27e8297662c33155f99da586acdad5952209d9c3",
     "cmd/itos-cc/scenarios_fakes_test.go": "4c21ac2d49bd5a01256859870fd8ae53b6322a451c67a19cbf5e64e8d3a7c61e",
+    "cmd/itos-cc/scenarios_fuzz_test.go": "9d5004ecd30c0fdce1bc9524939442b731ce67c99feed0073acf1465e3377913",
     "cmd/itos-cc/scenarios_inputs_test.go": "f43ce5354aeeff151beccec539266db1fe866e71f1a79ed56e18f0b683e1ed7b",
     "cmd/itos-cc/scenarios_integration_declaration_test.go": "b763249525b7750c758f3657da3d4a1f7543e9eab894d47edaa646c9c982e3d2",
     "cmd/itos-cc/scenarios_inventory_test.go": "cd165e976729ecb5029688512f397883f2ecd2c4d0794d1ebc72f1bbce36be91",
@@ -90,7 +91,8 @@
     "cmd/itos-cc/scenarios_settings_test.go": "44285c47435dd31c019948e5cdd4dfda2470f9d2596210e33ac6d4e29a7a0364",
     "cmd/itos-cc/scenarios_stale_entry_test.go": "39923eb8c5bef90bf855a4739673de1b69338db40630b19dbfb007fe48d9765d",
     "cmd/itos-cc/scenarios_stray_test.go": "1c2f46ec52458aad4d24de2cf2b1161b286ba33b0c13a32eb789658f02beba1c",
-    "cmd/itos-cc/scenarios_test.go": "a7a9e2d3aa3c5920c7cf9b7c9a24aa25a9ad39e31659a6551bf85fcf5f200386",
+    "cmd/itos-cc/scenarios_test.go": "2d818a6a2dce12742da0fdd0f89731d7c7e9f8cd6c8239405fc73ea4f5496a04",
+    "cmd/itos-cc/scenarios_tests_history_test.go": "d188a17d167460c5abac5e7ea5b7f784697e64abab7b4db734eba2f71f6537dd",
     "cmd/itos-cc/scenarios_tests_test.go": "75ec66b7dfc0fdf33d535d824d4d190c8e34aeab12c902851f4d3a4fecbfe477",
     "cmd/itos-cc/scenarios_timestamps_test.go": "b732dad25e6e29898df031637f49de6d0ca4d8752c82d3a4a53ef57c6bf691ac",
     "cmd/itos-cc/scenarios_workers_test.go": "47efdebc4b24c4b7dc00e4946083597f425970d753b23c4b48bfbe2264997d70",
@@ -103,7 +105,7 @@
     "cmd/itos-cc/strict_lines_kotlin_test.go": "0e5a6421cd8174fdb11823f7ebb9260be2f9a03d568374262d3f96a7cea695c6",
     "cmd/itos-cc/strict_lines_python_test.go": "7311f478aa7da3587f35aa558d535ae07f195babc4af5773567fccbdee48cb22",
     "cmd/itos-cc/strict_lines_typescript_test.go": "4d8d4201cbd23710264422b3dcf7794a581827bb549328b9254d9cddee51efe8",
-    "cmd/itos-cc/strict_mixed_languages_test.go": "c872bf7d2e2a21a2e68f45644d5b6d469bed011724224f34957c5084d48ea5cf",
+    "cmd/itos-cc/strict_mixed_languages_test.go": "5c58bc5106b3157a3526c0c8c1ab0b84de366b7b5255f3dac6429f61a0da1a87",
     "cmd/itos-cc/strict_scope_refusals_test.go": "a5c5ea7219419f5884ce2c2de38e7b389dc2fa2ae2076ee8ad388fdc9bb4b404",
     "cmd/itos-cc/subprocess_test.go": "c39ea18d96eb8c463d4e2b537ae6496684ffb66c58b8ec5bf8e600248411abac",
     "cmd/itos-cc/uncovered_fails_closed_test.go": "819bd5831a7fe6fbb3fddcf099906ec21e74cef658c8f2e912b6f700c2771b6c",
@@ -122,9 +124,9 @@
     {
       "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation/adapters/freshenv.Environment",
       "name": "prepare",
-      "hash": "e18fb23c14b6ec41",
+      "hash": "5a3558f535e4a48e",
       "start_line": 31,
-      "end_line": 334,
+      "end_line": 331,
       "killed": 46,
       "survived": 15,
       "uncovered": 5,
@@ -515,145 +517,145 @@
           "outcome": "killed"
         },
         {
-          "line": 262,
-          "column": 12,
-          "offset": 7636,
+          "line": 261,
+          "column": 52,
+          "offset": 7590,
           "original": "==",
           "replacement": "!=",
           "outcome": "survived"
         },
         {
-          "line": 266,
+          "line": 263,
           "column": 16,
-          "offset": 7821,
+          "offset": 7656,
           "original": "!=",
           "replacement": "==",
           "outcome": "survived"
         },
         {
-          "line": 270,
+          "line": 267,
           "column": 10,
-          "offset": 7951,
+          "offset": 7786,
           "original": "!=",
           "replacement": "==",
           "outcome": "killed"
         },
         {
-          "line": 276,
+          "line": 273,
           "column": 30,
-          "offset": 8214,
+          "offset": 8049,
           "original": "==",
           "replacement": "!=",
           "outcome": "killed"
         },
         {
-          "line": 276,
+          "line": 273,
           "column": 37,
-          "offset": 8221,
+          "offset": 8056,
           "original": "||",
           "replacement": "&&",
           "outcome": "survived"
         },
         {
-          "line": 276,
+          "line": 273,
           "column": 40,
-          "offset": 8224,
+          "offset": 8059,
           "original": "!",
           "replacement": "",
           "outcome": "killed"
         },
         {
-          "line": 282,
+          "line": 279,
           "column": 11,
-          "offset": 8467,
+          "offset": 8302,
           "original": "!=",
           "replacement": "==",
           "outcome": "killed"
         },
         {
-          "line": 282,
+          "line": 279,
           "column": 18,
-          "offset": 8474,
+          "offset": 8309,
           "original": "||",
           "replacement": "&&",
           "outcome": "survived"
         },
         {
-          "line": 282,
+          "line": 279,
           "column": 33,
-          "offset": 8489,
+          "offset": 8324,
           "original": "!=",
           "replacement": "==",
           "outcome": "killed"
         },
         {
-          "line": 283,
+          "line": 280,
           "column": 12,
-          "offset": 8508,
+          "offset": 8343,
           "original": "==",
           "replacement": "!=",
           "outcome": "uncovered"
         },
         {
-          "line": 291,
+          "line": 288,
           "column": 11,
-          "offset": 8788,
+          "offset": 8623,
           "original": "!=",
           "replacement": "==",
           "outcome": "killed"
         },
         {
-          "line": 297,
+          "line": 294,
           "column": 11,
-          "offset": 9105,
+          "offset": 8940,
           "original": "!=",
           "replacement": "==",
           "outcome": "killed"
         },
         {
-          "line": 306,
+          "line": 303,
           "column": 7,
-          "offset": 9239,
+          "offset": 9074,
           "original": "!",
           "replacement": "",
           "outcome": "survived"
         },
         {
-          "line": 312,
+          "line": 309,
           "column": 20,
-          "offset": 9405,
+          "offset": 9240,
           "original": "==",
           "replacement": "!=",
           "outcome": "killed"
         },
         {
-          "line": 312,
+          "line": 309,
           "column": 23,
-          "offset": 9408,
+          "offset": 9243,
           "original": "0",
           "replacement": "1",
           "outcome": "killed"
         },
         {
-          "line": 315,
+          "line": 312,
           "column": 28,
-          "offset": 9485,
+          "offset": 9320,
           "original": "!=",
           "replacement": "==",
           "outcome": "killed"
         },
         {
-          "line": 322,
+          "line": 319,
           "column": 18,
-          "offset": 9745,
+          "offset": 9580,
           "original": "!=",
           "replacement": "==",
           "outcome": "killed"
         },
         {
-          "line": 328,
+          "line": 325,
           "column": 27,
-          "offset": 9896,
+          "offset": 9731,
           "original": "!=",
           "replacement": "==",
           "outcome": "killed"
@@ -664,15 +666,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation/adapters/freshenv.Environment",
       "name": "servePlans",
       "hash": "44de3cdeee96d129",
-      "start_line": 340,
-      "end_line": 351,
+      "start_line": 337,
+      "end_line": 348,
       "killed": 4,
       "survived": 0,
       "uncovered": 0,
       "sites": 4,
       "mutants": [
         {
-          "line": 341,
+          "line": 338,
           "column": 125,
           "offset": 372,
           "original": "==",
@@ -680,7 +682,7 @@
           "outcome": "killed"
         },
         {
-          "line": 343,
+          "line": 340,
           "column": 43,
           "offset": 500,
           "original": "!",
@@ -688,7 +690,7 @@
           "outcome": "killed"
         },
         {
-          "line": 346,
+          "line": 343,
           "column": 25,
           "offset": 612,
           "original": "0",
@@ -696,7 +698,7 @@
           "outcome": "killed"
         },
         {
-          "line": 350,
+          "line": 347,
           "column": 85,
           "offset": 735,
           "original": "!",
@@ -709,15 +711,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation/adapters/freshenv",
       "name": "resolvePreparationTools",
       "hash": "8aa1e3c9d0a747ef",
-      "start_line": 356,
-      "end_line": 398,
+      "start_line": 353,
+      "end_line": 395,
       "killed": 4,
       "survived": 5,
       "uncovered": 0,
       "sites": 9,
       "mutants": [
         {
-          "line": 361,
+          "line": 358,
           "column": 17,
           "offset": 279,
           "original": ">",
@@ -725,7 +727,7 @@
           "outcome": "survived"
         },
         {
-          "line": 361,
+          "line": 358,
           "column": 19,
           "offset": 281,
           "original": "0",
@@ -733,7 +735,7 @@
           "outcome": "survived"
         },
         {
-          "line": 362,
+          "line": 359,
           "column": 37,
           "offset": 321,
           "original": "0",
@@ -741,7 +743,7 @@
           "outcome": "killed"
         },
         {
-          "line": 367,
+          "line": 364,
           "column": 45,
           "offset": 420,
           "original": "0",
@@ -749,7 +751,7 @@
           "outcome": "survived"
         },
         {
-          "line": 371,
+          "line": 368,
           "column": 15,
           "offset": 486,
           "original": "==",
@@ -757,7 +759,7 @@
           "outcome": "killed"
         },
         {
-          "line": 381,
+          "line": 378,
           "column": 6,
           "offset": 692,
           "original": "!",
@@ -765,7 +767,7 @@
           "outcome": "survived"
         },
         {
-          "line": 381,
+          "line": 378,
           "column": 28,
           "offset": 714,
           "original": "&&",
@@ -773,7 +775,7 @@
           "outcome": "killed"
         },
         {
-          "line": 389,
+          "line": 386,
           "column": 16,
           "offset": 841,
           "original": "true",
@@ -781,7 +783,7 @@
           "outcome": "survived"
         },
         {
-          "line": 391,
+          "line": 388,
           "column": 10,
           "offset": 890,
           "original": "!=",
@@ -794,15 +796,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation/adapters/freshenv",
       "name": "offlineArgs",
       "hash": "6e5b6b298a710482",
-      "start_line": 404,
-      "end_line": 425,
+      "start_line": 401,
+      "end_line": 422,
       "killed": 0,
       "survived": 6,
       "uncovered": 3,
       "sites": 9,
       "mutants": [
         {
-          "line": 405,
+          "line": 402,
           "column": 15,
           "offset": 57,
           "original": "==",
@@ -810,7 +812,7 @@
           "outcome": "survived"
         },
         {
-          "line": 405,
+          "line": 402,
           "column": 18,
           "offset": 60,
           "original": "0",
@@ -818,7 +820,7 @@
           "outcome": "survived"
         },
         {
-          "line": 405,
+          "line": 402,
           "column": 20,
           "offset": 62,
           "original": "||",
@@ -826,7 +828,7 @@
           "outcome": "survived"
         },
         {
-          "line": 405,
+          "line": 402,
           "column": 28,
           "offset": 70,
           "original": "0",
@@ -834,7 +836,7 @@
           "outcome": "survived"
         },
         {
-          "line": 405,
+          "line": 402,
           "column": 31,
           "offset": 73,
           "original": "==",
@@ -842,7 +844,7 @@
           "outcome": "survived"
         },
         {
-          "line": 408,
+          "line": 405,
           "column": 45,
           "offset": 142,
           "original": "0",
@@ -850,7 +852,7 @@
           "outcome": "survived"
         },
         {
-          "line": 421,
+          "line": 418,
           "column": 26,
           "offset": 412,
           "original": "1",
@@ -858,7 +860,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 424,
+          "line": 421,
           "column": 30,
           "offset": 471,
           "original": "0",
@@ -866,7 +868,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 424,
+          "line": 421,
           "column": 46,
           "offset": 487,
           "original": "1",
@@ -879,15 +881,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation/adapters/freshenv",
       "name": "hasGoUnits",
       "hash": "4add2c9df109e769",
-      "start_line": 427,
-      "end_line": 434,
+      "start_line": 424,
+      "end_line": 431,
       "killed": 2,
       "survived": 1,
       "uncovered": 1,
       "sites": 4,
       "mutants": [
         {
-          "line": 429,
+          "line": 426,
           "column": 29,
           "offset": 108,
           "original": "!=",
@@ -895,7 +897,7 @@
           "outcome": "killed"
         },
         {
-          "line": 429,
+          "line": 426,
           "column": 36,
           "offset": 115,
           "original": "&&",
@@ -903,7 +905,7 @@
           "outcome": "survived"
         },
         {
-          "line": 430,
+          "line": 427,
           "column": 11,
           "offset": 166,
           "original": "true",
@@ -911,7 +913,7 @@
           "outcome": "killed"
         },
         {
-          "line": 433,
+          "line": 430,
           "column": 9,
           "offset": 186,
           "original": "false",
@@ -924,15 +926,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation/adapters/freshenv",
       "name": "listFreshTests",
       "hash": "049c5210005e8591",
-      "start_line": 436,
-      "end_line": 467,
+      "start_line": 433,
+      "end_line": 464,
       "killed": 7,
       "survived": 1,
       "uncovered": 0,
       "sites": 8,
       "mutants": [
         {
-          "line": 437,
+          "line": 434,
           "column": 29,
           "offset": 205,
           "original": "==",
@@ -940,7 +942,7 @@
           "outcome": "killed"
         },
         {
-          "line": 441,
+          "line": 438,
           "column": 14,
           "offset": 336,
           "original": "==",
@@ -948,7 +950,7 @@
           "outcome": "survived"
         },
         {
-          "line": 450,
+          "line": 447,
           "column": 9,
           "offset": 639,
           "original": "!=",
@@ -956,7 +958,7 @@
           "outcome": "killed"
         },
         {
-          "line": 454,
+          "line": 451,
           "column": 9,
           "offset": 770,
           "original": "!=",
@@ -964,7 +966,7 @@
           "outcome": "killed"
         },
         {
-          "line": 458,
+          "line": 455,
           "column": 16,
           "offset": 882,
           "original": "==",
@@ -972,7 +974,7 @@
           "outcome": "killed"
         },
         {
-          "line": 462,
+          "line": 459,
           "column": 10,
           "offset": 990,
           "original": "!=",
@@ -980,7 +982,7 @@
           "outcome": "killed"
         },
         {
-          "line": 462,
+          "line": 459,
           "column": 17,
           "offset": 997,
           "original": "||",
@@ -988,7 +990,7 @@
           "outcome": "killed"
         },
         {
-          "line": 462,
+          "line": 459,
           "column": 20,
           "offset": 1000,
           "original": "!",
@@ -1001,15 +1003,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation/adapters/freshenv",
       "name": "installFrozenRuntimeGit",
       "hash": "988192a9cf41109a",
-      "start_line": 469,
-      "end_line": 544,
+      "start_line": 466,
+      "end_line": 541,
       "killed": 13,
       "survived": 4,
       "uncovered": 0,
       "sites": 17,
       "mutants": [
         {
-          "line": 471,
+          "line": 468,
           "column": 38,
           "offset": 246,
           "original": "!=",
@@ -1017,7 +1019,7 @@
           "outcome": "killed"
         },
         {
-          "line": 475,
+          "line": 472,
           "column": 54,
           "offset": 468,
           "original": "!=",
@@ -1025,7 +1027,7 @@
           "outcome": "killed"
         },
         {
-          "line": 481,
+          "line": 478,
           "column": 28,
           "offset": 736,
           "original": "!=",
@@ -1033,7 +1035,7 @@
           "outcome": "killed"
         },
         {
-          "line": 488,
+          "line": 485,
           "column": 11,
           "offset": 930,
           "original": "0",
@@ -1041,7 +1043,7 @@
           "outcome": "survived"
         },
         {
-          "line": 488,
+          "line": 485,
           "column": 14,
           "offset": 933,
           "original": "==",
@@ -1049,7 +1051,7 @@
           "outcome": "survived"
         },
         {
-          "line": 494,
+          "line": 491,
           "column": 10,
           "offset": 1206,
           "original": "!=",
@@ -1057,7 +1059,7 @@
           "outcome": "killed"
         },
         {
-          "line": 502,
+          "line": 499,
           "column": 36,
           "offset": 1614,
           "original": "!=",
@@ -1065,7 +1067,7 @@
           "outcome": "survived"
         },
         {
-          "line": 505,
+          "line": 502,
           "column": 11,
           "offset": 1655,
           "original": "0",
@@ -1073,7 +1075,7 @@
           "outcome": "killed"
         },
         {
-          "line": 505,
+          "line": 502,
           "column": 14,
           "offset": 1658,
           "original": "==",
@@ -1081,7 +1083,7 @@
           "outcome": "killed"
         },
         {
-          "line": 506,
+          "line": 503,
           "column": 49,
           "offset": 1718,
           "original": "!=",
@@ -1089,7 +1091,7 @@
           "outcome": "killed"
         },
         {
-          "line": 509,
+          "line": 506,
           "column": 53,
           "offset": 1860,
           "original": "!=",
@@ -1097,7 +1099,7 @@
           "outcome": "killed"
         },
         {
-          "line": 515,
+          "line": 512,
           "column": 72,
           "offset": 2141,
           "original": "!=",
@@ -1105,7 +1107,7 @@
           "outcome": "killed"
         },
         {
-          "line": 525,
+          "line": 522,
           "column": 9,
           "offset": 2661,
           "original": "!=",
@@ -1113,7 +1115,7 @@
           "outcome": "killed"
         },
         {
-          "line": 528,
+          "line": 525,
           "column": 38,
           "offset": 2773,
           "original": "!=",
@@ -1121,7 +1123,7 @@
           "outcome": "killed"
         },
         {
-          "line": 536,
+          "line": 533,
           "column": 89,
           "offset": 3281,
           "original": "1",
@@ -1129,7 +1131,7 @@
           "outcome": "survived"
         },
         {
-          "line": 537,
+          "line": 534,
           "column": 9,
           "offset": 3331,
           "original": "!=",
@@ -1137,7 +1139,7 @@
           "outcome": "killed"
         },
         {
-          "line": 540,
+          "line": 537,
           "column": 40,
           "offset": 3449,
           "original": "!=",
@@ -1150,15 +1152,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation/adapters/freshenv",
       "name": "withoutGitOverrides",
       "hash": "2ccd879c1e7f80a1",
-      "start_line": 546,
-      "end_line": 562,
+      "start_line": 543,
+      "end_line": 559,
       "killed": 5,
       "survived": 4,
       "uncovered": 0,
       "sites": 9,
       "mutants": [
         {
-          "line": 547,
+          "line": 544,
           "column": 9,
           "offset": 58,
           "original": "==",
@@ -1166,7 +1168,7 @@
           "outcome": "killed"
         },
         {
-          "line": 551,
+          "line": 548,
           "column": 14,
           "offset": 143,
           "original": "true",
@@ -1174,7 +1176,7 @@
           "outcome": "killed"
         },
         {
-          "line": 551,
+          "line": 548,
           "column": 37,
           "offset": 166,
           "original": "true",
@@ -1182,7 +1184,7 @@
           "outcome": "killed"
         },
         {
-          "line": 551,
+          "line": 548,
           "column": 61,
           "offset": 190,
           "original": "true",
@@ -1190,7 +1192,7 @@
           "outcome": "killed"
         },
         {
-          "line": 552,
+          "line": 549,
           "column": 27,
           "offset": 222,
           "original": "true",
@@ -1198,7 +1200,7 @@
           "outcome": "survived"
         },
         {
-          "line": 552,
+          "line": 549,
           "column": 69,
           "offset": 264,
           "original": "true",
@@ -1206,7 +1208,7 @@
           "outcome": "survived"
         },
         {
-          "line": 552,
+          "line": 549,
           "column": 93,
           "offset": 288,
           "original": "true",
@@ -1214,7 +1216,7 @@
           "outcome": "survived"
         },
         {
-          "line": 554,
+          "line": 551,
           "column": 24,
           "offset": 320,
           "original": "0",
@@ -1222,7 +1224,7 @@
           "outcome": "survived"
         },
         {
-          "line": 557,
+          "line": 554,
           "column": 6,
           "offset": 406,
           "original": "!",
@@ -1235,15 +1237,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation/adapters/freshenv",
       "name": "withGitConfigEnv",
       "hash": "b7afeda512a446d4",
-      "start_line": 564,
-      "end_line": 575,
+      "start_line": 561,
+      "end_line": 572,
       "killed": 2,
       "survived": 3,
       "uncovered": 0,
       "sites": 5,
       "mutants": [
         {
-          "line": 565,
+          "line": 562,
           "column": 24,
           "offset": 85,
           "original": "0",
@@ -1251,7 +1253,7 @@
           "outcome": "survived"
         },
         {
-          "line": 565,
+          "line": 562,
           "column": 35,
           "offset": 96,
           "original": "+",
@@ -1259,7 +1261,7 @@
           "outcome": "survived"
         },
         {
-          "line": 569,
+          "line": 566,
           "column": 46,
           "offset": 245,
           "original": "||",
@@ -1267,7 +1269,7 @@
           "outcome": "survived"
         },
         {
-          "line": 569,
+          "line": 566,
           "column": 55,
           "offset": 254,
           "original": "==",
@@ -1275,7 +1277,7 @@
           "outcome": "killed"
         },
         {
-          "line": 574,
+          "line": 571,
           "column": 66,
           "offset": 394,
           "original": "+",
@@ -1288,15 +1290,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation/adapters/freshenv",
       "name": "withEnvOverrides",
       "hash": "c2f3ccb9ffd5aa79",
-      "start_line": 577,
-      "end_line": 589,
+      "start_line": 574,
+      "end_line": 586,
       "killed": 2,
       "survived": 3,
       "uncovered": 0,
       "sites": 5,
       "mutants": [
         {
-          "line": 578,
+          "line": 575,
           "column": 24,
           "offset": 99,
           "original": "0",
@@ -1304,7 +1306,7 @@
           "outcome": "survived"
         },
         {
-          "line": 578,
+          "line": 575,
           "column": 35,
           "offset": 110,
           "original": "+",
@@ -1312,7 +1314,7 @@
           "outcome": "survived"
         },
         {
-          "line": 581,
+          "line": 578,
           "column": 52,
           "offset": 246,
           "original": "!",
@@ -1320,7 +1322,7 @@
           "outcome": "survived"
         },
         {
-          "line": 586,
+          "line": 583,
           "column": 24,
           "offset": 351,
           "original": "+",
@@ -1328,7 +1330,7 @@
           "outcome": "killed"
         },
         {
-          "line": 586,
+          "line": 583,
           "column": 28,
           "offset": 355,
           "original": "+",
@@ -1341,8 +1343,8 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation/adapters/freshenv",
       "name": "hashPreparationPolicy",
       "hash": "43aa273bf24ac11a",
-      "start_line": 591,
-      "end_line": 594,
+      "start_line": 588,
+      "end_line": 591,
       "killed": 0,
       "survived": 0,
       "uncovered": 0,
@@ -1353,15 +1355,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation/adapters/freshenv",
       "name": "hasReachedUnit",
       "hash": "ec63f66a159c8b41",
-      "start_line": 598,
-      "end_line": 605,
+      "start_line": 595,
+      "end_line": 602,
       "killed": 2,
       "survived": 6,
       "uncovered": 1,
       "sites": 9,
       "mutants": [
         {
-          "line": 600,
+          "line": 597,
           "column": 43,
           "offset": 126,
           "original": "!=",
@@ -1369,7 +1371,7 @@
           "outcome": "survived"
         },
         {
-          "line": 600,
+          "line": 597,
           "column": 50,
           "offset": 133,
           "original": "&&",
@@ -1377,7 +1379,7 @@
           "outcome": "survived"
         },
         {
-          "line": 600,
+          "line": 597,
           "column": 64,
           "offset": 147,
           "original": "==",
@@ -1385,7 +1387,7 @@
           "outcome": "survived"
         },
         {
-          "line": 600,
+          "line": 597,
           "column": 76,
           "offset": 159,
           "original": "||",
@@ -1393,7 +1395,7 @@
           "outcome": "killed"
         },
         {
-          "line": 600,
+          "line": 597,
           "column": 89,
           "offset": 172,
           "original": "==",
@@ -1401,7 +1403,7 @@
           "outcome": "survived"
         },
         {
-          "line": 600,
+          "line": 597,
           "column": 101,
           "offset": 184,
           "original": "||",
@@ -1409,7 +1411,7 @@
           "outcome": "killed"
         },
         {
-          "line": 600,
+          "line": 597,
           "column": 114,
           "offset": 197,
           "original": "==",
@@ -1417,7 +1419,7 @@
           "outcome": "survived"
         },
         {
-          "line": 601,
+          "line": 598,
           "column": 11,
           "offset": 220,
           "original": "true",
@@ -1425,7 +1427,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 604,
+          "line": 601,
           "column": 9,
           "offset": 240,
           "original": "false",
@@ -1438,8 +1440,8 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation/adapters/freshenv",
       "name": "CommandEnvironment",
       "hash": "690cc4b0ae99afbc",
-      "start_line": 610,
-      "end_line": 615,
+      "start_line": 607,
+      "end_line": 612,
       "killed": 0,
       "survived": 0,
       "uncovered": 0,

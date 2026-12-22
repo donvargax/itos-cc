@@ -3,7 +3,7 @@
   "file": "viewer/src/model.ts",
   "language": "typescript",
   "tests": {
-    "viewer/src/model.test.ts": "4471452ef797dc998a6e4a210359de60208df73aad205dd3786bd95bd1f61e67"
+    "viewer/src/model.test.ts": "597a2abe5b5e808228f4659c59bfea8f29bfb359563b07235f305f1e7778a719"
   },
   "units": [
     {
@@ -47,15 +47,15 @@
       "namespace": "model",
       "name": "kids",
       "hash": "22cfe449ebde82c1",
-      "start_line": 62,
-      "end_line": 62,
+      "start_line": 63,
+      "end_line": 63,
       "killed": 0,
       "survived": 1,
       "uncovered": 0,
       "sites": 1,
       "mutants": [
         {
-          "line": 62,
+          "line": 63,
           "column": 63,
           "offset": 56,
           "original": "??",
@@ -68,15 +68,15 @@
       "namespace": "model",
       "name": "collapse",
       "hash": "5c0a2cec706749b3",
-      "start_line": 66,
-      "end_line": 73,
+      "start_line": 67,
+      "end_line": 74,
       "killed": 5,
       "survived": 0,
       "uncovered": 0,
       "sites": 5,
       "mutants": [
         {
-          "line": 68,
+          "line": 69,
           "column": 17,
           "offset": 126,
           "original": "===",
@@ -84,7 +84,7 @@
           "outcome": "killed"
         },
         {
-          "line": 68,
+          "line": 69,
           "column": 27,
           "offset": 136,
           "original": "&&",
@@ -92,7 +92,7 @@
           "outcome": "killed"
         },
         {
-          "line": 68,
+          "line": 69,
           "column": 53,
           "offset": 162,
           "original": "===",
@@ -100,7 +100,7 @@
           "outcome": "killed"
         },
         {
-          "line": 68,
+          "line": 69,
           "column": 57,
           "offset": 166,
           "original": "1",
@@ -108,7 +108,7 @@
           "outcome": "killed"
         },
         {
-          "line": 69,
+          "line": 70,
           "column": 25,
           "offset": 195,
           "original": "0",
@@ -120,16 +120,16 @@
     {
       "namespace": "model",
       "name": "view",
-      "hash": "e99aa9ea96d4684e",
-      "start_line": 75,
-      "end_line": 130,
-      "killed": 16,
-      "survived": 13,
+      "hash": "d4dc5b5f288fc957",
+      "start_line": 76,
+      "end_line": 133,
+      "killed": 18,
+      "survived": 16,
       "uncovered": 0,
-      "sites": 29,
+      "sites": 34,
       "mutants": [
         {
-          "line": 84,
+          "line": 85,
           "column": 16,
           "offset": 296,
           "original": "!",
@@ -137,7 +137,7 @@
           "outcome": "killed"
         },
         {
-          "line": 84,
+          "line": 85,
           "column": 22,
           "offset": 302,
           "original": "&&",
@@ -145,7 +145,7 @@
           "outcome": "survived"
         },
         {
-          "line": 84,
+          "line": 85,
           "column": 51,
           "offset": 331,
           "original": ">",
@@ -153,7 +153,7 @@
           "outcome": "survived"
         },
         {
-          "line": 84,
+          "line": 85,
           "column": 53,
           "offset": 333,
           "original": "0",
@@ -161,7 +161,7 @@
           "outcome": "survived"
         },
         {
-          "line": 85,
+          "line": 86,
           "column": 14,
           "offset": 349,
           "original": "false",
@@ -169,7 +169,7 @@
           "outcome": "survived"
         },
         {
-          "line": 86,
+          "line": 87,
           "column": 22,
           "offset": 377,
           "original": "0",
@@ -177,7 +177,7 @@
           "outcome": "killed"
         },
         {
-          "line": 87,
+          "line": 88,
           "column": 22,
           "offset": 401,
           "original": "0",
@@ -185,7 +185,7 @@
           "outcome": "survived"
         },
         {
-          "line": 90,
+          "line": 91,
           "column": 11,
           "offset": 461,
           "original": "?.",
@@ -193,7 +193,7 @@
           "outcome": "killed"
         },
         {
-          "line": 90,
+          "line": 91,
           "column": 18,
           "offset": 468,
           "original": "===",
@@ -201,7 +201,7 @@
           "outcome": "killed"
         },
         {
-          "line": 90,
+          "line": 91,
           "column": 31,
           "offset": 481,
           "original": "&&",
@@ -209,7 +209,7 @@
           "outcome": "killed"
         },
         {
-          "line": 90,
+          "line": 91,
           "column": 45,
           "offset": 495,
           "original": "?.",
@@ -217,7 +217,7 @@
           "outcome": "survived"
         },
         {
-          "line": 90,
+          "line": 91,
           "column": 54,
           "offset": 504,
           "original": "??",
@@ -225,7 +225,7 @@
           "outcome": "survived"
         },
         {
-          "line": 90,
+          "line": 91,
           "column": 57,
           "offset": 507,
           "original": "0",
@@ -233,7 +233,7 @@
           "outcome": "survived"
         },
         {
-          "line": 90,
+          "line": 91,
           "column": 60,
           "offset": 510,
           "original": ">",
@@ -241,7 +241,7 @@
           "outcome": "survived"
         },
         {
-          "line": 90,
+          "line": 91,
           "column": 62,
           "offset": 512,
           "original": "0",
@@ -249,7 +249,7 @@
           "outcome": "killed"
         },
         {
-          "line": 91,
+          "line": 92,
           "column": 39,
           "offset": 555,
           "original": "true",
@@ -257,7 +257,7 @@
           "outcome": "killed"
         },
         {
-          "line": 95,
+          "line": 96,
           "column": 34,
           "offset": 696,
           "original": "false",
@@ -265,7 +265,7 @@
           "outcome": "killed"
         },
         {
-          "line": 114,
+          "line": 115,
           "column": 11,
           "offset": 1188,
           "original": "&&",
@@ -273,7 +273,7 @@
           "outcome": "killed"
         },
         {
-          "line": 114,
+          "line": 115,
           "column": 16,
           "offset": 1193,
           "original": "&&",
@@ -281,7 +281,7 @@
           "outcome": "killed"
         },
         {
-          "line": 114,
+          "line": 115,
           "column": 21,
           "offset": 1198,
           "original": "!==",
@@ -289,7 +289,7 @@
           "outcome": "killed"
         },
         {
-          "line": 116,
+          "line": 117,
           "column": 35,
           "offset": 1283,
           "original": "??",
@@ -297,7 +297,7 @@
           "outcome": "survived"
         },
         {
-          "line": 116,
+          "line": 117,
           "column": 92,
           "offset": 1340,
           "original": "0",
@@ -305,7 +305,7 @@
           "outcome": "killed"
         },
         {
-          "line": 116,
+          "line": 117,
           "column": 122,
           "offset": 1370,
           "original": "false",
@@ -313,49 +313,89 @@
           "outcome": "survived"
         },
         {
-          "line": 119,
+          "line": 120,
           "column": 29,
-          "offset": 1475,
+          "offset": 1488,
           "original": "??",
           "replacement": "||",
           "outcome": "survived"
         },
         {
-          "line": 119,
+          "line": 120,
           "column": 40,
-          "offset": 1486,
+          "offset": 1499,
           "original": "!",
           "replacement": "",
           "outcome": "killed"
         },
         {
-          "line": 121,
-          "column": 18,
-          "offset": 1572,
+          "line": 122,
+          "column": 14,
+          "offset": 1588,
           "original": "&&",
           "replacement": "||",
           "outcome": "killed"
         },
         {
-          "line": 121,
+          "line": 122,
+          "column": 17,
+          "offset": 1591,
+          "original": "!",
+          "replacement": "",
+          "outcome": "killed"
+        },
+        {
+          "line": 122,
+          "column": 50,
+          "offset": 1624,
+          "original": "===",
+          "replacement": "!==",
+          "outcome": "survived"
+        },
+        {
+          "line": 122,
+          "column": 62,
+          "offset": 1636,
+          "original": "&&",
+          "replacement": "||",
+          "outcome": "survived"
+        },
+        {
+          "line": 122,
+          "column": 70,
+          "offset": 1644,
+          "original": "===",
+          "replacement": "!==",
+          "outcome": "survived"
+        },
+        {
+          "line": 124,
+          "column": 18,
+          "offset": 1724,
+          "original": "&&",
+          "replacement": "||",
+          "outcome": "killed"
+        },
+        {
+          "line": 124,
           "column": 21,
-          "offset": 1575,
+          "offset": 1727,
           "original": "!",
           "replacement": "",
           "outcome": "survived"
         },
         {
-          "line": 123,
+          "line": 126,
           "column": 18,
-          "offset": 1645,
+          "offset": 1797,
           "original": "&&",
           "replacement": "||",
           "outcome": "killed"
         },
         {
-          "line": 123,
+          "line": 126,
           "column": 21,
-          "offset": 1648,
+          "offset": 1800,
           "original": "!",
           "replacement": "",
           "outcome": "killed"
@@ -366,15 +406,15 @@
       "namespace": "model",
       "name": "markCycles",
       "hash": "19d3db8815561fd8",
-      "start_line": 135,
-      "end_line": 181,
+      "start_line": 138,
+      "end_line": 184,
       "killed": 12,
       "survived": 4,
       "uncovered": 0,
       "sites": 16,
       "mutants": [
         {
-          "line": 137,
+          "line": 140,
           "column": 37,
           "offset": 145,
           "original": "===",
@@ -382,7 +422,7 @@
           "outcome": "killed"
         },
         {
-          "line": 137,
+          "line": 140,
           "column": 92,
           "offset": 200,
           "original": "??",
@@ -390,7 +430,7 @@
           "outcome": "survived"
         },
         {
-          "line": 143,
+          "line": 146,
           "column": 17,
           "offset": 434,
           "original": "0",
@@ -398,7 +438,7 @@
           "outcome": "survived"
         },
         {
-          "line": 144,
+          "line": 147,
           "column": 20,
           "offset": 456,
           "original": "0",
@@ -406,7 +446,7 @@
           "outcome": "killed"
         },
         {
-          "line": 153,
+          "line": 156,
           "column": 32,
           "offset": 660,
           "original": "??",
@@ -414,7 +454,7 @@
           "outcome": "survived"
         },
         {
-          "line": 154,
+          "line": 157,
           "column": 11,
           "offset": 679,
           "original": "!",
@@ -422,7 +462,7 @@
           "outcome": "killed"
         },
         {
-          "line": 161,
+          "line": 164,
           "column": 20,
           "offset": 896,
           "original": "===",
@@ -430,7 +470,7 @@
           "outcome": "killed"
         },
         {
-          "line": 162,
+          "line": 165,
           "column": 18,
           "offset": 933,
           "original": "0",
@@ -438,7 +478,7 @@
           "outcome": "killed"
         },
         {
-          "line": 169,
+          "line": 172,
           "column": 18,
           "offset": 1092,
           "original": "!==",
@@ -446,7 +486,7 @@
           "outcome": "killed"
         },
         {
-          "line": 174,
+          "line": 177,
           "column": 30,
           "offset": 1184,
           "original": "!",
@@ -454,7 +494,7 @@
           "outcome": "killed"
         },
         {
-          "line": 176,
+          "line": 179,
           "column": 60,
           "offset": 1275,
           "original": ">",
@@ -462,7 +502,7 @@
           "outcome": "killed"
         },
         {
-          "line": 176,
+          "line": 179,
           "column": 62,
           "offset": 1277,
           "original": "1",
@@ -470,7 +510,7 @@
           "outcome": "killed"
         },
         {
-          "line": 179,
+          "line": 182,
           "column": 22,
           "offset": 1379,
           "original": "===",
@@ -478,7 +518,7 @@
           "outcome": "killed"
         },
         {
-          "line": 179,
+          "line": 182,
           "column": 35,
           "offset": 1392,
           "original": "&&",
@@ -486,7 +526,7 @@
           "outcome": "killed"
         },
         {
-          "line": 179,
+          "line": 182,
           "column": 62,
           "offset": 1419,
           "original": "===",
@@ -494,7 +534,7 @@
           "outcome": "killed"
         },
         {
-          "line": 179,
+          "line": 182,
           "column": 90,
           "offset": 1447,
           "original": "&&",
@@ -507,8 +547,8 @@
       "namespace": "model",
       "name": "trail",
       "hash": "29498120625dc3b4",
-      "start_line": 184,
-      "end_line": 190,
+      "start_line": 187,
+      "end_line": 193,
       "killed": 0,
       "survived": 0,
       "uncovered": 0,
@@ -519,15 +559,15 @@
       "namespace": "model",
       "name": "nearestExisting",
       "hash": "68af120b242e3f48",
-      "start_line": 194,
-      "end_line": 201,
+      "start_line": 197,
+      "end_line": 204,
       "killed": 4,
       "survived": 2,
       "uncovered": 0,
       "sites": 6,
       "mutants": [
         {
-          "line": 196,
+          "line": 199,
           "column": 13,
           "offset": 100,
           "original": "!==",
@@ -535,7 +575,7 @@
           "outcome": "killed"
         },
         {
-          "line": 196,
+          "line": 199,
           "column": 24,
           "offset": 111,
           "original": "&&",
@@ -543,7 +583,7 @@
           "outcome": "timeout"
         },
         {
-          "line": 196,
+          "line": 199,
           "column": 27,
           "offset": 114,
           "original": "!",
@@ -551,7 +591,7 @@
           "outcome": "killed"
         },
         {
-          "line": 198,
+          "line": 201,
           "column": 14,
           "offset": 186,
           "original": "<",
@@ -559,7 +599,7 @@
           "outcome": "survived"
         },
         {
-          "line": 198,
+          "line": 201,
           "column": 16,
           "offset": 188,
           "original": "0",
@@ -567,7 +607,7 @@
           "outcome": "survived"
         },
         {
-          "line": 198,
+          "line": 201,
           "column": 38,
           "offset": 210,
           "original": "0",
@@ -580,15 +620,15 @@
       "namespace": "model",
       "name": "startingLevel",
       "hash": "4d951228b6018401",
-      "start_line": 205,
-      "end_line": 208,
+      "start_line": 208,
+      "end_line": 211,
       "killed": 3,
       "survived": 0,
       "uncovered": 0,
       "sites": 3,
       "mutants": [
         {
-          "line": 207,
+          "line": 210,
           "column": 23,
           "offset": 102,
           "original": "===",
@@ -596,7 +636,7 @@
           "outcome": "killed"
         },
         {
-          "line": 207,
+          "line": 210,
           "column": 27,
           "offset": 106,
           "original": "1",
@@ -604,7 +644,7 @@
           "outcome": "killed"
         },
         {
-          "line": 207,
+          "line": 210,
           "column": 37,
           "offset": 116,
           "original": "0",
@@ -617,15 +657,15 @@
       "namespace": "model",
       "name": "gradeHue",
       "hash": "3027341b452958a7",
-      "start_line": 211,
-      "end_line": 214,
+      "start_line": 214,
+      "end_line": 217,
       "killed": 5,
       "survived": 1,
       "uncovered": 0,
       "sites": 6,
       "mutants": [
         {
-          "line": 212,
+          "line": 215,
           "column": 13,
           "offset": 74,
           "original": "===",
@@ -633,7 +673,7 @@
           "outcome": "killed"
         },
         {
-          "line": 213,
+          "line": 216,
           "column": 45,
           "offset": 146,
           "original": "1",
@@ -641,7 +681,7 @@
           "outcome": "survived"
         },
         {
-          "line": 213,
+          "line": 216,
           "column": 56,
           "offset": 157,
           "original": "-",
@@ -649,7 +689,7 @@
           "outcome": "killed"
         },
         {
-          "line": 213,
+          "line": 216,
           "column": 58,
           "offset": 159,
           "original": "1",
@@ -657,7 +697,7 @@
           "outcome": "killed"
         },
         {
-          "line": 213,
+          "line": 216,
           "column": 61,
           "offset": 162,
           "original": "/",
@@ -665,7 +705,7 @@
           "outcome": "killed"
         },
         {
-          "line": 213,
+          "line": 216,
           "column": 66,
           "offset": 167,
           "original": "*",

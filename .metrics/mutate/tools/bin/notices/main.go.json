@@ -3,22 +3,22 @@
   "file": "tools/bin/notices/main.go",
   "language": "go",
   "tests": {
-    "tools/bin/notices/main_test.go": "ae47d833de3d4cbf3e474b3e52e504f308cb2294368bb674deff48cdf8433184"
+    "tools/bin/notices/main_test.go": "7135b8ba3cad932cd15c2c293932d0abec1267ae4a01a1ad5c350ff512dab09c"
   },
   "units": [
     {
       "namespace": "github.com/donvargax/itos-cc/tools/bin/notices",
       "name": "main",
       "hash": "21b0805bdc0401a7",
-      "start_line": 168,
-      "end_line": 172,
+      "start_line": 173,
+      "end_line": 177,
       "killed": 0,
       "survived": 0,
       "uncovered": 3,
       "sites": 3,
       "mutants": [
         {
-          "line": 169,
+          "line": 174,
           "column": 30,
           "offset": 43,
           "original": "false",
@@ -26,7 +26,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 169,
+          "line": 174,
           "column": 111,
           "offset": 124,
           "original": "+",
@@ -34,7 +34,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 169,
+          "line": 174,
           "column": 118,
           "offset": 131,
           "original": "+",
@@ -47,8 +47,8 @@
       "namespace": "github.com/donvargax/itos-cc/tools/bin/notices.refused",
       "name": "Error",
       "hash": "598238e3c57f751c",
-      "start_line": 177,
-      "end_line": 177,
+      "start_line": 182,
+      "end_line": 182,
       "killed": 0,
       "survived": 0,
       "uncovered": 0,
@@ -59,15 +59,15 @@
       "namespace": "github.com/donvargax/itos-cc/tools/bin/notices",
       "name": "run",
       "hash": "596c15facac24dcd",
-      "start_line": 182,
-      "end_line": 234,
+      "start_line": 187,
+      "end_line": 239,
       "killed": 13,
       "survived": 1,
       "uncovered": 1,
       "sites": 15,
       "mutants": [
         {
-          "line": 183,
+          "line": 188,
           "column": 15,
           "offset": 125,
           "original": ">",
@@ -75,7 +75,7 @@
           "outcome": "killed"
         },
         {
-          "line": 183,
+          "line": 188,
           "column": 17,
           "offset": 127,
           "original": "0",
@@ -83,7 +83,7 @@
           "outcome": "survived"
         },
         {
-          "line": 184,
+          "line": 189,
           "column": 58,
           "offset": 188,
           "original": "0",
@@ -91,7 +91,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 188,
+          "line": 193,
           "column": 9,
           "offset": 239,
           "original": "!=",
@@ -99,7 +99,7 @@
           "outcome": "killed"
         },
         {
-          "line": 193,
+          "line": 198,
           "column": 9,
           "offset": 335,
           "original": "==",
@@ -107,7 +107,7 @@
           "outcome": "killed"
         },
         {
-          "line": 198,
+          "line": 203,
           "column": 9,
           "offset": 457,
           "original": "==",
@@ -115,7 +115,7 @@
           "outcome": "killed"
         },
         {
-          "line": 206,
+          "line": 211,
           "column": 10,
           "offset": 653,
           "original": "1",
@@ -123,7 +123,7 @@
           "outcome": "killed"
         },
         {
-          "line": 208,
+          "line": 213,
           "column": 9,
           "offset": 666,
           "original": "!=",
@@ -131,7 +131,7 @@
           "outcome": "killed"
         },
         {
-          "line": 216,
+          "line": 221,
           "column": 10,
           "offset": 846,
           "original": "!=",
@@ -139,7 +139,7 @@
           "outcome": "killed"
         },
         {
-          "line": 216,
+          "line": 221,
           "column": 17,
           "offset": 853,
           "original": "&&",
@@ -147,7 +147,7 @@
           "outcome": "killed"
         },
         {
-          "line": 216,
+          "line": 221,
           "column": 20,
           "offset": 856,
           "original": "!",
@@ -155,7 +155,7 @@
           "outcome": "killed"
         },
         {
-          "line": 221,
+          "line": 226,
           "column": 11,
           "offset": 990,
           "original": "0",
@@ -163,7 +163,7 @@
           "outcome": "killed"
         },
         {
-          "line": 227,
+          "line": 232,
           "column": 10,
           "offset": 1273,
           "original": "1",
@@ -171,7 +171,7 @@
           "outcome": "killed"
         },
         {
-          "line": 229,
+          "line": 234,
           "column": 49,
           "offset": 1326,
           "original": "!=",
@@ -179,7 +179,7 @@
           "outcome": "killed"
         },
         {
-          "line": 233,
+          "line": 238,
           "column": 9,
           "offset": 1394,
           "original": "0",
@@ -192,8 +192,8 @@
       "namespace": "github.com/donvargax/itos-cc/tools/bin/notices",
       "name": "say",
       "hash": "01384f17287b2601",
-      "start_line": 236,
-      "end_line": 236,
+      "start_line": 241,
+      "end_line": 241,
       "killed": 0,
       "survived": 0,
       "uncovered": 0,
@@ -204,15 +204,15 @@
       "namespace": "github.com/donvargax/itos-cc/tools/bin/notices",
       "name": "union",
       "hash": "3dd7f01f45d1f5d6",
-      "start_line": 244,
-      "end_line": 261,
+      "start_line": 249,
+      "end_line": 266,
       "killed": 2,
       "survived": 0,
       "uncovered": 0,
       "sites": 2,
       "mutants": [
         {
-          "line": 248,
+          "line": 253,
           "column": 10,
           "offset": 144,
           "original": "!=",
@@ -220,7 +220,7 @@
           "outcome": "killed"
         },
         {
-          "line": 255,
+          "line": 260,
           "column": 25,
           "offset": 258,
           "original": "0",
@@ -233,15 +233,15 @@
       "namespace": "github.com/donvargax/itos-cc/tools/bin/notices",
       "name": "list",
       "hash": "383af819421f2550",
-      "start_line": 264,
-      "end_line": 280,
+      "start_line": 269,
+      "end_line": 285,
       "killed": 4,
       "survived": 0,
       "uncovered": 0,
       "sites": 4,
       "mutants": [
         {
-          "line": 268,
+          "line": 273,
           "column": 40,
           "offset": 187,
           "original": "+",
@@ -249,7 +249,7 @@
           "outcome": "killed"
         },
         {
-          "line": 268,
+          "line": 273,
           "column": 58,
           "offset": 205,
           "original": "+",
@@ -257,7 +257,7 @@
           "outcome": "killed"
         },
         {
-          "line": 272,
+          "line": 277,
           "column": 9,
           "offset": 314,
           "original": "!=",
@@ -265,7 +265,7 @@
           "outcome": "killed"
         },
         {
-          "line": 276,
+          "line": 281,
           "column": 9,
           "offset": 488,
           "original": "!=",
@@ -278,15 +278,15 @@
       "namespace": "github.com/donvargax/itos-cc/tools/bin/notices",
       "name": "decode",
       "hash": "b3b5b5beaba2bec7",
-      "start_line": 293,
-      "end_line": 325,
+      "start_line": 298,
+      "end_line": 330,
       "killed": 8,
       "survived": 0,
       "uncovered": 0,
       "sites": 8,
       "mutants": [
         {
-          "line": 303,
+          "line": 308,
           "column": 10,
           "offset": 255,
           "original": "!=",
@@ -294,7 +294,7 @@
           "outcome": "killed"
         },
         {
-          "line": 307,
+          "line": 312,
           "column": 8,
           "offset": 312,
           "original": "==",
@@ -302,7 +302,7 @@
           "outcome": "killed"
         },
         {
-          "line": 307,
+          "line": 312,
           "column": 15,
           "offset": 319,
           "original": "||",
@@ -310,7 +310,7 @@
           "outcome": "killed"
         },
         {
-          "line": 311,
+          "line": 316,
           "column": 28,
           "offset": 419,
           "original": "!=",
@@ -318,7 +318,7 @@
           "outcome": "killed"
         },
         {
-          "line": 313,
+          "line": 318,
           "column": 19,
           "offset": 470,
           "original": "!=",
@@ -326,7 +326,7 @@
           "outcome": "killed"
         },
         {
-          "line": 317,
+          "line": 322,
           "column": 17,
           "offset": 530,
           "original": "==",
@@ -334,7 +334,7 @@
           "outcome": "killed"
         },
         {
-          "line": 320,
+          "line": 325,
           "column": 6,
           "offset": 623,
           "original": "!",
@@ -342,7 +342,7 @@
           "outcome": "killed"
         },
         {
-          "line": 321,
+          "line": 326,
           "column": 24,
           "offset": 667,
           "original": "true",
@@ -355,8 +355,8 @@
       "namespace": "github.com/donvargax/itos-cc/tools/bin/notices",
       "name": "isNotice",
       "hash": "a6c18a8948237642",
-      "start_line": 341,
-      "end_line": 344,
+      "start_line": 346,
+      "end_line": 349,
       "killed": 0,
       "survived": 0,
       "uncovered": 0,
@@ -367,15 +367,15 @@
       "namespace": "github.com/donvargax/itos-cc/tools/bin/notices",
       "name": "read",
       "hash": "7c513e8ae8384167",
-      "start_line": 348,
-      "end_line": 377,
+      "start_line": 353,
+      "end_line": 382,
       "killed": 14,
       "survived": 0,
       "uncovered": 0,
       "sites": 14,
       "mutants": [
         {
-          "line": 353,
+          "line": 358,
           "column": 10,
           "offset": 157,
           "original": "!=",
@@ -383,7 +383,7 @@
           "outcome": "killed"
         },
         {
-          "line": 358,
+          "line": 363,
           "column": 7,
           "offset": 253,
           "original": "!",
@@ -391,7 +391,7 @@
           "outcome": "killed"
         },
         {
-          "line": 358,
+          "line": 363,
           "column": 29,
           "offset": 275,
           "original": "||",
@@ -399,7 +399,7 @@
           "outcome": "killed"
         },
         {
-          "line": 358,
+          "line": 363,
           "column": 32,
           "offset": 278,
           "original": "!",
@@ -407,7 +407,7 @@
           "outcome": "killed"
         },
         {
-          "line": 362,
+          "line": 367,
           "column": 11,
           "offset": 388,
           "original": "!=",
@@ -415,7 +415,7 @@
           "outcome": "killed"
         },
         {
-          "line": 367,
+          "line": 372,
           "column": 19,
           "offset": 501,
           "original": "==",
@@ -423,7 +423,7 @@
           "outcome": "killed"
         },
         {
-          "line": 367,
+          "line": 372,
           "column": 22,
           "offset": 504,
           "original": "0",
@@ -431,7 +431,7 @@
           "outcome": "killed"
         },
         {
-          "line": 368,
+          "line": 373,
           "column": 30,
           "offset": 537,
           "original": "+",
@@ -439,7 +439,7 @@
           "outcome": "killed"
         },
         {
-          "line": 368,
+          "line": 373,
           "column": 35,
           "offset": 542,
           "original": "+",
@@ -447,7 +447,7 @@
           "outcome": "killed"
         },
         {
-          "line": 368,
+          "line": 373,
           "column": 41,
           "offset": 548,
           "original": "+",
@@ -455,7 +455,7 @@
           "outcome": "killed"
         },
         {
-          "line": 373,
+          "line": 378,
           "column": 15,
           "offset": 618,
           "original": ">",
@@ -463,7 +463,7 @@
           "outcome": "killed"
         },
         {
-          "line": 373,
+          "line": 378,
           "column": 17,
           "offset": 620,
           "original": "0",
@@ -471,7 +471,7 @@
           "outcome": "killed"
         },
         {
-          "line": 374,
+          "line": 379,
           "column": 85,
           "offset": 708,
           "original": "+",
@@ -479,7 +479,7 @@
           "outcome": "killed"
         },
         {
-          "line": 374,
+          "line": 379,
           "column": 112,
           "offset": 735,
           "original": "+",
@@ -492,15 +492,15 @@
       "namespace": "github.com/donvargax/itos-cc/tools/bin/notices",
       "name": "goroot",
       "hash": "57092e22ca16e027",
-      "start_line": 380,
-      "end_line": 390,
+      "start_line": 385,
+      "end_line": 395,
       "killed": 0,
       "survived": 0,
       "uncovered": 1,
       "sites": 1,
       "mutants": [
         {
-          "line": 386,
+          "line": 391,
           "column": 9,
           "offset": 182,
           "original": "!=",
@@ -513,15 +513,15 @@
       "namespace": "github.com/donvargax/itos-cc/tools/bin/notices",
       "name": "toolchainNotices",
       "hash": "d71455c754efb30e",
-      "start_line": 395,
-      "end_line": 416,
+      "start_line": 400,
+      "end_line": 421,
       "killed": 5,
       "survived": 0,
       "uncovered": 0,
       "sites": 5,
       "mutants": [
         {
-          "line": 397,
+          "line": 402,
           "column": 9,
           "offset": 127,
           "original": "!=",
@@ -529,7 +529,7 @@
           "outcome": "killed"
         },
         {
-          "line": 402,
+          "line": 407,
           "column": 48,
           "offset": 304,
           "original": "+",
@@ -537,7 +537,7 @@
           "outcome": "killed"
         },
         {
-          "line": 402,
+          "line": 407,
           "column": 57,
           "offset": 313,
           "original": "+",
@@ -545,7 +545,7 @@
           "outcome": "killed"
         },
         {
-          "line": 404,
+          "line": 409,
           "column": 9,
           "offset": 471,
           "original": "!=",
@@ -553,7 +553,7 @@
           "outcome": "killed"
         },
         {
-          "line": 410,
+          "line": 415,
           "column": 10,
           "offset": 666,
           "original": "!=",
@@ -566,15 +566,15 @@
       "namespace": "github.com/donvargax/itos-cc/tools/bin/notices",
       "name": "viewerNotices",
       "hash": "6a5b7a78c4aa5252",
-      "start_line": 428,
-      "end_line": 457,
+      "start_line": 433,
+      "end_line": 462,
       "killed": 10,
       "survived": 0,
       "uncovered": 0,
       "sites": 10,
       "mutants": [
         {
-          "line": 430,
+          "line": 435,
           "column": 9,
           "offset": 134,
           "original": "!=",
@@ -582,7 +582,7 @@
           "outcome": "killed"
         },
         {
-          "line": 434,
+          "line": 439,
           "column": 47,
           "offset": 266,
           "original": "!=",
@@ -590,7 +590,7 @@
           "outcome": "killed"
         },
         {
-          "line": 437,
+          "line": 442,
           "column": 72,
           "offset": 415,
           "original": "!=",
@@ -598,7 +598,7 @@
           "outcome": "killed"
         },
         {
-          "line": 444,
+          "line": 449,
           "column": 6,
           "offset": 730,
           "original": "!",
@@ -606,7 +606,7 @@
           "outcome": "killed"
         },
         {
-          "line": 444,
+          "line": 449,
           "column": 10,
           "offset": 734,
           "original": "||",
@@ -614,7 +614,7 @@
           "outcome": "killed"
         },
         {
-          "line": 444,
+          "line": 449,
           "column": 19,
           "offset": 743,
           "original": "||",
@@ -622,7 +622,7 @@
           "outcome": "killed"
         },
         {
-          "line": 444,
+          "line": 449,
           "column": 36,
           "offset": 760,
           "original": "||",
@@ -630,7 +630,7 @@
           "outcome": "killed"
         },
         {
-          "line": 447,
+          "line": 452,
           "column": 33,
           "offset": 848,
           "original": "&&",
@@ -638,7 +638,7 @@
           "outcome": "killed"
         },
         {
-          "line": 447,
+          "line": 452,
           "column": 46,
           "offset": 861,
           "original": "!=",
@@ -646,7 +646,7 @@
           "outcome": "killed"
         },
         {
-          "line": 453,
+          "line": 458,
           "column": 9,
           "offset": 1259,
           "original": "!=",
@@ -659,15 +659,15 @@
       "namespace": "github.com/donvargax/itos-cc/tools/bin/notices",
       "name": "chosen",
       "hash": "904f019b6846c080",
-      "start_line": 461,
-      "end_line": 475,
+      "start_line": 466,
+      "end_line": 480,
       "killed": 5,
       "survived": 0,
       "uncovered": 0,
       "sites": 5,
       "mutants": [
         {
-          "line": 464,
+          "line": 469,
           "column": 6,
           "offset": 112,
           "original": "!",
@@ -675,7 +675,7 @@
           "outcome": "killed"
         },
         {
-          "line": 468,
+          "line": 473,
           "column": 10,
           "offset": 185,
           "original": "!=",
@@ -683,7 +683,7 @@
           "outcome": "killed"
         },
         {
-          "line": 472,
+          "line": 477,
           "column": 57,
           "offset": 295,
           "original": "+",
@@ -691,7 +691,7 @@
           "outcome": "killed"
         },
         {
-          "line": 472,
+          "line": 477,
           "column": 64,
           "offset": 302,
           "original": "+",
@@ -699,7 +699,7 @@
           "outcome": "killed"
         },
         {
-          "line": 472,
+          "line": 477,
           "column": 88,
           "offset": 326,
           "original": "+",
@@ -712,15 +712,15 @@
       "namespace": "github.com/donvargax/itos-cc/tools/bin/notices",
       "name": "render",
       "hash": "1a94b15ecd7414b4",
-      "start_line": 498,
-      "end_line": 516,
+      "start_line": 505,
+      "end_line": 523,
       "killed": 3,
       "survived": 0,
       "uncovered": 0,
       "sites": 3,
       "mutants": [
         {
-          "line": 503,
+          "line": 510,
           "column": 13,
           "offset": 157,
           "original": "!=",
@@ -728,7 +728,7 @@
           "outcome": "killed"
         },
         {
-          "line": 504,
+          "line": 511,
           "column": 23,
           "offset": 187,
           "original": "+",
@@ -736,7 +736,7 @@
           "outcome": "killed"
         },
         {
-          "line": 510,
+          "line": 517,
           "column": 7,
           "offset": 367,
           "original": "!",
@@ -749,15 +749,15 @@
       "namespace": "github.com/donvargax/itos-cc/tools/bin/notices",
       "name": "header",
       "hash": "2be8cb52bed900e5",
-      "start_line": 519,
-      "end_line": 521,
+      "start_line": 526,
+      "end_line": 528,
       "killed": 6,
       "survived": 0,
       "uncovered": 0,
       "sites": 6,
       "mutants": [
         {
-          "line": 520,
+          "line": 527,
           "column": 14,
           "offset": 47,
           "original": "+",
@@ -765,7 +765,7 @@
           "outcome": "killed"
         },
         {
-          "line": 520,
+          "line": 527,
           "column": 21,
           "offset": 54,
           "original": "+",
@@ -773,7 +773,7 @@
           "outcome": "killed"
         },
         {
-          "line": 520,
+          "line": 527,
           "column": 28,
           "offset": 61,
           "original": "+",
@@ -781,7 +781,7 @@
           "outcome": "killed"
         },
         {
-          "line": 520,
+          "line": 527,
           "column": 35,
           "offset": 68,
           "original": "+",
@@ -789,7 +789,7 @@
           "outcome": "killed"
         },
         {
-          "line": 520,
+          "line": 527,
           "column": 42,
           "offset": 75,
           "original": "+",
@@ -797,7 +797,7 @@
           "outcome": "killed"
         },
         {
-          "line": 520,
+          "line": 527,
           "column": 49,
           "offset": 82,
           "original": "+",
@@ -810,15 +810,15 @@
       "namespace": "github.com/donvargax/itos-cc/tools/bin/notices",
       "name": "sections",
       "hash": "b2371c8b834891db",
-      "start_line": 525,
-      "end_line": 534,
+      "start_line": 532,
+      "end_line": 541,
       "killed": 7,
       "survived": 2,
       "uncovered": 0,
       "sites": 9,
       "mutants": [
         {
-          "line": 526,
+          "line": 533,
           "column": 43,
           "offset": 99,
           "original": "+",
@@ -826,7 +826,7 @@
           "outcome": "killed"
         },
         {
-          "line": 526,
+          "line": 533,
           "column": 48,
           "offset": 104,
           "original": "+",
@@ -834,7 +834,7 @@
           "outcome": "killed"
         },
         {
-          "line": 530,
+          "line": 537,
           "column": 11,
           "offset": 150,
           "original": "1",
@@ -842,7 +842,7 @@
           "outcome": "killed"
         },
         {
-          "line": 530,
+          "line": 537,
           "column": 15,
           "offset": 154,
           "original": "+",
@@ -850,7 +850,7 @@
           "outcome": "killed"
         },
         {
-          "line": 530,
+          "line": 537,
           "column": 16,
           "offset": 155,
           "original": "1",
@@ -858,7 +858,7 @@
           "outcome": "survived"
         },
         {
-          "line": 530,
+          "line": 537,
           "column": 18,
           "offset": 157,
           "original": "<",
@@ -866,7 +866,7 @@
           "outcome": "survived"
         },
         {
-          "line": 531,
+          "line": 538,
           "column": 27,
           "offset": 206,
           "original": "+",
@@ -874,7 +874,7 @@
           "outcome": "killed"
         },
         {
-          "line": 531,
+          "line": 538,
           "column": 28,
           "offset": 207,
           "original": "1",
@@ -882,7 +882,7 @@
           "outcome": "killed"
         },
         {
-          "line": 533,
+          "line": 540,
           "column": 15,
           "offset": 227,
           "original": "0",
@@ -895,15 +895,15 @@
       "namespace": "github.com/donvargax/itos-cc/tools/bin/notices",
       "name": "differences",
       "hash": "b124afd0c909ae08",
-      "start_line": 539,
-      "end_line": 566,
+      "start_line": 546,
+      "end_line": 573,
       "killed": 10,
       "survived": 2,
       "uncovered": 0,
       "sites": 12,
       "mutants": [
         {
-          "line": 544,
+          "line": 551,
           "column": 14,
           "offset": 193,
           "original": "true",
@@ -911,7 +911,7 @@
           "outcome": "survived"
         },
         {
-          "line": 547,
+          "line": 554,
           "column": 14,
           "offset": 237,
           "original": "true",
@@ -919,7 +919,7 @@
           "outcome": "survived"
         },
         {
-          "line": 554,
+          "line": 561,
           "column": 8,
           "offset": 384,
           "original": "!",
@@ -927,7 +927,7 @@
           "outcome": "killed"
         },
         {
-          "line": 555,
+          "line": 562,
           "column": 34,
           "offset": 422,
           "original": "+",
@@ -935,7 +935,7 @@
           "outcome": "killed"
         },
         {
-          "line": 556,
+          "line": 563,
           "column": 8,
           "offset": 433,
           "original": "!",
@@ -943,7 +943,7 @@
           "outcome": "killed"
         },
         {
-          "line": 557,
+          "line": 564,
           "column": 36,
           "offset": 476,
           "original": "+",
@@ -951,7 +951,7 @@
           "outcome": "killed"
         },
         {
-          "line": 558,
+          "line": 565,
           "column": 13,
           "offset": 492,
           "original": "!=",
@@ -959,7 +959,7 @@
           "outcome": "killed"
         },
         {
-          "line": 559,
+          "line": 566,
           "column": 36,
           "offset": 538,
           "original": "+",
@@ -967,7 +967,7 @@
           "outcome": "killed"
         },
         {
-          "line": 562,
+          "line": 569,
           "column": 16,
           "offset": 564,
           "original": "==",
@@ -975,7 +975,7 @@
           "outcome": "killed"
         },
         {
-          "line": 562,
+          "line": 569,
           "column": 19,
           "offset": 567,
           "original": "0",
@@ -983,7 +983,7 @@
           "outcome": "killed"
         },
         {
-          "line": 562,
+          "line": 569,
           "column": 21,
           "offset": 569,
           "original": "||",
@@ -991,7 +991,7 @@
           "outcome": "killed"
         },
         {
-          "line": 562,
+          "line": 569,
           "column": 31,
           "offset": 579,
           "original": "!=",
