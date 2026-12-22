@@ -12,7 +12,6 @@ phases:
   1: null # the ledger's phase 1, owned by nobody: a handle, or null
 queue:
   - T-258
-  - bug-20
   - listed-support-per-test
   - listed-suites
   - T-112
@@ -7117,12 +7116,6 @@ items:
     title: Nightly mutation stops at 330 minutes without a report or reusable progress
     phase: 1
     owner: null
-    status: todo
+    status: dropped
     depends_on: []
     kind: bug
-    why: >
-      Run 51018845720 reached 6360 of 10577 trials at the 330-minute deadline, returned 137 and left
-      no change under .metrics/mutate/. See also nightly-cutoff-exit-137 and
-      nightly-full-rejudge-cause. Finish the full run on main and write its report, retaining
-      report-only findings, all sites and the existing exception list. Verify the complete Nightly
-      mutate job and record its duration.
