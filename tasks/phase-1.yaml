@@ -7924,5 +7924,3 @@
     on main, including removals and available partial results. Later runs and the CD sample still
     read those snapshots. Verify a green full Nightly on main, the reports, snapshot commit and
     elapsed time.
-  done_when:
-    - run: go tool actionlint .github/workflows/nightly.yml

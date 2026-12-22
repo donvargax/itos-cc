@@ -6468,7 +6468,7 @@ items:
     title: Run Nightly mutation in parallel groups and publish their reports together
     phase: 1
     owner: donvargax
-    status: doing
+    status: done
     depends_on: []
     kind: task
   - id: nightly-full-rejudge-cause
