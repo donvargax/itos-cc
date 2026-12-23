@@ -7174,3 +7174,15 @@ items:
       one path, its module, level, what it may depend on and who depends on it, so an agent asks
       before it writes rather than after. itos-cc has the data in graph.json and no command that
       reads it back for one file.
+  - id: graph-violations-ratchet
+    title: A check fails on a new cycle or a new dependency against the levels, not on the ones already there
+    phase: 1
+    owner: null
+    status: todo
+    depends_on: []
+    kind: idea
+    why: >
+      Survey of 2026-12-23 (docs/upstream.md): tomography's and dependency-cruiser's known-violation
+      baselines and sentrux's before-and-after gate (MIT) let a project with debt still refuse new
+      debt. This changes slice-93's decision that graph never fails a build, so the person decides
+      first; it fits the debt file and check of IDEAS.md, Gating and debt.
