@@ -113,21 +113,21 @@ func layersOf(uses dependencies, cones map[string]map[string]bool) map[string]in
 		if _, done := layers[id]; done {
 			continue
 		}
-		group := []string{id}
+		group := map[string]bool{id: true}
 		for other := range cones[id] {
 			if cones[other][id] {
-				group = append(group, other)
+				group[other] = true
 			}
 		}
 		layer := 0
-		for _, member := range group {
+		for member := range group {
 			for to := range uses[member] {
-				if to != id && !(cones[to][id] && cones[id][to]) {
+				if !group[to] {
 					layer = max(layer, layers[to]+1)
 				}
 			}
 		}
-		for _, member := range group {
+		for member := range group {
 			layers[member] = layer
 		}
 	}
