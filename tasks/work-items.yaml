@@ -5348,20 +5348,9 @@ items:
     title: The graph says each module's layer and level and ranks modules by fan-in, blast radius and dependency cone
     phase: 1
     owner: donvargax
-    status: doing
+    status: done
     depends_on: []
     kind: slice
-    why: >
-      Was viewer-dependency-rule.
-      From uml-viewer (unclebob, read 2026-10-24 at the person's ask): dependencies pointing from a
-      higher architectural level to a lower one are drawn red, the Dependency Rule of Clean
-      Architecture made visible. For itos-cc's graph: which direction counts as higher needs a
-      definition (a policy, or the domain/adapter layering ADR-0047 states), decided in the spec.
-
-      Survey of 2026-12-23 (docs/upstream.md): slice-93 (7c408cc8) already draws an edge against
-      graph.levels red, with both levels in its tooltip and side panel, and listed highest first
-      answers which direction is higher. What is left, if anything: cycles and against-level edges
-      look alike, a box does not show its level, and nothing says when no levels are declared.
   - id: component-policy
     title: A policy file groups modules into components for the graph
     phase: 1
