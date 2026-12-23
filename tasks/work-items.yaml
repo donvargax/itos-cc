@@ -7125,3 +7125,15 @@ items:
     status: doing
     depends_on: []
     kind: task
+  - id: graph-cycles
+    title: graph lists import cycles, and the edges that would break each
+    phase: 1
+    owner: null
+    status: todo
+    depends_on: []
+    kind: idea
+    why: >
+      Survey of 2026-12-23 (docs/upstream.md): only the viewer finds cycles; itos-cc graph neither
+      lists them in its report nor writes them to graph.json, so an agent reading the command's
+      output cannot see one. tomography (MIT) and lakos (MIT) report cycles; import-linter and grimp
+      (BSD-2-Clause) also suggest a small set of imports to cut.
