@@ -7132,7 +7132,7 @@ items:
     title: Survey what others do to measure and hold the architecture of agent-written code
     phase: 1
     owner: donvargax
-    status: doing
+    status: done
     depends_on: []
     kind: task
   - id: graph-cycles

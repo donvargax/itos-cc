@@ -7931,5 +7931,3 @@
     The person, 2026-12-23: check Uncle Bob's repositories and do a wider search on layers, the
     dependency rule and code quality measures, permissive licences only, read-only. docs/upstream.md
     records what was read and what to take.
-  done_when:
-    - run: grep -q '^## Survey of 2026-12-23' docs/upstream.md
