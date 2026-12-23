@@ -5370,6 +5370,11 @@ items:
       code changes. For itos-cc: the graph today groups by directory alone; a policy would let it
       show components by a chosen principle (for example the Common Closure Principle). After
       graph-snapshot.
+
+      Survey of 2026-12-23 (docs/upstream.md): tomography, tach and go-arch-lint (MIT) and
+      import-linter (BSD-2-Clause) all declare which component may import which, finer than one
+      ordered list of levels, and tomography drafts the file from the code as it is. Rest a spec on
+      these; uml-viewer, this idea's first source, has no licence.
   - id: T-193
     title: architecture-check refuses a package outside internal/ but cmd importing internal/, naming the few that may
     phase: 1
