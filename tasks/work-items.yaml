@@ -5344,14 +5344,15 @@ items:
     status: done
     depends_on: []
     kind: task
-  - id: viewer-dependency-rule
-    title: The viewer colours a dependency that points from a higher level to a lower one
+  - id: slice-104
+    title: The graph says each module's layer and level and ranks modules by fan-in, blast radius and dependency cone
     phase: 1
     owner: null
     status: todo
     depends_on: []
-    kind: idea
+    kind: slice
     why: >
+      Was viewer-dependency-rule.
       From uml-viewer (unclebob, read 2026-10-24 at the person's ask): dependencies pointing from a
       higher architectural level to a lower one are drawn red, the Dependency Rule of Clean
       Architecture made visible. For itos-cc's graph: which direction counts as higher needs a
