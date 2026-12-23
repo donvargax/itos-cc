@@ -7121,7 +7121,7 @@ items:
   - id: T-259
     title: Survey what others do to measure and hold the architecture of agent-written code
     phase: 1
-    owner: null
-    status: todo
+    owner: donvargax
+    status: doing
     depends_on: []
     kind: task
