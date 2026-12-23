@@ -5347,8 +5347,8 @@ items:
   - id: slice-104
     title: The graph says each module's layer and level and ranks modules by fan-in, blast radius and dependency cone
     phase: 1
-    owner: null
-    status: todo
+    owner: donvargax
+    status: doing
     depends_on: []
     kind: slice
     why: >
