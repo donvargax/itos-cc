@@ -9,7 +9,11 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"path"
 	"path/filepath"
+	"reflect"
+	"slices"
+	"strconv"
 	"strings"
 
 	"github.com/cucumber/godog"
@@ -42,6 +46,8 @@ type graphState struct {
 	root string
 	// written is .metrics/graph.json as a run wrote it before the When.
 	written string
+	// served is what serve's /api/graph answered.
+	served []byte
 }
 
 func graphSteps(sc *godog.ScenarioContext, w *world) {
@@ -55,6 +61,22 @@ func graphSteps(sc *godog.ScenarioContext, w *world) {
 		g.root = w.dir
 		return g.writeModule()
 	})
+	sc.Step(`^a Go module where a imports b and c, b and c import d, and e imports nothing$`, func() error {
+		g.root = w.dir
+		return g.writePackages(map[string][]string{"a/a.go": {"b", "c"}, "b/b.go": {"d"}, "c/c.go": {"d"}, "d/d.go": nil, "e/e.go": nil})
+	})
+	sc.Step(`^a Go module where x and y import each other and z, and w imports x in two files$`, func() error {
+		g.root = w.dir
+		return g.writePackages(map[string][]string{"w/w.go": {"x"}, "w/more.go": {"x"}, "x/x.go": {"y", "z"}, "y/y.go": {"x", "z"}, "z/z.go": nil})
+	})
+	sc.Step(`^in \.metrics/graph\.json the modules' layers and levels are:$`, g.layersAndLevels)
+	sc.Step(`^\.metrics/graph\.json ranks the modules by (fan-in|blast radius|dependency cone) as "([^"]*)"$`, g.ranks)
+	sc.Step(`^I request serve's graph$`, func(ctx context.Context) error {
+		served, err := w.d.Graph(ctx, Run{Dir: g.root, Env: w.env()})
+		g.served = served
+		return err
+	})
+	sc.Step(`^serve's graph has the nodes, edges and rankings of \.metrics/graph\.json$`, g.servedAsWritten)
 	sc.Step(`^its git remote origin is "([^"]*)" while its folder is named "([^"]*)"$`, g.remoteAndFolder)
 	sc.Step(`^\.metrics/mutate holds a fresh snapshot for one function of app and a stale one for another$`, g.freshAndStale)
 	sc.Step(`^"itos-cc graph" has written \.metrics/graph\.json$`, g.hasWritten)
@@ -97,6 +119,130 @@ func (g *graphState) writeModule() error {
 		if err := g.w.writeIn(g.root, name, text); err != nil {
 			return err
 		}
+	}
+	return nil
+}
+
+// writePackages writes a module of one package for each file's folder, each
+// file importing the packages listed for it, which graph only reads: an
+// import cycle is as good to it as any other.
+func (g *graphState) writePackages(files map[string][]string) error {
+	if err := g.w.writeIn(g.root, "go.mod", graphModule); err != nil {
+		return err
+	}
+	for name, imports := range files {
+		text := "package " + path.Dir(name) + "\n"
+		for _, to := range imports {
+			text += "\nimport _ \"example.com/shop/" + to + "\"\n"
+		}
+		if err := g.w.writeIn(g.root, name, text); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// layersAndLevels compares each module of the table with the "layer" and
+// "level" its node holds, "-" for a level that is null. Both keys must be
+// there, and no other module or kind of node may hold either.
+func (g *graphState) layersAndLevels(table *godog.Table) error {
+	_, repo, err := g.graph()
+	if err != nil {
+		return err
+	}
+	text, err := g.read()
+	if err != nil {
+		return err
+	}
+	var graph struct {
+		Nodes []map[string]any `json:"nodes"`
+	}
+	if err := json.Unmarshal([]byte(text), &graph); err != nil {
+		return fmt.Errorf(".metrics/graph.json is no graph: %v\n%s", err, text)
+	}
+	var want, got []string
+	for _, row := range table.Rows[1:] {
+		level := strconv.Quote(row.Cells[2].Value)
+		if row.Cells[2].Value == "-" {
+			level = "null"
+		}
+		want = append(want, fmt.Sprintf("%s/%s layer %s level %s", repo, row.Cells[0].Value, row.Cells[1].Value, level))
+	}
+	for _, n := range graph.Nodes {
+		layer, hasLayer := n["layer"]
+		level, hasLevel := n["level"]
+		if n["kind"] != "module" && !hasLayer && !hasLevel {
+			continue
+		}
+		if !hasLayer || !hasLevel {
+			return fmt.Errorf("the node %v holds no \"layer\" and \"level\":\n%s", n["id"], text)
+		}
+		name, err := json.Marshal(level)
+		if err != nil {
+			return err
+		}
+		got = append(got, fmt.Sprintf("%v layer %v level %s", n["id"], layer, name))
+	}
+	slices.Sort(want)
+	slices.Sort(got)
+	if !slices.Equal(got, want) {
+		return fmt.Errorf("the modules are\n%s\nnot\n%s\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"), text)
+	}
+	return nil
+}
+
+// ranks is whether the ranking's entries, in their order, are want, each a
+// module and its count.
+func (g *graphState) ranks(ranking, want string) error {
+	_, repo, err := g.graph()
+	if err != nil {
+		return err
+	}
+	text, err := g.read()
+	if err != nil {
+		return err
+	}
+	var graph struct {
+		Rankings map[string][]struct {
+			ID    string `json:"id"`
+			Count *int   `json:"count"`
+		} `json:"rankings"`
+	}
+	if err := json.Unmarshal([]byte(text), &graph); err != nil {
+		return fmt.Errorf(".metrics/graph.json is no graph: %v\n%s", err, text)
+	}
+	key := map[string]string{"fan-in": "fan_in", "blast radius": "blast_radius", "dependency cone": "dependency_cone"}[ranking]
+	var got []string
+	for _, e := range graph.Rankings[key] {
+		if e.Count == nil {
+			return fmt.Errorf("the %s entry of %s holds no \"count\":\n%s", key, e.ID, text)
+		}
+		got = append(got, fmt.Sprintf("%s %d", strings.TrimPrefix(e.ID, repo+"/"), *e.Count))
+	}
+	if strings.Join(got, ", ") != want {
+		return fmt.Errorf("rankings.%s is %q, not %q:\n%s", key, strings.Join(got, ", "), want, text)
+	}
+	return nil
+}
+
+// servedAsWritten compares what serve sent with the written file, all but
+// "version", which serve counts its rebuilds with.
+func (g *graphState) servedAsWritten() error {
+	text, err := g.read()
+	if err != nil {
+		return err
+	}
+	var served, written map[string]any
+	if err := json.Unmarshal(g.served, &served); err != nil {
+		return fmt.Errorf("serve's graph is no graph: %v\n%s", err, g.served)
+	}
+	if err := json.Unmarshal([]byte(text), &written); err != nil {
+		return fmt.Errorf(".metrics/graph.json is no graph: %v\n%s", err, text)
+	}
+	delete(served, "version")
+	delete(written, "version")
+	if !reflect.DeepEqual(served, written) {
+		return fmt.Errorf("serve's graph is\n%s\nnot the written\n%s", g.served, text)
 	}
 	return nil
 }

@@ -144,3 +144,101 @@ Feature: The architecture graph as a snapshot
       | missing | yaml                                                   | key                |
       | name    | graph: {levels: [{paths: ["app/**"]}]}                 | graph.levels[0]    |
       | paths   | graph: {levels: [{name: domain}]}                      | graph.levels[0]    |
+
+  # slice-104 (the person, 2026-12-03, extended 2026-12-23): the graph's
+  # data itself says where each module sits and what matters most in it, so
+  # an agent, the command line and any frontend read the same numbers.
+  # Report only: nothing here changes graph's report or exit codes, or
+  # refuses anything. The built-in viewer is unchanged. Decided:
+  # 1. Each module node has "layer", a number computed from the resolved
+  #    module dependencies (import and HTTP), with or without graph.levels:
+  #    0 for a module that depends on no other, else one above its deepest
+  #    direct dependency. Modules in a cycle count as one group, so they
+  #    share a layer.
+  # 2. Each module node has "level", the name of its declared level, apart
+  #    from its layer: the first level of graph.levels, listed highest first,
+  #    that matches the module's first matched file, or null when none does,
+  #    which is every module when no levels are declared. A level is never
+  #    guessed, and only declared levels mark an edge "against_levels".
+  # 3. A repository or directory node has neither.
+  # 4. graph.json has "rankings": "fan_in" (the other modules that depend on
+  #    it directly), "blast_radius" (those that depend on it directly or
+  #    through others) and "dependency_cone" (those it depends on directly or
+  #    through others). Each lists every module, {"id", "count"}, by
+  #    descending count and then ascending id. A module counts once however
+  #    many paths or imports lead to it, and never counts itself.
+  # 5. /api/graph carries the same data, and an unchanged project still
+  #    writes graph.json byte for byte again.
+  # Before this item every scenario fails at its first Then about layers,
+  # levels or rankings.
+  @wip @slice-104 @ID-GRAPH-52
+  Scenario: Each module says its layer and its declared level
+    Given a Go module with the packages app and app/store, app importing app/store
+    And itos-cc.yaml holds 'graph: {levels: [{name: domain, paths: ["app/*.go"]}, {name: later, paths: ["app/app.go"]}]}'
+    When I run "itos-cc graph"
+    Then the exit code is 0
+    And in .metrics/graph.json the modules' layers and levels are:
+      | module    | layer | level  |
+      | app       | 1     | domain |
+      | app/store | 0     | -      |
+
+  @wip @slice-104 @ID-GRAPH-53
+  Scenario: Layers are computed when no levels are declared
+    Given a Go module where a imports b and c, b and c import d, and e imports nothing
+    When I run "itos-cc graph"
+    Then in .metrics/graph.json the modules' layers and levels are:
+      | module | layer | level |
+      | a      | 2     | -     |
+      | b      | 1     | -     |
+      | c      | 1     | -     |
+      | d      | 0     | -     |
+      | e      | 0     | -     |
+
+  @wip @slice-104 @ID-GRAPH-54
+  Scenario: Every module is ranked, ties by id, and the file stays the same
+    Given a Go module where a imports b and c, b and c import d, and e imports nothing
+    And "itos-cc graph" has written .metrics/graph.json
+    When I run "itos-cc graph" again
+    Then .metrics/graph.json is byte for byte as it was
+    And .metrics/graph.json ranks the modules by fan-in as "d 2, b 1, c 1, a 0, e 0"
+    And .metrics/graph.json ranks the modules by blast radius as "d 3, b 1, c 1, a 0, e 0"
+    And .metrics/graph.json ranks the modules by dependency cone as "a 3, b 1, c 1, d 0, e 0"
+
+  @wip @slice-104 @ID-GRAPH-55
+  Scenario: A cycle shares a layer, and repeated imports count once
+    Given a Go module where x and y import each other and z, and w imports x in two files
+    When I run "itos-cc graph"
+    Then in .metrics/graph.json the modules' layers and levels are:
+      | module | layer | level |
+      | w      | 2     | -     |
+      | x      | 1     | -     |
+      | y      | 1     | -     |
+      | z      | 0     | -     |
+    And .metrics/graph.json ranks the modules by fan-in as "x 2, z 2, y 1, w 0"
+    And .metrics/graph.json ranks the modules by blast radius as "z 3, x 2, y 2, w 0"
+    And .metrics/graph.json ranks the modules by dependency cone as "w 3, x 2, y 2, z 0"
+
+  @wip @slice-104 @ID-GRAPH-56
+  Scenario: A dependency against the levels is reported beside the layers, and fails nothing
+    Given a Go module where a imports b and c, b and c import d, and e imports nothing
+    And itos-cc.yaml holds 'graph: {levels: [{name: domain, paths: ["a/**"]}, {name: adapters, paths: ["b/**"]}]}'
+    When I run "itos-cc graph"
+    Then the exit code is 0
+    And its report lists the dependency from a (domain) to b (adapters)
+    And in .metrics/graph.json the modules' layers and levels are:
+      | module | layer | level    |
+      | a      | 2     | domain   |
+      | b      | 1     | adapters |
+      | c      | 1     | -        |
+      | d      | 0     | -        |
+      | e      | 0     | -        |
+
+  # serve runs as a process of its own, on a port, which only the binary
+  # driver has.
+  @wip @slice-104 @ID-GRAPH-57 @binary-only
+  Scenario: serve sends the data graph writes
+    Given a Go module where a imports b and c, b and c import d, and e imports nothing
+    And "itos-cc graph" has written .metrics/graph.json
+    When I request serve's graph
+    Then serve's graph has the nodes, edges and rankings of .metrics/graph.json
+    And .metrics/graph.json ranks the modules by fan-in as "d 2, b 1, c 1, a 0, e 0"
