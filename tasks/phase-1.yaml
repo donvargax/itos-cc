@@ -7924,3 +7924,12 @@
     on main, including removals and available partial results. Later runs and the CD sample still
     read those snapshots. Verify a green full Nightly on main, the reports, snapshot commit and
     elapsed time.
+- id: T-259
+  type: docs
+  title: Survey what others do to measure and hold the architecture of agent-written code
+  why: >
+    The person, 2026-12-23: check Uncle Bob's repositories and do a wider search on layers, the
+    dependency rule and code quality measures, permissive licences only, read-only. docs/upstream.md
+    records what was read and what to take.
+  done_when:
+    - run: grep -q '^## Survey of 2026-12-23' docs/upstream.md

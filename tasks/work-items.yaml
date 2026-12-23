@@ -7118,14 +7118,10 @@ items:
     status: dropped
     depends_on: []
     kind: bug
-  - id: layers-survey
+  - id: T-259
     title: Survey what others do to measure and hold the architecture of agent-written code
     phase: 1
     owner: null
     status: todo
     depends_on: []
-    kind: idea
-    why: >
-      The person, 2026-12-23: check Uncle Bob's repositories and do a wider search on layers, the
-      dependency rule and code quality measures, permissive licences only, read-only.
-      docs/upstream.md records what was read and what to take.
+    kind: task
