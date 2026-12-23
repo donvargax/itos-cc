@@ -7162,3 +7162,15 @@ items:
       silently not marked, so a new folder escapes the Dependency Rule. import-linter's exhaustive
       layers (BSD-2-Clause), tomography's unmapped files and tach's unchecked modules (MIT) name
       what the declared map does not cover.
+  - id: graph-show-file
+    title: graph says what one file is held to and who depends on it
+    phase: 1
+    owner: null
+    status: todo
+    depends_on: []
+    kind: idea
+    why: >
+      Survey of 2026-12-23 (docs/upstream.md): tomography's show and tach's report (MIT) answer, for
+      one path, its module, level, what it may depend on and who depends on it, so an agent asks
+      before it writes rather than after. itos-cc has the data in graph.json and no command that
+      reads it back for one file.
