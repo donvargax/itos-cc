@@ -52,7 +52,15 @@ A file takes the first level whose glob matches it, and a module that of its
 first file with one. An edge from a module at a higher level to one at a
 lower level, against the Dependency Rule, is marked in graph.json with
 "against_levels", and listed in the report; it never fails the command. An
-edge with an unlevelled end, or within one level, is not marked.`,
+edge with an unlevelled end, or within one level, is not marked.
+
+Each module also holds "layer", computed from the dependencies with or
+without levels: 0 for a module that depends on no other, else one above its
+deepest direct dependency, the modules of a cycle sharing one; and "level",
+the name of its declared level, or null. "rankings" lists every module by
+"fan_in" (direct dependents), "blast_radius" (all dependents) and
+"dependency_cone" (all dependencies), each {"id", "count"}, the largest
+first and ties by id.`,
 		JSON: `"repositories", "modules", "functions", "edges"`,
 		Exits: []cli.Exit{
 			{Code: 0, Meaning: "success, whatever the graph holds"},

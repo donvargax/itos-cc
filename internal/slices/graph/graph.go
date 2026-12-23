@@ -29,6 +29,7 @@ type Node struct {
 	Serves   []string `json:"serves,omitempty"`   // HTTP routes the module handles
 	Calls    []string `json:"calls,omitempty"`    // HTTP requests the module makes
 	Metrics  *Metrics `json:"metrics,omitempty"`
+	*Placement
 	children []*Node
 }
 
@@ -64,11 +65,13 @@ type Edge struct {
 	AgainstLevels *Against `json:"against_levels,omitempty"`
 }
 
-// Graph is every repository's tree and the module dependencies.
+// Graph is every repository's tree, the module dependencies, and the modules
+// ranked by them.
 type Graph struct {
-	Version int     `json:"version"`
-	Nodes   []*Node `json:"nodes"`
-	Edges   []Edge  `json:"edges"`
+	Version  int      `json:"version"`
+	Nodes    []*Node  `json:"nodes"`
+	Edges    []Edge   `json:"edges"`
+	Rankings Rankings `json:"rankings"`
 }
 
 // Files is the files of each repository of g, by its name, as its nodes

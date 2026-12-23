@@ -175,6 +175,7 @@ func (b *Builder) Build(ctx context.Context) (*Graph, bool, error) {
 	}
 	g.Edges = append(g.Edges, httpEdges(built)...)
 	markAgainst(g, b.reading.Levels)
+	rank(g, b.reading.Levels)
 	for path := range b.cache {
 		if !live[path] {
 			delete(b.cache, path)

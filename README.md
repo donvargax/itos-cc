@@ -1682,6 +1682,17 @@ format's, 1. The file is sorted and holds no time, so an unchanged project
 writes it byte for byte again. `--json` prints the counts it holds:
 `"repositories"`, `"modules"`, `"functions"` and `"edges"`.
 
+Both say where each module sits and which matter most. A module node holds
+`"layer"`, computed from the import and HTTP edges: 0 for a module that
+depends on no other, else one above its deepest direct dependency, the
+modules of a cycle sharing one. Beside it, `"level"` is the name of the
+module's level in `itos-cc.yaml`'s `graph.levels`, or `null`; without that
+key every module's is `null` and no edge is marked `against_levels`.
+`"rankings"` lists every module by `"fan_in"` (the modules that depend on it
+directly), `"blast_radius"` (directly or through others) and
+`"dependency_cone"` (those it depends on), each `{"id", "count"}`, the
+largest first and ties by id. All of it is a report: it fails nothing.
+
 ## .metrics
 
 Every command writes a JSON snapshot under `.metrics/`: `crap.json`,

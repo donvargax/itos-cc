@@ -171,7 +171,7 @@ Feature: The architecture graph as a snapshot
   #    writes graph.json byte for byte again.
   # Before this item every scenario fails at its first Then about layers,
   # levels or rankings.
-  @wip @slice-104 @ID-GRAPH-52
+  @slice-104 @ID-GRAPH-52
   Scenario: Each module says its layer and its declared level
     Given a Go module with the packages app and app/store, app importing app/store
     And itos-cc.yaml holds 'graph: {levels: [{name: domain, paths: ["app/*.go"]}, {name: later, paths: ["app/app.go"]}]}'
@@ -182,7 +182,7 @@ Feature: The architecture graph as a snapshot
       | app       | 1     | domain |
       | app/store | 0     | -      |
 
-  @wip @slice-104 @ID-GRAPH-53
+  @slice-104 @ID-GRAPH-53
   Scenario: Layers are computed when no levels are declared
     Given a Go module where a imports b and c, b and c import d, and e imports nothing
     When I run "itos-cc graph"
@@ -194,7 +194,7 @@ Feature: The architecture graph as a snapshot
       | d      | 0     | -     |
       | e      | 0     | -     |
 
-  @wip @slice-104 @ID-GRAPH-54
+  @slice-104 @ID-GRAPH-54
   Scenario: Every module is ranked, ties by id, and the file stays the same
     Given a Go module where a imports b and c, b and c import d, and e imports nothing
     And "itos-cc graph" has written .metrics/graph.json
@@ -204,7 +204,7 @@ Feature: The architecture graph as a snapshot
     And .metrics/graph.json ranks the modules by blast radius as "d 3, b 1, c 1, a 0, e 0"
     And .metrics/graph.json ranks the modules by dependency cone as "a 3, b 1, c 1, d 0, e 0"
 
-  @wip @slice-104 @ID-GRAPH-55
+  @slice-104 @ID-GRAPH-55
   Scenario: A cycle shares a layer, and repeated imports count once
     Given a Go module where x and y import each other and z, and w imports x in two files
     When I run "itos-cc graph"
@@ -218,7 +218,7 @@ Feature: The architecture graph as a snapshot
     And .metrics/graph.json ranks the modules by blast radius as "z 3, x 2, y 2, w 0"
     And .metrics/graph.json ranks the modules by dependency cone as "w 3, x 2, y 2, z 0"
 
-  @wip @slice-104 @ID-GRAPH-56
+  @slice-104 @ID-GRAPH-56
   Scenario: A dependency against the levels is reported beside the layers, and fails nothing
     Given a Go module where a imports b and c, b and c import d, and e imports nothing
     And itos-cc.yaml holds 'graph: {levels: [{name: domain, paths: ["a/**"]}, {name: adapters, paths: ["b/**"]}]}'
@@ -235,7 +235,7 @@ Feature: The architecture graph as a snapshot
 
   # serve runs as a process of its own, on a port, which only the binary
   # driver has.
-  @wip @slice-104 @ID-GRAPH-57 @binary-only
+  @slice-104 @ID-GRAPH-57 @binary-only
   Scenario: serve sends the data graph writes
     Given a Go module where a imports b and c, b and c import d, and e imports nothing
     And "itos-cc graph" has written .metrics/graph.json

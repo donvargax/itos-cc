@@ -84,20 +84,14 @@ func levelOf(levels []Level, file string) int {
 	return -1
 }
 
-// markAgainst sets AgainstLevels on each edge of g whose source module is at
-// a higher level than its target, a module taking the level of its first
-// file that has one. An edge with an unlevelled end, or within one level,
-// is left as it is.
-func markAgainst(g *Graph, levels []Level) {
-	if len(levels) == 0 {
-		return
-	}
+// levelsOf is the index in levels of each module of g that has a level, by
+// id, a module taking the level of its first file that has one.
+func levelsOf(g *Graph, levels []Level) map[string]int {
 	at := map[string]int{}
 	for _, n := range g.Nodes {
 		if n.Kind != "module" {
 			continue
 		}
-		at[n.ID] = -1
 		for _, f := range n.Files {
 			if i := levelOf(levels, f); i >= 0 {
 				at[n.ID] = i
@@ -105,17 +99,19 @@ func markAgainst(g *Graph, levels []Level) {
 			}
 		}
 	}
+	return at
+}
+
+// markAgainst sets AgainstLevels on each edge of g whose source module is at
+// a higher level than its target. An edge with an unlevelled end, or within
+// one level, is left as it is.
+func markAgainst(g *Graph, levels []Level) {
+	at := levelsOf(g, levels)
 	for i, e := range g.Edges {
-		from, to := lookupLevel(at, e.From), lookupLevel(at, e.To)
-		if from >= 0 && to >= 0 && from < to {
+		from, fromOK := at[e.From]
+		to, toOK := at[e.To]
+		if fromOK && toOK && from < to {
 			g.Edges[i].AgainstLevels = &Against{From: levels[from].Name, To: levels[to].Name}
 		}
 	}
-}
-
-func lookupLevel(at map[string]int, id string) int {
-	if i, ok := at[id]; ok {
-		return i
-	}
-	return -1
 }
