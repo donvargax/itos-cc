@@ -7150,3 +7150,15 @@ items:
       and dependency-cruiser (MIT). Per module: direct dependents and dependencies, how many modules
       reach it and how many it reaches, and its layer by longest dependency path; in graph.json and
       a short ranked report an agent can iterate on, with no single overall score.
+  - id: graph-levels-gaps
+    title: graph lists the modules no level holds, and the levels that match nothing
+    phase: 1
+    owner: null
+    status: todo
+    depends_on: []
+    kind: idea
+    why: >
+      Survey of 2026-12-23 (docs/upstream.md): with graph.levels, an edge with an unlevelled end is
+      silently not marked, so a new folder escapes the Dependency Rule. import-linter's exhaustive
+      layers (BSD-2-Clause), tomography's unmapped files and tach's unchecked modules (MIT) name
+      what the declared map does not cover.
