@@ -12,7 +12,7 @@ import (
 	"strconv"
 	"strings"
 
-	gherkin "github.com/cucumber/gherkin/go/v42"
+	gherkin "github.com/cucumber/gherkin/go/v43"
 )
 
 // Selecting the scenarios to run by tag, and the tags each scenario of a
