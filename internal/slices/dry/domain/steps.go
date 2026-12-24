@@ -9,7 +9,7 @@ import (
 	"strings"
 
 	gherkin "github.com/cucumber/gherkin/go/v42"
-	messages "github.com/cucumber/messages/go/v34"
+	messages "github.com/cucumber/messages/go/v35"
 )
 
 // MinRun is the fewest consecutive steps that make a repeated sequence.
