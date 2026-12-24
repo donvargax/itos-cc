@@ -235,8 +235,8 @@
       },
       "right": {
         "file": "internal/slices/graph/build.go",
-        "start_line": 196,
-        "end_line": 201,
+        "start_line": 197,
+        "end_line": 202,
         "namespace": "github.com/donvargax/itos-cc/internal/slices/graph",
         "name": "stopped",
         "nodes": 40
@@ -275,8 +275,8 @@
       },
       "right": {
         "file": "internal/slices/graph/graph.go",
-        "start_line": 193,
-        "end_line": 200,
+        "start_line": 196,
+        "end_line": 203,
         "namespace": "github.com/donvargax/itos-cc/internal/slices/graph",
         "name": "appendUnique",
         "nodes": 46
@@ -535,8 +535,8 @@
       },
       "right": {
         "file": "internal/slices/graph/build.go",
-        "start_line": 387,
-        "end_line": 390,
+        "start_line": 388,
+        "end_line": 391,
         "namespace": "github.com/donvargax/itos-cc/internal/slices/graph",
         "name": "crapScore",
         "nodes": 47
@@ -567,8 +567,8 @@
       "language": "go",
       "left": {
         "file": "internal/slices/graph/build.go",
-        "start_line": 196,
-        "end_line": 201,
+        "start_line": 197,
+        "end_line": 202,
         "namespace": "github.com/donvargax/itos-cc/internal/slices/graph",
         "name": "stopped",
         "nodes": 40
@@ -588,7 +588,7 @@
       "left": {
         "file": "internal/slices/graph/command.go",
         "start_line": 34,
-        "end_line": 66,
+        "end_line": 74,
         "namespace": "github.com/donvargax/itos-cc/internal/slices/graph.CLI",
         "name": "Contract",
         "nodes": 78
@@ -2976,7 +2976,7 @@
       "right": {
         "file": "internal/slices/graph/command.go",
         "start_line": 34,
-        "end_line": 66,
+        "end_line": 74,
         "namespace": "github.com/donvargax/itos-cc/internal/slices/graph.CLI",
         "name": "Contract",
         "nodes": 78
@@ -3028,7 +3028,7 @@
       "left": {
         "file": "internal/slices/graph/command.go",
         "start_line": 34,
-        "end_line": 66,
+        "end_line": 74,
         "namespace": "github.com/donvargax/itos-cc/internal/slices/graph.CLI",
         "name": "Contract",
         "nodes": 78
@@ -3048,7 +3048,7 @@
       "left": {
         "file": "internal/slices/graph/command.go",
         "start_line": 34,
-        "end_line": 66,
+        "end_line": 74,
         "namespace": "github.com/donvargax/itos-cc/internal/slices/graph.CLI",
         "name": "Contract",
         "nodes": 78
@@ -3372,7 +3372,7 @@
         {
           "file": "internal/slices/graph/command.go",
           "start_line": 34,
-          "end_line": 66,
+          "end_line": 74,
           "namespace": "github.com/donvargax/itos-cc/internal/slices/graph.CLI",
           "name": "Contract",
           "nodes": 78
@@ -3740,8 +3740,8 @@
         },
         {
           "file": "internal/slices/graph/build.go",
-          "start_line": 196,
-          "end_line": 201,
+          "start_line": 197,
+          "end_line": 202,
           "namespace": "github.com/donvargax/itos-cc/internal/slices/graph",
           "name": "stopped",
           "nodes": 40
@@ -4049,8 +4049,8 @@
         },
         {
           "file": "internal/slices/graph/graph.go",
-          "start_line": 193,
-          "end_line": 200,
+          "start_line": 196,
+          "end_line": 203,
           "namespace": "github.com/donvargax/itos-cc/internal/slices/graph",
           "name": "appendUnique",
           "nodes": 46
@@ -4210,8 +4210,8 @@
         },
         {
           "file": "internal/slices/graph/build.go",
-          "start_line": 387,
-          "end_line": 390,
+          "start_line": 388,
+          "end_line": 391,
           "namespace": "github.com/donvargax/itos-cc/internal/slices/graph",
           "name": "crapScore",
           "nodes": 47
