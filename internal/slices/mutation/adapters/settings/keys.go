@@ -5,7 +5,7 @@ import (
 	"strings"
 
 	"github.com/donvargax/kong"
-	"go.yaml.in/yaml/v3"
+	"go.yaml.in/yaml/v4"
 )
 
 // shape is what a value of itos-cc.yaml holds, as far as its keys go: a

@@ -10,7 +10,7 @@ import (
 	"slices"
 	"strings"
 
-	"go.yaml.in/yaml/v3"
+	"go.yaml.in/yaml/v4"
 
 	"github.com/donvargax/itos-cc/internal/lang"
 	selporttest "github.com/donvargax/itos-cc/internal/selection/port/porttest"
