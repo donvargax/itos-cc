@@ -121,8 +121,8 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/graph.Graph",
       "name": "Files",
       "hash": "06802e63f3c4a384",
-      "start_line": 77,
-      "end_line": 84,
+      "start_line": 80,
+      "end_line": 87,
       "killed": 0,
       "survived": 0,
       "uncovered": 0,
@@ -133,15 +133,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/graph",
       "name": "newRepoGraph",
       "hash": "27ba616af26d9b43",
-      "start_line": 111,
-      "end_line": 137,
+      "start_line": 114,
+      "end_line": 140,
       "killed": 8,
       "survived": 0,
       "uncovered": 0,
       "sites": 8,
       "mutants": [
         {
-          "line": 128,
+          "line": 131,
           "column": 26,
           "offset": 704,
           "original": "+",
@@ -149,7 +149,7 @@
           "outcome": "killed"
         },
         {
-          "line": 128,
+          "line": 131,
           "column": 32,
           "offset": 710,
           "original": "+",
@@ -157,7 +157,7 @@
           "outcome": "killed"
         },
         {
-          "line": 128,
+          "line": 131,
           "column": 36,
           "offset": 714,
           "original": "0",
@@ -165,7 +165,7 @@
           "outcome": "killed"
         },
         {
-          "line": 128,
+          "line": 131,
           "column": 45,
           "offset": 723,
           "original": "+",
@@ -173,7 +173,7 @@
           "outcome": "killed"
         },
         {
-          "line": 128,
+          "line": 131,
           "column": 51,
           "offset": 729,
           "original": "+",
@@ -181,7 +181,7 @@
           "outcome": "killed"
         },
         {
-          "line": 128,
+          "line": 131,
           "column": 55,
           "offset": 733,
           "original": "1",
@@ -189,7 +189,7 @@
           "outcome": "killed"
         },
         {
-          "line": 131,
+          "line": 134,
           "column": 22,
           "offset": 819,
           "original": "+",
@@ -197,7 +197,7 @@
           "outcome": "killed"
         },
         {
-          "line": 131,
+          "line": 134,
           "column": 26,
           "offset": 823,
           "original": "+",
@@ -210,15 +210,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/graph",
       "name": "importFiles",
       "hash": "94339e7b08c4f172",
-      "start_line": 140,
-      "end_line": 146,
+      "start_line": 143,
+      "end_line": 149,
       "killed": 1,
       "survived": 0,
       "uncovered": 0,
       "sites": 1,
       "mutants": [
         {
-          "line": 141,
+          "line": 144,
           "column": 30,
           "offset": 82,
           "original": "0",
@@ -231,15 +231,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/graph.repoGraph",
       "name": "moduleID",
       "hash": "3fc74356597ca4a9",
-      "start_line": 150,
-      "end_line": 152,
+      "start_line": 153,
+      "end_line": 155,
       "killed": 2,
       "survived": 0,
       "uncovered": 0,
       "sites": 2,
       "mutants": [
         {
-          "line": 151,
+          "line": 154,
           "column": 16,
           "offset": 66,
           "original": "+",
@@ -247,7 +247,7 @@
           "outcome": "killed"
         },
         {
-          "line": 151,
+          "line": 154,
           "column": 22,
           "offset": 72,
           "original": "+",
@@ -260,15 +260,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/graph.repoGraph",
       "name": "module",
       "hash": "c1700bb57bee5d7d",
-      "start_line": 156,
-      "end_line": 174,
+      "start_line": 159,
+      "end_line": 177,
       "killed": 2,
       "survived": 0,
       "uncovered": 0,
       "sites": 2,
       "mutants": [
         {
-          "line": 162,
+          "line": 165,
           "column": 5,
           "offset": 146,
           "original": "!",
@@ -276,7 +276,7 @@
           "outcome": "killed"
         },
         {
-          "line": 170,
+          "line": 173,
           "column": 5,
           "offset": 335,
           "original": "!",
@@ -289,15 +289,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/graph.repoGraph",
       "name": "attach",
       "hash": "0d005e40d4a354ae",
-      "start_line": 177,
-      "end_line": 191,
+      "start_line": 180,
+      "end_line": 194,
       "killed": 2,
       "survived": 1,
       "uncovered": 0,
       "sites": 3,
       "mutants": [
         {
-          "line": 180,
+          "line": 183,
           "column": 40,
           "offset": 124,
           "original": "||",
@@ -314,11 +314,16 @@
             "ID-GRAPH-47",
             "ID-GRAPH-48",
             "ID-GRAPH-49",
-            "ID-GRAPH-50"
+            "ID-GRAPH-50",
+            "ID-GRAPH-52",
+            "ID-GRAPH-53",
+            "ID-GRAPH-54",
+            "ID-GRAPH-55",
+            "ID-GRAPH-56"
           ]
         },
         {
-          "line": 180,
+          "line": 183,
           "column": 52,
           "offset": 136,
           "original": "==",
@@ -326,7 +331,7 @@
           "outcome": "killed"
         },
         {
-          "line": 185,
+          "line": 188,
           "column": 5,
           "offset": 226,
           "original": "!",
@@ -340,15 +345,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/graph",
       "name": "appendUnique",
       "hash": "372803738fa60b74",
-      "start_line": 193,
-      "end_line": 200,
+      "start_line": 196,
+      "end_line": 203,
       "killed": 1,
       "survived": 0,
       "uncovered": 0,
       "sites": 1,
       "mutants": [
         {
-          "line": 195,
+          "line": 198,
           "column": 8,
           "offset": 87,
           "original": "==",
@@ -361,15 +366,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/graph.repoGraph",
       "name": "output",
       "hash": "2b03406fcff37fc1",
-      "start_line": 203,
-      "end_line": 233,
+      "start_line": 206,
+      "end_line": 236,
       "killed": 3,
       "survived": 5,
       "uncovered": 0,
       "sites": 8,
       "mutants": [
         {
-          "line": 215,
+          "line": 218,
           "column": 23,
           "offset": 319,
           "original": "!=",
@@ -386,11 +391,12 @@
             "ID-GRAPH-47",
             "ID-GRAPH-48",
             "ID-GRAPH-49",
-            "ID-GRAPH-50"
+            "ID-GRAPH-50",
+            "ID-GRAPH-52"
           ]
         },
         {
-          "line": 216,
+          "line": 219,
           "column": 28,
           "offset": 367,
           "original": "<",
@@ -398,7 +404,7 @@
           "outcome": "survived"
         },
         {
-          "line": 218,
+          "line": 221,
           "column": 27,
           "offset": 416,
           "original": "<",
@@ -415,11 +421,12 @@
             "ID-GRAPH-47",
             "ID-GRAPH-48",
             "ID-GRAPH-49",
-            "ID-GRAPH-50"
+            "ID-GRAPH-50",
+            "ID-GRAPH-52"
           ]
         },
         {
-          "line": 224,
+          "line": 227,
           "column": 38,
           "offset": 561,
           "original": "0",
@@ -427,7 +434,7 @@
           "outcome": "killed"
         },
         {
-          "line": 224,
+          "line": 227,
           "column": 48,
           "offset": 571,
           "original": "1",
@@ -435,7 +442,7 @@
           "outcome": "killed"
         },
         {
-          "line": 227,
+          "line": 230,
           "column": 20,
           "offset": 665,
           "original": "!=",
@@ -443,20 +450,34 @@
           "outcome": "killed"
         },
         {
-          "line": 228,
+          "line": 231,
           "column": 25,
           "offset": 708,
           "original": "<",
           "replacement": "<=",
-          "outcome": "survived"
+          "outcome": "survived",
+          "scope": "listed",
+          "tests": [
+            "ID-GRAPH-53",
+            "ID-GRAPH-54",
+            "ID-GRAPH-55",
+            "ID-GRAPH-56"
+          ]
         },
         {
-          "line": 230,
+          "line": 233,
           "column": 22,
           "offset": 749,
           "original": "<",
           "replacement": "<=",
-          "outcome": "survived"
+          "outcome": "survived",
+          "scope": "listed",
+          "tests": [
+            "ID-GRAPH-53",
+            "ID-GRAPH-54",
+            "ID-GRAPH-55",
+            "ID-GRAPH-56"
+          ]
         }
       ]
     }
@@ -471,10 +492,15 @@
     "ID-GRAPH-47": "features/graph_command.feature",
     "ID-GRAPH-48": "features/graph_command.feature",
     "ID-GRAPH-49": "features/graph_command.feature",
-    "ID-GRAPH-50": "features/graph_command.feature"
+    "ID-GRAPH-50": "features/graph_command.feature",
+    "ID-GRAPH-52": "features/graph_command.feature",
+    "ID-GRAPH-53": "features/graph_command.feature",
+    "ID-GRAPH-54": "features/graph_command.feature",
+    "ID-GRAPH-55": "features/graph_command.feature",
+    "ID-GRAPH-56": "features/graph_command.feature"
   },
   "listed_files": {
-    "features/graph_command.feature": "415a785ac6229c87bef52ea640f9abc7b988e651206e292e479415f1fdb2dd62"
+    "features/graph_command.feature": "9f580400eee867c3637e7e10d92b67ff7ca2562ea77d6f67ac17cff59101ed22"
   },
   "support": {
     "cmd/itos-cc/run_fakes_test.go": "87b59ecdb93be64f2c6b95dacfb228f3165ff0001f7ab317cc5074df93df6883",
@@ -539,7 +565,7 @@
     "features/floors_fixture.go": "4a81f3078202b4c93a0f43d11a05fe3ec1afad05edb585e33c210d8a228b0c13",
     "features/fuzz.go": "20213e523be004bc0e51fb2c10f7d12584ec05b39cbfeb1d6016019b2565c627",
     "features/git.go": "1bfc6a58bdc034d7a12f28bfa6b6a2f262286c5de0127e9d03300de263412f58",
-    "features/graph_command.go": "47314bb88c19feeffcb17c585c3e36563039a785abd9c611e3fc802eb3c8c05f",
+    "features/graph_command.go": "9df834cae82ddd57e3c056ab488083da6933d06834afcc64fbc894a2c90c00a0",
     "features/history.go": "bef8c2d8d55922b99f4f058fd78a7ae2eaf953251ae1f4c9e5a2e882dac0f152",
     "features/imports.go": "bfd06d5843f56c710e3b9074ea68689e3aeb00981dd63812578652065dd968eb",
     "features/interrupt_test.go": "68c62ac4bb3b174e75e14d4c3c4a863af7fe2a719b318e6f928afc198fa5d2d2",

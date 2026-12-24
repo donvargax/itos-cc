@@ -120,18 +120,18 @@
     {
       "namespace": "github.com/donvargax/itos-cc/internal/slices/graph.CLI",
       "name": "Contract",
-      "hash": "f4a01d1d0c42d0f6",
+      "hash": "67c03d88cd3492c4",
       "start_line": 34,
-      "end_line": 66,
+      "end_line": 74,
       "killed": 0,
       "survived": 1,
       "uncovered": 0,
       "sites": 1,
       "mutants": [
         {
-          "line": 58,
+          "line": 66,
           "column": 11,
-          "offset": 1462,
+          "offset": 1920,
           "original": "0",
           "replacement": "1",
           "outcome": "survived"
@@ -142,15 +142,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/graph",
       "name": "NewHandler",
       "hash": "8a221725bd119911",
-      "start_line": 100,
-      "end_line": 106,
+      "start_line": 108,
+      "end_line": 114,
       "killed": 1,
       "survived": 0,
       "uncovered": 0,
       "sites": 1,
       "mutants": [
         {
-          "line": 102,
+          "line": 110,
           "column": 9,
           "offset": 107,
           "original": "!=",
@@ -163,15 +163,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/graph.Handler",
       "name": "Handle",
       "hash": "fa6b5c59424cb5ef",
-      "start_line": 134,
-      "end_line": 179,
+      "start_line": 142,
+      "end_line": 187,
       "killed": 8,
       "survived": 0,
       "uncovered": 0,
       "sites": 8,
       "mutants": [
         {
-          "line": 136,
+          "line": 144,
           "column": 13,
           "offset": 112,
           "original": "!=",
@@ -179,7 +179,7 @@
           "outcome": "killed"
         },
         {
-          "line": 141,
+          "line": 149,
           "column": 14,
           "offset": 251,
           "original": "!=",
@@ -187,7 +187,7 @@
           "outcome": "killed"
         },
         {
-          "line": 143,
+          "line": 151,
           "column": 10,
           "offset": 304,
           "original": "!=",
@@ -205,11 +205,16 @@
             "ID-GRAPH-48",
             "ID-GRAPH-49",
             "ID-GRAPH-50",
-            "ID-GRAPH-51"
+            "ID-GRAPH-51",
+            "ID-GRAPH-52",
+            "ID-GRAPH-53",
+            "ID-GRAPH-54",
+            "ID-GRAPH-55",
+            "ID-GRAPH-56"
           ]
         },
         {
-          "line": 146,
+          "line": 154,
           "column": 43,
           "offset": 384,
           "original": "!=",
@@ -227,11 +232,16 @@
             "ID-GRAPH-48",
             "ID-GRAPH-49",
             "ID-GRAPH-50",
-            "ID-GRAPH-51"
+            "ID-GRAPH-51",
+            "ID-GRAPH-52",
+            "ID-GRAPH-53",
+            "ID-GRAPH-54",
+            "ID-GRAPH-55",
+            "ID-GRAPH-56"
           ]
         },
         {
-          "line": 152,
+          "line": 160,
           "column": 9,
           "offset": 704,
           "original": "!=",
@@ -239,7 +249,7 @@
           "outcome": "killed"
         },
         {
-          "line": 156,
+          "line": 164,
           "column": 9,
           "offset": 775,
           "original": "!=",
@@ -247,7 +257,7 @@
           "outcome": "killed"
         },
         {
-          "line": 162,
+          "line": 170,
           "column": 22,
           "offset": 932,
           "original": "!=",
@@ -255,7 +265,7 @@
           "outcome": "killed"
         },
         {
-          "line": 175,
+          "line": 183,
           "column": 61,
           "offset": 1321,
           "original": "!=",
@@ -268,15 +278,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/graph",
       "name": "RepositoryName",
       "hash": "2d58d4c57f171674",
-      "start_line": 184,
-      "end_line": 193,
+      "start_line": 192,
+      "end_line": 201,
       "killed": 3,
       "survived": 2,
       "uncovered": 0,
       "sites": 5,
       "mutants": [
         {
-          "line": 186,
+          "line": 194,
           "column": 48,
           "offset": 180,
           "original": ">=",
@@ -294,11 +304,16 @@
             "ID-GRAPH-48",
             "ID-GRAPH-49",
             "ID-GRAPH-50",
-            "ID-GRAPH-51"
+            "ID-GRAPH-51",
+            "ID-GRAPH-52",
+            "ID-GRAPH-53",
+            "ID-GRAPH-54",
+            "ID-GRAPH-55",
+            "ID-GRAPH-56"
           ]
         },
         {
-          "line": 186,
+          "line": 194,
           "column": 51,
           "offset": 183,
           "original": "0",
@@ -316,11 +331,16 @@
             "ID-GRAPH-48",
             "ID-GRAPH-49",
             "ID-GRAPH-50",
-            "ID-GRAPH-51"
+            "ID-GRAPH-51",
+            "ID-GRAPH-52",
+            "ID-GRAPH-53",
+            "ID-GRAPH-54",
+            "ID-GRAPH-55",
+            "ID-GRAPH-56"
           ]
         },
         {
-          "line": 187,
+          "line": 195,
           "column": 16,
           "offset": 202,
           "original": "+",
@@ -328,7 +348,7 @@
           "outcome": "killed"
         },
         {
-          "line": 187,
+          "line": 195,
           "column": 17,
           "offset": 203,
           "original": "1",
@@ -336,7 +356,7 @@
           "outcome": "killed"
         },
         {
-          "line": 189,
+          "line": 197,
           "column": 10,
           "offset": 219,
           "original": "==",
@@ -349,15 +369,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/graph.CLI",
       "name": "Run",
       "hash": "61f9d8efb921b3c9",
-      "start_line": 199,
-      "end_line": 214,
+      "start_line": 207,
+      "end_line": 222,
       "killed": 4,
       "survived": 0,
       "uncovered": 0,
       "sites": 4,
       "mutants": [
         {
-          "line": 201,
+          "line": 209,
           "column": 9,
           "offset": 106,
           "original": "!=",
@@ -365,7 +385,7 @@
           "outcome": "killed"
         },
         {
-          "line": 204,
+          "line": 212,
           "column": 5,
           "offset": 174,
           "original": "!",
@@ -373,7 +393,7 @@
           "outcome": "killed"
         },
         {
-          "line": 206,
+          "line": 214,
           "column": 27,
           "offset": 359,
           "original": ">",
@@ -381,7 +401,7 @@
           "outcome": "killed"
         },
         {
-          "line": 206,
+          "line": 214,
           "column": 29,
           "offset": 361,
           "original": "0",
@@ -397,7 +417,12 @@
             "ID-GRAPH-47",
             "ID-GRAPH-48",
             "ID-GRAPH-49",
-            "ID-GRAPH-50"
+            "ID-GRAPH-50",
+            "ID-GRAPH-52",
+            "ID-GRAPH-53",
+            "ID-GRAPH-54",
+            "ID-GRAPH-55",
+            "ID-GRAPH-56"
           ]
         }
       ]
@@ -414,10 +439,15 @@
     "ID-GRAPH-48": "features/graph_command.feature",
     "ID-GRAPH-49": "features/graph_command.feature",
     "ID-GRAPH-50": "features/graph_command.feature",
-    "ID-GRAPH-51": "features/graph_command.feature"
+    "ID-GRAPH-51": "features/graph_command.feature",
+    "ID-GRAPH-52": "features/graph_command.feature",
+    "ID-GRAPH-53": "features/graph_command.feature",
+    "ID-GRAPH-54": "features/graph_command.feature",
+    "ID-GRAPH-55": "features/graph_command.feature",
+    "ID-GRAPH-56": "features/graph_command.feature"
   },
   "listed_files": {
-    "features/graph_command.feature": "415a785ac6229c87bef52ea640f9abc7b988e651206e292e479415f1fdb2dd62"
+    "features/graph_command.feature": "9f580400eee867c3637e7e10d92b67ff7ca2562ea77d6f67ac17cff59101ed22"
   },
   "support": {
     "cmd/itos-cc/run_fakes_test.go": "87b59ecdb93be64f2c6b95dacfb228f3165ff0001f7ab317cc5074df93df6883",
@@ -482,7 +512,7 @@
     "features/floors_fixture.go": "4a81f3078202b4c93a0f43d11a05fe3ec1afad05edb585e33c210d8a228b0c13",
     "features/fuzz.go": "20213e523be004bc0e51fb2c10f7d12584ec05b39cbfeb1d6016019b2565c627",
     "features/git.go": "1bfc6a58bdc034d7a12f28bfa6b6a2f262286c5de0127e9d03300de263412f58",
-    "features/graph_command.go": "47314bb88c19feeffcb17c585c3e36563039a785abd9c611e3fc802eb3c8c05f",
+    "features/graph_command.go": "9df834cae82ddd57e3c056ab488083da6933d06834afcc64fbc894a2c90c00a0",
     "features/history.go": "bef8c2d8d55922b99f4f058fd78a7ae2eaf953251ae1f4c9e5a2e882dac0f152",
     "features/imports.go": "bfd06d5843f56c710e3b9074ea68689e3aeb00981dd63812578652065dd968eb",
     "features/interrupt_test.go": "68c62ac4bb3b174e75e14d4c3c4a863af7fe2a719b318e6f928afc198fa5d2d2",

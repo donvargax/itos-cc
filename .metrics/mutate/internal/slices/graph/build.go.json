@@ -229,9 +229,9 @@
     {
       "namespace": "github.com/donvargax/itos-cc/internal/slices/graph.Builder",
       "name": "Build",
-      "hash": "e2c9db10c1b92984",
+      "hash": "53ba44a81bcb9ca1",
       "start_line": 102,
-      "end_line": 192,
+      "end_line": 193,
       "killed": 12,
       "survived": 8,
       "uncovered": 5,
@@ -311,7 +311,12 @@
             "ID-GRAPH-47",
             "ID-GRAPH-48",
             "ID-GRAPH-49",
-            "ID-GRAPH-50"
+            "ID-GRAPH-50",
+            "ID-GRAPH-52",
+            "ID-GRAPH-53",
+            "ID-GRAPH-54",
+            "ID-GRAPH-55",
+            "ID-GRAPH-56"
           ]
         },
         {
@@ -348,7 +353,12 @@
             "ID-GRAPH-47",
             "ID-GRAPH-48",
             "ID-GRAPH-49",
-            "ID-GRAPH-50"
+            "ID-GRAPH-50",
+            "ID-GRAPH-52",
+            "ID-GRAPH-53",
+            "ID-GRAPH-54",
+            "ID-GRAPH-55",
+            "ID-GRAPH-56"
           ]
         },
         {
@@ -385,7 +395,8 @@
             "ID-GRAPH-47",
             "ID-GRAPH-48",
             "ID-GRAPH-49",
-            "ID-GRAPH-50"
+            "ID-GRAPH-50",
+            "ID-GRAPH-52"
           ]
         },
         {
@@ -453,9 +464,9 @@
           "outcome": "uncovered"
         },
         {
-          "line": 179,
+          "line": 180,
           "column": 6,
-          "offset": 2382,
+          "offset": 2409,
           "original": "!",
           "replacement": "",
           "outcome": "survived",
@@ -470,13 +481,18 @@
             "ID-GRAPH-47",
             "ID-GRAPH-48",
             "ID-GRAPH-49",
-            "ID-GRAPH-50"
+            "ID-GRAPH-50",
+            "ID-GRAPH-52",
+            "ID-GRAPH-53",
+            "ID-GRAPH-54",
+            "ID-GRAPH-55",
+            "ID-GRAPH-56"
           ]
         },
         {
-          "line": 184,
+          "line": 185,
           "column": 6,
-          "offset": 2466,
+          "offset": 2493,
           "original": "!",
           "replacement": "",
           "outcome": "survived",
@@ -491,13 +507,18 @@
             "ID-GRAPH-47",
             "ID-GRAPH-48",
             "ID-GRAPH-49",
-            "ID-GRAPH-50"
+            "ID-GRAPH-50",
+            "ID-GRAPH-52",
+            "ID-GRAPH-53",
+            "ID-GRAPH-54",
+            "ID-GRAPH-55",
+            "ID-GRAPH-56"
           ]
         },
         {
-          "line": 191,
+          "line": 192,
           "column": 12,
-          "offset": 2600,
+          "offset": 2627,
           "original": "true",
           "replacement": "false",
           "outcome": "killed"
@@ -508,15 +529,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/graph",
       "name": "stopped",
       "hash": "626e6d04023a9015",
-      "start_line": 196,
-      "end_line": 201,
+      "start_line": 197,
+      "end_line": 202,
       "killed": 1,
       "survived": 0,
       "uncovered": 0,
       "sites": 1,
       "mutants": [
         {
-          "line": 197,
+          "line": 198,
           "column": 15,
           "offset": 67,
           "original": "!=",
@@ -529,8 +550,8 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/graph.Builder",
       "name": "Roots",
       "hash": "638acea7d510e671",
-      "start_line": 204,
-      "end_line": 210,
+      "start_line": 205,
+      "end_line": 211,
       "killed": 0,
       "survived": 0,
       "uncovered": 0,
@@ -541,15 +562,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/graph",
       "name": "stamp",
       "hash": "b84be61fe98aa927",
-      "start_line": 212,
-      "end_line": 218,
+      "start_line": 213,
+      "end_line": 219,
       "killed": 1,
       "survived": 0,
       "uncovered": 0,
       "sites": 1,
       "mutants": [
         {
-          "line": 214,
+          "line": 215,
           "column": 9,
           "offset": 69,
           "original": "!=",
@@ -562,15 +583,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/graph",
       "name": "testHashes",
       "hash": "4141268930b79183",
-      "start_line": 223,
-      "end_line": 240,
+      "start_line": 224,
+      "end_line": 241,
       "killed": 2,
       "survived": 0,
       "uncovered": 0,
       "sites": 2,
       "mutants": [
         {
-          "line": 229,
+          "line": 230,
           "column": 7,
           "offset": 300,
           "original": "!",
@@ -578,7 +599,7 @@
           "outcome": "killed"
         },
         {
-          "line": 231,
+          "line": 232,
           "column": 61,
           "offset": 384,
           "original": "!=",
@@ -591,15 +612,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/graph",
       "name": "metricStamps",
       "hash": "7a74f6e34c07356c",
-      "start_line": 243,
-      "end_line": 259,
+      "start_line": 244,
+      "end_line": 260,
       "killed": 6,
       "survived": 1,
       "uncovered": 0,
       "sites": 7,
       "mutants": [
         {
-          "line": 248,
+          "line": 249,
           "column": 22,
           "offset": 202,
           "original": "+",
@@ -607,7 +628,7 @@
           "outcome": "killed"
         },
         {
-          "line": 248,
+          "line": 249,
           "column": 29,
           "offset": 209,
           "original": "+",
@@ -615,7 +636,7 @@
           "outcome": "killed"
         },
         {
-          "line": 253,
+          "line": 254,
           "column": 10,
           "offset": 333,
           "original": "==",
@@ -623,7 +644,7 @@
           "outcome": "killed"
         },
         {
-          "line": 253,
+          "line": 254,
           "column": 17,
           "offset": 340,
           "original": "&&",
@@ -631,7 +652,7 @@
           "outcome": "killed"
         },
         {
-          "line": 253,
+          "line": 254,
           "column": 20,
           "offset": 343,
           "original": "!",
@@ -648,11 +669,16 @@
             "ID-GRAPH-47",
             "ID-GRAPH-48",
             "ID-GRAPH-49",
-            "ID-GRAPH-50"
+            "ID-GRAPH-50",
+            "ID-GRAPH-52",
+            "ID-GRAPH-53",
+            "ID-GRAPH-54",
+            "ID-GRAPH-55",
+            "ID-GRAPH-56"
           ]
         },
         {
-          "line": 254,
+          "line": 255,
           "column": 23,
           "offset": 378,
           "original": "+",
@@ -660,7 +686,7 @@
           "outcome": "killed"
         },
         {
-          "line": 254,
+          "line": 255,
           "column": 30,
           "offset": 385,
           "original": "+",
@@ -673,15 +699,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/graph.Builder",
       "name": "parse",
       "hash": "1f8cf63bbd4028b4",
-      "start_line": 263,
-      "end_line": 283,
+      "start_line": 264,
+      "end_line": 284,
       "killed": 2,
       "survived": 1,
       "uncovered": 0,
       "sites": 3,
       "mutants": [
         {
-          "line": 265,
+          "line": 266,
           "column": 32,
           "offset": 135,
           "original": "&&",
@@ -698,11 +724,16 @@
             "ID-GRAPH-47",
             "ID-GRAPH-48",
             "ID-GRAPH-49",
-            "ID-GRAPH-50"
+            "ID-GRAPH-50",
+            "ID-GRAPH-52",
+            "ID-GRAPH-53",
+            "ID-GRAPH-54",
+            "ID-GRAPH-55",
+            "ID-GRAPH-56"
           ]
         },
         {
-          "line": 265,
+          "line": 266,
           "column": 43,
           "offset": 146,
           "original": "==",
@@ -719,11 +750,16 @@
             "ID-GRAPH-47",
             "ID-GRAPH-48",
             "ID-GRAPH-49",
-            "ID-GRAPH-50"
+            "ID-GRAPH-50",
+            "ID-GRAPH-52",
+            "ID-GRAPH-53",
+            "ID-GRAPH-54",
+            "ID-GRAPH-55",
+            "ID-GRAPH-56"
           ]
         },
         {
-          "line": 269,
+          "line": 270,
           "column": 9,
           "offset": 272,
           "original": "!=",
@@ -736,15 +772,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/graph.Builder",
       "name": "parseTest",
       "hash": "951987e59acd40da",
-      "start_line": 287,
-      "end_line": 300,
+      "start_line": 288,
+      "end_line": 301,
       "killed": 2,
       "survived": 1,
       "uncovered": 0,
       "sites": 3,
       "mutants": [
         {
-          "line": 289,
+          "line": 290,
           "column": 32,
           "offset": 139,
           "original": "&&",
@@ -761,11 +797,12 @@
             "ID-GRAPH-47",
             "ID-GRAPH-48",
             "ID-GRAPH-49",
-            "ID-GRAPH-50"
+            "ID-GRAPH-50",
+            "ID-GRAPH-52"
           ]
         },
         {
-          "line": 289,
+          "line": 290,
           "column": 43,
           "offset": 150,
           "original": "==",
@@ -782,11 +819,12 @@
             "ID-GRAPH-47",
             "ID-GRAPH-48",
             "ID-GRAPH-49",
-            "ID-GRAPH-50"
+            "ID-GRAPH-50",
+            "ID-GRAPH-52"
           ]
         },
         {
-          "line": 293,
+          "line": 294,
           "column": 9,
           "offset": 268,
           "original": "!=",
@@ -799,15 +837,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/graph.Builder",
       "name": "snapshot",
       "hash": "80306ea6599fd68f",
-      "start_line": 306,
-      "end_line": 320,
+      "start_line": 307,
+      "end_line": 321,
       "killed": 2,
       "survived": 2,
       "uncovered": 0,
       "sites": 4,
       "mutants": [
         {
-          "line": 309,
+          "line": 310,
           "column": 13,
           "offset": 188,
           "original": "true",
@@ -824,11 +862,16 @@
             "ID-GRAPH-47",
             "ID-GRAPH-48",
             "ID-GRAPH-49",
-            "ID-GRAPH-50"
+            "ID-GRAPH-50",
+            "ID-GRAPH-52",
+            "ID-GRAPH-53",
+            "ID-GRAPH-54",
+            "ID-GRAPH-55",
+            "ID-GRAPH-56"
           ]
         },
         {
-          "line": 311,
+          "line": 312,
           "column": 34,
           "offset": 243,
           "original": "&&",
@@ -845,11 +888,16 @@
             "ID-GRAPH-47",
             "ID-GRAPH-48",
             "ID-GRAPH-49",
-            "ID-GRAPH-50"
+            "ID-GRAPH-50",
+            "ID-GRAPH-52",
+            "ID-GRAPH-53",
+            "ID-GRAPH-54",
+            "ID-GRAPH-55",
+            "ID-GRAPH-56"
           ]
         },
         {
-          "line": 311,
+          "line": 312,
           "column": 45,
           "offset": 254,
           "original": "==",
@@ -866,11 +914,16 @@
             "ID-GRAPH-47",
             "ID-GRAPH-48",
             "ID-GRAPH-49",
-            "ID-GRAPH-50"
+            "ID-GRAPH-50",
+            "ID-GRAPH-52",
+            "ID-GRAPH-53",
+            "ID-GRAPH-54",
+            "ID-GRAPH-55",
+            "ID-GRAPH-56"
           ]
         },
         {
-          "line": 315,
+          "line": 316,
           "column": 9,
           "offset": 347,
           "original": "!=",
@@ -883,8 +936,8 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/graph.fileInfo",
       "name": "clone",
       "hash": "ad473ef420ff85a0",
-      "start_line": 322,
-      "end_line": 326,
+      "start_line": 323,
+      "end_line": 327,
       "killed": 0,
       "survived": 0,
       "uncovered": 0,
@@ -895,8 +948,8 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/graph",
       "name": "newKeyed",
       "hash": "fe33bd074d2a8eb1",
-      "start_line": 344,
-      "end_line": 346,
+      "start_line": 345,
+      "end_line": 347,
       "killed": 0,
       "survived": 0,
       "uncovered": 0,
@@ -907,15 +960,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/graph.keyed",
       "name": "add",
       "hash": "b405044023690f15",
-      "start_line": 350,
-      "end_line": 355,
+      "start_line": 351,
+      "end_line": 356,
       "killed": 4,
       "survived": 1,
       "uncovered": 0,
       "sites": 5,
       "mutants": [
         {
-          "line": 351,
+          "line": 352,
           "column": 15,
           "offset": 73,
           "original": "+",
@@ -923,7 +976,7 @@
           "outcome": "killed"
         },
         {
-          "line": 351,
+          "line": 352,
           "column": 21,
           "offset": 79,
           "original": "+",
@@ -931,7 +984,7 @@
           "outcome": "killed"
         },
         {
-          "line": 351,
+          "line": 352,
           "column": 33,
           "offset": 91,
           "original": "+",
@@ -939,7 +992,7 @@
           "outcome": "killed"
         },
         {
-          "line": 351,
+          "line": 352,
           "column": 39,
           "offset": 97,
           "original": "+",
@@ -947,7 +1000,7 @@
           "outcome": "killed"
         },
         {
-          "line": 354,
+          "line": 355,
           "column": 18,
           "offset": 193,
           "original": "true",
@@ -960,15 +1013,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/graph.keyed",
       "name": "get",
       "hash": "c02efe1b85b53375",
-      "start_line": 360,
-      "end_line": 371,
+      "start_line": 361,
+      "end_line": 372,
       "killed": 4,
       "survived": 0,
       "uncovered": 0,
       "sites": 4,
       "mutants": [
         {
-          "line": 361,
+          "line": 362,
           "column": 5,
           "offset": 84,
           "original": "!",
@@ -976,7 +1029,7 @@
           "outcome": "killed"
         },
         {
-          "line": 363,
+          "line": 364,
           "column": 31,
           "offset": 158,
           "original": "+",
@@ -984,7 +1037,7 @@
           "outcome": "killed"
         },
         {
-          "line": 363,
+          "line": 364,
           "column": 38,
           "offset": 165,
           "original": "||",
@@ -992,7 +1045,7 @@
           "outcome": "killed"
         },
         {
-          "line": 363,
+          "line": 364,
           "column": 68,
           "offset": 195,
           "original": "+",
@@ -1005,15 +1058,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/graph",
       "name": "crapScore",
       "hash": "b99b5dcd250fd5e6",
-      "start_line": 387,
-      "end_line": 390,
+      "start_line": 388,
+      "end_line": 391,
       "killed": 7,
       "survived": 0,
       "uncovered": 0,
       "sites": 7,
       "mutants": [
         {
-          "line": 388,
+          "line": 389,
           "column": 23,
           "offset": 73,
           "original": "1",
@@ -1021,7 +1074,7 @@
           "outcome": "killed"
         },
         {
-          "line": 388,
+          "line": 389,
           "column": 24,
           "offset": 74,
           "original": "-",
@@ -1029,7 +1082,7 @@
           "outcome": "killed"
         },
         {
-          "line": 389,
+          "line": 390,
           "column": 10,
           "offset": 93,
           "original": "*",
@@ -1037,7 +1090,7 @@
           "outcome": "killed"
         },
         {
-          "line": 389,
+          "line": 390,
           "column": 12,
           "offset": 95,
           "original": "*",
@@ -1045,7 +1098,7 @@
           "outcome": "killed"
         },
         {
-          "line": 389,
+          "line": 390,
           "column": 15,
           "offset": 98,
           "original": "*",
@@ -1053,7 +1106,7 @@
           "outcome": "killed"
         },
         {
-          "line": 389,
+          "line": 390,
           "column": 17,
           "offset": 100,
           "original": "*",
@@ -1061,7 +1114,7 @@
           "outcome": "killed"
         },
         {
-          "line": 389,
+          "line": 390,
           "column": 21,
           "offset": 104,
           "original": "+",
@@ -1074,15 +1127,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/graph",
       "name": "loadOverlay",
       "hash": "283bd9694085265b",
-      "start_line": 392,
-      "end_line": 421,
+      "start_line": 393,
+      "end_line": 422,
       "killed": 1,
       "survived": 1,
       "uncovered": 0,
       "sites": 2,
       "mutants": [
         {
-          "line": 399,
+          "line": 400,
           "column": 11,
           "offset": 314,
           "original": "-",
@@ -1090,7 +1143,7 @@
           "outcome": "survived"
         },
         {
-          "line": 400,
+          "line": 401,
           "column": 18,
           "offset": 336,
           "original": "!=",
@@ -1103,15 +1156,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/graph.overlay",
       "name": "apply",
       "hash": "a63844a8d5959805",
-      "start_line": 429,
-      "end_line": 448,
+      "start_line": 430,
+      "end_line": 449,
       "killed": 5,
       "survived": 5,
       "uncovered": 0,
       "sites": 10,
       "mutants": [
         {
-          "line": 433,
+          "line": 434,
           "column": 20,
           "offset": 175,
           "original": "+",
@@ -1119,7 +1172,7 @@
           "outcome": "killed"
         },
         {
-          "line": 433,
+          "line": 434,
           "column": 26,
           "offset": 181,
           "original": "+",
@@ -1127,7 +1180,7 @@
           "outcome": "killed"
         },
         {
-          "line": 436,
+          "line": 437,
           "column": 68,
           "offset": 296,
           "original": "&&",
@@ -1144,11 +1197,12 @@
             "ID-GRAPH-47",
             "ID-GRAPH-48",
             "ID-GRAPH-49",
-            "ID-GRAPH-50"
+            "ID-GRAPH-50",
+            "ID-GRAPH-52"
           ]
         },
         {
-          "line": 436,
+          "line": 437,
           "column": 75,
           "offset": 303,
           "original": ">=",
@@ -1156,7 +1210,7 @@
           "outcome": "killed"
         },
         {
-          "line": 436,
+          "line": 437,
           "column": 78,
           "offset": 306,
           "original": "0",
@@ -1164,7 +1218,7 @@
           "outcome": "killed"
         },
         {
-          "line": 438,
+          "line": 439,
           "column": 50,
           "offset": 371,
           "original": "/",
@@ -1172,7 +1226,7 @@
           "outcome": "survived"
         },
         {
-          "line": 438,
+          "line": 439,
           "column": 55,
           "offset": 376,
           "original": "*",
@@ -1180,7 +1234,7 @@
           "outcome": "survived"
         },
         {
-          "line": 438,
+          "line": 439,
           "column": 58,
           "offset": 379,
           "original": "+",
@@ -1188,7 +1242,7 @@
           "outcome": "survived"
         },
         {
-          "line": 438,
+          "line": 439,
           "column": 65,
           "offset": 386,
           "original": "/",
@@ -1196,7 +1250,7 @@
           "outcome": "survived"
         },
         {
-          "line": 442,
+          "line": 443,
           "column": 25,
           "offset": 486,
           "original": "true",
@@ -1209,15 +1263,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/graph",
       "name": "readSnapshot",
       "hash": "312b9bb5b894b62e",
-      "start_line": 453,
-      "end_line": 456,
+      "start_line": 454,
+      "end_line": 457,
       "killed": 1,
       "survived": 1,
       "uncovered": 0,
       "sites": 2,
       "mutants": [
         {
-          "line": 455,
+          "line": 456,
           "column": 15,
           "offset": 146,
           "original": "&&",
@@ -1234,11 +1288,16 @@
             "ID-GRAPH-47",
             "ID-GRAPH-48",
             "ID-GRAPH-49",
-            "ID-GRAPH-50"
+            "ID-GRAPH-50",
+            "ID-GRAPH-52",
+            "ID-GRAPH-53",
+            "ID-GRAPH-54",
+            "ID-GRAPH-55",
+            "ID-GRAPH-56"
           ]
         },
         {
-          "line": 455,
+          "line": 456,
           "column": 26,
           "offset": 157,
           "original": "==",
@@ -1258,10 +1317,15 @@
     "ID-GRAPH-47": "features/graph_command.feature",
     "ID-GRAPH-48": "features/graph_command.feature",
     "ID-GRAPH-49": "features/graph_command.feature",
-    "ID-GRAPH-50": "features/graph_command.feature"
+    "ID-GRAPH-50": "features/graph_command.feature",
+    "ID-GRAPH-52": "features/graph_command.feature",
+    "ID-GRAPH-53": "features/graph_command.feature",
+    "ID-GRAPH-54": "features/graph_command.feature",
+    "ID-GRAPH-55": "features/graph_command.feature",
+    "ID-GRAPH-56": "features/graph_command.feature"
   },
   "listed_files": {
-    "features/graph_command.feature": "415a785ac6229c87bef52ea640f9abc7b988e651206e292e479415f1fdb2dd62"
+    "features/graph_command.feature": "9f580400eee867c3637e7e10d92b67ff7ca2562ea77d6f67ac17cff59101ed22"
   },
   "support": {
     "cmd/itos-cc/run_fakes_test.go": "87b59ecdb93be64f2c6b95dacfb228f3165ff0001f7ab317cc5074df93df6883",
@@ -1326,7 +1390,7 @@
     "features/floors_fixture.go": "4a81f3078202b4c93a0f43d11a05fe3ec1afad05edb585e33c210d8a228b0c13",
     "features/fuzz.go": "20213e523be004bc0e51fb2c10f7d12584ec05b39cbfeb1d6016019b2565c627",
     "features/git.go": "1bfc6a58bdc034d7a12f28bfa6b6a2f262286c5de0127e9d03300de263412f58",
-    "features/graph_command.go": "47314bb88c19feeffcb17c585c3e36563039a785abd9c611e3fc802eb3c8c05f",
+    "features/graph_command.go": "9df834cae82ddd57e3c056ab488083da6933d06834afcc64fbc894a2c90c00a0",
     "features/history.go": "bef8c2d8d55922b99f4f058fd78a7ae2eaf953251ae1f4c9e5a2e882dac0f152",
     "features/imports.go": "bfd06d5843f56c710e3b9074ea68689e3aeb00981dd63812578652065dd968eb",
     "features/interrupt_test.go": "68c62ac4bb3b174e75e14d4c3c4a863af7fe2a719b318e6f928afc198fa5d2d2",

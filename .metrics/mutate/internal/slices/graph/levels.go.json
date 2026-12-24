@@ -164,7 +164,9 @@
             "ID-GRAPH-47",
             "ID-GRAPH-48",
             "ID-GRAPH-49",
-            "ID-GRAPH-51"
+            "ID-GRAPH-51",
+            "ID-GRAPH-52",
+            "ID-GRAPH-56"
           ]
         },
         {
@@ -276,8 +278,8 @@
       "hash": "2b8f501e40231492",
       "start_line": 76,
       "end_line": 85,
-      "killed": 1,
-      "survived": 1,
+      "killed": 2,
+      "survived": 0,
       "uncovered": 0,
       "sites": 2,
       "mutants": [
@@ -295,215 +297,95 @@
           "offset": 187,
           "original": "1",
           "replacement": "0",
-          "outcome": "survived",
-          "scope": "listed",
-          "tests": [
-            "ID-GRAPH-49"
-          ]
+          "outcome": "killed"
+        }
+      ]
+    },
+    {
+      "namespace": "github.com/donvargax/itos-cc/internal/slices/graph",
+      "name": "levelsOf",
+      "hash": "8ba54d2c71010b8c",
+      "start_line": 89,
+      "end_line": 103,
+      "killed": 3,
+      "survived": 0,
+      "uncovered": 0,
+      "sites": 3,
+      "mutants": [
+        {
+          "line": 92,
+          "column": 13,
+          "offset": 122,
+          "original": "!=",
+          "replacement": "==",
+          "outcome": "killed"
+        },
+        {
+          "line": 96,
+          "column": 34,
+          "offset": 215,
+          "original": ">=",
+          "replacement": ">",
+          "outcome": "killed"
+        },
+        {
+          "line": 96,
+          "column": 37,
+          "offset": 218,
+          "original": "0",
+          "replacement": "1",
+          "outcome": "killed"
         }
       ]
     },
     {
       "namespace": "github.com/donvargax/itos-cc/internal/slices/graph",
       "name": "markAgainst",
-      "hash": "85408e16cf3bf2fe",
-      "start_line": 91,
-      "end_line": 114,
-      "killed": 10,
-      "survived": 4,
+      "hash": "9630214022acf7d5",
+      "start_line": 108,
+      "end_line": 117,
+      "killed": 3,
+      "survived": 0,
       "uncovered": 0,
-      "sites": 14,
+      "sites": 3,
       "mutants": [
         {
-          "line": 92,
-          "column": 17,
-          "offset": 61,
-          "original": "==",
-          "replacement": "!=",
-          "outcome": "killed"
-        },
-        {
-          "line": 92,
-          "column": 20,
-          "offset": 64,
-          "original": "0",
-          "replacement": "1",
-          "outcome": "survived",
-          "scope": "listed",
-          "tests": [
-            "ID-GRAPH-41",
-            "ID-GRAPH-42",
-            "ID-GRAPH-43",
-            "ID-GRAPH-44",
-            "ID-GRAPH-45",
-            "ID-GRAPH-46",
-            "ID-GRAPH-47",
-            "ID-GRAPH-48",
-            "ID-GRAPH-49",
-            "ID-GRAPH-50"
-          ]
-        },
-        {
-          "line": 97,
+          "line": 113,
           "column": 13,
-          "offset": 145,
-          "original": "!=",
-          "replacement": "==",
-          "outcome": "killed"
-        },
-        {
-          "line": 100,
-          "column": 14,
-          "offset": 188,
-          "original": "-",
-          "replacement": "",
-          "outcome": "killed"
-        },
-        {
-          "line": 100,
-          "column": 15,
-          "offset": 189,
-          "original": "1",
-          "replacement": "0",
-          "outcome": "survived",
-          "scope": "listed",
-          "tests": [
-            "ID-GRAPH-47",
-            "ID-GRAPH-48",
-            "ID-GRAPH-49"
-          ]
-        },
-        {
-          "line": 102,
-          "column": 34,
-          "offset": 254,
-          "original": ">=",
-          "replacement": ">",
-          "outcome": "killed"
-        },
-        {
-          "line": 102,
-          "column": 37,
-          "offset": 257,
-          "original": "0",
-          "replacement": "1",
-          "outcome": "killed"
-        },
-        {
-          "line": 110,
-          "column": 11,
-          "offset": 400,
-          "original": ">=",
-          "replacement": ">",
-          "outcome": "killed"
-        },
-        {
-          "line": 110,
-          "column": 14,
-          "offset": 403,
-          "original": "0",
-          "replacement": "1",
-          "outcome": "killed"
-        },
-        {
-          "line": 110,
-          "column": 16,
-          "offset": 405,
+          "offset": 165,
           "original": "&&",
           "replacement": "||",
           "outcome": "killed"
         },
         {
-          "line": 110,
-          "column": 22,
-          "offset": 411,
-          "original": ">=",
-          "replacement": ">",
-          "outcome": "survived",
-          "scope": "listed",
-          "tests": [
-            "ID-GRAPH-47",
-            "ID-GRAPH-48",
-            "ID-GRAPH-49"
-          ]
-        },
-        {
-          "line": 110,
-          "column": 25,
-          "offset": 414,
-          "original": "0",
-          "replacement": "1",
-          "outcome": "survived",
-          "scope": "listed",
-          "tests": [
-            "ID-GRAPH-47",
-            "ID-GRAPH-48",
-            "ID-GRAPH-49"
-          ]
-        },
-        {
-          "line": 110,
-          "column": 27,
-          "offset": 416,
+          "line": 113,
+          "column": 21,
+          "offset": 173,
           "original": "&&",
           "replacement": "||",
           "outcome": "killed"
         },
         {
-          "line": 110,
-          "column": 35,
-          "offset": 424,
+          "line": 113,
+          "column": 29,
+          "offset": 181,
           "original": "<",
           "replacement": "<=",
           "outcome": "killed"
         }
       ]
-    },
-    {
-      "namespace": "github.com/donvargax/itos-cc/internal/slices/graph",
-      "name": "lookupLevel",
-      "hash": "9f42282b9324c32b",
-      "start_line": 116,
-      "end_line": 121,
-      "killed": 0,
-      "survived": 0,
-      "uncovered": 2,
-      "sites": 2,
-      "mutants": [
-        {
-          "line": 120,
-          "column": 9,
-          "offset": 101,
-          "original": "-",
-          "replacement": "",
-          "outcome": "uncovered"
-        },
-        {
-          "line": 120,
-          "column": 10,
-          "offset": 102,
-          "original": "1",
-          "replacement": "0",
-          "outcome": "uncovered"
-        }
-      ]
     }
   ],
   "listed": {
-    "ID-GRAPH-41": "features/graph_command.feature",
-    "ID-GRAPH-42": "features/graph_command.feature",
-    "ID-GRAPH-43": "features/graph_command.feature",
-    "ID-GRAPH-44": "features/graph_command.feature",
-    "ID-GRAPH-45": "features/graph_command.feature",
-    "ID-GRAPH-46": "features/graph_command.feature",
     "ID-GRAPH-47": "features/graph_command.feature",
     "ID-GRAPH-48": "features/graph_command.feature",
     "ID-GRAPH-49": "features/graph_command.feature",
-    "ID-GRAPH-50": "features/graph_command.feature",
-    "ID-GRAPH-51": "features/graph_command.feature"
+    "ID-GRAPH-51": "features/graph_command.feature",
+    "ID-GRAPH-52": "features/graph_command.feature",
+    "ID-GRAPH-56": "features/graph_command.feature"
   },
   "listed_files": {
-    "features/graph_command.feature": "415a785ac6229c87bef52ea640f9abc7b988e651206e292e479415f1fdb2dd62"
+    "features/graph_command.feature": "9f580400eee867c3637e7e10d92b67ff7ca2562ea77d6f67ac17cff59101ed22"
   },
   "support": {
     "cmd/itos-cc/run_fakes_test.go": "87b59ecdb93be64f2c6b95dacfb228f3165ff0001f7ab317cc5074df93df6883",
@@ -568,7 +450,7 @@
     "features/floors_fixture.go": "4a81f3078202b4c93a0f43d11a05fe3ec1afad05edb585e33c210d8a228b0c13",
     "features/fuzz.go": "20213e523be004bc0e51fb2c10f7d12584ec05b39cbfeb1d6016019b2565c627",
     "features/git.go": "1bfc6a58bdc034d7a12f28bfa6b6a2f262286c5de0127e9d03300de263412f58",
-    "features/graph_command.go": "47314bb88c19feeffcb17c585c3e36563039a785abd9c611e3fc802eb3c8c05f",
+    "features/graph_command.go": "9df834cae82ddd57e3c056ab488083da6933d06834afcc64fbc894a2c90c00a0",
     "features/history.go": "bef8c2d8d55922b99f4f058fd78a7ae2eaf953251ae1f4c9e5a2e882dac0f152",
     "features/imports.go": "bfd06d5843f56c710e3b9074ea68689e3aeb00981dd63812578652065dd968eb",
     "features/interrupt_test.go": "68c62ac4bb3b174e75e14d4c3c4a863af7fe2a719b318e6f928afc198fa5d2d2",
