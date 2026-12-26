@@ -7931,3 +7931,13 @@
     The person, 2026-12-23: check Uncle Bob's repositories and do a wider search on layers, the
     dependency rule and code quality measures, permissive licences only, read-only. docs/upstream.md
     records what was read and what to take.
+- id: T-260
+  type: chore
+  title: List the graph component policy keys in the shared settings reader
+  why: >
+    Slice-107 needs graph.components entries with name, paths and allow. Settings owns the shared
+    format and decoder. Register the keys in both as graph.levels does. The graph slice interprets
+    them. Land with the scenarios for slice-107.
+  done_when:
+    - run: grep -F "\"components\"" internal/slices/mutation/adapters/settings/keys.go
+    - run: go test ./internal/slices/mutation/adapters/settings -run '^TestFormatListsTheKeysTheDecoderReads$'
