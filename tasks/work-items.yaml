@@ -7221,3 +7221,14 @@ items:
     status: todo
     depends_on: []
     kind: task
+  - id: slice-112
+    title: Use the configured CRAP threshold by default and allow --report-only
+    phase: 1
+    owner: null
+    status: todo
+    depends_on: []
+    kind: slice
+    why: >
+      Issue #133. Keep --threshold as a one-run override as --floor is for coverage. A project can
+      adopt checks.crap_threshold with --report-only while retaining the scores and findings.
+    refs: [donvargax/itos-cc#133]
