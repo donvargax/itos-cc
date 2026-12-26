@@ -7130,15 +7130,9 @@ items:
     title: graph lists import cycles, and the edges that would break each
     phase: 1
     owner: donvargax
-    status: doing
+    status: done
     depends_on: []
     kind: slice
-    why: >
-      Was graph-cycles.
-      Survey of 2026-12-23 (docs/upstream.md): only the viewer finds cycles; itos-cc graph neither
-      lists them in its report nor writes them to graph.json, so an agent reading the command's
-      output cannot see one. tomography (MIT) and lakos (MIT) report cycles; import-linter and grimp
-      (BSD-2-Clause) also suggest a small set of imports to cut.
   - id: slice-111
     title: Add fan-out to the graph and print a short report of all four module rankings
     phase: 1
