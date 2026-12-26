@@ -7188,3 +7188,14 @@ items:
 
       The decision of 2026-12-26 permits both warnings and failures. Compare with a saved graph to
       distinguish new cycles and dependencies against the levels from existing ones.
+  - id: slice-110
+    title: Show hot files, files that change together and how often changes overlap
+    phase: 1
+    owner: null
+    status: todo
+    depends_on: []
+    kind: slice
+    why: >
+      Issue #131. First-parent history shows which files get in the way of parallel work. Count
+      touches and pairs, and measure overlap with and without chosen paths.
+    refs: [https://github.com/donvargax/itos-cc/issues/131]
