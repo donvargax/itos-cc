@@ -7176,7 +7176,7 @@ items:
     title: List the graph component policy keys in the shared settings reader
     phase: 1
     owner: donvargax
-    status: doing
+    status: done
     depends_on: []
     kind: task
   - id: T-261

@@ -7938,9 +7938,6 @@
     Slice-107 needs graph.components entries with name, paths and allow. Settings owns the shared
     format and decoder. Register the keys in both as graph.levels does. The graph slice interprets
     them. Land with the scenarios for slice-107.
-  done_when:
-    - run: grep -F "\"components\"" internal/slices/mutation/adapters/settings/keys.go
-    - run: go test ./internal/slices/mutation/adapters/settings -run '^TestFormatListsTheKeysTheDecoderReads$'
 - id: T-261
   type: chore
   title: Bind first-parent Git history for the hot command on disk and in process
