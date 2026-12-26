@@ -26,6 +26,16 @@ func (g *graphState) baselineSteps(sc *godog.ScenarioContext) {
 	sc.Step(`^graph-base\.json loses its "cycles"$`, g.dropCycles)
 	sc.Step(`^its git remote origin becomes "([^"]*)"$`, g.originBecomes)
 	sc.Step(`^old\.json holds '([^']*)'$`, func(text string) error { return g.w.writeIn(g.root, "old.json", text) })
+	sc.Step(`^old\.json still holds '([^']*)'$`, func(want string) error {
+		got, err := g.w.readIn(g.root, "old.json")
+		if err != nil {
+			return err
+		}
+		if string(got) != want {
+			return fmt.Errorf("old.json changed:\n%s\nwas:\n%s", got, want)
+		}
+		return nil
+	})
 	sc.Step(`^its report ends with the comparison:$`, g.reportEndsWith)
 	sc.Step(`^its object holds the comparison:$`, g.objectHoldsComparison)
 	sc.Step(`^graph-base\.json is byte for byte as saved$`, g.baselineAsSaved)

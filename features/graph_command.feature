@@ -620,3 +620,19 @@ Feature: The architecture graph as a snapshot
       | the output       | .metrics/graph.json      |                                          |
       | outside the root | ../graph-base.json       |                                          |
       | absolute         | /graph-base.json         |                                          |
+
+  # bug-21: beside ID-GRAPH-79, a saved graph whose nodes are no list of
+  # nodes was accepted as a graph that knows nothing, and graph.json was
+  # written over.
+  @bug-21 @ID-GRAPH-83 @wip
+  Scenario: A baseline with malformed nodes is a config error, and nothing is written
+    Given a Go module where a imports b, b imports c, and c imports a
+    And the graph is saved as graph-base.json
+    And old.json holds '{"version": 1, "nodes": "broken", "edges": []}'
+    And itos-cc.yaml holds 'graph: {baseline: old.json}'
+    And d/d.go now imports ""
+    When I run "itos-cc graph"
+    Then the exit code is 80
+    And the problem is "config.invalid", with key "graph.baseline"
+    And .metrics/graph.json is byte for byte as it was
+    And old.json still holds '{"version": 1, "nodes": "broken", "edges": []}'
