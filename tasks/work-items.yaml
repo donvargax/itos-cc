@@ -7211,8 +7211,8 @@ items:
   - id: T-262
     title: Register the graph baseline path in the shared settings reader
     phase: 1
-    owner: null
-    status: todo
+    owner: donvargax
+    status: doing
     depends_on: []
     kind: task
   - id: slice-112
