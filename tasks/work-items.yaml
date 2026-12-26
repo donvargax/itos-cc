@@ -7169,8 +7169,8 @@ items:
   - id: T-261
     title: Bind first-parent Git history for the hot command on disk and in process
     phase: 1
-    owner: null
-    status: todo
+    owner: donvargax
+    status: doing
     depends_on: []
     kind: task
   - id: T-262
