@@ -7170,8 +7170,8 @@ items:
   - id: slice-109
     title: Graph can warn or fail on new import cycles and dependencies against levels since a baseline
     phase: 1
-    owner: null
-    status: todo
+    owner: donvargax
+    status: doing
     depends_on: [slice-105, slice-106]
     kind: slice
     why: >
