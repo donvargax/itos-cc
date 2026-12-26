@@ -7188,8 +7188,8 @@ items:
   - id: T-260
     title: List the graph component policy keys in the shared settings reader
     phase: 1
-    owner: null
-    status: todo
+    owner: donvargax
+    status: doing
     depends_on: []
     kind: task
   - id: T-261
