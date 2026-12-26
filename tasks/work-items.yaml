@@ -7249,3 +7249,14 @@ items:
       and tests in units, dry and scrap. Resolve project dependencies for graph, cycles and
       rankings, and label test files in hot history. No compiler or coverage data is needed.
     refs: [https://github.com/anomalyco/tree-sitter-blood]
+  - id: slice-117
+    title: Run only Blood tests reaching the definition under mutation
+    phase: 1
+    owner: null
+    status: todo
+    depends_on: [slice-116]
+    kind: slice
+    why: >
+      Use the Blood test runner to identify which tests reach each mutated definition and run only
+      those tests. Distinguish no reaching tests from a failed measurement. Preserve the configured
+      findings policy and --report-only.
