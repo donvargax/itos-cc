@@ -447,3 +447,176 @@ Feature: The architecture graph as a snapshot
     And .metrics/graph.json names no import cycle
     When I run "itos-cc graph --json"
     Then its object names no import cycle
+
+  # slice-109 (the person, 2026-12-26, decisions.md:922): a project with
+  # cycles and inversions saves its graph, and graph then refuses only new
+  # ones. The idea is dependency-cruiser's known-violations baseline and
+  # sentrux's before-and-after gate (MIT). Decided:
+  # 1. graph.baseline in itos-cc.yaml names a saved version 1 graph.json by a
+  #    path from the project root, such as graph-base.json. It is read before
+  #    .metrics/graph.json is written, and never written.
+  # 2. A baseline that cannot be used is config.invalid, key graph.baseline,
+  #    exit 80, with nothing written: an empty, absolute or leaving path, the
+  #    output itself, no such file, or no version 1 graph with nodes and
+  #    edges. It is never read as an empty graph.
+  # 3. Modules are compared by their ids less the repository's name.
+  # 4. An import edge is cyclic when it joins two modules of one import
+  #    cycle, computed from the saved edges, so a baseline needs no "cycles".
+  #    A cycle is new when any cyclic edge in it was not cyclic in the
+  #    baseline: a removed edge or a split group alone is not.
+  # 5. A dependency against the levels is new when the baseline marks no edge
+  #    of its two modules and kind against them. Import counts and level
+  #    names change nothing.
+  # 6. The report ends with "compared with <baseline>", "new import cycles:
+  #    N" and "new dependencies against the levels: N", each listed in graph
+  #    order. graph --json holds "comparison": {"baseline", "new_cycles",
+  #    "new_against_levels"}, the lists empty when nothing is new. graph.json
+  #    keeps every finding and holds no comparison.
+  # 7. With a baseline, only new cycles and new dependencies against the
+  #    levels fail for their rules: graph.violations, exit 1, after the full
+  #    report. --report-only warns and succeeds. Modules no level holds and
+  #    levels that hold no file fail as before (slice-105).
+  # Before this item ID-GRAPH-75 to 79 fail: 75 at its first exit code, 76 to
+  # 78 at the comparison, 79 at its exit code.
+  @slice-109 @ID-GRAPH-75 @wip
+  Scenario: Known cycles and dependencies against the levels do not fail a comparison
+    Given a Go module where x and y import each other and z, and w imports x in two files
+    And itos-cc.yaml holds 'graph: {levels: [{name: domain, paths: ["x/**"]}, {name: rest, paths: ["**/*"]}]}'
+    And the graph is saved as graph-base.json
+    And itos-cc.yaml holds 'graph: {baseline: graph-base.json, levels: [{name: domain, paths: ["x/**"]}, {name: rest, paths: ["**/*"]}]}'
+    When I run "itos-cc graph"
+    Then the exit code is 0
+    And its report ends with the comparison:
+      """
+      compared with graph-base.json
+      new import cycles: 0
+      new dependencies against the levels: 0
+      """
+    And its report lists the dependency from x (domain) to y (rest)
+    And .metrics/graph.json holds the import cycles:
+      | modules | cuts   |
+      | x, y    | y -> x |
+    And graph-base.json is byte for byte as saved
+    When I run "itos-cc graph --json"
+    Then the exit code is 0
+    And its object holds the comparison:
+      """
+      {"baseline": "graph-base.json", "new_cycles": [], "new_against_levels": []}
+      """
+
+  @slice-109 @ID-GRAPH-76 @wip
+  Scenario: A new cycle fails beside a known one, and --report-only warns
+    Given a Go module where x and y import each other and z, and w imports x in two files
+    And itos-cc.yaml holds 'graph: {levels: [{name: domain, paths: ["x/**"]}, {name: rest, paths: ["**/*"]}]}'
+    And the graph is saved as graph-base.json
+    And itos-cc.yaml holds 'graph: {baseline: graph-base.json, levels: [{name: domain, paths: ["x/**"]}, {name: rest, paths: ["**/*"]}]}'
+    And u/u.go now imports "v"
+    And v/v.go now imports "u"
+    When I run "itos-cc graph"
+    Then its report ends with the comparison:
+      """
+      compared with graph-base.json
+      new import cycles: 1
+        {repo}/u, {repo}/v
+          cut: {repo}/v -> {repo}/u
+      new dependencies against the levels: 0
+      """
+    And the exit code is 1
+    And the problem is "graph.violations"
+    And .metrics/graph.json holds the import cycles:
+      | modules | cuts   |
+      | u, v    | v -> u |
+      | x, y    | y -> x |
+    And graph-base.json is byte for byte as saved
+    When I run "itos-cc graph --report-only"
+    Then the exit code is 0
+    And its report ends with the comparison:
+      """
+      compared with graph-base.json
+      new import cycles: 1
+        {repo}/u, {repo}/v
+          cut: {repo}/v -> {repo}/u
+      new dependencies against the levels: 0
+      """
+    When I run "itos-cc graph --json"
+    Then the exit code is 1
+    And its object holds the comparison:
+      """
+      {"baseline": "graph-base.json", "new_cycles": [{"modules": ["{repo}/u", "{repo}/v"], "cuts": [{"from": "{repo}/v", "to": "{repo}/u"}]}], "new_against_levels": []}
+      """
+
+  @slice-109 @ID-GRAPH-77 @wip
+  Scenario: A new dependency against the levels fails beside known ones
+    Given a Go module where x and y import each other and z, and w imports x in two files
+    And itos-cc.yaml holds 'graph: {levels: [{name: domain, paths: ["x/**"]}, {name: rest, paths: ["**/*"]}]}'
+    And the graph is saved as graph-base.json
+    And itos-cc.yaml holds 'graph: {baseline: graph-base.json, levels: [{name: domain, paths: ["x/**"]}, {name: rest, paths: ["**/*"]}]}'
+    And t/t.go now imports ""
+    And x/more.go now imports "t"
+    When I run "itos-cc graph"
+    Then its report ends with the comparison:
+      """
+      compared with graph-base.json
+      new import cycles: 0
+      new dependencies against the levels: 1
+        {repo}/x (domain) -> {repo}/t (rest)
+      """
+    And the exit code is 1
+    And the problem is "graph.violations"
+    And in .metrics/graph.json the edge from x to y is marked against the levels "domain" to "rest"
+    When I run "itos-cc graph --report-only"
+    Then the exit code is 0
+    When I run "itos-cc graph --json"
+    Then the exit code is 1
+    And its object holds the comparison:
+      """
+      {"baseline": "graph-base.json", "new_cycles": [], "new_against_levels": [{"from": "{repo}/x", "from_level": "domain", "to": "{repo}/t", "to_level": "rest"}]}
+      """
+
+  @slice-109 @ID-GRAPH-78 @wip
+  Scenario Outline: After <change>, <count> cycle is new
+    Given a Go module where a imports b, b imports c, and c imports a
+    And the graph is saved as graph-base.json
+    And itos-cc.yaml holds 'graph: {baseline: graph-base.json}'
+    And <change>
+    When I run "itos-cc graph"
+    Then its report ends with the comparison:
+      """
+      compared with graph-base.json
+      new import cycles: <count><listed>
+      new dependencies against the levels: 0
+      """
+    And the exit code is <exit>
+    And graph-base.json is byte for byte as saved
+
+    Examples:
+      | change                                   | count | exit | listed                                                                                    |
+      | b/more.go now imports "a"                | 1     | 1    | \n  {repo}/a, {repo}/b, {repo}/c\n    cut: {repo}/b -> {repo}/a\n    cut: {repo}/c -> {repo}/a |
+      | a/more.go now imports "b"                | 0     | 0    |                                                                                           |
+      | c/c.go now imports ""                    | 0     | 0    |                                                                                           |
+      | graph-base.json loses its "cycles"       | 0     | 0    |                                                                                           |
+      | its git remote origin becomes "u/renamed" | 0    | 0    |                                                                                           |
+
+  @slice-109 @ID-GRAPH-79 @wip
+  Scenario Outline: A baseline that is <case> is a config error, and nothing is written
+    Given a Go module where a imports b, b imports c, and c imports a
+    And the graph is saved as graph-base.json
+    And old.json holds '<text>'
+    And itos-cc.yaml holds 'graph: {baseline: <path>}'
+    And d/d.go now imports ""
+    When I run "itos-cc graph"
+    Then the exit code is 80
+    And the problem is "config.invalid", with key "graph.baseline"
+    And .metrics/graph.json is byte for byte as it was
+    And graph-base.json is byte for byte as saved
+
+    Examples:
+      | case             | path                     | text                                     |
+      | missing          | absent.json              |                                          |
+      | empty            | ""                       |                                          |
+      | not JSON         | old.json                 | not json                                 |
+      | a newer version  | old.json                 | {"version": 2, "nodes": [], "edges": []} |
+      | without edges    | old.json                 | {"version": 1, "nodes": []}              |
+      | the output       | .metrics/graph.json      |                                          |
+      | outside the root | ../graph-base.json       |                                          |
+      | absolute         | /graph-base.json         |                                          |

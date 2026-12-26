@@ -46,6 +46,8 @@ type graphState struct {
 	root string
 	// written is .metrics/graph.json as a run wrote it before the When.
 	written string
+	// saved is the baseline a Given saved, as graph-base.json holds it.
+	saved string
 	// served is what serve's /api/graph answered.
 	served []byte
 }
@@ -57,6 +59,7 @@ func graphSteps(sc *godog.ScenarioContext, w *world) {
 		return ctx, nil
 	})
 	g.cycleSteps(sc)
+	g.baselineSteps(sc)
 
 	sc.Step(`^a Go module with the packages app and app/store, app importing app/store$`, func() error {
 		g.root = w.dir
