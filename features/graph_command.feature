@@ -1189,7 +1189,7 @@ Feature: The architecture graph as a snapshot
   #    alone, so both together are "flags.conflict", a usage error.
   # Before this item ID-GRAPH-90 and 94 fail at their Then about fan-out, and
   # 91, 92 and 93 at their first exit code: graph knows no --rankings.
-  @slice-111 @ID-GRAPH-90 @wip
+  @slice-111 @ID-GRAPH-90
   Scenario Outline: Every module is ranked by the modules it imports directly
     Given a Go module where <module>
     When I run "itos-cc graph"
@@ -1201,7 +1201,7 @@ Feature: The architecture graph as a snapshot
       | a imports b and c, b and c import d, and e imports nothing | a 2, b 1, c 1, d 0, e 0 |
       | x and y import each other and z, and w imports x in two files | x 2, y 2, w 1, z 0   |
 
-  @slice-111 @ID-GRAPH-91 @wip
+  @slice-111 @ID-GRAPH-91
   Scenario: --rankings ends the report with the first five modules of each ranking
     Given a Go module where a imports b and c, b and c import d, and e and f import nothing
     When I run "itos-cc graph --rankings"
@@ -1242,7 +1242,7 @@ Feature: The architecture graph as a snapshot
     Then the problem is "flags.conflict"
     And the exit code is 80
 
-  @slice-111 @ID-GRAPH-92 @wip
+  @slice-111 @ID-GRAPH-92
   Scenario: --rankings --json holds the shortened lists, and graph.json the full ones
     Given a Go module where a imports b and c, b and c import d, and e and f import nothing
     When I run "itos-cc graph --rankings --json"
@@ -1260,7 +1260,7 @@ Feature: The architecture graph as a snapshot
     When I run "itos-cc graph --json"
     Then its object holds no rankings
 
-  @slice-111 @ID-GRAPH-93 @wip
+  @slice-111 @ID-GRAPH-93
   Scenario: With fewer modules than five all are listed, and findings fail as before
     Given a Go module with the packages app and app/store, app importing app/store
     And itos-cc.yaml holds 'graph: {levels: [{name: domain, paths: ["app/*.go"]}]}'
@@ -1289,7 +1289,7 @@ Feature: The architecture graph as a snapshot
     When I run "itos-cc graph --rankings --report-only"
     Then the exit code is 0
 
-  @slice-111 @ID-GRAPH-94 @binary-only @wip
+  @slice-111 @ID-GRAPH-94 @binary-only
   Scenario: serve sends the fan-out graph writes
     Given a Go module where a imports b and c, b and c import d, and e imports nothing
     And "itos-cc graph" has written .metrics/graph.json

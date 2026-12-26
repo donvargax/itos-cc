@@ -25,10 +25,12 @@ var Command = cli.Declaration{
 
 // CLI is the graph command's command line: whether it prints the line a
 // person reads or the one object a script reads, whether its findings are
-// only reported, and the one file to report on. It selects nothing, since
-// the graph is the whole project's (q-95, D3).
+// only reported, the one file to report on, and whether the report ends
+// with the leading modules of the rankings. It selects nothing, since the
+// graph is the whole project's (q-95, D3).
 type CLI struct {
 	ShowFile   *string `name:"show-file" placeholder:"PATH" help:"report one file alone: its module, what it may depend on and who depends on it"`
+	Rankings   bool    `name:"rankings" help:"end the report with the first five modules of fan-in, fan-out, blast radius and dependency cone"`
 	ReportOnly bool    `name:"report-only" help:"report findings against graph.levels, graph.components and graph.baseline and succeed, instead of exiting 1"`
 	JSON       bool    `name:"json" help:"print one JSON object on stdout instead of text (shape below)"`
 }
@@ -116,9 +118,15 @@ Each module also holds "layer", computed from the dependencies with or
 without levels: 0 for a module that depends on no other, else one above its
 deepest direct dependency, the modules of a cycle sharing one; and "level",
 the name of its declared level, or null. "rankings" lists every module by
-"fan_in" (direct dependents), "blast_radius" (all dependents) and
-"dependency_cone" (all dependencies), each {"id", "count"}, the largest
-first and ties by id.
+"fan_in" (direct dependents), "fan_out" (direct dependencies),
+"blast_radius" (all dependents) and "dependency_cone" (all dependencies),
+each {"id", "count"}, the largest first and ties by id.
+
+--rankings ends the report with the first five modules of each of the four,
+fewer when fewer exist, by id with their counts, and --json then holds those
+shortened lists as "rankings". graph.json holds every module either way. A
+rank is a measurement, never a finding. --show-file reports one file alone,
+so it cannot be used with --rankings.
 
 A group of at least two modules that each reach the others through imports
 is an import cycle. The report lists each, its members by id and the
@@ -128,8 +136,9 @@ and graph.json, /api/graph and --json hold them as "cycles", each
 the cuts out leaves no cycle; they are not promised to be the fewest. HTTP
 edges and external dependencies make no cycle. Without graph.baseline a
 cycle is measured only: it is no finding, and fails nothing.`,
-		JSON: `"repositories", "modules", "functions", "edges"; with --show-file, only those and "file" {"path", "module", "layer", "level", "component", "allowed_levels", "allowed_components" (null for any), "dependencies", "dependents", "transitive_dependents", and when it has them "unassigned_level", "against_levels", "against_components" {"from", "from_component", "to", "to_component"}, "comparison"}; otherwise, with graph.levels, "against_levels", "unassigned_modules" and "empty_levels", each left out when empty; with graph.components, "components" and "against_components", the latter left out when empty; "cycles", left out without one; "comparison" {"baseline", "new_cycles", "new_against_levels"}, only with graph.baseline`,
+		JSON: `"repositories", "modules", "functions", "edges"; with --show-file, only those and "file" {"path", "module", "layer", "level", "component", "allowed_levels", "allowed_components" (null for any), "dependencies", "dependents", "transitive_dependents", and when it has them "unassigned_level", "against_levels", "against_components" {"from", "from_component", "to", "to_component"}, "comparison"}; otherwise, with graph.levels, "against_levels", "unassigned_modules" and "empty_levels", each left out when empty; with graph.components, "components" and "against_components", the latter left out when empty; "cycles", left out without one; "comparison" {"baseline", "new_cycles", "new_against_levels"}, only with graph.baseline; with --rankings, also "rankings" {"fan_in", "fan_out", "blast_radius", "dependency_cone"}, each a list of at most five {"id", "count"}`,
 		Rules: []string{
+			"flags.conflict    --rankings with --show-file: flag",
 			"graph.violations  the graph does not hold to graph.levels or graph.components, or holds more than graph.baseline does",
 		},
 		Exits: []cli.Exit{
@@ -141,6 +150,7 @@ cycle is measured only: it is no finding, and fails nothing.`,
 			"itos-cc graph",
 			"itos-cc graph --json",
 			"itos-cc graph --report-only",
+			"itos-cc graph --rankings",
 			"itos-cc graph --show-file internal/app/app.go",
 		},
 	}
@@ -208,6 +218,9 @@ type Written struct {
 	// Comparison is what is new against graph.baseline, nil, and not
 	// written, without one.
 	Comparison *Comparison `json:"comparison,omitempty"`
+	// Rankings is the first leading modules of each ranking, nil, and not
+	// written, unless asked for.
+	Rankings *Rankings `json:"rankings,omitempty"`
 	// File is the report on the one file asked for, nil, and not written,
 	// otherwise. With it none of the lists above is set: they are the whole
 	// project's.
@@ -262,10 +275,10 @@ func (h Handler) settings(ctx context.Context, root string) (levels []Level, com
 // ctx, its repository named by its git remote origin (RepositoryName), and
 // writes it to the store as graph.json, its version the snapshot format's.
 // With show, a path from the root (shownPath) rather than "", Written reports
-// that file alone. A saved graph graph.baseline names is read before that, and what is new
+// that file alone, and else with ranked it holds the rankings' leaders. A saved graph graph.baseline names is read before that, and what is new
 // against it is in Written. A failure to read the project stops it with nothing written; a failure
 // to write returns the counts beside it.
-func (h Handler) Handle(ctx context.Context, show string) (Written, error) {
+func (h Handler) Handle(ctx context.Context, show string, ranked bool) (Written, error) {
 	root, failure := h.Store.Root(ctx)
 	if failure != nil {
 		return Written{}, failure
@@ -293,6 +306,9 @@ func (h Handler) Handle(ctx context.Context, show string) (Written, error) {
 	}
 	if baseline != "" {
 		written.Comparison = compare(baseline, base, g)
+	}
+	if ranked {
+		written.Rankings = g.Rankings.leaders()
 	}
 	if show != "" {
 		written = Written{Edges: written.Edges, File: report(g, show, levels, components, written.Comparison)}
@@ -376,7 +392,12 @@ func (c CLI) Run(ctx context.Context, ui *cli.UI, h Handler) int {
 				"Give it a path such as internal/app/app.go.").With("flag", "--show-file").With("value", *c.ShowFile)})
 		}
 	}
-	written, err := h.Handle(ctx, show)
+	if c.ShowFile != nil && c.Rankings {
+		return ui.Emit(c.JSON, struct{}{}, []*cli.Problem{cli.NewProblem(cli.CodeUsage, "flags.conflict",
+			"--rankings and --show-file cannot be used together: --rankings ranks the whole project, and --show-file reports one file alone",
+			"Run them apart.").With("flag", "--rankings")})
+	}
+	written, err := h.Handle(ctx, show, c.Rankings)
 	if err != nil {
 		return ui.Emit(c.JSON, written, ui.Problems(err))
 	}
@@ -397,6 +418,9 @@ func (c CLI) Run(ctx context.Context, ui *cli.UI, h Handler) int {
 		if written.Comparison != nil {
 			listComparison(ui.Stdout, written.Comparison)
 		}
+		if written.Rankings != nil {
+			listRankings(ui.Stdout, written.Rankings)
+		}
 	}
 	var problems []*cli.Problem
 	if !c.ReportOnly {
@@ -409,6 +433,20 @@ func (c CLI) Run(ctx context.Context, ui *cli.UI, h Handler) int {
 func writeAgainst(w io.Writer, edges []AgainstEdge) {
 	for _, e := range edges {
 		_, _ = fmt.Fprintf(w, "  %s (%s) -> %s (%s)\n", e.From, e.FromLevel, e.To, e.ToLevel)
+	}
+}
+
+// listRankings writes each ranking of r that holds a module, a module and
+// its count on a line.
+func listRankings(w io.Writer, r *Rankings) {
+	for _, l := range r.lists() {
+		if len(*l.list) == 0 {
+			continue
+		}
+		_, _ = fmt.Fprintf(w, "\ntop modules by %s:\n", l.name)
+		for _, m := range *l.list {
+			_, _ = fmt.Fprintf(w, "  %s %d\n", m.ID, m.Count)
+		}
 	}
 }
 

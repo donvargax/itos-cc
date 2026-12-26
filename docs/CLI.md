@@ -142,7 +142,7 @@ output of the commands it runs passes as it is.
 | `flags.value-invalid`        | 80   | every          | `flag`, `value`                                             |
 | `flags.switch-value`         | 80   | every          | `flag`                                                      |
 | `flags.repeated`             | 80   | every          | `flag`                                                      |
-| `flags.conflict`             | 80   | mutation run, mutation check, mutation sample, mutation except, dry, scrap, units (`--at` with `--changed`) | `flag`                  |
+| `flags.conflict`             | 80   | mutation run, mutation check, mutation sample, mutation except, dry, scrap, units (`--at` with `--changed`), graph (`--rankings` with `--show-file`) | `flag` |
 | `dry.feature.unparsed`       | 0 (a finding) | dry | `file`; the message holds the Gherkin parser's own |
 | `tests.unconfigured`         | 80   | mutation run (a `.feature` path without `mutation.tests`) | `file`, `key` (`mutation.tests`) |
 | `at.bad-rev`                 | 80   | dry, scrap, units | `rev`                                                      |

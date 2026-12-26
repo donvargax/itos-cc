@@ -97,7 +97,7 @@ func TestARepositoryIsNamedByItsRemoteOrigin(t *testing.T) {
 func TestTheGraphIsWrittenToTheStore(t *testing.T) {
 	root := shopModule(t)
 	store := &written{root: root, values: map[string]any{}}
-	got, err := shopHandler(store, "https://example.com/acme/shop.git").Handle(t.Context(), "")
+	got, err := shopHandler(store, "https://example.com/acme/shop.git").Handle(t.Context(), "", false)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -117,21 +117,21 @@ func TestWhatTheGraphCannotReadOrWriteIsItsFailure(t *testing.T) {
 	root := shopModule(t)
 	unwritable := &snapport.Unwritable{Name: "graph.json", Reason: "read-only"}
 	store := &written{root: root, values: map[string]any{}, writeFailure: unwritable}
-	got, err := shopHandler(store, "").Handle(t.Context(), "")
+	got, err := shopHandler(store, "").Handle(t.Context(), "", false)
 	if !errors.Is(err, unwritable) || got.Modules != 2 {
 		t.Errorf("unwritable: %+v %v, want the counts and the failure", got, err)
 	}
 	unreadable := &snapport.Unreadable{Name: "", Reason: "no root"}
-	if _, err := shopHandler(&written{rootFailure: unreadable}, "").Handle(t.Context(), ""); !errors.Is(err, unreadable) {
+	if _, err := shopHandler(&written{rootFailure: unreadable}, "").Handle(t.Context(), "", false); !errors.Is(err, unreadable) {
 		t.Errorf("no root: %v, want the store's failure", err)
 	}
 	gone := &written{root: filepath.Join(root, "gone"), values: map[string]any{}}
-	if _, err := shopHandler(gone, "").Handle(t.Context(), ""); err == nil || len(gone.values) != 0 {
+	if _, err := shopHandler(gone, "").Handle(t.Context(), "", false); err == nil || len(gone.values) != 0 {
 		t.Errorf("a project not there: %v, wrote %v", err, gone.values)
 	}
 	h := shopHandler(&written{root: root, values: map[string]any{}}, "")
 	h.Mutation = nil
-	if _, err := h.Handle(t.Context(), ""); err == nil {
+	if _, err := h.Handle(t.Context(), "", false); err == nil {
 		t.Error("a graph was built without its Mutation port")
 	}
 }

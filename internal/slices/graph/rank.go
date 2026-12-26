@@ -15,13 +15,14 @@ type Placement struct {
 	Level *string `json:"level"`
 }
 
-// Rankings lists every module three ways, each by descending count and then
+// Rankings lists every module four ways, each by descending count and then
 // ascending id: by the modules that depend on it directly (FanIn), by those
-// that depend on it directly or through others (BlastRadius), and by those
-// it depends on directly or through others (DependencyCone). A module never
-// counts itself.
+// it depends on directly (FanOut), by those that depend on it directly or
+// through others (BlastRadius), and by those it depends on directly or
+// through others (DependencyCone). A module never counts itself.
 type Rankings struct {
 	FanIn          []Ranked `json:"fan_in"`
+	FanOut         []Ranked `json:"fan_out"`
 	BlastRadius    []Ranked `json:"blast_radius"`
 	DependencyCone []Ranked `json:"dependency_cone"`
 }
@@ -30,6 +31,29 @@ type Rankings struct {
 type Ranked struct {
 	ID    string `json:"id"`
 	Count int    `json:"count"`
+}
+
+// leading is how many modules of each ranking graph --rankings names.
+const leading = 5
+
+// ranking is one of the four lists of Rankings, under the name the report
+// gives it.
+type ranking struct {
+	name string
+	list *[]Ranked
+}
+
+// lists is the four rankings of r, in the report's order.
+func (r *Rankings) lists() []ranking {
+	return []ranking{{"fan-in", &r.FanIn}, {"fan-out", &r.FanOut}, {"blast radius", &r.BlastRadius}, {"dependency cone", &r.DependencyCone}}
+}
+
+// leaders is r cut down to the first leading modules of each ranking.
+func (r Rankings) leaders() *Rankings {
+	for _, l := range r.lists() {
+		*l.list = (*l.list)[:min(leading, len(*l.list))]
+	}
+	return &r
 }
 
 // dependencies is each module's distinct direct neighbours, by module id.
@@ -84,18 +108,19 @@ func rank(g *Graph, levels []Level) {
 		}
 	}
 	layers := layersOf(uses, cones)
-	r := Rankings{FanIn: []Ranked{}, BlastRadius: []Ranked{}, DependencyCone: []Ranked{}}
+	r := Rankings{FanIn: []Ranked{}, FanOut: []Ranked{}, BlastRadius: []Ranked{}, DependencyCone: []Ranked{}}
 	for _, n := range modules {
 		n.Placement = &Placement{Layer: layers[n.ID]}
 		if i, ok := at[n.ID]; ok {
 			n.Level = &levels[i].Name
 		}
 		r.FanIn = append(r.FanIn, Ranked{n.ID, len(users[n.ID])})
+		r.FanOut = append(r.FanOut, Ranked{n.ID, len(uses[n.ID])})
 		r.BlastRadius = append(r.BlastRadius, Ranked{n.ID, len(users.reach(n.ID))})
 		r.DependencyCone = append(r.DependencyCone, Ranked{n.ID, len(cones[n.ID])})
 	}
-	for _, list := range [][]Ranked{r.FanIn, r.BlastRadius, r.DependencyCone} {
-		slices.SortFunc(list, func(a, b Ranked) int {
+	for _, l := range r.lists() {
+		slices.SortFunc(*l.list, func(a, b Ranked) int {
 			return cmp.Or(cmp.Compare(b.Count, a.Count), cmp.Compare(a.ID, b.ID))
 		})
 	}

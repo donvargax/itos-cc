@@ -1786,10 +1786,16 @@ modules of a cycle sharing one. Beside it, `"level"` is the name of the
 module's level in `itos-cc.yaml`'s `graph.levels`, or `null`; without that
 key every module's is `null` and no edge is marked `against_levels`.
 `"rankings"` lists every module by `"fan_in"` (the modules that depend on it
-directly), `"blast_radius"` (directly or through others) and
-`"dependency_cone"` (those it depends on), each `{"id", "count"}`, the
-largest first and ties by id. Layers and rankings are measurements: they fail
-nothing.
+directly), `"fan_out"` (those it depends on directly), `"blast_radius"` (the
+modules that depend on it, directly or through others) and
+`"dependency_cone"` (those it depends on, directly or through others), each
+`{"id", "count"}`, the largest first and ties by id. Layers and rankings are
+measurements: they fail nothing.
+
+To read the modules that matter most without the file, `--rankings` ends the
+report with the first five of each ranking, fewer when fewer exist, and
+`--json` then holds those shortened lists as `"rankings"`. It cannot be used
+with `--show-file`, which reports one file alone.
 
 To ask what one file is held to before changing it, give its path from the
 project root:
