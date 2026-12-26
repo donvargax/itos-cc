@@ -7139,14 +7139,15 @@ items:
       lists them in its report nor writes them to graph.json, so an agent reading the command's
       output cannot see one. tomography (MIT) and lakos (MIT) report cycles; import-linter and grimp
       (BSD-2-Clause) also suggest a small set of imports to cut.
-  - id: graph-rankings
-    title: graph ranks modules by fan-in, fan-out and reach, and gives each a layer computed from the dependencies
+  - id: slice-111
+    title: Add fan-out to the graph and print a short report of all four module rankings
     phase: 1
     owner: null
     status: todo
     depends_on: []
-    kind: idea
+    kind: slice
     why: >
+      Was graph-rankings.
       Survey of 2026-12-23 (docs/upstream.md): tantaman's method (a package graph in layers that
       never invert, three rankings, a cross-layer matrix), and the per-module counts of lakos, goda
       and dependency-cruiser (MIT). Per module: direct dependents and dependencies, how many modules
