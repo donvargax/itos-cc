@@ -97,6 +97,7 @@ linters:
             - "**/internal/coverage/**"
             - "**/internal/slices/mutation/domain/**"
             - "**/internal/slices/tests/domain/**"
+            - "**/internal/slices/hot/domain/**"
           allow:
             - github.com/donvargax/itos-cc/internal/selection$
             - github.com/donvargax/itos-cc/internal/selection/
@@ -111,6 +112,8 @@ linters:
             - github.com/donvargax/itos-cc/internal/coverage/porttest$
             - github.com/donvargax/itos-cc/internal/slices/tests/domain$
             - github.com/donvargax/itos-cc/internal/slices/tests/domain/porttest$
+            - github.com/donvargax/itos-cc/internal/slices/hot/domain$
+            - github.com/donvargax/itos-cc/internal/slices/hot/domain/porttest$
           deny:
             - pkg: github.com/donvargax/itos-cc
               desc: "the domain imports no adapter, slice, UI or cmd (decision 29): reach the outside through its port; if this is another domain package, extend the rules as docs/go.md's Adding a package says, never loosen this one"
@@ -140,6 +143,7 @@ linters:
             - "**/internal/coverage/**"
             - "**/internal/slices/mutation/domain/**"
             - "**/internal/slices/tests/domain/**"
+            - "**/internal/slices/hot/domain/**"
             - "!$test"
           deny:
             - pkg: os
@@ -230,6 +234,8 @@ linters:
             - "!**/internal/slices/coverage/adapters/**" # a slice's adapters, each held by its own rule
             - "!**/internal/slices/tests/domain/**" # a slice's domain, held by domain
             - "!**/internal/slices/tests/adapters/**" # a slice's adapters, each held by its own rule
+            - "!**/internal/slices/hot/domain/**" # a slice's domain, held by domain
+            - "!**/internal/slices/hot/adapters/**" # a slice's adapters, each held by its own rule
             - "!**/internal/slices/graph/**" # the graph slice, held by graph
           allow:
             - github.com/donvargax/itos-cc/internal/selection$
@@ -272,10 +278,14 @@ linters:
             - "!**/internal/slices/coverage/adapters/**" # a slice's adapters, each held by its own rule
             - "!**/internal/slices/tests/domain/**" # a slice's domain, held by domain
             - "!**/internal/slices/tests/adapters/**" # a slice's adapters, each held by its own rule
+            - "!**/internal/slices/hot/domain/**" # a slice's domain, held by domain
+            - "!**/internal/slices/hot/adapters/**" # a slice's adapters, each held by its own rule
           deny:
             - pkg: github.com/donvargax/itos-cc/internal/slices/coverage/adapters
               desc: "a slice imports no adapter, its own neither (decision 29, ADR-0051): cmd wires a slice's adapters in through its Ports; never loosen this one"
             - pkg: github.com/donvargax/itos-cc/internal/slices/mutation/adapters
+              desc: "a slice imports no adapter, its own neither (decision 29, ADR-0051): cmd wires a slice's adapters in through its Ports; never loosen this one"
+            - pkg: github.com/donvargax/itos-cc/internal/slices/hot/adapters
               desc: "a slice imports no adapter, its own neither (decision 29, ADR-0051): cmd wires a slice's adapters in through its Ports; never loosen this one"
             - pkg: github.com/donvargax/itos-cc/internal/slices/tests/adapters
               desc: "a slice imports no adapter, its own neither (decision 29, ADR-0051): cmd wires a slice's adapters in through its Ports; never loosen this one"
@@ -326,6 +336,8 @@ linters:
               desc: "a slice's code links no fake (T-250): a port's fake enters only through _test.go files; never loosen this one"
             - pkg: github.com/donvargax/itos-cc/internal/slices/tests/domain/porttest
               desc: "a slice's code links no fake: the tests domain's Files fake enters only through _test.go files; never loosen this one"
+            - pkg: github.com/donvargax/itos-cc/internal/slices/hot/domain/porttest
+              desc: "a slice's code links no fake: the hot domain's History fake enters only through _test.go files; never loosen this one"
             - pkg: github.com/donvargax/itos-cc/internal/slices/fuzz/domain/porttest
               desc: "a slice's code links no fake: the fuzz domain's Toolchain fake enters only through _test.go files; never loosen this one"
             - pkg: github.com/donvargax/itos-cc/internal/slices/coverage/domain/porttest
@@ -635,6 +647,17 @@ linters:
           deny:
             - pkg: github.com/donvargax/itos-cc
               desc: "the gitdiff adapter imports only the coverage domain and the project's git helpers (slice-100); no UI, other adapters or fakes"
+        hot-git:
+          list-mode: lax
+          files:
+            - "**/internal/slices/hot/adapters/git/**"
+            - "!$test"
+          allow:
+            - github.com/donvargax/itos-cc/internal/slices/hot/domain$
+            - github.com/donvargax/itos-cc/internal/project$
+          deny:
+            - pkg: github.com/donvargax/itos-cc
+              desc: "the hot git adapter imports only the hot domain's History values and the project's git helpers (slice-110); no UI, other adapters or fakes"
         gaptests:
           list-mode: lax
           files:

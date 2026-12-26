@@ -24,6 +24,8 @@ import (
 	fuzzfindings "github.com/donvargax/itos-cc/internal/slices/fuzz/adapters/findings"
 	fuzzgotool "github.com/donvargax/itos-cc/internal/slices/fuzz/adapters/gotool"
 	fuzzdomain "github.com/donvargax/itos-cc/internal/slices/fuzz/domain"
+	hotgit "github.com/donvargax/itos-cc/internal/slices/hot/adapters/git"
+	hotdomain "github.com/donvargax/itos-cc/internal/slices/hot/domain"
 	"github.com/donvargax/itos-cc/internal/slices/mutation/adapters/exceptions"
 	"github.com/donvargax/itos-cc/internal/slices/mutation/adapters/freshenv"
 	"github.com/donvargax/itos-cc/internal/slices/mutation/adapters/gaptests"
@@ -124,7 +126,13 @@ type adapters struct {
 	// Env is the environment variable lookup the tests command reads, the
 	// step summary's file among them.
 	Env func(name string) string
+	// Touched is the hot command's port, the first-parent line of the
+	// repository's history.
+	Touched hotdomain.History
 }
+
+// HotHistory is the history hot reads, a slice's Ports method.
+func (a adapters) HotHistory() hotdomain.History { return a.Touched }
 
 // FuzzToolchain is the go tool fuzz run runs the targets with, a slice's
 // Ports method.
@@ -336,7 +344,8 @@ func diskAdapters(log io.Writer, hold func() (release func())) adapters {
 		Past:     pastCommits(dir, workdir.Git{Dir: dir}, workdir.Disk{}),
 		Coverage: measurer, MutationCoverage: measurer, CoverageCache: snapshots.CoverageCache{Store: metricsdir.Store{}}, Selection: reader,
 		Repository: countedRoot, PhysicalDir: physicalDir, Platform: countedPlatform, Origin: project.OriginAt,
-		Files: files.Disk{}, Languages: []testsdomain.Language{golang.Language{Dir: dir}}, CommitLog: testsgit.History{Dir: dir}, Env: os.Getenv}
+		Files: files.Disk{}, Languages: []testsdomain.Language{golang.Language{Dir: dir}}, CommitLog: testsgit.History{Dir: dir}, Env: os.Getenv,
+		Touched: hotgit.History{Dir: dir}}
 }
 
 // pastCommits are the commits --at opens: those of the repository holding
