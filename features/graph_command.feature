@@ -362,3 +362,88 @@ Feature: The architecture graph as a snapshot
     And its report names the modules no level holds as "c, d, e"
     And its report names the levels that hold no file as "absent"
     And .metrics/graph.json names the unassigned modules "c, d, e" and the empty levels "absent"
+
+  # slice-106 (the person, 2026-12-26): graph lists the groups of modules
+  # that import each other, and imports whose removal would break every
+  # cycle in each, so an agent reading the report or graph.json sees them.
+  # The idea is import-linter's and grimp's (BSD-2-Clause) and tomography's
+  # (MIT). Decided:
+  # 1. Only resolved imports between modules count. Repeated imports are one
+  #    directed edge. HTTP edges, external dependencies and imports within a
+  #    module count for nothing here.
+  # 2. A group is a maximal set of at least two modules that each reach the
+  #    others. Module ids are in ascending order, the groups by their first.
+  # 3. A cut is every import along one directed module edge. Within a group,
+  #    edges are kept in ascending (from, to) order, and one is cut exactly
+  #    when keeping it would close a cycle among those kept before it. The
+  #    cuts, in that order, suffice; they are not promised to be the fewest.
+  # 4. The report lists them under "import cycles: N", one line of members
+  #    and one "cut: from -> to" line per cut. graph --json and the root of
+  #    graph.json and of /api/graph hold "cycles", each {"modules", "cuts":
+  #    [{"from", "to"}]}. With no cycle, the key and the heading are left out.
+  # 5. With no declared rule a cycle is measured only: the run succeeds. The
+  #    findings against graph.levels fail as before (slice-105), and the
+  #    graph, ranks, layers and counts are unchanged.
+  # Before this item ID-GRAPH-61 to 63 fail at their first Then about the
+  # cycles; ID-GRAPH-64 guards what already holds.
+  @wip @slice-106 @ID-GRAPH-61
+  Scenario: A cycle is listed with the import to cut, and succeeds
+    Given a Go module where x and y import each other and z, and w imports x in two files
+    When I run "itos-cc graph"
+    Then the exit code is 0
+    And its report lists the import cycles:
+      | modules | cuts   |
+      | x, y    | y -> x |
+    And .metrics/graph.json holds the import cycles:
+      | modules | cuts   |
+      | x, y    | y -> x |
+    When I run "itos-cc graph --json"
+    Then the exit code is 0
+    And its object holds the import cycles:
+      | modules | cuts   |
+      | x, y    | y -> x |
+
+  @wip @slice-106 @ID-GRAPH-62
+  Scenario: Each group is listed apart, and a one-way import between groups is never cut
+    Given a Go module where a and b import each other, b and c import each other, x and y import each other, and c imports x
+    When I run "itos-cc graph"
+    Then the exit code is 0
+    And its report lists the import cycles:
+      | modules | cuts           |
+      | a, b, c | b -> a, c -> b |
+      | x, y    | y -> x         |
+    And .metrics/graph.json holds the import cycles:
+      | modules | cuts           |
+      | a, b, c | b -> a, c -> b |
+      | x, y    | y -> x         |
+    Given "itos-cc graph" has written .metrics/graph.json
+    When I run "itos-cc graph" again
+    Then .metrics/graph.json is byte for byte as it was
+    When I run "itos-cc graph --json"
+    Then its object holds the import cycles:
+      | modules | cuts           |
+      | a, b, c | b -> a, c -> b |
+      | x, y    | y -> x         |
+
+  @wip @slice-106 @ID-GRAPH-63
+  Scenario: Only imports make a cycle, never an HTTP request
+    Given a Go module where x and y import each other, a imports b, and b requests a route a serves
+    When I run "itos-cc graph"
+    Then the exit code is 0
+    And .metrics/graph.json holds an http edge from b to a
+    And its report lists the import cycles:
+      | modules | cuts   |
+      | x, y    | y -> x |
+    And .metrics/graph.json holds the import cycles:
+      | modules | cuts   |
+      | x, y    | y -> x |
+
+  @wip @slice-106 @ID-GRAPH-64
+  Scenario: Without a cycle nothing names one
+    Given a Go module where a imports b and c, b and c import d, and e imports nothing
+    When I run "itos-cc graph"
+    Then the exit code is 0
+    And its standard output is one line
+    And .metrics/graph.json names no import cycle
+    When I run "itos-cc graph --json"
+    Then its object names no import cycle
