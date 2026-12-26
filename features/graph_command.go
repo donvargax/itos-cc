@@ -120,6 +120,8 @@ func graphSteps(sc *godog.ScenarioContext, w *world) {
 		}
 		return w.writeIn(g.root, "itos-cc.yaml", text+"\n")
 	})
+	sc.Step(`^its report and \.metrics/graph\.json are those of "itos-cc graph --report-only"$`, g.writtenAsReportOnly)
+	sc.Step(`^its object is that of "itos-cc graph --report-only --json", but not ok and with the problem$`, g.objectAsReportOnly)
 	sc.Step(`^\.metrics/graph\.json is byte for byte as it was$`, func() error {
 		now, err := g.read()
 		if err != nil {
@@ -130,6 +132,68 @@ func graphSteps(sc *godog.ScenarioContext, w *world) {
 		}
 		return nil
 	})
+}
+
+// reportOnly is what "itos-cc graph --report-only" prints in g.root with
+// args, a run that must succeed.
+func (g *graphState) reportOnly(args ...string) (string, error) {
+	code, stdout, stderr, err := g.w.capture(g.root, g.w.env(), append([]string{"graph", "--report-only"}, args...)...)
+	if err != nil {
+		return "", err
+	}
+	if code != 0 {
+		return "", fmt.Errorf("itos-cc graph --report-only %v exited %d\n%s%s", args, code, stdout, stderr)
+	}
+	return stdout, nil
+}
+
+// writtenAsReportOnly is whether the last run printed and wrote what a
+// --report-only run does.
+func (g *graphState) writtenAsReportOnly() error {
+	written, err := g.read()
+	if err != nil {
+		return err
+	}
+	report, err := g.reportOnly()
+	if err != nil {
+		return err
+	}
+	if g.w.stdout != report {
+		return fmt.Errorf("the report is not the --report-only run's:\n%s\n%s", report, g.w.report())
+	}
+	only, err := g.read()
+	if err != nil {
+		return err
+	}
+	if written != only {
+		return fmt.Errorf(".metrics/graph.json is\n%s\nnot the --report-only run's\n%s", written, only)
+	}
+	return nil
+}
+
+// objectAsReportOnly is whether the object printed is the --report-only
+// run's but for "ok", false, and "problems".
+func (g *graphState) objectAsReportOnly() error {
+	text, err := g.reportOnly("--json")
+	if err != nil {
+		return err
+	}
+	var got, want map[string]any
+	if err := json.Unmarshal([]byte(text), &want); err != nil {
+		return fmt.Errorf("--report-only printed no object: %v\n%s", err, text)
+	}
+	if err := json.Unmarshal([]byte(g.w.stdout), &got); err != nil {
+		return fmt.Errorf("no object: %v\n%s", err, g.w.report())
+	}
+	if got["ok"] != false || got["problems"] == nil {
+		return fmt.Errorf("the object is ok, or has no problem\n%s", g.w.report())
+	}
+	delete(got, "problems")
+	got["ok"] = true
+	if !reflect.DeepEqual(got, want) {
+		return fmt.Errorf("the object is not the --report-only run's:\n%s\n%s", text, g.w.report())
+	}
+	return nil
 }
 
 // gapHeadings are the report's headings of what graph.levels does not cover.

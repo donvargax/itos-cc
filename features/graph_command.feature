@@ -98,12 +98,15 @@ Feature: The architecture graph as a snapshot
   # 5. An edge with an unlevelled end, or within one level, is not marked.
   #    With no graph.levels the output is what it was.
   # Before this item the first and the last two fail at their Then.
-  @slice-93 @ID-GRAPH-47
+  # Superseded in part (slice-105, the person, 2026-12-26, decisions.md:922):
+  # an edge against the levels now fails the run unless --report-only.
+  @slice-93 @ID-GRAPH-47 @wip
   Scenario: A dependency from a higher level to a lower one is marked
     Given a Go module with the packages app and app/store, app importing app/store
     And itos-cc.yaml holds 'graph: {levels: [{name: domain, paths: ["app/*.go"]}, {name: adapters, paths: ["app/store/**"]}]}'
     When I run "itos-cc graph"
-    Then the exit code is 0
+    Then the exit code is 1
+    And the problem is "graph.violations"
     And in .metrics/graph.json the edge from app to app/store is marked against the levels "domain" to "adapters"
     And its report lists the dependency from app (domain) to app/store (adapters)
 
@@ -116,12 +119,13 @@ Feature: The architecture graph as a snapshot
     And in .metrics/graph.json the edge from app to app/store is not marked against the levels
     And its report lists no dependency against the levels
 
-  @slice-93 @ID-GRAPH-49
+  @slice-93 @ID-GRAPH-49 @wip
   Scenario: A dependency with an unlevelled end is not marked
     Given a Go module with the packages app and app/store, app importing app/store
     And itos-cc.yaml holds 'graph: {levels: [{name: domain, paths: ["app/*.go"]}]}'
     When I run "itos-cc graph"
-    Then the exit code is 0
+    Then the exit code is 1
+    And the problem is "graph.violations"
     And in .metrics/graph.json the edge from app to app/store is not marked against the levels
     And its report lists no dependency against the levels
 
@@ -169,14 +173,17 @@ Feature: The architecture graph as a snapshot
   #    many paths or imports lead to it, and never counts itself.
   # 5. /api/graph carries the same data, and an unchanged project still
   #    writes graph.json byte for byte again.
+  # Superseded in part (slice-105, decisions.md:922): the report-only rule
+  # above covers layers and rankings. Findings against declared levels fail.
   # Before this item every scenario fails at its first Then about layers,
   # levels or rankings.
-  @slice-104 @ID-GRAPH-52
+  @slice-104 @ID-GRAPH-52 @wip
   Scenario: Each module says its layer and its declared level
     Given a Go module with the packages app and app/store, app importing app/store
     And itos-cc.yaml holds 'graph: {levels: [{name: domain, paths: ["app/*.go"]}, {name: later, paths: ["app/app.go"]}]}'
     When I run "itos-cc graph"
-    Then the exit code is 0
+    Then the exit code is 1
+    And the problem is "graph.violations"
     And in .metrics/graph.json the modules' layers and levels are:
       | module    | layer | level  |
       | app       | 1     | domain |
@@ -218,12 +225,13 @@ Feature: The architecture graph as a snapshot
     And .metrics/graph.json ranks the modules by blast radius as "z 3, x 2, y 2, w 0"
     And .metrics/graph.json ranks the modules by dependency cone as "w 3, x 2, y 2, z 0"
 
-  @slice-104 @ID-GRAPH-56
-  Scenario: A dependency against the levels is reported beside the layers, and fails nothing
+  @slice-104 @ID-GRAPH-56 @wip
+  Scenario: A dependency against the levels is reported beside the layers, and fails the run
     Given a Go module where a imports b and c, b and c import d, and e imports nothing
     And itos-cc.yaml holds 'graph: {levels: [{name: domain, paths: ["a/**"]}, {name: adapters, paths: ["b/**"]}]}'
     When I run "itos-cc graph"
-    Then the exit code is 0
+    Then the exit code is 1
+    And the problem is "graph.violations"
     And its report lists the dependency from a (domain) to b (adapters)
     And in .metrics/graph.json the modules' layers and levels are:
       | module | layer | level    |
@@ -246,8 +254,9 @@ Feature: The architecture graph as a snapshot
   # slice-105 (the person, 2026-12-26): graph says what graph.levels does not
   # cover, so a new folder cannot escape the Dependency Rule unseen. The idea
   # is import-linter's exhaustive layers (BSD-2-Clause) and tomography's
-  # unmapped files (MIT). Report only: no finding changes an exit code.
-  # Decided:
+  # unmapped files (MIT).
+  # Decided (the person, 2026-12-26, decisions.md:922, which withdraws the
+  # report-only limit this item began with: declared levels are held):
   # 1. With a nonempty graph.levels, the report names the modules no level
   #    holds, under "modules no level holds: N", by full id, ascending; and
   #    the levels that hold no file, under "levels that hold no file: N", by
@@ -259,30 +268,39 @@ Feature: The architecture graph as a snapshot
   #    even one that does not place its module. So a level that earlier levels
   #    shadow entirely is empty. Two levels of one name are told apart.
   # 4. An empty list and its heading are omitted. Without levels, [] included,
-  #    the output is as it was. Counts, order, byte stability and exits are
+  #    the output is as it was. Counts, order and byte stability are
   #    unchanged.
+  # 5. A finding is a module no level holds, a level that holds no file, or
+  #    an edge against the levels. By default, any finding ends the run with
+  #    the problem "graph.violations", exit 1, after graph.json and the whole
+  #    report or object are written.
+  # 6. --report-only, the only switch that warns, reports the same findings
+  #    and succeeds. Without levels graph only measures, and succeeds.
   # Before this item ID-GRAPH-58 and 59 fail at their first Then about the
   # gaps; ID-GRAPH-60 guards what already holds.
-  @slice-105 @ID-GRAPH-58
-  Scenario: Modules no level holds and levels that hold no file are reported, and fail nothing
+  @slice-105 @ID-GRAPH-58 @wip
+  Scenario: Modules no level holds and levels that hold no file are reported, and fail the run
     Given a Go module where a imports b and c, b and c import d, and e imports nothing
     And itos-cc.yaml holds 'graph: {levels: [{name: domain, paths: ["a/**"]}, {name: adapters, paths: ["b/**"]}, {name: shadow, paths: ["a/a.go"]}, {name: absent, paths: ["missing/**"]}]}'
     When I run "itos-cc graph"
-    Then the exit code is 0
+    Then the exit code is 1
+    And the problem is "graph.violations"
     And its report names the modules no level holds as "c, d, e"
     And its report names the levels that hold no file as "shadow, absent"
     And its report lists the dependency from a (domain) to b (adapters)
     And .metrics/graph.json names the unassigned modules "c, d, e" and the empty levels "shadow, absent"
     When I run "itos-cc graph --json"
-    Then the exit code is 0
+    Then the exit code is 1
+    And the problem is "graph.violations"
     And its object names the unassigned modules "c, d, e" and the empty levels "shadow, absent"
 
-  @slice-105 @ID-GRAPH-59
+  @slice-105 @ID-GRAPH-59 @wip
   Scenario: A level holds a file that does not place its module
     Given a Go module where x and y import each other and z, and w imports x in two files
     And itos-cc.yaml holds 'graph: {levels: [{name: first, paths: ["w/more.go"]}, {name: second, paths: ["w/w.go"]}]}'
     When I run "itos-cc graph"
-    Then the exit code is 0
+    Then the exit code is 1
+    And the problem is "graph.violations"
     And its report names the modules no level holds as "x, y, z"
     And its report names no level that holds no file
     And .metrics/graph.json names the unassigned modules "x, y, z" and the empty levels ""
@@ -309,3 +327,38 @@ Feature: The architecture graph as a snapshot
       | no config             |                                                  |
       | an empty list         | graph: {levels: []}                              |
       | every module levelled | graph: {levels: [{name: all, paths: ["**/*"]}]}  |
+
+  @slice-105 @ID-GRAPH-80 @wip
+  Scenario Outline: By default <finding> fails the run, the graph written all the same
+    Given a Go module where a imports b and c, b and c import d, and e imports nothing
+    And itos-cc.yaml holds 'graph: {levels: [<levels>]}'
+    When I run "itos-cc graph"
+    Then the exit code is 1
+    And the problem is "graph.violations"
+    And its report and .metrics/graph.json are those of "itos-cc graph --report-only"
+
+    Examples:
+      | finding                 | levels                                                                                     |
+      | a module no level holds | {name: all, paths: ["a/**", "b/**", "c/**", "d/**"]}                                       |
+      | a level that holds none | {name: all, paths: ["**/*"]}, {name: absent, paths: ["missing/**"]}                        |
+      | an edge against a level | {name: domain, paths: ["a/**"]}, {name: adapters, paths: ["b/**", "c/**", "d/**", "e/**"]} |
+
+  @slice-105 @ID-GRAPH-81 @wip
+  Scenario: A failing run gives a script the whole object, not ok, with the problem
+    Given a Go module where a imports b and c, b and c import d, and e imports nothing
+    And itos-cc.yaml holds 'graph: {levels: [{name: domain, paths: ["a/**"]}, {name: adapters, paths: ["b/**"]}, {name: absent, paths: ["missing/**"]}]}'
+    When I run "itos-cc graph --json"
+    Then the exit code is 1
+    And the problem is "graph.violations"
+    And its object is that of "itos-cc graph --report-only --json", but not ok and with the problem
+
+  @slice-105 @ID-GRAPH-82 @wip
+  Scenario: --report-only reports every finding and succeeds
+    Given a Go module where a imports b and c, b and c import d, and e imports nothing
+    And itos-cc.yaml holds 'graph: {levels: [{name: domain, paths: ["a/**"]}, {name: adapters, paths: ["b/**"]}, {name: absent, paths: ["missing/**"]}]}'
+    When I run "itos-cc graph --report-only"
+    Then the exit code is 0
+    And its report lists the dependency from a (domain) to b (adapters)
+    And its report names the modules no level holds as "c, d, e"
+    And its report names the levels that hold no file as "absent"
+    And .metrics/graph.json names the unassigned modules "c, d, e" and the empty levels "absent"
