@@ -7144,8 +7144,8 @@ items:
   - id: slice-108
     title: graph says what one file is held to and who depends on it
     phase: 1
-    owner: null
-    status: todo
+    owner: donvargax
+    status: doing
     depends_on: [slice-107, slice-109]
     kind: slice
     why: >
