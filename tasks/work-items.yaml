@@ -7151,8 +7151,8 @@ items:
   - id: slice-110
     title: Show hot files, files that change together and how often changes overlap
     phase: 1
-    owner: null
-    status: todo
+    owner: donvargax
+    status: doing
     depends_on: []
     kind: slice
     why: >
