@@ -213,6 +213,7 @@ Feature: Hot: the files the most changes touch, and how often changes overlap
       | vendor/m/f.go      | false | false     | true     |
       | web/__tests__/b.ts | true  | false     | false    |
 
+  # A repository with no commit has no main either, so HEAD is named.
   @ID-HOT-07 @slice-110
   Scenario: No change at all
     Given a hot repository on branch "main"
@@ -220,7 +221,7 @@ Feature: Hot: the files the most changes touch, and how often changes overlap
     Then it exits with code 0
     And its standard output is the hot report:
       """
-      sample: 0 commits on main, last 14d
+      sample: 0 commits on HEAD, last 14d
       files (changes, share of changes): none
       pairs (changes): none
       overlap: all pairs 0/0 (0.0%), adjacent 0/0 (0.0%)
