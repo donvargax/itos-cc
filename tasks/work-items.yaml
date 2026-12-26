@@ -7254,3 +7254,16 @@ items:
       Issue #133. fuzz run reports failed targets and keeps all inputs. Hold checks.fuzz when
       declared unless --report-only is requested.
     refs: [donvargax/itos-cc#133]
+  - id: slice-115
+    title: Enforce declared mutation findings across run, check and sample unless --report-only
+    phase: 1
+    owner: null
+    status: todo
+    depends_on: []
+    kind: slice
+    why: >
+      Issue #133. Give projects independent control of survivors, flakiness, coverage, freshness and
+      sample outcomes. A completed measurement without a declared rule only reports. Preserve failed
+      executions. Document the migration for every command, especially the former exception for
+      changed lines in bug-19.
+    refs: [donvargax/itos-cc#133]
