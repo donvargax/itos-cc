@@ -7243,3 +7243,14 @@ items:
       Issue #133. tests smoke check measures by default, holds checks.smoke when declared and
       reports all findings with --report-only.
     refs: [donvargax/itos-cc#133]
+  - id: slice-114
+    title: Report fuzz findings and enforce them when declared
+    phase: 1
+    owner: null
+    status: todo
+    depends_on: []
+    kind: slice
+    why: >
+      Issue #133. fuzz run reports failed targets and keeps all inputs. Hold checks.fuzz when
+      declared unless --report-only is requested.
+    refs: [donvargax/itos-cc#133]
