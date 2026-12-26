@@ -7263,11 +7263,6 @@ items:
     title: graph.baseline accepts a saved graph with malformed nodes
     phase: 1
     owner: donvargax
-    status: doing
+    status: done
     depends_on: []
     kind: bug
-    why: >
-      On v0.69.0 a saved graph whose nodes is not a list, such as
-      {"version":1,"nodes":"broken","edges":[]}, is accepted: graph exits 0, finds nothing new and
-      writes .metrics/graph.json over the previous one. It must be config.invalid for
-      graph.baseline, exit 80, with nothing written (slice-109).
