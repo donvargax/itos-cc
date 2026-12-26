@@ -7124,16 +7124,9 @@ items:
     title: Add fan-out to the graph and print a short report of all four module rankings
     phase: 1
     owner: donvargax
-    status: doing
+    status: done
     depends_on: []
     kind: slice
-    why: >
-      Was graph-rankings.
-      Survey of 2026-12-23 (docs/upstream.md): tantaman's method (a package graph in layers that
-      never invert, three rankings, a cross-layer matrix), and the per-module counts of lakos, goda
-      and dependency-cruiser (MIT). Per module: direct dependents and dependencies, how many modules
-      reach it and how many it reaches, and its layer by longest dependency path; in graph.json and
-      a short ranked report an agent can iterate on, with no single overall score.
   - id: slice-105
     title: graph lists the modules no level holds, and the levels that match nothing
     phase: 1
