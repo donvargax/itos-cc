@@ -7123,8 +7123,8 @@ items:
   - id: slice-111
     title: Add fan-out to the graph and print a short report of all four module rankings
     phase: 1
-    owner: null
-    status: todo
+    owner: donvargax
+    status: doing
     depends_on: []
     kind: slice
     why: >
