@@ -242,3 +242,70 @@ Feature: The architecture graph as a snapshot
     When I request serve's graph
     Then serve's graph has the nodes, edges and rankings of .metrics/graph.json
     And .metrics/graph.json ranks the modules by fan-in as "d 2, b 1, c 1, a 0, e 0"
+
+  # slice-105 (the person, 2026-12-26): graph says what graph.levels does not
+  # cover, so a new folder cannot escape the Dependency Rule unseen. The idea
+  # is import-linter's exhaustive layers (BSD-2-Clause) and tomography's
+  # unmapped files (MIT). Report only: no finding changes an exit code.
+  # Decided:
+  # 1. With a nonempty graph.levels, the report names the modules no level
+  #    holds, under "modules no level holds: N", by full id, ascending; and
+  #    the levels that hold no file, under "levels that hold no file: N", by
+  #    name, in declaration order.
+  # 2. graph --json and the root of graph.json and of /api/graph hold the same
+  #    lists as "unassigned_modules" and "empty_levels".
+  # 3. A module is unassigned exactly when its "level" is null. A level holds
+  #    a file when it is the first to match it, for any graphed module file,
+  #    even one that does not place its module. So a level that earlier levels
+  #    shadow entirely is empty. Two levels of one name are told apart.
+  # 4. An empty list and its heading are omitted. Without levels, [] included,
+  #    the output is as it was. Counts, order, byte stability and exits are
+  #    unchanged.
+  # Before this item ID-GRAPH-58 and 59 fail at their first Then about the
+  # gaps; ID-GRAPH-60 guards what already holds.
+  @slice-105 @ID-GRAPH-58 @wip
+  Scenario: Modules no level holds and levels that hold no file are reported, and fail nothing
+    Given a Go module where a imports b and c, b and c import d, and e imports nothing
+    And itos-cc.yaml holds 'graph: {levels: [{name: domain, paths: ["a/**"]}, {name: adapters, paths: ["b/**"]}, {name: shadow, paths: ["a/a.go"]}, {name: absent, paths: ["missing/**"]}]}'
+    When I run "itos-cc graph"
+    Then the exit code is 0
+    And its report names the modules no level holds as "c, d, e"
+    And its report names the levels that hold no file as "shadow, absent"
+    And its report lists the dependency from a (domain) to b (adapters)
+    And .metrics/graph.json names the unassigned modules "c, d, e" and the empty levels "shadow, absent"
+    When I run "itos-cc graph --json"
+    Then the exit code is 0
+    And its object names the unassigned modules "c, d, e" and the empty levels "shadow, absent"
+
+  @slice-105 @ID-GRAPH-59 @wip
+  Scenario: A level holds a file that does not place its module
+    Given a Go module where x and y import each other and z, and w imports x in two files
+    And itos-cc.yaml holds 'graph: {levels: [{name: first, paths: ["w/more.go"]}, {name: second, paths: ["w/w.go"]}]}'
+    When I run "itos-cc graph"
+    Then the exit code is 0
+    And its report names the modules no level holds as "x, y, z"
+    And its report names no level that holds no file
+    And .metrics/graph.json names the unassigned modules "x, y, z" and the empty levels ""
+    And in .metrics/graph.json the modules' layers and levels are:
+      | module | layer | level |
+      | w      | 2     | first |
+      | x      | 1     | -     |
+      | y      | 1     | -     |
+      | z      | 0     | -     |
+
+  @slice-105 @ID-GRAPH-60 @wip
+  Scenario Outline: With <case>, no gap is named
+    Given a Go module where a imports b and c, b and c import d, and e imports nothing
+    And itos-cc.yaml, if any, holds '<yaml>'
+    When I run "itos-cc graph"
+    Then the exit code is 0
+    And its standard output is one line
+    And .metrics/graph.json names the unassigned modules "" and the empty levels ""
+    When I run "itos-cc graph --json"
+    Then its object names the unassigned modules "" and the empty levels ""
+
+    Examples:
+      | case                  | yaml                                             |
+      | no config             |                                                  |
+      | an empty list         | graph: {levels: []}                              |
+      | every module levelled | graph: {levels: [{name: all, paths: ["**/*"]}]}  |
