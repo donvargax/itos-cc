@@ -7152,12 +7152,9 @@ items:
     title: Show hot files, files that change together and how often changes overlap
     phase: 1
     owner: donvargax
-    status: doing
+    status: done
     depends_on: []
     kind: slice
-    why: >
-      Issue #131. First-parent history shows which files get in the way of parallel work. Count
-      touches and pairs, and measure overlap with and without chosen paths.
     refs: [https://github.com/donvargax/itos-cc/issues/131]
   - id: T-260
     title: List the graph component policy keys in the shared settings reader
