@@ -7260,3 +7260,15 @@ items:
       Use the Blood test runner to identify which tests reach each mutated definition and run only
       those tests. Distinguish no reaching tests from a failed measurement. Preserve the configured
       findings policy and --report-only.
+  - id: slice-118
+    title: Show complexity times test reach for Blood in crap
+    phase: 1
+    owner: null
+    status: todo
+    depends_on: [slice-116]
+    kind: slice
+    why: >
+      Until Blood supplies coverage, show the number of tests reaching each definition and its
+      product with complexity. Label the measure as test reach and keep it distinct from line or
+      branch coverage. Respect declared rules and --report-only.
+    refs: [https://github.com/anomalyco/blood/issues/4158]
