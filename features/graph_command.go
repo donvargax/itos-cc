@@ -61,6 +61,7 @@ func graphSteps(sc *godog.ScenarioContext, w *world) {
 	g.cycleSteps(sc)
 	g.baselineSteps(sc)
 	g.componentSteps(sc)
+	g.showFileSteps(sc)
 
 	sc.Step(`^a Go module with the packages app and app/store, app importing app/store$`, func() error {
 		g.root = w.dir

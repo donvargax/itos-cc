@@ -835,3 +835,334 @@ Feature: The architecture graph as a snapshot
         {"name": "data", "modules": ["{repo}/d"], "depends_on": []}],
        "against_components": [{"from": "service", "to": "data"}]}
       """
+
+  # slice-108 (the person, 2026-12-26, decisions.md:922): graph says what one
+  # file is held to and who depends on it, before an agent changes it. The
+  # idea is tomography's show and tach's report (MIT). Decided:
+  # 1. graph --show-file <path> is a focused report on the graph this run
+  #    builds, which is still written whole to .metrics/graph.json. path is a
+  #    slash-separated path from the project root, ./ allowed. A path that is
+  #    absolute, empty or leaves the root is flags.value-invalid, exit 80,
+  #    with nothing written. Without the flag graph is as it was.
+  # 2. Plain output is the file's report alone, and --json holds it under
+  #    "file" beside the counts, with no project-wide findings: "path",
+  #    "module" (full id), "layer", "level", "component", "allowed_levels",
+  #    "allowed_components", "dependencies", "dependents" and
+  #    "transitive_dependents" (the direct ones included). The lists hold
+  #    each module once, sorted by id, never the module itself, over imports
+  #    and HTTP edges.
+  # 3. A file of a module takes the module's level and component, whatever
+  #    its own path matches. allowed_levels is the module's level and all
+  #    above it, in declaration order, null (any) without a level.
+  #    allowed_components is, in declaration order, the component itself and
+  #    those it allows, null (any) without a component or an allow. An
+  #    unlevelled module may always be depended on.
+  # 4. A path no graphed source is at is a prospective file: "module" and
+  #    "layer" are null, the lists empty, and the level and component those
+  #    its path matches. No module is invented for it.
+  # 5. The findings are this file's alone: no level holding it, when levels
+  #    are declared, and its module's own dependencies against the levels or
+  #    the components' allow. They fail with graph.violations, exit 1, after
+  #    the report; --report-only, the only switch that warns, shows the same
+  #    and succeeds. A cycle alone is no finding. With graph.baseline the
+  #    report ends with the comparison scoped to this module, its new import
+  #    cycles and its own new dependencies against the levels, and only those
+  #    fail for their rules.
+  # Before this item every scenario fails at its first exit code: graph knows
+  # no --show-file.
+  @wip @slice-108 @ID-GRAPH-70
+  Scenario: One file's module, rules and dependents, the graph written whole
+    Given a Go module where a imports b and c, b and c import d, and e imports nothing
+    When I run "itos-cc graph --show-file d/d.go"
+    Then the exit code is 0
+    And its standard output is the file report:
+      """
+      d/d.go
+        module: {repo}/d
+        layer: 0
+        level: none
+        component: none
+        may depend on levels: any
+        may depend on components: any
+        dependencies: none
+        dependents: {repo}/b, {repo}/c
+        all dependents: {repo}/a, {repo}/b, {repo}/c
+      """
+    And .metrics/graph.json is the one "itos-cc graph" writes
+    When I run "itos-cc graph --show-file ./d/d.go --json"
+    Then the exit code is 0
+    And its object holds only the counts and the file:
+      """
+      {"path": "d/d.go", "module": "{repo}/d", "layer": 0, "level": null, "component": null,
+       "allowed_levels": null, "allowed_components": null, "dependencies": [],
+       "dependents": ["{repo}/b", "{repo}/c"],
+       "transitive_dependents": ["{repo}/a", "{repo}/b", "{repo}/c"]}
+      """
+    Given a Go module where x and y import each other, a imports b, and b requests a route a serves
+    When I run "itos-cc graph --show-file a/a.go --json"
+    Then the exit code is 0
+    And its object holds only the counts and the file:
+      """
+      {"path": "a/a.go", "module": "{repo}/a", "layer": 0, "level": null, "component": null,
+       "allowed_levels": null, "allowed_components": null, "dependencies": ["{repo}/b"],
+       "dependents": ["{repo}/b"], "transitive_dependents": ["{repo}/b"]}
+      """
+
+  @wip @slice-108 @ID-GRAPH-71
+  Scenario: A file is held to the levels by its own dependencies alone
+    Given a Go module where a imports b and c, b and c import d, and e imports nothing
+    And itos-cc.yaml holds 'graph: {levels: [{name: policy, paths: ["a/**"]}, {name: service, paths: ["b/**", "c/**"]}, {name: data, paths: ["d/**"]}]}'
+    When I run "itos-cc graph --show-file d/d.go"
+    Then the exit code is 0
+    And its standard output is the file report:
+      """
+      d/d.go
+        module: {repo}/d
+        layer: 0
+        level: data
+        component: none
+        may depend on levels: policy, service, data
+        may depend on components: any
+        dependencies: none
+        dependents: {repo}/b, {repo}/c
+        all dependents: {repo}/a, {repo}/b, {repo}/c
+      """
+    When I run "itos-cc graph --show-file b/b.go"
+    Then the exit code is 1
+    And the problem is "graph.violations"
+    And its standard output is the file report:
+      """
+      b/b.go
+        module: {repo}/b
+        layer: 1
+        level: service
+        component: none
+        may depend on levels: policy, service
+        may depend on components: any
+        dependencies: {repo}/d
+        dependents: {repo}/a
+        all dependents: {repo}/a
+
+      dependencies against the levels: 1, each from a higher level to a lower one
+        {repo}/b (service) -> {repo}/d (data)
+      """
+    When I run "itos-cc graph --show-file b/b.go --report-only"
+    Then the exit code is 0
+    And its standard output is the file report:
+      """
+      b/b.go
+        module: {repo}/b
+        layer: 1
+        level: service
+        component: none
+        may depend on levels: policy, service
+        may depend on components: any
+        dependencies: {repo}/d
+        dependents: {repo}/a
+        all dependents: {repo}/a
+
+      dependencies against the levels: 1, each from a higher level to a lower one
+        {repo}/b (service) -> {repo}/d (data)
+      """
+    When I run "itos-cc graph --show-file b/b.go --report-only --json"
+    Then the exit code is 0
+    And its object holds only the counts and the file:
+      """
+      {"path": "b/b.go", "module": "{repo}/b", "layer": 1, "level": "service", "component": null,
+       "allowed_levels": ["policy", "service"], "allowed_components": null,
+       "dependencies": ["{repo}/d"], "dependents": ["{repo}/a"],
+       "transitive_dependents": ["{repo}/a"],
+       "against_levels": [{"from": "{repo}/b", "from_level": "service", "to": "{repo}/d", "to_level": "data"}]}
+      """
+
+  @wip @slice-108 @ID-GRAPH-72
+  Scenario: A file is held to its component's allow list
+    Given a Go module where a imports b and c, b and c import d, and e imports nothing
+    And itos-cc.yaml holds 'graph: {components: [{name: entry, paths: ["a/**"], allow: [service]}, {name: service, paths: ["b/**", "c/**"], allow: []}, {name: data, paths: ["d/**"]}]}'
+    When I run "itos-cc graph --show-file b/b.go"
+    Then the exit code is 1
+    And the problem is "graph.violations"
+    And its standard output is the file report:
+      """
+      b/b.go
+        module: {repo}/b
+        layer: 1
+        level: none
+        component: service
+        may depend on levels: any
+        may depend on components: service
+        dependencies: {repo}/d
+        dependents: {repo}/a
+        all dependents: {repo}/a
+
+      dependencies against the components: 1
+        {repo}/b (service) -> {repo}/d (data)
+      """
+    When I run "itos-cc graph --show-file b/b.go --report-only --json"
+    Then the exit code is 0
+    And its object holds only the counts and the file:
+      """
+      {"path": "b/b.go", "module": "{repo}/b", "layer": 1, "level": null, "component": "service",
+       "allowed_levels": null, "allowed_components": ["service"],
+       "dependencies": ["{repo}/d"], "dependents": ["{repo}/a"],
+       "transitive_dependents": ["{repo}/a"],
+       "against_components": [{"from": "{repo}/b", "from_component": "service", "to": "{repo}/d", "to_component": "data"}]}
+      """
+    When I run "itos-cc graph --show-file a/a.go --json"
+    Then the exit code is 0
+    And its object holds only the counts and the file:
+      """
+      {"path": "a/a.go", "module": "{repo}/a", "layer": 2, "level": null, "component": "entry",
+       "allowed_levels": null, "allowed_components": ["entry", "service"],
+       "dependencies": ["{repo}/b", "{repo}/c"], "dependents": [], "transitive_dependents": []}
+      """
+    When I run "itos-cc graph --show-file d/d.go --json"
+    Then the exit code is 0
+    And its object holds only the counts and the file:
+      """
+      {"path": "d/d.go", "module": "{repo}/d", "layer": 0, "level": null, "component": "data",
+       "allowed_levels": null, "allowed_components": null, "dependencies": [],
+       "dependents": ["{repo}/b", "{repo}/c"],
+       "transitive_dependents": ["{repo}/a", "{repo}/b", "{repo}/c"]}
+      """
+
+  @wip @slice-108 @ID-GRAPH-73
+  Scenario: A file not written yet is judged by its path, and a path outside is refused
+    Given a Go module where a imports b and c, b and c import d, and e imports nothing
+    And itos-cc.yaml holds 'graph: {levels: [{name: data, paths: ["d/**"]}], components: [{name: store, paths: ["d/**"], allow: []}]}'
+    When I run "itos-cc graph --show-file d/new.go"
+    Then the exit code is 0
+    And its standard output is the file report:
+      """
+      d/new.go
+        module: none
+        layer: none
+        level: data
+        component: store
+        may depend on levels: data
+        may depend on components: store
+        dependencies: none
+        dependents: none
+        all dependents: none
+      """
+    When I run "itos-cc graph --show-file new/new.go"
+    Then the exit code is 1
+    And the problem is "graph.violations"
+    And its standard output is the file report:
+      """
+      new/new.go
+        module: none
+        layer: none
+        level: none
+        component: none
+        may depend on levels: any
+        may depend on components: any
+        dependencies: none
+        dependents: none
+        all dependents: none
+
+      no level of graph.levels holds it
+      """
+    When I run "itos-cc graph --show-file new/new.go --report-only --json"
+    Then the exit code is 0
+    And its object holds only the counts and the file:
+      """
+      {"path": "new/new.go", "module": null, "layer": null, "level": null, "component": null,
+       "allowed_levels": null, "allowed_components": null, "dependencies": [], "dependents": [],
+       "transitive_dependents": [], "unassigned_level": true}
+      """
+    Given "itos-cc graph --report-only" has written .metrics/graph.json
+    When I run "itos-cc graph --show-file ../d/d.go"
+    Then the exit code is 80
+    And the problem is "flags.value-invalid", with flag "show-file"
+    And .metrics/graph.json is byte for byte as it was
+    When I run "itos-cc graph --show-file /d/d.go"
+    Then the exit code is 80
+    And the problem is "flags.value-invalid", with flag "show-file"
+
+  @wip @slice-108 @ID-GRAPH-74
+  Scenario: A file takes its module's placement, and a baseline counts what is new for it
+    Given a Go module where x and y import each other and z, and w imports x in two files
+    And itos-cc.yaml holds 'graph: {levels: [{name: first, paths: ["w/more.go"]}, {name: second, paths: ["w/w.go"]}]}'
+    When I run "itos-cc graph --show-file w/w.go --json"
+    Then the exit code is 0
+    And its object holds only the counts and the file:
+      """
+      {"path": "w/w.go", "module": "{repo}/w", "layer": 2, "level": "first", "component": null,
+       "allowed_levels": ["first"], "allowed_components": null, "dependencies": ["{repo}/x"],
+       "dependents": [], "transitive_dependents": []}
+      """
+    Given itos-cc.yaml holds 'graph: {levels: [{name: domain, paths: ["x/**"]}, {name: rest, paths: ["**/*"]}]}'
+    And the graph is saved as graph-base.json
+    And itos-cc.yaml holds 'graph: {baseline: graph-base.json, levels: [{name: domain, paths: ["x/**"]}, {name: rest, paths: ["**/*"]}]}'
+    And u/u.go now imports "v"
+    And v/v.go now imports "u"
+    And t/t.go now imports ""
+    And x/more.go now imports "t"
+    When I run "itos-cc graph --show-file y/y.go"
+    Then the exit code is 0
+    And its standard output is the file report:
+      """
+      y/y.go
+        module: {repo}/y
+        layer: 1
+        level: rest
+        component: none
+        may depend on levels: domain, rest
+        may depend on components: any
+        dependencies: {repo}/x, {repo}/z
+        dependents: {repo}/x
+        all dependents: {repo}/w, {repo}/x
+
+      compared with graph-base.json
+      new import cycles: 0
+      new dependencies against the levels: 0
+      """
+    When I run "itos-cc graph --show-file x/x.go"
+    Then the exit code is 1
+    And the problem is "graph.violations"
+    And its standard output is the file report:
+      """
+      x/x.go
+        module: {repo}/x
+        layer: 1
+        level: domain
+        component: none
+        may depend on levels: domain
+        may depend on components: any
+        dependencies: {repo}/t, {repo}/y, {repo}/z
+        dependents: {repo}/w, {repo}/y
+        all dependents: {repo}/w, {repo}/y
+
+      dependencies against the levels: 3, each from a higher level to a lower one
+        {repo}/x (domain) -> {repo}/t (rest)
+        {repo}/x (domain) -> {repo}/y (rest)
+        {repo}/x (domain) -> {repo}/z (rest)
+
+      compared with graph-base.json
+      new import cycles: 0
+      new dependencies against the levels: 1
+        {repo}/x (domain) -> {repo}/t (rest)
+      """
+    When I run "itos-cc graph --show-file u/u.go"
+    Then the exit code is 1
+    And the problem is "graph.violations"
+    And its standard output is the file report:
+      """
+      u/u.go
+        module: {repo}/u
+        layer: 0
+        level: rest
+        component: none
+        may depend on levels: domain, rest
+        may depend on components: any
+        dependencies: {repo}/v
+        dependents: {repo}/v
+        all dependents: {repo}/v
+
+      compared with graph-base.json
+      new import cycles: 1
+        {repo}/u, {repo}/v
+          cut: {repo}/v -> {repo}/u
+      new dependencies against the levels: 0
+      """
