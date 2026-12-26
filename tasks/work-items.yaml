@@ -5351,14 +5351,15 @@ items:
     status: done
     depends_on: []
     kind: slice
-  - id: component-policy
+  - id: slice-107
     title: A policy file groups modules into components for the graph
     phase: 1
     owner: null
     status: todo
     depends_on: []
-    kind: idea
+    kind: slice
     why: >
+      Was component-policy.
       From uml-viewer (unclebob, read 2026-10-24 at the person's ask): a policy file says which
       modules form a component, nesting arbitrarily, and the topology is regenerated from it; an
       agent edits the policy, never the topology, to play what-if with the architecture before the
