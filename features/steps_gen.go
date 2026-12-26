@@ -20,6 +20,7 @@ var stepped = []featureFile{
 	fuzzFeature,
 	graphFeature,
 	historyFeature,
+	hotFeature,
 	metricsSnapshotsFeature,
 	mutateFeature,
 	mutationGapsFeature,
