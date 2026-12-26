@@ -106,7 +106,8 @@ type raw struct {
 	// Graph is the graph command's key, which graph reads itself; it is
 	// listed here so the loader's walk accepts it.
 	Graph *struct {
-		Levels []struct {
+		Baseline *string `yaml:"baseline"`
+		Levels   []struct {
 			Name  *string  `yaml:"name"`
 			Paths []string `yaml:"paths"`
 		} `yaml:"levels"`
