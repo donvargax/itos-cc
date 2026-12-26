@@ -7960,3 +7960,17 @@
   done_when:
     - run: grep -F "\"baseline\"" internal/slices/mutation/adapters/settings/keys.go
     - run: go test ./internal/slices/mutation/adapters/settings -run '^TestFormatListsTheKeysTheDecoderReads$'
+- id: T-263
+  type: chore
+  title: Bind the declared checks for issue 133 to their commands through the shared settings reader
+  why: >
+    Slices 112 through 115 need the checks mapping in itos-cc.yaml version 1. The shared settings
+    reader lists and decodes crap_threshold, smoke, fuzz and mutation (survivors, flaky, freshness,
+    sample and uncovered). Supply the declarations through the existing providers on disk and in
+    process. Update shared config docs, the command table and adoption instructions. Preserve this
+    repository’s mutation sample check by declaring it. Keep the exception list unchanged. Land with
+    the affected scenarios.
+  done_when:
+    - run: grep -F "\"checks\"" internal/slices/mutation/adapters/settings/keys.go
+    - run: go test ./internal/slices/mutation/adapters/settings -run '^TestFormatListsTheKeysTheDecoderReads$'
+    - run: go test ./cmd/itos-cc -run '^TestEveryPortIsBoundOnDiskAndInProcess$'

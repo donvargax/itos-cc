@@ -7267,3 +7267,10 @@ items:
       executions. Document the migration for every command, especially the former exception for
       changed lines in bug-19.
     refs: [donvargax/itos-cc#133]
+  - id: T-263
+    title: Bind the declared checks for issue 133 to their commands through the shared settings reader
+    phase: 1
+    owner: null
+    status: todo
+    depends_on: []
+    kind: task
