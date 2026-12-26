@@ -51,6 +51,11 @@ Stage only your own files, by explicit path: untracked files you did not make ar
 
 ## Notes for agents
 
+- Give graph and similar quality checks both a warn mode and a fail mode (decision of
+  2026-12-26). Both report the findings. Warning succeeds with findings,
+  and failure returns exit 1 for findings the check covers. Specify the
+  default and its reason in each feature. This decision supersedes the
+  earlier direction that graph findings could never fail a run.
 - Do not run mutation testing on this repository's own code on your machine:
   no `itos-cc mutation run` or `mutation sample` over its sources while you
   work, plain `--site` included: a `--site` run measures every listed
