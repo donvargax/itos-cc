@@ -7965,3 +7965,15 @@
     - run: grep -F "\"checks\"" internal/slices/mutation/adapters/settings/keys.go
     - run: go test ./internal/slices/mutation/adapters/settings -run '^TestFormatListsTheKeysTheDecoderReads$'
     - run: go test ./cmd/itos-cc -run '^TestEveryPortIsBoundOnDiskAndInProcess$'
+- id: T-264
+  type: chore
+  title: Bind the Blood grammar and namespace resolver to the shared language engines
+  why: >
+    Shared engine assignment for slice-116. Use Anomaly tree-sitter-blood at
+    53868306130cb4039580b2d12bf9d57684f93ab8 with its MIT notice, generated parser, scanner and a
+    minimal binding to the existing Go Tree-sitter runtime. Read .blood functions, receiver methods,
+    namespace and visibility, syntax and test paths. Resolve local module references across files.
+    Keep the grammar revision, fixture version and update instructions with the code. The slice
+    supplies the CLI scenarios and runs them against the previous product before implementation.
+  done_when:
+    - run: go test ./cmd/itos-cc -run '^TestScenarios$' -scenarios='^@ID-BLOOD-01$'

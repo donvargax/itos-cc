@@ -7272,3 +7272,10 @@ items:
       product with complexity. Label the measure as test reach and keep it distinct from line or
       branch coverage. Respect declared rules and --report-only.
     refs: [https://github.com/anomalyco/blood/issues/4158]
+  - id: T-264
+    title: Bind the Blood grammar and namespace resolver to the shared language engines
+    phase: 1
+    owner: null
+    status: todo
+    depends_on: []
+    kind: task
