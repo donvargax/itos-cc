@@ -1696,6 +1696,17 @@ findings, and any finding makes `itos-cc graph` exit 1 with the problem
 `--report-only` reports the same findings and succeeds. Without
 `graph.levels`, `graph` only measures, and succeeds.
 
+The report also lists the import cycles: each group of at least two modules
+that each reach the others through imports, its members by id, and the
+imports to cut, `cut: from -> to` meaning every import of `to` in `from`.
+`graph.json`, `/api/graph` and `--json` hold them as `"cycles"`, each
+`{"modules", "cuts": [{"from", "to"}]}`, left out when there is none. Within
+a group, imports are kept in ascending (from, to) order and one is cut when
+keeping it would close a cycle among those already kept, so taking the cuts
+out leaves no cycle; they are not promised to be the fewest. HTTP edges and
+external dependencies make no cycle. A cycle is measured only and fails
+nothing.
+
 Both say where each module sits and which matter most. A module node holds
 `"layer"`, computed from the import and HTTP edges: 0 for a module that
 depends on no other, else one above its deepest direct dependency, the

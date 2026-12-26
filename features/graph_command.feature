@@ -386,7 +386,7 @@ Feature: The architecture graph as a snapshot
   #    graph, ranks, layers and counts are unchanged.
   # Before this item ID-GRAPH-61 to 63 fail at their first Then about the
   # cycles; ID-GRAPH-64 guards what already holds.
-  @wip @slice-106 @ID-GRAPH-61
+  @slice-106 @ID-GRAPH-61
   Scenario: A cycle is listed with the import to cut, and succeeds
     Given a Go module where x and y import each other and z, and w imports x in two files
     When I run "itos-cc graph"
@@ -403,7 +403,7 @@ Feature: The architecture graph as a snapshot
       | modules | cuts   |
       | x, y    | y -> x |
 
-  @wip @slice-106 @ID-GRAPH-62
+  @slice-106 @ID-GRAPH-62
   Scenario: Each group is listed apart, and a one-way import between groups is never cut
     Given a Go module where a and b import each other, b and c import each other, x and y import each other, and c imports x
     When I run "itos-cc graph"
@@ -425,7 +425,7 @@ Feature: The architecture graph as a snapshot
       | a, b, c | b -> a, c -> b |
       | x, y    | y -> x         |
 
-  @wip @slice-106 @ID-GRAPH-63
+  @slice-106 @ID-GRAPH-63
   Scenario: Only imports make a cycle, never an HTTP request
     Given a Go module where x and y import each other, a imports b, and b requests a route a serves
     When I run "itos-cc graph"
@@ -438,7 +438,7 @@ Feature: The architecture graph as a snapshot
       | modules | cuts   |
       | x, y    | y -> x |
 
-  @wip @slice-106 @ID-GRAPH-64
+  @slice-106 @ID-GRAPH-64
   Scenario: Without a cycle nothing names one
     Given a Go module where a imports b and c, b and c import d, and e imports nothing
     When I run "itos-cc graph"

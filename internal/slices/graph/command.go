@@ -74,8 +74,17 @@ deepest direct dependency, the modules of a cycle sharing one; and "level",
 the name of its declared level, or null. "rankings" lists every module by
 "fan_in" (direct dependents), "blast_radius" (all dependents) and
 "dependency_cone" (all dependencies), each {"id", "count"}, the largest
-first and ties by id.`,
-		JSON: `"repositories", "modules", "functions", "edges"; with graph.levels, "against_levels", "unassigned_modules" and "empty_levels", each left out when empty`,
+first and ties by id.
+
+A group of at least two modules that each reach the others through imports
+is an import cycle. The report lists each, its members by id and the
+imports to cut, "cut: from -> to" meaning every import of "to" in "from",
+and graph.json, /api/graph and --json hold them as "cycles", each
+{"modules", "cuts": [{"from", "to"}]}, left out when there is none. Taking
+the cuts out leaves no cycle; they are not promised to be the fewest. HTTP
+edges and external dependencies make no cycle. A cycle is measured only: it
+is no finding, and fails nothing.`,
+		JSON: `"repositories", "modules", "functions", "edges"; with graph.levels, "against_levels", "unassigned_modules" and "empty_levels", each left out when empty; "cycles", left out without one`,
 		Rules: []string{
 			"graph.violations  the graph does not hold to graph.levels",
 		},
@@ -142,6 +151,9 @@ type Written struct {
 	// Against lists the edges that point from a higher level of
 	// graph.levels to a lower one, none, and not written, without levels.
 	Against []AgainstEdge `json:"against_levels,omitempty"`
+	// Cycles lists the groups of modules that import each other, none, and
+	// not written, without any. A cycle alone is no finding.
+	Cycles []Cycle `json:"cycles,omitempty"`
 	Gaps
 }
 
@@ -185,7 +197,7 @@ func (h Handler) Handle(ctx context.Context) (Written, error) {
 		return Written{}, err
 	}
 	g.Version = snapshot.Version
-	written := Written{Edges: len(g.Edges), Gaps: g.Gaps}
+	written := Written{Edges: len(g.Edges), Cycles: g.Cycles, Gaps: g.Gaps}
 	for _, e := range g.Edges {
 		if e.AgainstLevels != nil {
 			written.Against = append(written.Against, AgainstEdge{From: e.From, FromLevel: e.AgainstLevels.From, To: e.To, ToLevel: e.AgainstLevels.To})
@@ -249,6 +261,7 @@ func (c CLI) Run(ctx context.Context, ui *cli.UI, h Handler) int {
 		}
 		list(ui.Stdout, "modules no level holds", written.UnassignedModules)
 		list(ui.Stdout, "levels that hold no file", written.EmptyLevels)
+		listCycles(ui.Stdout, written.Cycles)
 	}
 	var problems []*cli.Problem
 	if !c.ReportOnly {

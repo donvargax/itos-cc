@@ -72,6 +72,9 @@ type Graph struct {
 	Nodes    []*Node  `json:"nodes"`
 	Edges    []Edge   `json:"edges"`
 	Rankings Rankings `json:"rankings"`
+	// Cycles are the groups of modules that import each other, none, and
+	// not written, without any.
+	Cycles []Cycle `json:"cycles,omitempty"`
 	Gaps
 }
 
