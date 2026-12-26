@@ -111,6 +111,11 @@ type raw struct {
 			Name  *string  `yaml:"name"`
 			Paths []string `yaml:"paths"`
 		} `yaml:"levels"`
+		Components []struct {
+			Name  *string  `yaml:"name"`
+			Paths []string `yaml:"paths"`
+			Allow []string `yaml:"allow"`
+		} `yaml:"components"`
 	} `yaml:"graph"`
 	// Tests is the tests command's key, which its own adapter reads; it is
 	// listed here so the loader's walk accepts it.

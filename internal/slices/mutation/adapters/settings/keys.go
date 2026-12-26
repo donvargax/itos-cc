@@ -55,12 +55,13 @@ var format = shape{keys: []listed{
 	// holds its values; the reader only lists its keys.
 	{name: "coverage", value: shape{keys: append(plain("scenario_command", "binaries", "default_floor"),
 		listed{name: "floors", value: shape{entry: &shape{keys: plain("paths", "floor")}}})}},
-	// graph is read by the graph command (graph.ParseBaseline and
-	// graph.ParseLevels), which holds the values; the reader only lists its
-	// keys.
+	// graph is read by the graph command (graph.ParseBaseline,
+	// graph.ParseLevels and graph.ParseComponents), which holds the values;
+	// the reader only lists its keys.
 	{name: "graph", value: shape{keys: []listed{
 		{name: "baseline"},
 		{name: "levels", value: shape{entry: &shape{keys: plain("name", "paths")}}},
+		{name: "components", value: shape{entry: &shape{keys: plain("name", "paths", "allow")}}},
 	}}},
 }}
 
