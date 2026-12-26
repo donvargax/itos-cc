@@ -1742,6 +1742,43 @@ is `.metrics/graph.json`, or is no readable version 1 graph is
 `config.invalid`, exit 80, with nothing written. To accept what is new, save
 the baseline again.
 
+`graph.components` names the parts a project is made of, and which may
+depend on which:
+
+```yaml
+graph:
+  components:
+    - name: shop/orders
+      paths: ["internal/orders/**"]
+      allow: [shop/money]
+    - name: shop/money
+      paths: ["internal/money/**"]
+      allow: []
+```
+
+Each entry has a unique `name`, `paths` (globs as `graph.levels` takes them)
+and, optionally, `allow`: without it the component may depend on any other,
+with `[]` only on itself. A module belongs to the first component matching its
+first matched file, whatever its level; a module none matches stays in the
+graph, in no component. The name is only a label and moves no directory. The
+report lists the components and each dependency between two, imports and HTTP
+edges together, once each:
+
+```
+components: 2
+  shop/orders: shop/internal/orders
+  shop/money: shop/internal/money
+dependencies between components: 1
+  shop/money -> shop/orders (against policy)
+```
+
+`graph.json`, `/api/graph` and `--json` hold them as `"components"`, each
+`{"name", "modules", "depends_on"}`, and those `allow` leaves out as
+`"against_components"`, each `{"from", "to"}`. One against policy is a finding:
+`graph` exits 1 with `graph.violations` after writing everything, with or
+without `graph.baseline`, which does not compare components;
+`--report-only` reports the same and succeeds.
+
 Both say where each module sits and which matter most. A module node holds
 `"layer"`, computed from the import and HTTP edges: 0 for a module that
 depends on no other, else one above its deepest direct dependency, the

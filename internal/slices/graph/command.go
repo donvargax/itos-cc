@@ -28,7 +28,7 @@ var Command = cli.Declaration{
 // are only reported. It selects nothing, since the graph is the whole
 // project's (q-95, D3).
 type CLI struct {
-	ReportOnly bool `name:"report-only" help:"report findings against graph.levels and graph.baseline and succeed, instead of exiting 1"`
+	ReportOnly bool `name:"report-only" help:"report findings against graph.levels, graph.components and graph.baseline and succeed, instead of exiting 1"`
 	JSON       bool `name:"json" help:"print one JSON object on stdout instead of text (shape below)"`
 }
 
@@ -57,6 +57,21 @@ lower level, against the Dependency Rule, is marked in graph.json with
 "against_levels", and listed in the report. An
 edge with an unlevelled end, or within one level, is not marked.
 
+itos-cc.yaml's graph.components lists components, each with a name of its
+own, paths as a level's and optionally allow, the names of the components it
+may depend on: graph.components: [{name: shop/orders, paths:
+["internal/orders/**"], allow: [shop/money]}, {name: shop/money, paths:
+["internal/money/**"], allow: []}]. A module belongs to the first component
+matching its first matched file, whatever its level; one none matches is in no
+component. Without allow a component may depend on any, with [] on none but
+itself. The report lists each component's modules and each dependency between
+two, imports and HTTP edges together, once each, marking "(against policy)"
+those allow leaves out; graph.json, /api/graph and --json hold them as
+"components", each {"name", "modules", "depends_on"}, and
+"against_components", each {"from", "to"}, left out when there is none. A
+dependency against policy is a finding, and graph.baseline does not compare
+it. Without graph.components nothing names one.
+
 With levels, the report also names the modules no level holds, by id, and the
 levels that hold no file, in their order, one that earlier levels shadow
 entirely included; graph.json, /api/graph and --json hold them as
@@ -65,8 +80,8 @@ entirely included; graph.json, /api/graph and --json hold them as
 Declared levels are held: an edge against them, a module no level holds and a
 level that holds no file are findings, and any finding exits 1 with
 graph.violations, after graph.json and the whole report are written.
---report-only reports the same and succeeds. Without levels or a baseline
-graph only measures, and succeeds.
+--report-only reports the same and succeeds. Without levels, an allow or a
+baseline graph only measures, and succeeds.
 
 graph.baseline names a saved graph.json by a path from the project root,
 such as graph-base.json, a copy of an earlier .metrics/graph.json, read
@@ -98,14 +113,14 @@ and graph.json, /api/graph and --json hold them as "cycles", each
 the cuts out leaves no cycle; they are not promised to be the fewest. HTTP
 edges and external dependencies make no cycle. Without graph.baseline a
 cycle is measured only: it is no finding, and fails nothing.`,
-		JSON: `"repositories", "modules", "functions", "edges"; with graph.levels, "against_levels", "unassigned_modules" and "empty_levels", each left out when empty; "cycles", left out without one; "comparison" {"baseline", "new_cycles", "new_against_levels"}, only with graph.baseline`,
+		JSON: `"repositories", "modules", "functions", "edges"; with graph.levels, "against_levels", "unassigned_modules" and "empty_levels", each left out when empty; with graph.components, "components" and "against_components", the latter left out when empty; "cycles", left out without one; "comparison" {"baseline", "new_cycles", "new_against_levels"}, only with graph.baseline`,
 		Rules: []string{
-			"graph.violations  the graph does not hold to graph.levels, or holds more than graph.baseline does",
+			"graph.violations  the graph does not hold to graph.levels or graph.components, or holds more than graph.baseline does",
 		},
 		Exits: []cli.Exit{
-			{Code: 0, Meaning: "no finding, neither levels nor a baseline declared, or --report-only"},
-			{Code: cli.CodeNo, Meaning: "a finding against graph.levels or graph.baseline"},
-			{Code: cli.CodeUsage, Meaning: "a usage error: a bad flag or an argument; or config.invalid: a graph.levels level with no name or no paths, or a path that is no pattern, or a graph.baseline that cannot be used"},
+			{Code: 0, Meaning: "no finding, no levels, allow or baseline declared, or --report-only"},
+			{Code: cli.CodeNo, Meaning: "a finding against graph.levels, graph.components or graph.baseline"},
+			{Code: cli.CodeUsage, Meaning: "a usage error: a bad flag or an argument; or config.invalid: a graph.levels level with no name or no paths, or a path that is no pattern, a graph.components entry with no name or paths, a name declared twice, a path that is no pattern or an allow naming no component, or a graph.baseline that cannot be used"},
 		},
 		Examples: []string{
 			"itos-cc graph",
@@ -173,6 +188,7 @@ type Written struct {
 	// not written, without any. A cycle alone is no finding.
 	Cycles []Cycle `json:"cycles,omitempty"`
 	Gaps
+	Grouping
 	// Comparison is what is new against graph.baseline, nil, and not
 	// written, without one.
 	Comparison *Comparison `json:"comparison,omitempty"`
@@ -192,30 +208,34 @@ func againstOf(e Edge) AgainstEdge {
 	return AgainstEdge{From: e.From, FromLevel: e.AgainstLevels.From, To: e.To, ToLevel: e.AgainstLevels.To}
 }
 
-// settings is what itos-cc.yaml at root declares for graph: its levels and
-// its baseline's name, "" for none, with the saved graph read.
-func (h Handler) settings(ctx context.Context, root string) (levels []Level, name string, base saved, err error) {
+// settings is what itos-cc.yaml at root declares for graph: its levels, its
+// components and its baseline's name, "" for none, with the saved graph
+// read.
+func (h Handler) settings(ctx context.Context, root string) (levels []Level, components []Component, name string, base saved, err error) {
 	if h.Config == nil {
-		return nil, "", base, nil
+		return nil, nil, "", base, nil
 	}
 	text, err := h.Config(ctx, root)
 	if err != nil {
-		return nil, "", base, err
+		return nil, nil, "", base, err
 	}
 	if levels, err = ParseLevels(text); err != nil {
-		return nil, "", base, err
+		return nil, nil, "", base, err
+	}
+	if components, err = ParseComponents(text); err != nil {
+		return nil, nil, "", base, err
 	}
 	if name, err = ParseBaseline(text); err != nil || name == "" {
-		return levels, "", base, err
+		return levels, components, "", base, err
 	}
 	data, err := h.Baseline(ctx, root, name)
 	if err == nil {
 		base, err = parseSaved(data)
 	}
 	if err != nil {
-		return nil, "", base, invalidBaseline(name + " cannot be used: " + err.Error())
+		return nil, nil, "", base, invalidBaseline(name + " cannot be used: " + err.Error())
 	}
-	return levels, name, base, nil
+	return levels, components, name, base, nil
 }
 
 // Handle builds the graph of the project whose root is the store's, under
@@ -230,12 +250,12 @@ func (h Handler) Handle(ctx context.Context) (Written, error) {
 		return Written{}, failure
 	}
 	name := RepositoryName(h.Origin(ctx, root), filepath.Base(root))
-	levels, baseline, base, err := h.settings(ctx, root)
+	levels, components, baseline, base, err := h.settings(ctx, root)
 	if err != nil {
 		return Written{}, err
 	}
 	b, err := NewBuilder([]string{root}, Reading{Tree: h.Tree, Surroundings: h.Surroundings, Store: func(string) snapport.Store { return h.Store },
-		Mutation: h.Mutation, Top: func(string) string { return root }, Name: func(string) string { return name }, Levels: levels})
+		Mutation: h.Mutation, Top: func(string) string { return root }, Name: func(string) string { return name }, Levels: levels, Components: components})
 	if err != nil {
 		return Written{}, err
 	}
@@ -244,7 +264,7 @@ func (h Handler) Handle(ctx context.Context) (Written, error) {
 		return Written{}, err
 	}
 	g.Version = snapshot.Version
-	written := Written{Edges: len(g.Edges), Cycles: g.Cycles, Gaps: g.Gaps}
+	written := Written{Edges: len(g.Edges), Cycles: g.Cycles, Gaps: g.Gaps, Grouping: g.Grouping}
 	for _, e := range g.Edges {
 		if e.AgainstLevels != nil {
 			written.Against = append(written.Against, againstOf(e))
@@ -285,8 +305,8 @@ func RepositoryName(url, folder string) string {
 // violations is the problem a run ends with when w holds a finding, none
 // otherwise. With a baseline, only what is new against it counts of the
 // edges against the levels and the cycles; without one every edge against
-// the levels counts and no cycle does. Without levels or a baseline w holds
-// none.
+// the levels counts and no cycle does. A dependency against graph.components
+// counts either way. Without levels, an allow or a baseline w holds none.
 func (w Written) violations() []*cli.Problem {
 	findings := len(w.UnassignedModules) + len(w.EmptyLevels)
 	message := "the graph does not hold to graph.levels"
@@ -298,6 +318,17 @@ func (w Written) violations() []*cli.Problem {
 		findings += len(c.NewCycles) + len(c.NewAgainst)
 		message = "the graph holds more than graph.baseline does"
 		fix = "Remove the new import cycles and dependencies, save a new baseline to accept them, or run with --report-only."
+	}
+	if against := len(w.AgainstComponents); against > 0 {
+		switch {
+		case findings == 0:
+			message = "the graph does not hold to graph.components"
+			fix = "Fix the dependencies or graph.components in itos-cc.yaml, or run with --report-only."
+		default:
+			message += ", and does not hold to graph.components"
+			fix += " Fix those against graph.components or its allow lists too."
+		}
+		findings += against
 	}
 	if findings == 0 {
 		return nil
@@ -323,6 +354,7 @@ func (c CLI) Run(ctx context.Context, ui *cli.UI, h Handler) int {
 		list(ui.Stdout, "modules no level holds", written.UnassignedModules)
 		list(ui.Stdout, "levels that hold no file", written.EmptyLevels)
 		listCycles(ui.Stdout, written.Cycles)
+		listComponents(ui.Stdout, written.Grouping)
 		if written.Comparison != nil {
 			listComparison(ui.Stdout, written.Comparison)
 		}

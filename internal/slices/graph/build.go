@@ -35,6 +35,8 @@ type Reading struct {
 	// Levels are itos-cc.yaml's graph.levels, none for none: the edges
 	// that point from a higher level to a lower one are marked.
 	Levels []Level
+	// Components are itos-cc.yaml's graph.components, none for none.
+	Components []Component
 }
 
 // Builder rebuilds the graph of some repositories, reparsing only files that
@@ -178,6 +180,7 @@ func (b *Builder) Build(ctx context.Context) (*Graph, bool, error) {
 	rank(g, b.reading.Levels)
 	g.Cycles = cyclesOf(g.Edges)
 	g.Gaps = gapsOf(g, b.reading.Levels)
+	g.Grouping = groupingOf(g, b.reading.Components)
 	for path := range b.cache {
 		if !live[path] {
 			delete(b.cache, path)

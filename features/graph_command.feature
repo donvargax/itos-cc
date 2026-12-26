@@ -670,7 +670,7 @@ Feature: The architecture graph as a snapshot
   # Before this item graph ignored the key, so ID-GRAPH-65, 67 and 69 fail at
   # their first exit code, 66 at its first report of the components and 68 at
   # the problem.
-  @wip @slice-107 @ID-GRAPH-65
+  @slice-107 @ID-GRAPH-65
   Scenario: A dependency between components that policy does not allow fails the run
     Given a Go module where a imports b and c, b and c import d, and e imports nothing
     And itos-cc.yaml holds 'graph: {components: [{name: entry, paths: ["a/**"], allow: [service]}, {name: service, paths: ["b/**", "c/**"], allow: []}, {name: data, paths: ["d/**"]}]}'
@@ -707,7 +707,7 @@ Feature: The architecture graph as a snapshot
        "against_components": [{"from": "service", "to": "data"}]}
       """
 
-  @wip @slice-107 @ID-GRAPH-66
+  @slice-107 @ID-GRAPH-66
   Scenario: --report-only warns, a baseline accepts nothing, and allowing the dependency clears it
     Given a Go module where a imports b and c, b and c import d, and e imports nothing
     And itos-cc.yaml holds 'graph: {components: [{name: entry, paths: ["a/**"], allow: [service]}, {name: service, paths: ["b/**", "c/**"], allow: []}, {name: data, paths: ["d/**"]}]}'
@@ -767,7 +767,7 @@ Feature: The architecture graph as a snapshot
       {}
       """
 
-  @wip @slice-107 @ID-GRAPH-67
+  @slice-107 @ID-GRAPH-67
   Scenario: The first component matching a module's first file holds it, and each pair of components is one dependency
     Given a Go module where a imports b and c in two files and requests a route b serves, b and c import d, and e imports nothing
     And "itos-cc graph" has written .metrics/graph.json
@@ -800,7 +800,7 @@ Feature: The architecture graph as a snapshot
        "against_components": [{"from": "shop/entry", "to": "shop/service"}]}
       """
 
-  @wip @slice-107 @ID-GRAPH-68
+  @slice-107 @ID-GRAPH-68
   Scenario Outline: A component with <case> is a config error
     Given a Go module with the packages app and app/store, app importing app/store
     And itos-cc.yaml holds 'graph: {components: [<components>]}'
@@ -819,7 +819,7 @@ Feature: The architecture graph as a snapshot
 
   # serve runs as a process of its own, on a port, which only the binary
   # driver has.
-  @wip @slice-107 @ID-GRAPH-69 @binary-only
+  @slice-107 @ID-GRAPH-69 @binary-only
   Scenario: serve sends the components graph writes
     Given a Go module where a imports b and c, b and c import d, and e imports nothing
     And itos-cc.yaml holds 'graph: {components: [{name: entry, paths: ["a/**"], allow: [service]}, {name: service, paths: ["b/**", "c/**"], allow: []}, {name: data, paths: ["d/**"]}]}'

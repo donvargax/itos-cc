@@ -76,6 +76,7 @@ type Graph struct {
 	// not written, without any.
 	Cycles []Cycle `json:"cycles,omitempty"`
 	Gaps
+	Grouping
 }
 
 // Gaps is what graph.levels does not cover, each list nil, and not written,

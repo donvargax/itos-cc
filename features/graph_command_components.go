@@ -1,6 +1,8 @@
 // The steps of graph_command.feature about graph.components: the groups and
 // the dependencies between them, in the report, graph.json, serve's graph
 // and the --json object. graphSteps, in graph_command.go, registers them.
+// The @binary-only serve scenario runs in ./features, under
+// ITOS_CC_FEATURES_BINARY_DRIVER=1.
 package features
 
 import (

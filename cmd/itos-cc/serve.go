@@ -106,6 +106,9 @@ func newServer(ctx context.Context, roots []string, ui string, logger *log.Logge
 		reading := servedFrom(mutation)
 		reading.Levels, err = servedLevels(roots)
 		if err == nil {
+			reading.Components, err = servedComponents(roots)
+		}
+		if err == nil {
 			b, err = graph.NewBuilder(roots, reading)
 		}
 	}
@@ -126,6 +129,19 @@ func servedLevels(roots []string) ([]graph.Level, error) {
 		return nil, err
 	}
 	return graph.ParseLevels(text)
+}
+
+// servedComponents are the graph.components of the first of roots'
+// itos-cc.yaml, read once as serve starts, as servedLevels reads the levels.
+func servedComponents(roots []string) ([]graph.Component, error) {
+	if len(roots) == 0 {
+		return nil, nil
+	}
+	text, err := settings.Read(project.RootOf(roots[0]))
+	if err != nil {
+		return nil, err
+	}
+	return graph.ParseComponents(text)
 }
 
 // servedFrom is what serve reads repositories through: the disk, as
