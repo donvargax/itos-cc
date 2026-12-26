@@ -100,7 +100,7 @@ Feature: The architecture graph as a snapshot
   # Before this item the first and the last two fail at their Then.
   # Superseded in part (slice-105, the person, 2026-12-26, decisions.md:922):
   # an edge against the levels now fails the run unless --report-only.
-  @slice-93 @ID-GRAPH-47 @wip
+  @slice-93 @ID-GRAPH-47
   Scenario: A dependency from a higher level to a lower one is marked
     Given a Go module with the packages app and app/store, app importing app/store
     And itos-cc.yaml holds 'graph: {levels: [{name: domain, paths: ["app/*.go"]}, {name: adapters, paths: ["app/store/**"]}]}'
@@ -119,7 +119,7 @@ Feature: The architecture graph as a snapshot
     And in .metrics/graph.json the edge from app to app/store is not marked against the levels
     And its report lists no dependency against the levels
 
-  @slice-93 @ID-GRAPH-49 @wip
+  @slice-93 @ID-GRAPH-49
   Scenario: A dependency with an unlevelled end is not marked
     Given a Go module with the packages app and app/store, app importing app/store
     And itos-cc.yaml holds 'graph: {levels: [{name: domain, paths: ["app/*.go"]}]}'
@@ -177,7 +177,7 @@ Feature: The architecture graph as a snapshot
   # above covers layers and rankings. Findings against declared levels fail.
   # Before this item every scenario fails at its first Then about layers,
   # levels or rankings.
-  @slice-104 @ID-GRAPH-52 @wip
+  @slice-104 @ID-GRAPH-52
   Scenario: Each module says its layer and its declared level
     Given a Go module with the packages app and app/store, app importing app/store
     And itos-cc.yaml holds 'graph: {levels: [{name: domain, paths: ["app/*.go"]}, {name: later, paths: ["app/app.go"]}]}'
@@ -225,7 +225,7 @@ Feature: The architecture graph as a snapshot
     And .metrics/graph.json ranks the modules by blast radius as "z 3, x 2, y 2, w 0"
     And .metrics/graph.json ranks the modules by dependency cone as "w 3, x 2, y 2, z 0"
 
-  @slice-104 @ID-GRAPH-56 @wip
+  @slice-104 @ID-GRAPH-56
   Scenario: A dependency against the levels is reported beside the layers, and fails the run
     Given a Go module where a imports b and c, b and c import d, and e imports nothing
     And itos-cc.yaml holds 'graph: {levels: [{name: domain, paths: ["a/**"]}, {name: adapters, paths: ["b/**"]}]}'
@@ -278,7 +278,7 @@ Feature: The architecture graph as a snapshot
   #    and succeeds. Without levels graph only measures, and succeeds.
   # Before this item ID-GRAPH-58 and 59 fail at their first Then about the
   # gaps; ID-GRAPH-60 guards what already holds.
-  @slice-105 @ID-GRAPH-58 @wip
+  @slice-105 @ID-GRAPH-58
   Scenario: Modules no level holds and levels that hold no file are reported, and fail the run
     Given a Go module where a imports b and c, b and c import d, and e imports nothing
     And itos-cc.yaml holds 'graph: {levels: [{name: domain, paths: ["a/**"]}, {name: adapters, paths: ["b/**"]}, {name: shadow, paths: ["a/a.go"]}, {name: absent, paths: ["missing/**"]}]}'
@@ -294,7 +294,7 @@ Feature: The architecture graph as a snapshot
     And the problem is "graph.violations"
     And its object names the unassigned modules "c, d, e" and the empty levels "shadow, absent"
 
-  @slice-105 @ID-GRAPH-59 @wip
+  @slice-105 @ID-GRAPH-59
   Scenario: A level holds a file that does not place its module
     Given a Go module where x and y import each other and z, and w imports x in two files
     And itos-cc.yaml holds 'graph: {levels: [{name: first, paths: ["w/more.go"]}, {name: second, paths: ["w/w.go"]}]}'
@@ -328,7 +328,7 @@ Feature: The architecture graph as a snapshot
       | an empty list         | graph: {levels: []}                              |
       | every module levelled | graph: {levels: [{name: all, paths: ["**/*"]}]}  |
 
-  @slice-105 @ID-GRAPH-80 @wip
+  @slice-105 @ID-GRAPH-80
   Scenario Outline: By default <finding> fails the run, the graph written all the same
     Given a Go module where a imports b and c, b and c import d, and e imports nothing
     And itos-cc.yaml holds 'graph: {levels: [<levels>]}'
@@ -343,7 +343,7 @@ Feature: The architecture graph as a snapshot
       | a level that holds none | {name: all, paths: ["**/*"]}, {name: absent, paths: ["missing/**"]}                        |
       | an edge against a level | {name: domain, paths: ["a/**"]}, {name: adapters, paths: ["b/**", "c/**", "d/**", "e/**"]} |
 
-  @slice-105 @ID-GRAPH-81 @wip
+  @slice-105 @ID-GRAPH-81
   Scenario: A failing run gives a script the whole object, not ok, with the problem
     Given a Go module where a imports b and c, b and c import d, and e imports nothing
     And itos-cc.yaml holds 'graph: {levels: [{name: domain, paths: ["a/**"]}, {name: adapters, paths: ["b/**"]}, {name: absent, paths: ["missing/**"]}]}'
@@ -352,7 +352,7 @@ Feature: The architecture graph as a snapshot
     And the problem is "graph.violations"
     And its object is that of "itos-cc graph --report-only --json", but not ok and with the problem
 
-  @slice-105 @ID-GRAPH-82 @wip
+  @slice-105 @ID-GRAPH-82
   Scenario: --report-only reports every finding and succeeds
     Given a Go module where a imports b and c, b and c import d, and e imports nothing
     And itos-cc.yaml holds 'graph: {levels: [{name: domain, paths: ["a/**"]}, {name: adapters, paths: ["b/**"]}, {name: absent, paths: ["missing/**"]}]}'

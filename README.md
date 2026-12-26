@@ -1688,7 +1688,13 @@ and the levels that hold no file, in the order declared, one that earlier
 levels shadow entirely included. `graph.json`, `/api/graph` and `--json` hold
 them as `"unassigned_modules"` and `"empty_levels"`, each left out when empty.
 A level holds a file it is the first to match, whether or not that file places
-its module. Neither fails the command.
+its module.
+
+Declared levels are held. Those two, and an edge against the levels, are
+findings, and any finding makes `itos-cc graph` exit 1 with the problem
+`graph.violations`, after the snapshot and the whole report are written.
+`--report-only` reports the same findings and succeeds. Without
+`graph.levels`, `graph` only measures, and succeeds.
 
 Both say where each module sits and which matter most. A module node holds
 `"layer"`, computed from the import and HTTP edges: 0 for a module that
@@ -1699,7 +1705,8 @@ key every module's is `null` and no edge is marked `against_levels`.
 `"rankings"` lists every module by `"fan_in"` (the modules that depend on it
 directly), `"blast_radius"` (directly or through others) and
 `"dependency_cone"` (those it depends on), each `{"id", "count"}`, the
-largest first and ties by id. All of it is a report: it fails nothing.
+largest first and ties by id. Layers and rankings are measurements: they fail
+nothing.
 
 ## .metrics
 

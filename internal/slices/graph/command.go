@@ -24,10 +24,12 @@ var Command = cli.Declaration{
 }
 
 // CLI is the graph command's command line: whether it prints the line a
-// person reads or the one object a script reads. It selects nothing, since
-// the graph is the whole project's (q-95, D3).
+// person reads or the one object a script reads, and whether its findings
+// are only reported. It selects nothing, since the graph is the whole
+// project's (q-95, D3).
 type CLI struct {
-	JSON bool `name:"json" help:"print one JSON object on stdout instead of text (shape below)"`
+	ReportOnly bool `name:"report-only" help:"report findings against graph.levels and succeed, instead of exiting 1"`
+	JSON       bool `name:"json" help:"print one JSON object on stdout instead of text (shape below)"`
 }
 
 // Contract is what graph's help says beyond its flags: what it writes, the
@@ -52,14 +54,19 @@ globs from the project root: graph.levels: [{name: domain, paths:
 A file takes the first level whose glob matches it, and a module that of its
 first file with one. An edge from a module at a higher level to one at a
 lower level, against the Dependency Rule, is marked in graph.json with
-"against_levels", and listed in the report; it never fails the command. An
+"against_levels", and listed in the report. An
 edge with an unlevelled end, or within one level, is not marked.
 
 With levels, the report also names the modules no level holds, by id, and the
 levels that hold no file, in their order, one that earlier levels shadow
 entirely included; graph.json, /api/graph and --json hold them as
-"unassigned_modules" and "empty_levels", each left out when empty. Neither
-fails the command.
+"unassigned_modules" and "empty_levels", each left out when empty.
+
+Declared levels are held: an edge against them, a module no level holds and a
+level that holds no file are findings, and any finding exits 1 with
+graph.violations, after graph.json and the whole report are written.
+--report-only reports the same and succeeds. Without levels graph only
+measures, and succeeds.
 
 Each module also holds "layer", computed from the dependencies with or
 without levels: 0 for a module that depends on no other, else one above its
@@ -69,13 +76,18 @@ the name of its declared level, or null. "rankings" lists every module by
 "dependency_cone" (all dependencies), each {"id", "count"}, the largest
 first and ties by id.`,
 		JSON: `"repositories", "modules", "functions", "edges"; with graph.levels, "against_levels", "unassigned_modules" and "empty_levels", each left out when empty`,
+		Rules: []string{
+			"graph.violations  the graph does not hold to graph.levels",
+		},
 		Exits: []cli.Exit{
-			{Code: 0, Meaning: "success, whatever the graph holds"},
+			{Code: 0, Meaning: "no finding, no levels declared, or --report-only"},
+			{Code: cli.CodeNo, Meaning: "a finding against graph.levels"},
 			{Code: cli.CodeUsage, Meaning: "a usage error: a bad flag or an argument; or config.invalid: a graph.levels level with no name or no paths, or a path that is no pattern"},
 		},
 		Examples: []string{
 			"itos-cc graph",
 			"itos-cc graph --json",
+			"itos-cc graph --report-only",
 		},
 	}
 }
@@ -208,6 +220,16 @@ func RepositoryName(url, folder string) string {
 	return name
 }
 
+// violations is the problem a run ends with when w holds a finding, none
+// otherwise. Without levels w holds none.
+func (w Written) violations() []*cli.Problem {
+	if len(w.Against)+len(w.UnassignedModules)+len(w.EmptyLevels) == 0 {
+		return nil
+	}
+	return []*cli.Problem{cli.NewProblem(cli.CodeNo, "graph.violations", "the graph does not hold to graph.levels",
+		"Fix the dependencies or graph.levels in itos-cc.yaml, or run with --report-only.")}
+}
+
 // Run writes the graph through h with the context cmd made, and prints the
 // line a person reads, or the object, or reports the failure it met, with
 // the counts written before it in the object, and returns the exit code
@@ -228,7 +250,11 @@ func (c CLI) Run(ctx context.Context, ui *cli.UI, h Handler) int {
 		list(ui.Stdout, "modules no level holds", written.UnassignedModules)
 		list(ui.Stdout, "levels that hold no file", written.EmptyLevels)
 	}
-	return ui.Emit(c.JSON, written, nil)
+	var problems []*cli.Problem
+	if !c.ReportOnly {
+		problems = written.violations()
+	}
+	return ui.Emit(c.JSON, written, problems)
 }
 
 // list writes names under heading and their count, nothing for none.
