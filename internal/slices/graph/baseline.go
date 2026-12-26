@@ -11,6 +11,7 @@ import (
 	"io"
 	"path"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"go.yaml.in/yaml/v3"
@@ -83,6 +84,11 @@ func invalidBaseline(reason string) error {
 		With("file", "itos-cc.yaml").With("key", "graph.baseline")
 }
 
+// savedNode is what a comparison checks of a saved graph's node.
+type savedNode struct {
+	ID string `json:"id"`
+}
+
 // parseSaved is what a comparison needs of text, a graph.json of this
 // format's version with its nodes and edges.
 func parseSaved(text []byte) (saved, error) {
@@ -96,6 +102,13 @@ func parseSaved(text []byte) (saved, error) {
 	}
 	if keys["nodes"] == nil || keys["edges"] == nil {
 		return saved{}, errors.New("is no graph: it holds no nodes and edges")
+	}
+	var nodes []savedNode
+	if err := json.Unmarshal(keys["nodes"], &nodes); err != nil {
+		return saved{}, fmt.Errorf("is no graph: its nodes cannot be read: %w", err)
+	}
+	if nodes == nil || slices.ContainsFunc(nodes, func(n savedNode) bool { return n.ID == "" }) {
+		return saved{}, errors.New("is no graph: its nodes are no list of nodes with an id")
 	}
 	var edges []Edge
 	if err := json.Unmarshal(keys["edges"], &edges); err != nil {

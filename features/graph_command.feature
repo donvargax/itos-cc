@@ -624,7 +624,7 @@ Feature: The architecture graph as a snapshot
   # bug-21: beside ID-GRAPH-79, a saved graph whose nodes are no list of
   # nodes was accepted as a graph that knows nothing, and graph.json was
   # written over.
-  @bug-21 @ID-GRAPH-83 @wip
+  @bug-21 @ID-GRAPH-83
   Scenario: A baseline with malformed nodes is a config error, and nothing is written
     Given a Go module where a imports b, b imports c, and c imports a
     And the graph is saved as graph-base.json
