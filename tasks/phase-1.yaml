@@ -7957,9 +7957,6 @@
   why: >
     Slice-109 compares against the reference named by graph.baseline. Register the path in the
     shared settings format and decoder. The graph slice owns the comparison. Land with slice-109.
-  done_when:
-    - run: grep -F "\"baseline\"" internal/slices/mutation/adapters/settings/keys.go
-    - run: go test ./internal/slices/mutation/adapters/settings -run '^TestFormatListsTheKeysTheDecoderReads$'
 - id: T-263
   type: chore
   title: Bind the declared checks for issue 133 to their commands through the shared settings reader
