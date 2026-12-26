@@ -320,11 +320,10 @@ func (w Written) violations() []*cli.Problem {
 		fix = "Remove the new import cycles and dependencies, save a new baseline to accept them, or run with --report-only."
 	}
 	if against := len(w.AgainstComponents); against > 0 {
-		switch {
-		case findings == 0:
+		if findings == 0 {
 			message = "the graph does not hold to graph.components"
 			fix = "Fix the dependencies or graph.components in itos-cc.yaml, or run with --report-only."
-		default:
+		} else {
 			message += ", and does not hold to graph.components"
 			fix += " Fix those against graph.components or its allow lists too."
 		}
