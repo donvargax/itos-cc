@@ -7129,8 +7129,8 @@ items:
   - id: slice-106
     title: graph lists import cycles, and the edges that would break each
     phase: 1
-    owner: null
-    status: todo
+    owner: donvargax
+    status: doing
     depends_on: []
     kind: slice
     why: >
