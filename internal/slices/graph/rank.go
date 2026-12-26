@@ -57,16 +57,23 @@ func (d dependencies) reach(start string) map[string]bool {
 	return seen
 }
 
-// rank places each module of g, its level from levels, and ranks them, over
-// g's edges of either kind.
-func rank(g *Graph, levels []Level) {
-	uses, users := dependencies{}, dependencies{}
+// adjacency is what each module of g depends on directly, and what depends
+// on it, over edges of either kind, a module never among its own.
+func adjacency(g *Graph) (uses, users dependencies) {
+	uses, users = dependencies{}, dependencies{}
 	for _, e := range g.Edges {
 		if e.From != e.To {
 			uses.add(e.From, e.To)
 			users.add(e.To, e.From)
 		}
 	}
+	return uses, users
+}
+
+// rank places each module of g, its level from levels, and ranks them, over
+// g's edges of either kind.
+func rank(g *Graph, levels []Level) {
+	uses, users := adjacency(g)
 	at := levelsOf(g, levels)
 	cones := map[string]map[string]bool{}
 	var modules []*Node

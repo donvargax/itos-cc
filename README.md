@@ -1791,6 +1791,36 @@ directly), `"blast_radius"` (directly or through others) and
 largest first and ties by id. Layers and rankings are measurements: they fail
 nothing.
 
+To ask what one file is held to before changing it, give its path from the
+project root:
+
+```
+$ itos-cc graph --show-file internal/orders/price.go
+internal/orders/price.go
+  module: shop/internal/orders
+  layer: 1
+  level: domain
+  component: orders
+  may depend on levels: policy, domain
+  may depend on components: orders, money
+  dependencies: shop/internal/money
+  dependents: shop/cmd/shop
+  all dependents: shop/cmd/shop
+```
+
+The graph is still written whole. A file of a module takes the module's level
+and component. A module may depend on its own level and those listed above it,
+on its own component and those its `allow` names, and on any unlevelled
+module; `any` means no limit. A path no graphed source is at, such as a file
+not written yet, has no module and takes the level and component it matches.
+Only that file's findings fail: no level holding it when levels are declared,
+and its module's own dependencies against the levels or the `allow`, listed
+below the report. With `graph.baseline` the report ends with the new import
+cycles its module is in and its own new dependencies against the levels, and
+only those fail for their rules. `--report-only` shows the same and succeeds.
+`--json` holds the report under `"file"`, with the counts and without the
+whole project's lists, a `null` allowed list meaning no limit.
+
 ## .metrics
 
 Every command writes a JSON snapshot under `.metrics/`: `crap.json`,

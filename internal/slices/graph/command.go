@@ -24,12 +24,13 @@ var Command = cli.Declaration{
 }
 
 // CLI is the graph command's command line: whether it prints the line a
-// person reads or the one object a script reads, and whether its findings
-// are only reported. It selects nothing, since the graph is the whole
-// project's (q-95, D3).
+// person reads or the one object a script reads, whether its findings are
+// only reported, and the one file to report on. It selects nothing, since
+// the graph is the whole project's (q-95, D3).
 type CLI struct {
-	ReportOnly bool `name:"report-only" help:"report findings against graph.levels, graph.components and graph.baseline and succeed, instead of exiting 1"`
-	JSON       bool `name:"json" help:"print one JSON object on stdout instead of text (shape below)"`
+	ShowFile   *string `name:"show-file" placeholder:"PATH" help:"report one file alone: its module, what it may depend on and who depends on it"`
+	ReportOnly bool    `name:"report-only" help:"report findings against graph.levels, graph.components and graph.baseline and succeed, instead of exiting 1"`
+	JSON       bool    `name:"json" help:"print one JSON object on stdout instead of text (shape below)"`
 }
 
 // Contract is what graph's help says beyond its flags: what it writes, the
@@ -46,6 +47,20 @@ check calls them stale. The repository is named by its git remote origin's
 repository name, or by its folder's without one. Every file of the project
 is read, whatever itos-cc.yaml's exclude says. The file is sorted and holds
 no time, so an unchanged project writes it byte for byte again.
+
+--show-file PATH reports one file of that graph, which is still written
+whole, to ask before changing it: PATH is from the project root, ./ allowed.
+The report holds its module, layer, level and component, the levels and
+components it may depend on ("any" without a limit), and its module's direct
+dependencies, direct dependents and all dependents, imports and HTTP edges
+together. A file takes its module's level and component. A module may depend
+on its own level and those above it, on its own component and those its allow
+lists, and on any unlevelled module. A path no graphed source is at, such as a
+file not written yet, has no module and takes the level and component it
+matches. Only the file's own findings fail: no level holding it, when levels
+are declared, and its module's dependencies against the levels or the allow;
+with graph.baseline, the comparison is cut down to the new cycles its module
+is in and its own new dependencies against the levels.
 
 itos-cc.yaml's graph.levels lists architectural levels from the highest
 (policy) to the lowest (details), each with a name and paths, doublestar
@@ -113,7 +128,7 @@ and graph.json, /api/graph and --json hold them as "cycles", each
 the cuts out leaves no cycle; they are not promised to be the fewest. HTTP
 edges and external dependencies make no cycle. Without graph.baseline a
 cycle is measured only: it is no finding, and fails nothing.`,
-		JSON: `"repositories", "modules", "functions", "edges"; with graph.levels, "against_levels", "unassigned_modules" and "empty_levels", each left out when empty; with graph.components, "components" and "against_components", the latter left out when empty; "cycles", left out without one; "comparison" {"baseline", "new_cycles", "new_against_levels"}, only with graph.baseline`,
+		JSON: `"repositories", "modules", "functions", "edges"; with --show-file, only those and "file" {"path", "module", "layer", "level", "component", "allowed_levels", "allowed_components" (null for any), "dependencies", "dependents", "transitive_dependents", and when it has them "unassigned_level", "against_levels", "against_components" {"from", "from_component", "to", "to_component"}, "comparison"}; otherwise, with graph.levels, "against_levels", "unassigned_modules" and "empty_levels", each left out when empty; with graph.components, "components" and "against_components", the latter left out when empty; "cycles", left out without one; "comparison" {"baseline", "new_cycles", "new_against_levels"}, only with graph.baseline`,
 		Rules: []string{
 			"graph.violations  the graph does not hold to graph.levels or graph.components, or holds more than graph.baseline does",
 		},
@@ -126,6 +141,7 @@ cycle is measured only: it is no finding, and fails nothing.`,
 			"itos-cc graph",
 			"itos-cc graph --json",
 			"itos-cc graph --report-only",
+			"itos-cc graph --show-file internal/app/app.go",
 		},
 	}
 }
@@ -192,6 +208,10 @@ type Written struct {
 	// Comparison is what is new against graph.baseline, nil, and not
 	// written, without one.
 	Comparison *Comparison `json:"comparison,omitempty"`
+	// File is the report on the one file asked for, nil, and not written,
+	// otherwise. With it none of the lists above is set: they are the whole
+	// project's.
+	File *FileReport `json:"file,omitempty"`
 }
 
 // AgainstEdge is one edge that points from a higher level to a lower one:
@@ -241,10 +261,11 @@ func (h Handler) settings(ctx context.Context, root string) (levels []Level, com
 // Handle builds the graph of the project whose root is the store's, under
 // ctx, its repository named by its git remote origin (RepositoryName), and
 // writes it to the store as graph.json, its version the snapshot format's.
-// A saved graph graph.baseline names is read before that, and what is new
+// With show, a path from the root (shownPath) rather than "", Written reports
+// that file alone. A saved graph graph.baseline names is read before that, and what is new
 // against it is in Written. A failure to read the project stops it with nothing written; a failure
 // to write returns the counts beside it.
-func (h Handler) Handle(ctx context.Context) (Written, error) {
+func (h Handler) Handle(ctx context.Context, show string) (Written, error) {
 	root, failure := h.Store.Root(ctx)
 	if failure != nil {
 		return Written{}, failure
@@ -272,6 +293,9 @@ func (h Handler) Handle(ctx context.Context) (Written, error) {
 	}
 	if baseline != "" {
 		written.Comparison = compare(baseline, base, g)
+	}
+	if show != "" {
+		written = Written{Edges: written.Edges, File: report(g, show, levels, components, written.Comparison)}
 	}
 	for _, n := range g.Nodes {
 		switch n.Kind {
@@ -308,6 +332,9 @@ func RepositoryName(url, folder string) string {
 // the levels counts and no cycle does. A dependency against graph.components
 // counts either way. Without levels, an allow or a baseline w holds none.
 func (w Written) violations() []*cli.Problem {
+	if w.File != nil {
+		w = w.File.findings()
+	}
 	findings := len(w.UnassignedModules) + len(w.EmptyLevels)
 	message := "the graph does not hold to graph.levels"
 	fix := "Fix the dependencies or graph.levels in itos-cc.yaml, or run with --report-only."
@@ -340,11 +367,24 @@ func (w Written) violations() []*cli.Problem {
 // the counts written before it in the object, and returns the exit code
 // the UI gives it.
 func (c CLI) Run(ctx context.Context, ui *cli.UI, h Handler) int {
-	written, err := h.Handle(ctx)
+	var show string
+	if c.ShowFile != nil {
+		var ok bool
+		if show, ok = shownPath(*c.ShowFile); !ok {
+			return ui.Emit(c.JSON, struct{}{}, []*cli.Problem{cli.NewProblem(cli.CodeUsage, "flags.value-invalid",
+				fmt.Sprintf("--show-file needs a path from the project root, and was given %q", *c.ShowFile),
+				"Give it a path such as internal/app/app.go.").With("flag", "--show-file").With("value", *c.ShowFile)})
+		}
+	}
+	written, err := h.Handle(ctx, show)
 	if err != nil {
 		return ui.Emit(c.JSON, written, ui.Problems(err))
 	}
-	if !c.JSON {
+	switch {
+	case c.JSON:
+	case written.File != nil:
+		writeFile(ui.Stdout, written.File)
+	default:
 		_, _ = fmt.Fprintf(ui.Stdout, "%d modules, %d functions and %d edges in .metrics/graph.json\n", written.Modules, written.Functions, written.Edges)
 		if len(written.Against) > 0 {
 			_, _ = fmt.Fprintf(ui.Stdout, "\ndependencies against the levels: %d, each from a higher level to a lower one\n", len(written.Against))

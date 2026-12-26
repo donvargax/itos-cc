@@ -115,10 +115,8 @@ func groupingOf(g *Graph, components []Component) Grouping {
 	if len(components) == 0 {
 		return out
 	}
-	// A module takes its component as it takes its level.
-	paths := make([]Level, len(components))
-	for i, c := range components {
-		paths[i] = Level{Name: c.Name, Paths: c.Paths}
+	paths := componentPaths(components)
+	for _, c := range components {
 		out.Components = append(out.Components, Group{Name: c.Name, Modules: []string{}, DependsOn: []string{}})
 	}
 	at := levelsOf(g, paths)
@@ -144,6 +142,16 @@ func groupingOf(g *Graph, components []Component) Grouping {
 		}
 	}
 	return out
+}
+
+// componentPaths is components as levels, since a module takes its component
+// as it takes its level.
+func componentPaths(components []Component) []Level {
+	paths := make([]Level, len(components))
+	for i, c := range components {
+		paths[i] = Level{Name: c.Name, Paths: c.Paths}
+	}
+	return paths
 }
 
 // listComponents writes each component and its modules, then each dependency

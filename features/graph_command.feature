@@ -870,7 +870,7 @@ Feature: The architecture graph as a snapshot
   #    fail for their rules.
   # Before this item every scenario fails at its first exit code: graph knows
   # no --show-file.
-  @wip @slice-108 @ID-GRAPH-70
+  @slice-108 @ID-GRAPH-70
   Scenario: One file's module, rules and dependents, the graph written whole
     Given a Go module where a imports b and c, b and c import d, and e imports nothing
     When I run "itos-cc graph --show-file d/d.go"
@@ -908,7 +908,7 @@ Feature: The architecture graph as a snapshot
        "dependents": ["{repo}/b"], "transitive_dependents": ["{repo}/b"]}
       """
 
-  @wip @slice-108 @ID-GRAPH-71
+  @slice-108 @ID-GRAPH-71
   Scenario: A file is held to the levels by its own dependencies alone
     Given a Go module where a imports b and c, b and c import d, and e imports nothing
     And itos-cc.yaml holds 'graph: {levels: [{name: policy, paths: ["a/**"]}, {name: service, paths: ["b/**", "c/**"]}, {name: data, paths: ["d/**"]}]}'
@@ -975,7 +975,7 @@ Feature: The architecture graph as a snapshot
        "against_levels": [{"from": "{repo}/b", "from_level": "service", "to": "{repo}/d", "to_level": "data"}]}
       """
 
-  @wip @slice-108 @ID-GRAPH-72
+  @slice-108 @ID-GRAPH-72
   Scenario: A file is held to its component's allow list
     Given a Go module where a imports b and c, b and c import d, and e imports nothing
     And itos-cc.yaml holds 'graph: {components: [{name: entry, paths: ["a/**"], allow: [service]}, {name: service, paths: ["b/**", "c/**"], allow: []}, {name: data, paths: ["d/**"]}]}'
@@ -1026,7 +1026,7 @@ Feature: The architecture graph as a snapshot
        "transitive_dependents": ["{repo}/a", "{repo}/b", "{repo}/c"]}
       """
 
-  @wip @slice-108 @ID-GRAPH-73
+  @slice-108 @ID-GRAPH-73
   Scenario: A file not written yet is judged by its path, and a path outside is refused
     Given a Go module where a imports b and c, b and c import d, and e imports nothing
     And itos-cc.yaml holds 'graph: {levels: [{name: data, paths: ["d/**"]}], components: [{name: store, paths: ["d/**"], allow: []}]}'
@@ -1074,13 +1074,13 @@ Feature: The architecture graph as a snapshot
     Given "itos-cc graph --report-only" has written .metrics/graph.json
     When I run "itos-cc graph --show-file ../d/d.go"
     Then the exit code is 80
-    And the problem is "flags.value-invalid", with flag "show-file"
+    And the problem is "flags.value-invalid", with flag "--show-file"
     And .metrics/graph.json is byte for byte as it was
     When I run "itos-cc graph --show-file /d/d.go"
     Then the exit code is 80
-    And the problem is "flags.value-invalid", with flag "show-file"
+    And the problem is "flags.value-invalid", with flag "--show-file"
 
-  @wip @slice-108 @ID-GRAPH-74
+  @slice-108 @ID-GRAPH-74
   Scenario: A file takes its module's placement, and a baseline counts what is new for it
     Given a Go module where x and y import each other and z, and w imports x in two files
     And itos-cc.yaml holds 'graph: {levels: [{name: first, paths: ["w/more.go"]}, {name: second, paths: ["w/w.go"]}]}'
