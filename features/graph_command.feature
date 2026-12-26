@@ -636,3 +636,202 @@ Feature: The architecture graph as a snapshot
     And the problem is "config.invalid", with key "graph.baseline"
     And .metrics/graph.json is byte for byte as it was
     And old.json still holds '{"version": 1, "nodes": "broken", "edges": []}'
+
+  # slice-107 (the person, 2026-12-26, decisions.md:922): a project names the
+  # components its modules form, and which may depend on which. The idea is
+  # tomography's and tach's (MIT) and import-linter's (BSD-2-Clause).
+  # Decided:
+  # 1. graph.components in itos-cc.yaml is an ordered list of entries, each
+  #    with a unique nonblank "name", "paths" (one or more globs as
+  #    graph.levels') and an optional "allow", the names of the components it
+  #    may depend on. A malformed entry, a repeated name or an unknown name is
+  #    config.invalid with the offending key, exit 80. A name may be declared
+  #    later in the list. Without "allow" a component is unrestricted; with []
+  #    it may depend only on itself. A name such as shop/orders is a label and
+  #    moves no module.
+  # 2. A module belongs to the first component matching its first matched
+  #    file, levels aside. A module none matches stays in the graph, in no
+  #    component.
+  # 3. graph.json, /api/graph and graph --json hold "components", in
+  #    declaration order, each {"name", "modules", "depends_on"}: its full
+  #    module ids, sorted, and the components its modules' imports and HTTP
+  #    requests reach, by name, once each. A dependency within a component, or
+  #    with a module of none at either end, is left out. The report lists the
+  #    same under "components: N" and "dependencies between components: N".
+  # 4. A dependency "allow" leaves out is against policy: the report marks its
+  #    line "(against policy)", and graph.json, /api/graph and --json hold it
+  #    in "against_components", each {"from", "to"}, left out when there is
+  #    none.
+  # 5. It is a finding: graph.violations, exit 1, after graph.json and the
+  #    whole report are written, with or without graph.baseline, which does
+  #    not compare components. --report-only, the only switch that warns,
+  #    reports the same and succeeds. Membership alone is no finding.
+  # 6. Without components, [] included, the output is as it was.
+  # Before this item graph ignored the key, so ID-GRAPH-65, 67 and 69 fail at
+  # their first exit code, 66 at its first report of the components and 68 at
+  # the problem.
+  @wip @slice-107 @ID-GRAPH-65
+  Scenario: A dependency between components that policy does not allow fails the run
+    Given a Go module where a imports b and c, b and c import d, and e imports nothing
+    And itos-cc.yaml holds 'graph: {components: [{name: entry, paths: ["a/**"], allow: [service]}, {name: service, paths: ["b/**", "c/**"], allow: []}, {name: data, paths: ["d/**"]}]}'
+    When I run "itos-cc graph"
+    Then the exit code is 1
+    And the problem is "graph.violations"
+    And its report holds the components:
+      """
+      components: 3
+        entry: {repo}/a
+        service: {repo}/b, {repo}/c
+        data: {repo}/d
+      dependencies between components: 2
+        entry -> service
+        service -> data (against policy)
+      """
+    And .metrics/graph.json holds the components:
+      """
+      {"components": [
+        {"name": "entry", "modules": ["{repo}/a"], "depends_on": ["service"]},
+        {"name": "service", "modules": ["{repo}/b", "{repo}/c"], "depends_on": ["data"]},
+        {"name": "data", "modules": ["{repo}/d"], "depends_on": []}],
+       "against_components": [{"from": "service", "to": "data"}]}
+      """
+    When I run "itos-cc graph --json"
+    Then the exit code is 1
+    And the problem is "graph.violations"
+    And its object holds the components:
+      """
+      {"components": [
+        {"name": "entry", "modules": ["{repo}/a"], "depends_on": ["service"]},
+        {"name": "service", "modules": ["{repo}/b", "{repo}/c"], "depends_on": ["data"]},
+        {"name": "data", "modules": ["{repo}/d"], "depends_on": []}],
+       "against_components": [{"from": "service", "to": "data"}]}
+      """
+
+  @wip @slice-107 @ID-GRAPH-66
+  Scenario: --report-only warns, a baseline accepts nothing, and allowing the dependency clears it
+    Given a Go module where a imports b and c, b and c import d, and e imports nothing
+    And itos-cc.yaml holds 'graph: {components: [{name: entry, paths: ["a/**"], allow: [service]}, {name: service, paths: ["b/**", "c/**"], allow: []}, {name: data, paths: ["d/**"]}]}'
+    When I run "itos-cc graph --report-only"
+    Then the exit code is 0
+    And its report holds the components:
+      """
+      components: 3
+        entry: {repo}/a
+        service: {repo}/b, {repo}/c
+        data: {repo}/d
+      dependencies between components: 2
+        entry -> service
+        service -> data (against policy)
+      """
+    When I run "itos-cc graph --report-only --json"
+    Then the exit code is 0
+    And its object holds the components:
+      """
+      {"components": [
+        {"name": "entry", "modules": ["{repo}/a"], "depends_on": ["service"]},
+        {"name": "service", "modules": ["{repo}/b", "{repo}/c"], "depends_on": ["data"]},
+        {"name": "data", "modules": ["{repo}/d"], "depends_on": []}],
+       "against_components": [{"from": "service", "to": "data"}]}
+      """
+    Given the graph is saved as graph-base.json
+    And itos-cc.yaml holds 'graph: {baseline: graph-base.json, components: [{name: entry, paths: ["a/**"], allow: [service]}, {name: service, paths: ["b/**", "c/**"], allow: []}, {name: data, paths: ["d/**"]}]}'
+    When I run "itos-cc graph"
+    Then the exit code is 1
+    And the problem is "graph.violations"
+    Given itos-cc.yaml holds 'graph: {components: [{name: entry, paths: ["a/**"], allow: [service]}, {name: service, paths: ["b/**", "c/**"], allow: [data]}, {name: data, paths: ["d/**"]}]}'
+    When I run "itos-cc graph"
+    Then the exit code is 0
+    And its report holds the components:
+      """
+      components: 3
+        entry: {repo}/a
+        service: {repo}/b, {repo}/c
+        data: {repo}/d
+      dependencies between components: 2
+        entry -> service
+        service -> data
+      """
+    And .metrics/graph.json holds the components:
+      """
+      {"components": [
+        {"name": "entry", "modules": ["{repo}/a"], "depends_on": ["service"]},
+        {"name": "service", "modules": ["{repo}/b", "{repo}/c"], "depends_on": ["data"]},
+        {"name": "data", "modules": ["{repo}/d"], "depends_on": []}]}
+      """
+    Given itos-cc.yaml holds 'graph: {components: []}'
+    When I run "itos-cc graph"
+    Then the exit code is 0
+    And its standard output is one line
+    And .metrics/graph.json holds the components:
+      """
+      {}
+      """
+
+  @wip @slice-107 @ID-GRAPH-67
+  Scenario: The first component matching a module's first file holds it, and each pair of components is one dependency
+    Given a Go module where a imports b and c in two files and requests a route b serves, b and c import d, and e imports nothing
+    And "itos-cc graph" has written .metrics/graph.json
+    And itos-cc.yaml holds 'graph: {components: [{name: tail, paths: ["a/z.go"]}, {name: shop/entry, paths: ["a/**"], allow: []}, {name: shop/service, paths: ["a/**", "b/**", "c/**"]}, {name: data, paths: ["d/**"]}, {name: absent, paths: ["missing/**"]}]}'
+    When I run "itos-cc graph"
+    Then the exit code is 1
+    And the problem is "graph.violations"
+    And .metrics/graph.json holds an http edge from a to b
+    And .metrics/graph.json holds the nodes it held
+    And its report holds the components:
+      """
+      components: 5
+        tail: (no modules)
+        shop/entry: {repo}/a
+        shop/service: {repo}/b, {repo}/c
+        data: {repo}/d
+        absent: (no modules)
+      dependencies between components: 2
+        shop/entry -> shop/service (against policy)
+        shop/service -> data
+      """
+    And .metrics/graph.json holds the components:
+      """
+      {"components": [
+        {"name": "tail", "modules": [], "depends_on": []},
+        {"name": "shop/entry", "modules": ["{repo}/a"], "depends_on": ["shop/service"]},
+        {"name": "shop/service", "modules": ["{repo}/b", "{repo}/c"], "depends_on": ["data"]},
+        {"name": "data", "modules": ["{repo}/d"], "depends_on": []},
+        {"name": "absent", "modules": [], "depends_on": []}],
+       "against_components": [{"from": "shop/entry", "to": "shop/service"}]}
+      """
+
+  @wip @slice-107 @ID-GRAPH-68
+  Scenario Outline: A component with <case> is a config error
+    Given a Go module with the packages app and app/store, app importing app/store
+    And itos-cc.yaml holds 'graph: {components: [<components>]}'
+    When I run "itos-cc graph"
+    Then the problem is "config.invalid", with key "<key>"
+    And the exit code is 80
+
+    Examples:
+      | case             | components                                                  | key                           |
+      | no name          | {paths: ["app/**"]}                                         | graph.components[0]           |
+      | a blank name     | {name: " ", paths: ["app/**"]}                              | graph.components[0]           |
+      | no paths         | {name: a}                                                   | graph.components[0]           |
+      | a broken pattern | {name: a, paths: ["app/[x"]}                                | graph.components[0].paths[0]  |
+      | a repeated name  | {name: a, paths: ["app/*"]}, {name: a, paths: ["x/**"]}     | graph.components[1].name      |
+      | an unknown name  | {name: a, paths: ["app/**"], allow: [a, b]}                 | graph.components[0].allow[1]  |
+
+  # serve runs as a process of its own, on a port, which only the binary
+  # driver has.
+  @wip @slice-107 @ID-GRAPH-69 @binary-only
+  Scenario: serve sends the components graph writes
+    Given a Go module where a imports b and c, b and c import d, and e imports nothing
+    And itos-cc.yaml holds 'graph: {components: [{name: entry, paths: ["a/**"], allow: [service]}, {name: service, paths: ["b/**", "c/**"], allow: []}, {name: data, paths: ["d/**"]}]}'
+    When I run "itos-cc graph"
+    Then the exit code is 1
+    When I request serve's graph
+    Then serve's graph has the nodes, edges and rankings of .metrics/graph.json
+    And serve's graph holds the components:
+      """
+      {"components": [
+        {"name": "entry", "modules": ["{repo}/a"], "depends_on": ["service"]},
+        {"name": "service", "modules": ["{repo}/b", "{repo}/c"], "depends_on": ["data"]},
+        {"name": "data", "modules": ["{repo}/d"], "depends_on": []}],
+       "against_components": [{"from": "service", "to": "data"}]}
+      """
