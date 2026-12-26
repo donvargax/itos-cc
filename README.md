@@ -546,6 +546,27 @@ FILE` appends a `fuzz input: PATH` line for each to a file a report can read,
 and `--json` lists them. The exit code is 1 once every target has run if any
 failed.
 
+### hot
+
+`hot` reads a repository's history for what gets in the way of working on
+several things at once: the files the most changes touch, the files changed
+together, and how often two changes share a file. A change is a merge on the
+first-parent line of the local branch `main` (of `HEAD` with no `main`), or
+each commit where that line holds no merge, measured over the last 14 days by
+committer time.
+
+```sh
+itos-cc hot                                      # the ranking and the overlap
+itos-cc hot --since 30d --without tasks.yaml     # and the overlap without that file
+itos-cc hot --json
+```
+
+`--without` (repeatable, a path from the repository's root) measures the
+overlap again as if that file were not there, over the same changes, so it
+shows what splitting it would save. Test, generated and vendored files are
+flagged by their path. `hot` holds nothing to any rule, so it never fails on
+what it finds, and writes the same numbers to `.metrics/hot.json`.
+
 ### mutation
 
 `mutation run` swaps operators (`<`/`<=`, `==`/`!=`, `&&`/`||`, `+`/`-`, …),
@@ -1851,6 +1872,7 @@ describes each package and the import rules `.golangci.yml` holds them to.
 | `cmd/itos-cc` | The command line: `main`, the one kong model of every command, and the wiring of each slice to the adapters, which `tools/bin/assemble` writes into `commands_gen.go` from each slice's declaration |
 | `internal/cli` | The UI every command shares: reading the command line, help, problems and exit codes |
 | `internal/slices/units`, `internal/slices/dry`, `internal/slices/scrap`, `internal/slices/crap`, `internal/slices/version`, `internal/slices/mutation`, `internal/slices/graph` | The commands' slices, each under `internal/slices` (T-86), a slice's own domain in its `domain` subpackage (`internal/slices/dry/domain`, which finds duplicates, `internal/slices/scrap/domain`, which measures test code's structure, and `internal/slices/crap/domain`, which scores functions by CRAP, and `internal/slices/mutation/domain`, which owns mutation sites, results and their judgment); `internal/slices/graph` builds the architecture graph, its dependencies resolved by `internal/imports`, reaching mutation's judgment through a port of its own (T-208); `serve` alone stays on its legacy handler in `cmd/itos-cc` |
+| `internal/slices/hot`, with `domain` and `adapters/git` | The hot command's slice: its own domain, which ranks the files and pairs of a history's changes and measures their overlap, over a `History` port, and the Git adapter of that port |
 | `internal/slices/tests`, with `domain`, `adapters/files` and `adapters/golang` | The tests group's slice: its own language-neutral domain (feature files, the smoke set and its check, the `Files` and `Language` ports), the disk adapter of `Files` and the Go adapter of `Language` |
 | `internal/selection`, `internal/lang`, `internal/snapshot`, `internal/coverage` | The shared domains, each reaching outside only through its ports |
 | `internal/workdir`, `internal/metricsdir`, `internal/coveragetools` | The adapters implementing those ports, `internal/metricsdir` holding the library of the snapshot files beside its `Store` |

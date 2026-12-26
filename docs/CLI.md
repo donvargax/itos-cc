@@ -164,6 +164,7 @@ output of the commands it runs passes as it is.
 | `plan.bad-rev`               | 80   | tests plan | `rev` (TO) |
 | `plan.no-git`                | 82   | tests plan | none |
 | `plan.no-language`           | 80   | tests plan | none |
+| `hot.no-git`                 | 82   | hot      | none                                                        |
 | `coverage.below-floor`       | 1    | coverage floors | `argument` (the package), `measured`, `required` |
 | `coverage.build-failed`      | 1    | coverage floors, coverage changed | none |
 | `coverage.scenario-failed`   | 1    | coverage floors, coverage changed | `command` |
@@ -711,6 +712,22 @@ and code a `go test` runs in its own process is not counted; no module is `cover
 `statements`, `covered`, `percent`, `floor`, `status`: `ok`, `below` or `no-floor`), `summary` (`packages`,
 `under_floor`, `below`) and `report_only`.
 
+`hot [--since 14d] [--without FILE]... [--json]` reports the files the most changes touch and how often
+changes overlap (slice-110, issue #131), from git alone: the first-parent line of the local branch `main`,
+of `HEAD` where there is no `main`. A change is a merge of that line, or, where the line holds no merge at
+all, each of its commits; `--since`, a whole number of days of at least 1 (`flags.value-invalid` otherwise),
+chooses by committer time. A change's paths are those it changed against its first parent: additions, the
+root commit's included, deletions and both paths of a rename; the working tree is never read, and a change
+of no path still counts. It gives the number of changes, the files by how many touched them (and their share
+of the changes, flagged `test`, `generated` or `vendored` by path alone, the conventions in its help), the
+unordered pairs of files by how many changed both, ties lexical, and how many pairs of changes share a
+path: of all n*(n-1)/2 and of the max(0,n-1) adjacent ones, a share of 0 over none. `--without`, repeatable,
+an exact path from the repository's root, repeats both measures less those paths over the same changes. It
+holds nothing to any rule, so it has no `--report-only` and exits 0 on whatever it measures; outside a git
+repository it is `hot.no-git`, exit 82. It writes `.metrics/hot.json`, `"version": 1` and the keys of
+`--json` but `schema` and `ok`: `revision`, `commit`, `sample`, `since`, `changes`, `files`, `pairs`,
+`overlap`, `without` and `overlap_without`.
+
 `coverage changed --base REF [--scenario-command CMD] [--count LIST] [--json]` measures the module as `coverage
 floors` does, then intersects the merged report with the lines the working tree adds or changes against the
 merge base of `REF` and `HEAD` (`git diff -U0`) and reports each changed line that holds a statement no test
@@ -1037,9 +1054,9 @@ verdict and no exit code changes for it.
 | 13 | A group with no subcommand names them | Follows: `itos-cc mutation` prints the group's help, naming `run`, `list`, `check`, `sample`, `except`, and `show`, on stdout with exit 0, as `itos-cc` alone does; with `--json` it is `command.missing`, exit 80. So are `itos-cc tests` and `itos-cc tests smoke`, naming `smoke` and `check`. |
 | 14 | Help ends with examples and the issues address | Follows. |
 | 15, 16 | Long flags, `-h` the only short one; standard names | Follows. |
-| 17 | A flag means the same in every command | Does not follow: `--threshold`. |
+| 17 | A flag means the same in every command | Does not follow: `--threshold`, `--since`. |
 | 18 | A flag changes an action, never selects another | Follows. |
-| 19–22 | `--flag=value` and `--flag value`; bad, missing, repeated, or switch values exit 2; a value is never a flag; no optional values | Follows, exiting decision 36's 80: `units`, `dry`, `scrap`, `crap`, `graph`, `version` and the `mutation` group read their flags through kong, held to these rules by `internal/cli` (its `Flags` and `Parse`), and `serve`, on its legacy handler, from its declared spec (`cmd/itos-cc/cli.go`), in the same words. |
+| 19–22 | `--flag=value` and `--flag value`; bad, missing, repeated, or switch values exit 2; a value is never a flag; no optional values | Follows, exiting decision 36's 80: `units`, `dry`, `scrap`, `crap`, `graph`, `hot`, `version` and the `mutation` group read their flags through kong, held to these rules by `internal/cli` (its `Flags` and `Parse`), and `serve`, on its legacy handler, from its declared spec (`cmd/itos-cc/cli.go`), in the same words. |
 | 23 | `--` ends the options; `-` is stdin or stdout | Follows for `--`; no command reads stdin, and the one file a command writes outside `.metrics/` is `itos-cc.yaml`, which `mutation except` edits in place. |
 | 24 | Flags in any position | Follows. |
 | 25 | Each argument checked; a bad one exits 2 | Follows with decision 36's 80: a path that is no file and no fragment of one exits 80. |
@@ -1063,6 +1080,6 @@ verdict and no exit code changes for it.
 | Rule | What itos-cc does now | Example |
 | ---- | --------------------- | ------- |
 | 5 | Two commands with names a letter apart. | `crap`, `scrap` |
-| 17 | `--threshold` is a CRAP score in `crap` and a similarity in `dry`. | `crap --threshold 30`, `dry --threshold 0.9` |
+| 17 | `--threshold` is a CRAP score in `crap` and a similarity in `dry`; `--since` is a git ref in `mutation` and a number of days in `hot`. | `crap --threshold 30`, `dry --threshold 0.9`, `hot --since 14d` |
 | 32 | An internal error's message is Go's error text. | a source file that cannot be read |
 | Shell completion, go-template-itos's rule 41 | No `completion <shell>` command and no hidden `__complete`, so no shell completes itos-cc's commands and flags. | `itos-cc completion bash` exits 81 as an unknown command |

@@ -1,4 +1,3 @@
-@wip
 Feature: Hot: the files the most changes touch, and how often changes overlap
   itos-cc hot reads the first-parent line of the local branch main, of HEAD
   where there is no main, and reports which files the most changes touch,
@@ -26,7 +25,8 @@ Feature: Hot: the files the most changes touch, and how often changes overlap
   # their 6 pairs and in 2 of their 3 adjacent pairs; without a and b, in 1
   # of 6 and 1 of 3. A pair that shares three paths counts once, and ties are
   # lexical, each pair's files in lexical order.
-  @ID-HOT-01 @slice-110
+  # smoke: the report of a linear history, its ranking and overlap
+  @ID-HOT-01 @slice-110 @smoke
   Scenario: Ranking files and pairs, and overlap with and without chosen files
     Given a hot repository on branch "main"
     And hot commits, in order:

@@ -187,6 +187,12 @@ a `context.Context` first (decision 30); pure logic takes none.
   (`EntriesOf`), keeps the mutants on its sites (`OnSites`) and calls it stale exactly when
   check does (`FreshnessOf`), over the listed and broad inputs, so check's rule stays here
   (GRAPH-38); cmd binds graph's port to it. The legacy `mutate` package is retired.
+- `internal/slices/hot` is the `hot` command's slice (slice-110). `internal/slices/hot/domain` is its own
+  domain: `Measured` chooses the changes of a `History` port's first-parent line (its merges where it
+  holds any), ranks files and pairs, flags each path (`FlagsOf`) and measures overlap; `domain/porttest`
+  is the port's fake. `adapters/git` reads the line and each commit's paths against its first parent with
+  git; cmd binds it (`Touched`), the in-process driver a fake over its fixture repository
+  (`cmd/itos-cc/scenarios_hot_test.go`).
 - `internal/slices/tests` is the tests group's slice (slice-85): `tests smoke check`, `tests report` and `tests plan` (slice-86), a group whose `smoke` is a group of its own (`dispatch` and `cli.Dispatch` walk
   a group's groups). `internal/slices/tests/domain` is its own language-neutral domain, on the
   `domain` and `domain-io` rules: `ParseFeature` reads a feature file's scenarios and their `@ID-...`
