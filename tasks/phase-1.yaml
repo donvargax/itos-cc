@@ -7941,3 +7941,13 @@
   done_when:
     - run: grep -F "\"components\"" internal/slices/mutation/adapters/settings/keys.go
     - run: go test ./internal/slices/mutation/adapters/settings -run '^TestFormatListsTheKeysTheDecoderReads$'
+- id: T-261
+  type: chore
+  title: Bind first-parent Git history for the hot command on disk and in process
+  why: >
+    The command of slice-110 needs the paths touched by each change. Assembly owns the HotHistory
+    binding for the Git adapter and the in-process fake. Use the existing project Git helper. Land
+    with slice-110.
+  done_when:
+    - run: grep -F HotHistory cmd/itos-cc/adapters.go
+    - run: go test ./cmd/itos-cc -run '^TestEveryPortIsBoundOnDiskAndInProcess$'
