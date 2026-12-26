@@ -7951,3 +7951,12 @@
   done_when:
     - run: grep -F HotHistory cmd/itos-cc/adapters.go
     - run: go test ./cmd/itos-cc -run '^TestEveryPortIsBoundOnDiskAndInProcess$'
+- id: T-262
+  type: chore
+  title: Register the graph baseline path in the shared settings reader
+  why: >
+    Slice-109 compares against the reference named by graph.baseline. Register the path in the
+    shared settings format and decoder. The graph slice owns the comparison. Land with slice-109.
+  done_when:
+    - run: grep -F "\"baseline\"" internal/slices/mutation/adapters/settings/keys.go
+    - run: go test ./internal/slices/mutation/adapters/settings -run '^TestFormatListsTheKeysTheDecoderReads$'

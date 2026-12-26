@@ -7214,3 +7214,10 @@ items:
     status: todo
     depends_on: []
     kind: task
+  - id: T-262
+    title: Register the graph baseline path in the shared settings reader
+    phase: 1
+    owner: null
+    status: todo
+    depends_on: []
+    kind: task
