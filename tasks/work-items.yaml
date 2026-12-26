@@ -7156,15 +7156,9 @@ items:
     title: graph lists the modules no level holds, and the levels that match nothing
     phase: 1
     owner: donvargax
-    status: doing
+    status: done
     depends_on: []
     kind: slice
-    why: >
-      Was graph-levels-gaps.
-      Survey of 2026-12-23 (docs/upstream.md): with graph.levels, an edge with an unlevelled end is
-      silently not marked, so a new folder escapes the Dependency Rule. import-linter's exhaustive
-      layers (BSD-2-Clause), tomography's unmapped files and tach's unchecked modules (MIT) name
-      what the declared map does not cover.
   - id: slice-108
     title: graph says what one file is held to and who depends on it
     phase: 1
