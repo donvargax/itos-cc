@@ -1680,7 +1680,15 @@ its repository node is named by the git remote origin's repository name
 a remote, so a clone and CI agree; and its `"version"` is the snapshot
 format's, 1. The file is sorted and holds no time, so an unchanged project
 writes it byte for byte again. `--json` prints the counts it holds:
-`"repositories"`, `"modules"`, `"functions"` and `"edges"`.
+`"repositories"`, `"modules"`, `"functions"` and `"edges"`, and the lists
+below that are not empty.
+
+With `graph.levels`, the report also names the modules no level holds, by id,
+and the levels that hold no file, in the order declared, one that earlier
+levels shadow entirely included. `graph.json`, `/api/graph` and `--json` hold
+them as `"unassigned_modules"` and `"empty_levels"`, each left out when empty.
+A level holds a file it is the first to match, whether or not that file places
+its module. Neither fails the command.
 
 Both say where each module sits and which matter most. A module node holds
 `"layer"`, computed from the import and HTTP edges: 0 for a module that

@@ -72,6 +72,16 @@ type Graph struct {
 	Nodes    []*Node  `json:"nodes"`
 	Edges    []Edge   `json:"edges"`
 	Rankings Rankings `json:"rankings"`
+	Gaps
+}
+
+// Gaps is what graph.levels does not cover, each list nil, and not written,
+// when it is empty or no levels are declared: the modules no level holds, by
+// id ascending, and the names of the levels that are the first to match no
+// graphed module's file, in declaration order.
+type Gaps struct {
+	UnassignedModules []string `json:"unassigned_modules,omitempty"`
+	EmptyLevels       []string `json:"empty_levels,omitempty"`
 }
 
 // Files is the files of each repository of g, by its name, as its nodes

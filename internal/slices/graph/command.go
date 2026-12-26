@@ -3,6 +3,7 @@ package graph
 import (
 	"context"
 	"fmt"
+	"io"
 	"path/filepath"
 	"strings"
 
@@ -54,6 +55,12 @@ lower level, against the Dependency Rule, is marked in graph.json with
 "against_levels", and listed in the report; it never fails the command. An
 edge with an unlevelled end, or within one level, is not marked.
 
+With levels, the report also names the modules no level holds, by id, and the
+levels that hold no file, in their order, one that earlier levels shadow
+entirely included; graph.json, /api/graph and --json hold them as
+"unassigned_modules" and "empty_levels", each left out when empty. Neither
+fails the command.
+
 Each module also holds "layer", computed from the dependencies with or
 without levels: 0 for a module that depends on no other, else one above its
 deepest direct dependency, the modules of a cycle sharing one; and "level",
@@ -61,7 +68,7 @@ the name of its declared level, or null. "rankings" lists every module by
 "fan_in" (direct dependents), "blast_radius" (all dependents) and
 "dependency_cone" (all dependencies), each {"id", "count"}, the largest
 first and ties by id.`,
-		JSON: `"repositories", "modules", "functions", "edges"`,
+		JSON: `"repositories", "modules", "functions", "edges"; with graph.levels, "against_levels", "unassigned_modules" and "empty_levels", each left out when empty`,
 		Exits: []cli.Exit{
 			{Code: 0, Meaning: "success, whatever the graph holds"},
 			{Code: cli.CodeUsage, Meaning: "a usage error: a bad flag or an argument; or config.invalid: a graph.levels level with no name or no paths, or a path that is no pattern"},
@@ -123,6 +130,7 @@ type Written struct {
 	// Against lists the edges that point from a higher level of
 	// graph.levels to a lower one, none, and not written, without levels.
 	Against []AgainstEdge `json:"against_levels,omitempty"`
+	Gaps
 }
 
 // AgainstEdge is one edge that points from a higher level to a lower one:
@@ -165,7 +173,7 @@ func (h Handler) Handle(ctx context.Context) (Written, error) {
 		return Written{}, err
 	}
 	g.Version = snapshot.Version
-	written := Written{Edges: len(g.Edges)}
+	written := Written{Edges: len(g.Edges), Gaps: g.Gaps}
 	for _, e := range g.Edges {
 		if e.AgainstLevels != nil {
 			written.Against = append(written.Against, AgainstEdge{From: e.From, FromLevel: e.AgainstLevels.From, To: e.To, ToLevel: e.AgainstLevels.To})
@@ -217,6 +225,19 @@ func (c CLI) Run(ctx context.Context, ui *cli.UI, h Handler) int {
 				_, _ = fmt.Fprintf(ui.Stdout, "  %s (%s) -> %s (%s)\n", e.From, e.FromLevel, e.To, e.ToLevel)
 			}
 		}
+		list(ui.Stdout, "modules no level holds", written.UnassignedModules)
+		list(ui.Stdout, "levels that hold no file", written.EmptyLevels)
 	}
 	return ui.Emit(c.JSON, written, nil)
+}
+
+// list writes names under heading and their count, nothing for none.
+func list(w io.Writer, heading string, names []string) {
+	if len(names) == 0 {
+		return
+	}
+	_, _ = fmt.Fprintf(w, "\n%s: %d\n", heading, len(names))
+	for _, name := range names {
+		_, _ = fmt.Fprintf(w, "  %s\n", name)
+	}
 }

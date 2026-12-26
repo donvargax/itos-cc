@@ -2,6 +2,7 @@ package graph
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/bmatcuk/doublestar/v4"
@@ -114,4 +115,36 @@ func markAgainst(g *Graph, levels []Level) {
 			g.Edges[i].AgainstLevels = &Against{From: levels[from].Name, To: levels[to].Name}
 		}
 	}
+}
+
+// gapsOf is what levels do not cover of g, whose modules are placed (rank).
+// Every file of a module counts for its level, though only the first one
+// with a level places the module.
+func gapsOf(g *Graph, levels []Level) Gaps {
+	var gaps Gaps
+	if len(levels) == 0 {
+		return gaps
+	}
+	held := make([]bool, len(levels))
+	for _, n := range g.Nodes {
+		if n.Kind != "module" {
+			continue
+		}
+		if n.Level == nil {
+			gaps.UnassignedModules = append(gaps.UnassignedModules, n.ID)
+		}
+		for _, f := range n.Files {
+			if i := levelOf(levels, f); i >= 0 {
+				held[i] = true
+			}
+		}
+	}
+	// The nodes are in order within one repository only.
+	slices.Sort(gaps.UnassignedModules)
+	for i, l := range levels {
+		if !held[i] {
+			gaps.EmptyLevels = append(gaps.EmptyLevels, l.Name)
+		}
+	}
+	return gaps
 }

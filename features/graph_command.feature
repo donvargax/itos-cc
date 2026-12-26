@@ -263,7 +263,7 @@ Feature: The architecture graph as a snapshot
   #    unchanged.
   # Before this item ID-GRAPH-58 and 59 fail at their first Then about the
   # gaps; ID-GRAPH-60 guards what already holds.
-  @slice-105 @ID-GRAPH-58 @wip
+  @slice-105 @ID-GRAPH-58
   Scenario: Modules no level holds and levels that hold no file are reported, and fail nothing
     Given a Go module where a imports b and c, b and c import d, and e imports nothing
     And itos-cc.yaml holds 'graph: {levels: [{name: domain, paths: ["a/**"]}, {name: adapters, paths: ["b/**"]}, {name: shadow, paths: ["a/a.go"]}, {name: absent, paths: ["missing/**"]}]}'
@@ -277,7 +277,7 @@ Feature: The architecture graph as a snapshot
     Then the exit code is 0
     And its object names the unassigned modules "c, d, e" and the empty levels "shadow, absent"
 
-  @slice-105 @ID-GRAPH-59 @wip
+  @slice-105 @ID-GRAPH-59
   Scenario: A level holds a file that does not place its module
     Given a Go module where x and y import each other and z, and w imports x in two files
     And itos-cc.yaml holds 'graph: {levels: [{name: first, paths: ["w/more.go"]}, {name: second, paths: ["w/w.go"]}]}'
@@ -293,7 +293,7 @@ Feature: The architecture graph as a snapshot
       | y      | 1     | -     |
       | z      | 0     | -     |
 
-  @slice-105 @ID-GRAPH-60 @wip
+  @slice-105 @ID-GRAPH-60
   Scenario Outline: With <case>, no gap is named
     Given a Go module where a imports b and c, b and c import d, and e imports nothing
     And itos-cc.yaml, if any, holds '<yaml>'
