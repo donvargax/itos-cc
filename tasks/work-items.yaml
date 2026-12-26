@@ -7232,3 +7232,14 @@ items:
       Issue #133. Keep --threshold as a one-run override as --floor is for coverage. A project can
       adopt checks.crap_threshold with --report-only while retaining the scores and findings.
     refs: [donvargax/itos-cc#133]
+  - id: slice-113
+    title: Report smoke set findings and enforce them when declared
+    phase: 1
+    owner: null
+    status: todo
+    depends_on: []
+    kind: slice
+    why: >
+      Issue #133. tests smoke check measures by default, holds checks.smoke when declared and
+      reports all findings with --report-only.
+    refs: [donvargax/itos-cc#133]
