@@ -7237,3 +7237,15 @@ items:
     status: done
     depends_on: []
     kind: bug
+  - id: slice-116
+    title: Measure Blood functions, duplicate code, tests, module dependencies and hot files
+    phase: 1
+    owner: null
+    status: todo
+    depends_on: []
+    kind: slice
+    why: >
+      Read .blood source with the pinned upstream Tree-sitter grammar. Use Blood namespaces, methods
+      and tests in units, dry and scrap. Resolve project dependencies for graph, cycles and
+      rankings, and label test files in hot history. No compiler or coverage data is needed.
+    refs: [https://github.com/anomalyco/tree-sitter-blood]
