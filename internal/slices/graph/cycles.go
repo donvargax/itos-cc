@@ -89,6 +89,11 @@ func listCycles(w io.Writer, cycles []Cycle) {
 		return
 	}
 	_, _ = fmt.Fprintf(w, "\nimport cycles: %d\n", len(cycles))
+	writeCycles(w, cycles)
+}
+
+// writeCycles writes each group's members on a line and its cuts below it.
+func writeCycles(w io.Writer, cycles []Cycle) {
 	for _, c := range cycles {
 		_, _ = fmt.Fprintf(w, "  %s\n", strings.Join(c.Modules, ", "))
 		for _, cut := range c.Cuts {

@@ -143,11 +143,12 @@ type ports struct {
 	err      error
 }
 
-func (ports) SelectionTree() selport.Tree                         { return diskTree{} }
-func (ports) LangSurroundings() langport.Surroundings             { return project.Surroundings{} }
-func (ports) SnapshotStore() snapport.Store                       { return &written{} }
-func (p ports) GraphMutation() (Mutation, error)                  { return p.mutation, p.err }
-func (ports) GraphConfig(context.Context, string) ([]byte, error) { return nil, nil }
+func (ports) SelectionTree() selport.Tree                                   { return diskTree{} }
+func (ports) LangSurroundings() langport.Surroundings                       { return project.Surroundings{} }
+func (ports) SnapshotStore() snapport.Store                                 { return &written{} }
+func (p ports) GraphMutation() (Mutation, error)                            { return p.mutation, p.err }
+func (ports) GraphConfig(context.Context, string) ([]byte, error)           { return nil, nil }
+func (ports) GraphBaseline(context.Context, string, string) ([]byte, error) { return nil, nil }
 func (ports) RepositoryOrigin(context.Context, string) string {
 	return "https://example.com/acme/shop.git"
 }

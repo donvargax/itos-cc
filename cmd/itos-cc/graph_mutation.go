@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"errors"
+	"os"
 	"path/filepath"
 
 	"github.com/donvargax/itos-cc/internal/lang"
@@ -79,6 +80,33 @@ func (a adapters) GraphConfig(ctx context.Context, _ string) ([]byte, error) {
 	}
 	text, _, err := a.Files.Read(ctx, settings.File)
 	return text, err
+}
+
+// GraphBaseline is the text of the saved graph at name, a path from root, a
+// slice's Ports method: graph compares with it. A file that is the graph.json
+// the command writes, by a link or another spelling, is refused, so it is
+// never written over.
+func (a adapters) GraphBaseline(ctx context.Context, root, name string) ([]byte, error) {
+	if a.Files == nil {
+		return nil, errors.New("graph baseline binding is missing")
+	}
+	text, found, err := a.Files.Read(ctx, name)
+	switch {
+	case err != nil:
+		return nil, err
+	case !found:
+		return nil, errors.New("there is no such file")
+	case sameFile(filepath.Join(root, filepath.FromSlash(name)), filepath.Join(metricsdir.DirOf(root), "graph.json")):
+		return nil, errors.New("it is the graph this command writes")
+	}
+	return text, nil
+}
+
+// sameFile is whether a and b are one file on the disk.
+func sameFile(a, b string) bool {
+	left, errLeft := os.Stat(a)
+	right, errRight := os.Stat(b)
+	return errLeft == nil && errRight == nil && os.SameFile(left, right)
 }
 
 // Facts is f's facts, as mutation judges them.

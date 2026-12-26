@@ -478,7 +478,7 @@ Feature: The architecture graph as a snapshot
   #    levels that hold no file fail as before (slice-105).
   # Before this item ID-GRAPH-75 to 79 fail: 75 at its first exit code, 76 to
   # 78 at the comparison, 79 at its exit code.
-  @slice-109 @ID-GRAPH-75 @wip
+  @slice-109 @ID-GRAPH-75
   Scenario: Known cycles and dependencies against the levels do not fail a comparison
     Given a Go module where x and y import each other and z, and w imports x in two files
     And itos-cc.yaml holds 'graph: {levels: [{name: domain, paths: ["x/**"]}, {name: rest, paths: ["**/*"]}]}'
@@ -504,7 +504,7 @@ Feature: The architecture graph as a snapshot
       {"baseline": "graph-base.json", "new_cycles": [], "new_against_levels": []}
       """
 
-  @slice-109 @ID-GRAPH-76 @wip
+  @slice-109 @ID-GRAPH-76
   Scenario: A new cycle fails beside a known one, and --report-only warns
     Given a Go module where x and y import each other and z, and w imports x in two files
     And itos-cc.yaml holds 'graph: {levels: [{name: domain, paths: ["x/**"]}, {name: rest, paths: ["**/*"]}]}'
@@ -545,7 +545,7 @@ Feature: The architecture graph as a snapshot
       {"baseline": "graph-base.json", "new_cycles": [{"modules": ["{repo}/u", "{repo}/v"], "cuts": [{"from": "{repo}/v", "to": "{repo}/u"}]}], "new_against_levels": []}
       """
 
-  @slice-109 @ID-GRAPH-77 @wip
+  @slice-109 @ID-GRAPH-77
   Scenario: A new dependency against the levels fails beside known ones
     Given a Go module where x and y import each other and z, and w imports x in two files
     And itos-cc.yaml holds 'graph: {levels: [{name: domain, paths: ["x/**"]}, {name: rest, paths: ["**/*"]}]}'
@@ -573,7 +573,7 @@ Feature: The architecture graph as a snapshot
       {"baseline": "graph-base.json", "new_cycles": [], "new_against_levels": [{"from": "{repo}/x", "from_level": "domain", "to": "{repo}/t", "to_level": "rest"}]}
       """
 
-  @slice-109 @ID-GRAPH-78 @wip
+  @slice-109 @ID-GRAPH-78
   Scenario Outline: After <change>, <count> cycle is new
     Given a Go module where a imports b, b imports c, and c imports a
     And the graph is saved as graph-base.json
@@ -597,7 +597,7 @@ Feature: The architecture graph as a snapshot
       | graph-base.json loses its "cycles"       | 0     | 0    |                                                                                           |
       | its git remote origin becomes "u/renamed" | 0    | 0    |                                                                                           |
 
-  @slice-109 @ID-GRAPH-79 @wip
+  @slice-109 @ID-GRAPH-79
   Scenario Outline: A baseline that is <case> is a config error, and nothing is written
     Given a Go module where a imports b, b imports c, and c imports a
     And the graph is saved as graph-base.json

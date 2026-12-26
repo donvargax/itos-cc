@@ -1694,7 +1694,7 @@ Declared levels are held. Those two, and an edge against the levels, are
 findings, and any finding makes `itos-cc graph` exit 1 with the problem
 `graph.violations`, after the snapshot and the whole report are written.
 `--report-only` reports the same findings and succeeds. Without
-`graph.levels`, `graph` only measures, and succeeds.
+`graph.levels` or a baseline, `graph` only measures, and succeeds.
 
 The report also lists the import cycles: each group of at least two modules
 that each reach the others through imports, its members by id, and the
@@ -1704,8 +1704,43 @@ imports to cut, `cut: from -> to` meaning every import of `to` in `from`.
 a group, imports are kept in ascending (from, to) order and one is cut when
 keeping it would close a cycle among those already kept, so taking the cuts
 out leaves no cycle; they are not promised to be the fewest. HTTP edges and
-external dependencies make no cycle. A cycle is measured only and fails
-nothing.
+external dependencies make no cycle. Without `graph.baseline` a cycle is
+measured only and fails nothing.
+
+A project that already has cycles or dependencies against the levels can
+refuse only new ones. Run `itos-cc graph --report-only`, copy
+`.metrics/graph.json` to a file of your own such as `graph-base.json`, commit
+it, and name it in `itos-cc.yaml`:
+
+```yaml
+graph:
+  baseline: graph-base.json
+```
+
+`graph` reads it before writing its own file, never writes it, and ends its
+report with what is new against it:
+
+```
+compared with graph-base.json
+new import cycles: 1
+  shop/u, shop/v
+    cut: shop/v -> shop/u
+new dependencies against the levels: 0
+```
+
+A cycle is new when an import between two of its modules was in no cycle in
+the baseline, so removing an import or splitting a group is not. A dependency
+against the levels is new when the baseline marked no edge of its two modules
+and kind, so save the baseline with the levels declared. Modules are compared
+without the repository's name, and import counts and level names change
+nothing. Only new cycles and new dependencies against the levels then exit 1
+for those rules; modules no level holds and levels that hold no file still do.
+`--report-only` reports the same and succeeds. `--json` holds `"comparison"`,
+`{"baseline", "new_cycles", "new_against_levels"}`; `graph.json` keeps every
+finding and no comparison. A baseline that is no path from the project root,
+is `.metrics/graph.json`, or is no readable version 1 graph is
+`config.invalid`, exit 80, with nothing written. To accept what is new, save
+the baseline again.
 
 Both say where each module sits and which matter most. A module node holds
 `"layer"`, computed from the import and HTTP edges: 0 for a module that
