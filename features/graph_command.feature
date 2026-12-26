@@ -1166,3 +1166,133 @@ Feature: The architecture graph as a snapshot
           cut: {repo}/v -> {repo}/u
       new dependencies against the levels: 0
       """
+
+  # slice-111 (the person, 2026-12-26): graph says how many modules each
+  # module imports directly, and prints the leading modules of all four
+  # rankings, so nobody parses graph.json by hand. The counts are those of
+  # lakos and goda (MIT). There is no overall score.
+  # Decided:
+  # 1. "rankings" of graph.json and /api/graph also holds "fan_out": for every
+  #    module the other modules it depends on directly, over import and HTTP
+  #    edges, each once; by descending count and then ascending full id. The
+  #    other three rankings and every placement are unchanged.
+  # 2. graph --rankings ends its report with the first five modules of fan-in,
+  #    fan-out, blast radius and dependency cone, in that order, by full id
+  #    with their counts, fewer when fewer exist.
+  # 3. graph --rankings --json holds the same four shortened lists under
+  #    "rankings", beside the counts and findings it holds anyway.
+  # 4. Without --rankings the output is as it was. graph.json keeps the full
+  #    lists with or without it.
+  # 5. Rankings only measure: no rank is a finding. Declared rules and
+  #    --report-only apply as they did.
+  # 6. --rankings ranks the whole project and --show-file reports one file
+  #    alone, so both together are "flags.conflict", a usage error.
+  # Before this item ID-GRAPH-90 and 94 fail at their Then about fan-out, and
+  # 91, 92 and 93 at their first exit code: graph knows no --rankings.
+  @slice-111 @ID-GRAPH-90 @wip
+  Scenario Outline: Every module is ranked by the modules it imports directly
+    Given a Go module where <module>
+    When I run "itos-cc graph"
+    Then the exit code is 0
+    And .metrics/graph.json ranks the modules by fan-out as "<fan-out>"
+
+    Examples:
+      | module                                                     | fan-out                 |
+      | a imports b and c, b and c import d, and e imports nothing | a 2, b 1, c 1, d 0, e 0 |
+      | x and y import each other and z, and w imports x in two files | x 2, y 2, w 1, z 0   |
+
+  @slice-111 @ID-GRAPH-91 @wip
+  Scenario: --rankings ends the report with the first five modules of each ranking
+    Given a Go module where a imports b and c, b and c import d, and e and f import nothing
+    When I run "itos-cc graph --rankings"
+    Then the exit code is 0
+    And its standard output is the ranked report:
+      """
+      6 modules, 0 functions and 4 edges in .metrics/graph.json
+
+      top modules by fan-in:
+        {repo}/d 2
+        {repo}/b 1
+        {repo}/c 1
+        {repo}/a 0
+        {repo}/e 0
+
+      top modules by fan-out:
+        {repo}/a 2
+        {repo}/b 1
+        {repo}/c 1
+        {repo}/d 0
+        {repo}/e 0
+
+      top modules by blast radius:
+        {repo}/d 3
+        {repo}/b 1
+        {repo}/c 1
+        {repo}/a 0
+        {repo}/e 0
+
+      top modules by dependency cone:
+        {repo}/a 3
+        {repo}/b 1
+        {repo}/c 1
+        {repo}/d 0
+        {repo}/e 0
+      """
+    When I run "itos-cc graph --rankings --show-file d/d.go"
+    Then the problem is "flags.conflict"
+    And the exit code is 80
+
+  @slice-111 @ID-GRAPH-92 @wip
+  Scenario: --rankings --json holds the shortened lists, and graph.json the full ones
+    Given a Go module where a imports b and c, b and c import d, and e and f import nothing
+    When I run "itos-cc graph --rankings --json"
+    Then the exit code is 0
+    And its object holds 6 modules and the rankings:
+      | ranking         | modules                 |
+      | fan_in          | d 2, b 1, c 1, a 0, e 0 |
+      | fan_out         | a 2, b 1, c 1, d 0, e 0 |
+      | blast_radius    | d 3, b 1, c 1, a 0, e 0 |
+      | dependency_cone | a 3, b 1, c 1, d 0, e 0 |
+    And .metrics/graph.json ranks the modules by fan-in as "d 2, b 1, c 1, a 0, e 0, f 0"
+    And .metrics/graph.json ranks the modules by fan-out as "a 2, b 1, c 1, d 0, e 0, f 0"
+    And .metrics/graph.json ranks the modules by blast radius as "d 3, b 1, c 1, a 0, e 0, f 0"
+    And .metrics/graph.json ranks the modules by dependency cone as "a 3, b 1, c 1, d 0, e 0, f 0"
+    When I run "itos-cc graph --json"
+    Then its object holds no rankings
+
+  @slice-111 @ID-GRAPH-93 @wip
+  Scenario: With fewer modules than five all are listed, and findings fail as before
+    Given a Go module with the packages app and app/store, app importing app/store
+    And itos-cc.yaml holds 'graph: {levels: [{name: domain, paths: ["app/*.go"]}]}'
+    When I run "itos-cc graph --rankings"
+    Then the exit code is 1
+    And the problem is "graph.violations"
+    And its report names the modules no level holds as "app/store"
+    And its report ends with:
+      """
+      top modules by fan-in:
+        {repo}/app/store 1
+        {repo}/app 0
+
+      top modules by fan-out:
+        {repo}/app 1
+        {repo}/app/store 0
+
+      top modules by blast radius:
+        {repo}/app/store 1
+        {repo}/app 0
+
+      top modules by dependency cone:
+        {repo}/app 1
+        {repo}/app/store 0
+      """
+    When I run "itos-cc graph --rankings --report-only"
+    Then the exit code is 0
+
+  @slice-111 @ID-GRAPH-94 @binary-only @wip
+  Scenario: serve sends the fan-out graph writes
+    Given a Go module where a imports b and c, b and c import d, and e imports nothing
+    And "itos-cc graph" has written .metrics/graph.json
+    When I request serve's graph
+    Then serve's graph has the nodes, edges and rankings of .metrics/graph.json
+    And .metrics/graph.json ranks the modules by fan-out as "a 2, b 1, c 1, d 0, e 0"

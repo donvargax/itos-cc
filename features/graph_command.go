@@ -62,6 +62,7 @@ func graphSteps(sc *godog.ScenarioContext, w *world) {
 	g.baselineSteps(sc)
 	g.componentSteps(sc)
 	g.showFileSteps(sc)
+	g.rankingSteps(sc)
 
 	sc.Step(`^a Go module with the packages app and app/store, app importing app/store$`, func() error {
 		g.root = w.dir
@@ -76,7 +77,7 @@ func graphSteps(sc *godog.ScenarioContext, w *world) {
 		return g.writePackages(map[string][]string{"w/w.go": {"x"}, "w/more.go": {"x"}, "x/x.go": {"y", "z"}, "y/y.go": {"x", "z"}, "z/z.go": nil})
 	})
 	sc.Step(`^in \.metrics/graph\.json the modules' layers and levels are:$`, g.layersAndLevels)
-	sc.Step(`^\.metrics/graph\.json ranks the modules by (fan-in|blast radius|dependency cone) as "([^"]*)"$`, g.ranks)
+	sc.Step(`^\.metrics/graph\.json ranks the modules by (fan-in|fan-out|blast radius|dependency cone) as "([^"]*)"$`, g.ranks)
 	sc.Step(`^I request serve's graph$`, func(ctx context.Context) error {
 		served, err := w.d.Graph(ctx, Run{Dir: g.root, Env: w.env()})
 		g.served = served
@@ -238,7 +239,7 @@ func (g *graphState) ranks(ranking, want string) error {
 	if err := json.Unmarshal([]byte(text), &graph); err != nil {
 		return fmt.Errorf(".metrics/graph.json is no graph: %v\n%s", err, text)
 	}
-	key := map[string]string{"fan-in": "fan_in", "blast radius": "blast_radius", "dependency cone": "dependency_cone"}[ranking]
+	key := map[string]string{"fan-in": "fan_in", "fan-out": "fan_out", "blast radius": "blast_radius", "dependency cone": "dependency_cone"}[ranking]
 	var got []string
 	for _, e := range graph.Rankings[key] {
 		if e.Count == nil {
