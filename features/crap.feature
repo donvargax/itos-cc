@@ -236,3 +236,136 @@ Feature: CRAP scores
     Then the problem is "config.invalid"
     And its fix says "checks: {crap_threshold: 30}"
     And the exit code is 80
+
+  # slice-118: Blood (decisions.md:945). Blood reports no line or branch
+  # coverage yet (anomalyco/blood#4158), so crap ranks its definitions by how
+  # many tests reach each one, and says so:
+  #
+  # - A definition's test reach is the number of distinct tests its runner
+  #   lists for it (blood test --list --all-reaching, direct and through
+  #   other code, as for slice-117's mutants). No test runs. Its product is
+  #   complexity × that count. More tests reaching a function is a larger
+  #   product, not more risk.
+  # - Blood is a ranking of its own: the definitions no test reaches first,
+  #   most complex first, then the products from the highest, the more
+  #   complex first on a tie, then those whose reach is unknown. Its table is
+  #   REACH, CC and CC×REACH. In a project with other languages their CRAP
+  #   table stays as it is, and --top N prints the N worst of each ranking.
+  # - coverage and crap stay null; test_reach and reach_product are keys of
+  #   their own, in --json and .metrics/crap.json.
+  # - checks.crap_threshold and --threshold hold CRAP scores, never a count
+  #   of tests, and no new rule holds reach.
+  # - --no-coverage is complexity only and asks the runner nothing.
+  # - A runner that cannot answer (not installed, an unknown target, a
+  #   package it cannot check) leaves the reach unknown, never 0: a warning,
+  #   and with a threshold a problem, --report-only or not, as for coverage
+  #   that could not be measured.
+
+  @slice-118 @T-266 @ID-BLOOD-20 @in-process-only @wip
+  Scenario: Blood definitions are ranked by test reach, the unreached first
+    Given a Blood package whose test runner lists the tests reaching each definition
+    When I run "itos-cc crap"
+    Then its standard output says "Blood test reach counts tests that reach a definition. It does not measure line or branch coverage."
+    And the Blood ranking is:
+      | reach | cc | product | function    |
+      | 0     | 3  | 0       | shop#orphan |
+      | 0     | 1  | 0       | shop#idle   |
+      | 3     | 4  | 12      | shop#hot    |
+      | 6     | 2  | 12      | shop#tied   |
+      | 2     | 5  | 10      | shop#warm   |
+    And the exit code is 0
+
+  @slice-118 @ID-BLOOD-21 @in-process-only @wip
+  Scenario: --json and the snapshot give the reach apart from coverage, and --top only limits
+    Given a Blood package whose test runner lists the tests reaching each definition
+    When I run "itos-cc crap --top 3 --json"
+    Then its Blood entries, with no coverage or crap, are:
+      | reach | cc | product | function    |
+      | 0     | 3  | 0       | shop#orphan |
+      | 0     | 1  | 0       | shop#idle   |
+      | 3     | 4  | 12      | shop#hot    |
+    And .metrics/crap.json records, with no coverage or crap:
+      | reach | cc | product | function    |
+      | 0     | 3  | 0       | shop#orphan |
+      | 0     | 1  | 0       | shop#idle   |
+      | 3     | 4  | 12      | shop#hot    |
+      | 6     | 2  | 12      | shop#tied   |
+      | 2     | 5  | 10      | shop#warm   |
+
+  @slice-118 @ID-BLOOD-22 @in-process-only @wip
+  Scenario Outline: In a mixed project the CRAP scores keep their order and their threshold
+    Given a Blood package whose test runner lists the tests reaching each definition
+    And a Go module beside it whose place scores 30.0 and score 20.0
+    And itos-cc.yaml holds "checks: {crap_threshold: 10}"
+    When I run "itos-cc crap --top 1 <flags>"
+    Then the CRAP table's rows are "board#place"
+    And the Blood ranking is:
+      | reach | cc | product | function    |
+      | 0     | 3  | 0       | shop#orphan |
+    And its error output says "board#score scores 20.0, above the threshold 10.0"
+    And its error output does not say "shop#"
+    And the exit code is <code>
+
+    Examples:
+      | flags         | code |
+      |               | 1    |
+      | --report-only | 0    |
+
+  @slice-118 @ID-BLOOD-23 @in-process-only @wip
+  Scenario: --no-coverage is complexity only and asks no runner
+    Given a Blood package whose test runner lists the tests reaching each definition
+    And the Blood test runner of the package is not installed
+    When I run "itos-cc crap --no-coverage"
+    Then stdout is a table with the columns CRAP, CC, and COV%
+    And its standard output does not say "reach"
+    And its error output does not say "blood"
+    And the exit code is 0
+
+  @slice-118 @ID-BLOOD-24 @in-process-only @wip
+  Scenario Outline: A runner that cannot answer leaves the reach unknown, not zero
+    Given a Blood package whose test runner lists the tests reaching each definition
+    And the Blood test runner of the package <cannot>
+    When I run "itos-cc crap --json"
+    Then the Blood reach of <functions> is unknown
+    And its error output says "no coverage for . (blood): test reach"
+    And the exit code is 0
+
+    Examples:
+      | cannot                  | functions                                                  |
+      | is not installed        | shop#orphan, shop#idle, shop#hot, shop#tied, and shop#warm |
+      | does not know shop#hot  | shop#hot                                                   |
+
+  @slice-118 @ID-BLOOD-25 @in-process-only @wip
+  Scenario Outline: A threshold is not passed by --report-only when reach could not be measured
+    Given a Blood package whose test runner lists the tests reaching each definition
+    And the Blood test runner of the package <cannot>
+    And itos-cc.yaml holds "checks: {crap_threshold: 30}"
+    When I run "itos-cc crap --report-only --json"
+    Then its JSON output has "problems.0.rule" equal to "<rule>"
+    And the exit code is <code>
+
+    Examples:
+      | cannot                 | rule                      | code |
+      | is not installed       | coverage.tool-missing     | 82   |
+      | does not know shop#hot | coverage.measured-nothing | 1    |
+
+  @slice-118 @ID-BLOOD-26 @in-process-only @wip
+  Scenario: Only the selected definitions are asked about
+    Given a Blood package whose test runner lists the tests reaching each definition
+    And other.blood holds a definition two tests reach, the only one the runner knows
+    When I run "itos-cc crap other.blood"
+    Then the Blood ranking is:
+      | reach | cc | product | function   |
+      | 2     | 1  | 2       | shop#other |
+    And its error output does not say "no coverage"
+    And the exit code is 0
+
+  @slice-118 @ID-BLOOD-27 @in-process-only @wip
+  Scenario: A method of an impl has the reach of its impl
+    Given a Blood package with an impl of two methods, which its runner knows by the impl
+    When I run "itos-cc crap"
+    Then the Blood ranking is:
+      | reach | cc | product | function    |
+      | 2     | 1  | 2       | shop#Box.eq |
+      | 2     | 1  | 2       | shop#Box.ne |
+    And the exit code is 0

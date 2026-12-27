@@ -124,6 +124,8 @@ func crapSteps(sc *godog.ScenarioContext, w *world) {
 		return ctx, c.sample()
 	})
 
+	bloodCrapSteps(sc, c)
+
 	// The formula.
 	sc.Step(`^a function with complexity (\d+) and (\d+)% coverage$`, c.functionWith)
 	sc.Step(`^its CRAP score is (\d+(?:\.\d+)?)$`, c.crapScoreIs)
