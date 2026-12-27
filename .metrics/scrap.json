@@ -259,15 +259,15 @@
       "file": "cmd/itos-cc/except_renew_test.go",
       "language": "go",
       "action": "AUTO_REFACTOR",
-      "pressure": 20.7,
+      "pressure": 20.9,
       "examples": 3,
       "setup_lines": 0,
-      "average_score": 7.9,
-      "max_score": 11.6,
+      "average_score": 8,
+      "max_score": 11.8,
       "recommendations": [
         {
           "confidence": "HIGH",
-          "text": "\"TestALegacyExceptionRenewsByItsPlaceAcrossARenamedModule\" (lines 112-154) is 43 lines: split it into examples that each check one behavior"
+          "text": "\"TestALegacyExceptionRenewsByItsPlaceAcrossARenamedModule\" (lines 112-155) is 44 lines: split it into examples that each check one behavior"
         },
         {
           "confidence": "MEDIUM",
@@ -275,7 +275,7 @@
         },
         {
           "confidence": "MEDIUM",
-          "text": "\"TestALegacyExceptionRenewsByItsPlaceAcrossARenamedModule\" (lines 112-154) takes 2 branches or loops: a test should not need logic; split the cases"
+          "text": "\"TestALegacyExceptionRenewsByItsPlaceAcrossARenamedModule\" (lines 112-155) takes 2 branches or loops: a test should not need logic; split the cases"
         }
       ],
       "clusters": null,
@@ -298,22 +298,22 @@
         {
           "name": "TestALegacyExceptionRenewsByItsPlaceAcrossARenamedModule",
           "start_line": 112,
-          "end_line": 154,
-          "score": 11.6,
+          "end_line": 155,
+          "score": 11.8,
           "smells": [
             "large",
             "logic"
           ],
-          "lines": 43,
-          "raw_lines": 43,
+          "lines": 44,
+          "raw_lines": 44,
           "decisions": 2,
           "assertions": 8,
           "mocks": 0
         },
         {
           "name": "TestAStaleExceptionWhoseFunctionChangedNamesTheRenewalAsItsFix",
-          "start_line": 158,
-          "end_line": 185,
+          "start_line": 159,
+          "end_line": 186,
           "score": 3.6,
           "lines": 28,
           "raw_lines": 28,
@@ -851,31 +851,31 @@
       "file": "cmd/itos-cc/mutate_counted_listed_test.go",
       "language": "go",
       "action": "AUTO_REFACTOR",
-      "pressure": 30.7,
+      "pressure": 32.8,
       "examples": 2,
       "setup_lines": 0,
-      "average_score": 16.4,
-      "max_score": 19.8,
+      "average_score": 17.4,
+      "max_score": 21.9,
       "recommendations": [
         {
           "confidence": "HIGH",
-          "text": "\"TestFreshOutcomesPreserveSurvivorExceptionAndOwnTimeoutMeanings\" (lines 122-210) is 89 lines: split it into examples that each check one behavior"
+          "text": "\"TestFreshOutcomesPreserveSurvivorExceptionAndOwnTimeoutMeanings\" (lines 122-218) is 97 lines: split it into examples that each check one behavior"
         },
         {
           "confidence": "HIGH",
-          "text": "\"TestCleanBaselineFailureIsNotAMutationKill\" (lines 216-287) is 72 lines: split it into examples that each check one behavior"
+          "text": "\"TestCleanBaselineFailureIsNotAMutationKill\" (lines 224-295) is 72 lines: split it into examples that each check one behavior"
         },
         {
           "confidence": "MEDIUM",
-          "text": "\"TestFreshOutcomesPreserveSurvivorExceptionAndOwnTimeoutMeanings\" (lines 122-210) takes 1 branch or loop: a test should not need logic; split the cases"
+          "text": "\"TestFreshOutcomesPreserveSurvivorExceptionAndOwnTimeoutMeanings\" (lines 122-218) takes 1 branch or loop: a test should not need logic; split the cases"
         },
         {
           "confidence": "MEDIUM",
-          "text": "\"TestFreshOutcomesPreserveSurvivorExceptionAndOwnTimeoutMeanings\" (lines 122-210) makes 13 assertions: it checks several behaviors; split it"
+          "text": "\"TestFreshOutcomesPreserveSurvivorExceptionAndOwnTimeoutMeanings\" (lines 122-218) makes 14 assertions: it checks several behaviors; split it"
         },
         {
           "confidence": "MEDIUM",
-          "text": "\"TestCleanBaselineFailureIsNotAMutationKill\" (lines 216-287) makes 11 assertions: it checks several behaviors; split it"
+          "text": "\"TestCleanBaselineFailureIsNotAMutationKill\" (lines 224-295) makes 11 assertions: it checks several behaviors; split it"
         }
       ],
       "clusters": null,
@@ -883,23 +883,23 @@
         {
           "name": "TestFreshOutcomesPreserveSurvivorExceptionAndOwnTimeoutMeanings",
           "start_line": 122,
-          "end_line": 210,
-          "score": 19.8,
+          "end_line": 218,
+          "score": 21.9,
           "smells": [
             "large",
             "logic",
             "assertion-heavy"
           ],
-          "lines": 89,
-          "raw_lines": 89,
+          "lines": 97,
+          "raw_lines": 97,
           "decisions": 1,
-          "assertions": 13,
+          "assertions": 14,
           "mocks": 0
         },
         {
           "name": "TestCleanBaselineFailureIsNotAMutationKill",
-          "start_line": 216,
-          "end_line": 287,
+          "start_line": 224,
+          "end_line": 295,
           "table": true,
           "score": 12.9,
           "smells": [
@@ -1093,19 +1093,19 @@
       "recommendations": [
         {
           "confidence": "HIGH",
-          "text": "\"cut short by a survivor\" (lines 136-202) is 67 lines: split it into examples that each check one behavior"
+          "text": "\"cut short by a survivor\" (lines 137-203) is 67 lines: split it into examples that each check one behavior"
         },
         {
           "confidence": "HIGH",
-          "text": "\"blocked by a failing selection\" (lines 204-293) is 90 lines: split it into examples that each check one behavior"
+          "text": "\"blocked by a failing selection\" (lines 205-294) is 90 lines: split it into examples that each check one behavior"
         },
         {
           "confidence": "MEDIUM",
-          "text": "\"cut short by a survivor\" (lines 136-202) takes 1 branch or loop: a test should not need logic; split the cases"
+          "text": "\"cut short by a survivor\" (lines 137-203) takes 1 branch or loop: a test should not need logic; split the cases"
         },
         {
           "confidence": "MEDIUM",
-          "text": "\"blocked by a failing selection\" (lines 204-293) takes 1 branch or loop: a test should not need logic; split the cases"
+          "text": "\"blocked by a failing selection\" (lines 205-294) takes 1 branch or loop: a test should not need logic; split the cases"
         }
       ],
       "clusters": null,
@@ -1113,8 +1113,8 @@
         {
           "name": "cut short by a survivor",
           "group": "TestValidJudgmentsInAStoppedFileArePreservedUnfinishedSitesStayUnjudged",
-          "start_line": 136,
-          "end_line": 202,
+          "start_line": 137,
+          "end_line": 203,
           "table": true,
           "score": 13.9,
           "smells": [
@@ -1130,8 +1130,8 @@
         {
           "name": "blocked by a failing selection",
           "group": "TestValidJudgmentsInAStoppedFileArePreservedUnfinishedSitesStayUnjudged",
-          "start_line": 204,
-          "end_line": 293,
+          "start_line": 205,
+          "end_line": 294,
           "table": true,
           "score": 18.5,
           "smells": [
@@ -1840,19 +1840,19 @@
       "recommendations": [
         {
           "confidence": "HIGH",
-          "text": "\"TestAnEntryDoesNotExcuseAnUncoveredMutant\" (lines 280-310) is 31 lines: split it into examples that each check one behavior"
+          "text": "\"TestAnEntryDoesNotExcuseAnUncoveredMutant\" (lines 297-327) is 31 lines: split it into examples that each check one behavior"
         },
         {
           "confidence": "MEDIUM",
-          "text": "\"TestExceptedMutantsAsJSON\" (lines 366-392) takes 1 branch or loop: a test should not need logic; split the cases"
+          "text": "\"TestExceptedMutantsAsJSON\" (lines 383-409) takes 1 branch or loop: a test should not need logic; split the cases"
         },
         {
           "confidence": "LOW",
-          "text": "2 examples share most of their structure (70% alike); a shared helper may read better: \"TestAnExceptedSurvivorIsReusedWhileNothingChanged\" (178-205), \"TestAfterItsTestsChangeAnExceptedMutantThatStillSurvivesStaysExcepted\" (209-226)"
+          "text": "2 examples share most of their structure (70% alike); a shared helper may read better: \"TestAnExceptedSurvivorIsReusedWhileNothingChanged\" (195-222), \"TestAfterItsTestsChangeAnExceptedMutantThatStillSurvivesStaysExcepted\" (226-243)"
         },
         {
           "confidence": "LOW",
-          "text": "2 examples share most of their structure (70% alike); a shared helper may read better: \"TestAnEntryWhoseFunctionChangedIsStale\" (230-251), \"TestAnEntryWhoseSiteIsGoneIsStale\" (255-276)"
+          "text": "2 examples share most of their structure (70% alike); a shared helper may read better: \"TestAnEntryWhoseFunctionChangedIsStale\" (247-268), \"TestAnEntryWhoseSiteIsGoneIsStale\" (272-293)"
         }
       ],
       "clusters": [
@@ -1862,13 +1862,13 @@
           "examples": [
             {
               "name": "TestAnExceptedSurvivorIsReusedWhileNothingChanged",
-              "start_line": 178,
-              "end_line": 205
+              "start_line": 195,
+              "end_line": 222
             },
             {
               "name": "TestAfterItsTestsChangeAnExceptedMutantThatStillSurvivesStaysExcepted",
-              "start_line": 209,
-              "end_line": 226
+              "start_line": 226,
+              "end_line": 243
             }
           ]
         },
@@ -1878,13 +1878,13 @@
           "examples": [
             {
               "name": "TestAnEntryWhoseFunctionChangedIsStale",
-              "start_line": 230,
-              "end_line": 251
+              "start_line": 247,
+              "end_line": 268
             },
             {
               "name": "TestAnEntryWhoseSiteIsGoneIsStale",
-              "start_line": 255,
-              "end_line": 276
+              "start_line": 272,
+              "end_line": 293
             }
           ]
         }
@@ -1892,8 +1892,8 @@
       "details": [
         {
           "name": "TestOnlyARecordedSurvivorCanBeExcepted",
-          "start_line": 128,
-          "end_line": 150,
+          "start_line": 145,
+          "end_line": 167,
           "table": true,
           "score": 2.6,
           "lines": 23,
@@ -1904,8 +1904,8 @@
         },
         {
           "name": "TestAnExceptedSurvivorFailsNothing",
-          "start_line": 154,
-          "end_line": 174,
+          "start_line": 171,
+          "end_line": 191,
           "score": 2.2,
           "lines": 21,
           "raw_lines": 21,
@@ -1915,8 +1915,8 @@
         },
         {
           "name": "TestAnExceptedSurvivorIsReusedWhileNothingChanged",
-          "start_line": 178,
-          "end_line": 205,
+          "start_line": 195,
+          "end_line": 222,
           "score": 3.6,
           "lines": 28,
           "raw_lines": 28,
@@ -1926,8 +1926,8 @@
         },
         {
           "name": "TestAfterItsTestsChangeAnExceptedMutantThatStillSurvivesStaysExcepted",
-          "start_line": 209,
-          "end_line": 226,
+          "start_line": 226,
+          "end_line": 243,
           "score": 1.6,
           "lines": 18,
           "raw_lines": 18,
@@ -1937,8 +1937,8 @@
         },
         {
           "name": "TestAnEntryWhoseFunctionChangedIsStale",
-          "start_line": 230,
-          "end_line": 251,
+          "start_line": 247,
+          "end_line": 268,
           "score": 2.4,
           "lines": 22,
           "raw_lines": 22,
@@ -1948,8 +1948,8 @@
         },
         {
           "name": "TestAnEntryWhoseSiteIsGoneIsStale",
-          "start_line": 255,
-          "end_line": 276,
+          "start_line": 272,
+          "end_line": 293,
           "score": 2.4,
           "lines": 22,
           "raw_lines": 22,
@@ -1959,8 +1959,8 @@
         },
         {
           "name": "TestAnEntryDoesNotExcuseAnUncoveredMutant",
-          "start_line": 280,
-          "end_line": 310,
+          "start_line": 297,
+          "end_line": 327,
           "table": true,
           "score": 4.2,
           "smells": [
@@ -1974,8 +1974,8 @@
         },
         {
           "name": "TestWithSinceOnlyTheJudgedFunctionsEntriesAreChecked",
-          "start_line": 314,
-          "end_line": 336,
+          "start_line": 331,
+          "end_line": 353,
           "score": 2.6,
           "lines": 23,
           "raw_lines": 23,
@@ -1985,8 +1985,8 @@
         },
         {
           "name": "TestAnInvalidItosCcYamlIsAConfigError",
-          "start_line": 340,
-          "end_line": 362,
+          "start_line": 357,
+          "end_line": 379,
           "score": 2.6,
           "lines": 23,
           "raw_lines": 23,
@@ -1996,8 +1996,8 @@
         },
         {
           "name": "TestExceptedMutantsAsJSON",
-          "start_line": 366,
-          "end_line": 392,
+          "start_line": 383,
+          "end_line": 409,
           "table": true,
           "score": 5.9,
           "smells": [
@@ -2011,8 +2011,8 @@
         },
         {
           "name": "TestMutationExceptTakesOneSite",
-          "start_line": 394,
-          "end_line": 410,
+          "start_line": 411,
+          "end_line": 427,
           "table": true,
           "score": 1,
           "lines": 10,
@@ -2027,10 +2027,10 @@
       "file": "cmd/itos-cc/mutation_exception_binding_test.go",
       "language": "go",
       "action": "AUTO_REFACTOR",
-      "pressure": 18.3,
+      "pressure": 18.5,
       "examples": 3,
       "setup_lines": 0,
-      "average_score": 7.1,
+      "average_score": 7.2,
       "max_score": 10.3,
       "recommendations": [
         {
@@ -2039,11 +2039,11 @@
         },
         {
           "confidence": "HIGH",
-          "text": "\"TestMemoryExceptionWriterUsesCurrentDocumentBytes\" (lines 176-234) is 59 lines: split it into examples that each check one behavior"
+          "text": "\"TestMemoryExceptionWriterUsesCurrentDocumentBytes\" (lines 177-235) is 59 lines: split it into examples that each check one behavior"
         },
         {
           "confidence": "MEDIUM",
-          "text": "\"TestMemoryExceptionWriterUsesCurrentDocumentBytes\" (lines 176-234) makes 11 assertions: it checks several behaviors; split it"
+          "text": "\"TestMemoryExceptionWriterUsesCurrentDocumentBytes\" (lines 177-235) makes 11 assertions: it checks several behaviors; split it"
         }
       ],
       "clusters": null,
@@ -2066,19 +2066,19 @@
         {
           "name": "TestMutationSampleUsesActualReadAndExecutionBindings",
           "start_line": 134,
-          "end_line": 175,
+          "end_line": 176,
           "table": true,
-          "score": 2,
-          "lines": 20,
-          "raw_lines": 42,
+          "score": 2.2,
+          "lines": 21,
+          "raw_lines": 43,
           "decisions": 0,
           "assertions": 4,
           "mocks": 0
         },
         {
           "name": "TestMemoryExceptionWriterUsesCurrentDocumentBytes",
-          "start_line": 176,
-          "end_line": 234,
+          "start_line": 177,
+          "end_line": 235,
           "score": 10.3,
           "smells": [
             "large",
@@ -2207,19 +2207,19 @@
       "file": "cmd/itos-cc/mutation_inputs_binding_test.go",
       "language": "go",
       "action": "AUTO_REFACTOR",
-      "pressure": 12.1,
+      "pressure": 12.3,
       "examples": 1,
       "setup_lines": 0,
-      "average_score": 13.1,
-      "max_score": 13.1,
+      "average_score": 13.3,
+      "max_score": 13.3,
       "recommendations": [
         {
           "confidence": "HIGH",
-          "text": "\"TestMutationCachedConsumersRequireActualInputBindings\" (lines 39-126) is 73 lines: split it into examples that each check one behavior"
+          "text": "\"TestMutationCachedConsumersRequireActualInputBindings\" (lines 39-127) is 74 lines: split it into examples that each check one behavior"
         },
         {
           "confidence": "MEDIUM",
-          "text": "\"TestMutationCachedConsumersRequireActualInputBindings\" (lines 39-126) makes 11 assertions: it checks several behaviors; split it"
+          "text": "\"TestMutationCachedConsumersRequireActualInputBindings\" (lines 39-127) makes 11 assertions: it checks several behaviors; split it"
         }
       ],
       "clusters": null,
@@ -2227,15 +2227,15 @@
         {
           "name": "TestMutationCachedConsumersRequireActualInputBindings",
           "start_line": 39,
-          "end_line": 126,
+          "end_line": 127,
           "table": true,
-          "score": 13.1,
+          "score": 13.3,
           "smells": [
             "large",
             "assertion-heavy"
           ],
-          "lines": 73,
-          "raw_lines": 88,
+          "lines": 74,
+          "raw_lines": 89,
           "decisions": 0,
           "assertions": 11,
           "mocks": 0
@@ -2573,19 +2573,23 @@
       "file": "cmd/itos-cc/mutation_read_binding_test.go",
       "language": "go",
       "action": "LEAVE_ALONE",
-      "pressure": 9.8,
+      "pressure": 10.2,
       "examples": 4,
       "setup_lines": 0,
-      "average_score": 3.5,
-      "max_score": 4.6,
+      "average_score": 3.6,
+      "max_score": 4.8,
       "recommendations": [
         {
           "confidence": "HIGH",
-          "text": "\"TestMutationListUsesBoundTreeAndRendersPrefixBeforeLaterReadFailure\" (lines 92-122) is 31 lines: split it into examples that each check one behavior"
+          "text": "\"TestMutationCheckUsesActualReadOnlyBindings\" (lines 42-91) is 31 lines: split it into examples that each check one behavior"
         },
         {
           "confidence": "HIGH",
-          "text": "\"TestMutationOrphansUseActualCatalogAndIndependentPresence\" (lines 124-165) is 33 lines: split it into examples that each check one behavior"
+          "text": "\"TestMutationListUsesBoundTreeAndRendersPrefixBeforeLaterReadFailure\" (lines 93-123) is 31 lines: split it into examples that each check one behavior"
+        },
+        {
+          "confidence": "HIGH",
+          "text": "\"TestMutationOrphansUseActualCatalogAndIndependentPresence\" (lines 125-167) is 34 lines: split it into examples that each check one behavior"
         }
       ],
       "clusters": null,
@@ -2593,19 +2597,22 @@
         {
           "name": "TestMutationCheckUsesActualReadOnlyBindings",
           "start_line": 42,
-          "end_line": 90,
+          "end_line": 91,
           "table": true,
-          "score": 4,
-          "lines": 30,
-          "raw_lines": 49,
+          "score": 4.2,
+          "smells": [
+            "large"
+          ],
+          "lines": 31,
+          "raw_lines": 50,
           "decisions": 0,
           "assertions": 5,
           "mocks": 0
         },
         {
           "name": "TestMutationListUsesBoundTreeAndRendersPrefixBeforeLaterReadFailure",
-          "start_line": 92,
-          "end_line": 122,
+          "start_line": 93,
+          "end_line": 123,
           "score": 4.2,
           "smells": [
             "large"
@@ -2618,23 +2625,23 @@
         },
         {
           "name": "TestMutationOrphansUseActualCatalogAndIndependentPresence",
-          "start_line": 124,
-          "end_line": 165,
+          "start_line": 125,
+          "end_line": 167,
           "table": true,
-          "score": 4.6,
+          "score": 4.8,
           "smells": [
             "large"
           ],
-          "lines": 33,
-          "raw_lines": 42,
+          "lines": 34,
+          "raw_lines": 43,
           "decisions": 0,
           "assertions": 4,
           "mocks": 0
         },
         {
           "name": "TestMutationListRequiresActualSettingsBinding",
-          "start_line": 169,
-          "end_line": 180,
+          "start_line": 171,
+          "end_line": 182,
           "score": 1,
           "lines": 12,
           "raw_lines": 12,
@@ -3491,27 +3498,27 @@
       "file": "cmd/itos-cc/scenarios_settings_test.go",
       "language": "go",
       "action": "AUTO_REFACTOR",
-      "pressure": 36.5,
+      "pressure": 37.6,
       "examples": 3,
       "setup_lines": 0,
-      "average_score": 13.2,
-      "max_score": 28.2,
+      "average_score": 13.5,
+      "max_score": 29.3,
       "recommendations": [
         {
           "confidence": "HIGH",
-          "text": "\"TestMemoryMutationListCheckSampleAndExceptUseCurrentIndependentBytes\" (lines 44-154) is 111 lines: split it into examples that each check one behavior"
+          "text": "\"TestMemoryMutationListCheckSampleAndExceptUseCurrentIndependentBytes\" (lines 44-157) is 114 lines: split it into examples that each check one behavior"
         },
         {
           "confidence": "HIGH",
-          "text": "\"TestMemoryRunsMutationRunInProcess\" (lines 196-241) is 46 lines: split it into examples that each check one behavior"
+          "text": "\"TestMemoryRunsMutationRunInProcess\" (lines 199-244) is 46 lines: split it into examples that each check one behavior"
         },
         {
           "confidence": "MEDIUM",
-          "text": "\"TestMemoryMutationListCheckSampleAndExceptUseCurrentIndependentBytes\" (lines 44-154) makes 26 assertions: it checks several behaviors; split it"
+          "text": "\"TestMemoryMutationListCheckSampleAndExceptUseCurrentIndependentBytes\" (lines 44-157) makes 27 assertions: it checks several behaviors; split it"
         },
         {
           "confidence": "MEDIUM",
-          "text": "\"TestMemoryRunsMutationRunInProcess\" (lines 196-241) takes 1 branch or loop: a test should not need logic; split the cases"
+          "text": "\"TestMemoryRunsMutationRunInProcess\" (lines 199-244) takes 1 branch or loop: a test should not need logic; split the cases"
         }
       ],
       "clusters": null,
@@ -3519,23 +3526,23 @@
         {
           "name": "TestMemoryMutationListCheckSampleAndExceptUseCurrentIndependentBytes",
           "start_line": 44,
-          "end_line": 154,
+          "end_line": 157,
           "table": true,
-          "score": 28.2,
+          "score": 29.3,
           "smells": [
             "large",
             "assertion-heavy"
           ],
-          "lines": 111,
-          "raw_lines": 111,
+          "lines": 114,
+          "raw_lines": 114,
           "decisions": 0,
-          "assertions": 26,
+          "assertions": 27,
           "mocks": 0
         },
         {
           "name": "TestMemorySourceStatusIncludesActualImplicitDirectories",
-          "start_line": 171,
-          "end_line": 188,
+          "start_line": 174,
+          "end_line": 191,
           "score": 1.6,
           "lines": 18,
           "raw_lines": 18,
@@ -3545,8 +3552,8 @@
         },
         {
           "name": "TestMemoryRunsMutationRunInProcess",
-          "start_line": 196,
-          "end_line": 241,
+          "start_line": 199,
+          "end_line": 244,
           "table": true,
           "score": 9.7,
           "smells": [
@@ -3638,19 +3645,19 @@
       "recommendations": [
         {
           "confidence": "HIGH",
-          "text": "\"TestScenarios\" (lines 57-107) is 51 lines: split it into examples that each check one behavior"
+          "text": "\"TestScenarios\" (lines 58-108) is 51 lines: split it into examples that each check one behavior"
         },
         {
           "confidence": "MEDIUM",
-          "text": "\"TestScenarios\" (lines 57-107) takes 7 branches or loops: a test should not need logic; split the cases"
+          "text": "\"TestScenarios\" (lines 58-108) takes 7 branches or loops: a test should not need logic; split the cases"
         }
       ],
       "clusters": null,
       "details": [
         {
           "name": "TestScenarios",
-          "start_line": 57,
-          "end_line": 107,
+          "start_line": 58,
+          "end_line": 108,
           "score": 25.7,
           "smells": [
             "large",
@@ -3719,19 +3726,19 @@
       "file": "cmd/itos-cc/scenarios_workers_test.go",
       "language": "go",
       "action": "AUTO_REFACTOR",
-      "pressure": 14.5,
+      "pressure": 14.7,
       "examples": 1,
       "setup_lines": 0,
-      "average_score": 15.5,
-      "max_score": 15.5,
+      "average_score": 15.7,
+      "max_score": 15.7,
       "recommendations": [
         {
           "confidence": "HIGH",
-          "text": "\"TestMutationHandlerBindsDeclaredWorkersAndActualCopyTrace\" (lines 20-99) is 80 lines: split it into examples that each check one behavior"
+          "text": "\"TestMutationHandlerBindsDeclaredWorkersAndActualCopyTrace\" (lines 20-100) is 81 lines: split it into examples that each check one behavior"
         },
         {
           "confidence": "MEDIUM",
-          "text": "\"TestMutationHandlerBindsDeclaredWorkersAndActualCopyTrace\" (lines 20-99) makes 13 assertions: it checks several behaviors; split it"
+          "text": "\"TestMutationHandlerBindsDeclaredWorkersAndActualCopyTrace\" (lines 20-100) makes 13 assertions: it checks several behaviors; split it"
         }
       ],
       "clusters": null,
@@ -3739,15 +3746,15 @@
         {
           "name": "TestMutationHandlerBindsDeclaredWorkersAndActualCopyTrace",
           "start_line": 20,
-          "end_line": 99,
+          "end_line": 100,
           "table": true,
-          "score": 15.5,
+          "score": 15.7,
           "smells": [
             "large",
             "assertion-heavy"
           ],
-          "lines": 80,
-          "raw_lines": 80,
+          "lines": 81,
+          "raw_lines": 81,
           "decisions": 0,
           "assertions": 13,
           "mocks": 0
@@ -5593,19 +5600,19 @@
       "recommendations": [
         {
           "confidence": "HIGH",
-          "text": "\"TestFeatures\" (lines 103-160) is 58 lines: split it into examples that each check one behavior"
+          "text": "\"TestFeatures\" (lines 107-164) is 58 lines: split it into examples that each check one behavior"
         },
         {
           "confidence": "MEDIUM",
-          "text": "\"TestFeatures\" (lines 103-160) takes 6 branches or loops: a test should not need logic; split the cases"
+          "text": "\"TestFeatures\" (lines 107-164) takes 6 branches or loops: a test should not need logic; split the cases"
         }
       ],
       "clusters": null,
       "details": [
         {
           "name": "TestFeatures",
-          "start_line": 103,
-          "end_line": 160,
+          "start_line": 107,
+          "end_line": 164,
           "score": 24.6,
           "smells": [
             "large",
@@ -5619,8 +5626,8 @@
         },
         {
           "name": "TestOptedIn",
-          "start_line": 283,
-          "end_line": 301,
+          "start_line": 287,
+          "end_line": 305,
           "table": true,
           "score": 1,
           "lines": 9,
@@ -8440,6 +8447,32 @@
       ]
     },
     {
+      "file": "internal/coverage/definitions_test.go",
+      "language": "go",
+      "action": "LEAVE_ALONE",
+      "pressure": 1.8,
+      "examples": 1,
+      "setup_lines": 0,
+      "average_score": 2.8,
+      "max_score": 2.8,
+      "recommendations": [],
+      "clusters": null,
+      "details": [
+        {
+          "name": "TestDefinitionsAsksEachTargetOnce",
+          "start_line": 34,
+          "end_line": 57,
+          "table": true,
+          "score": 2.8,
+          "lines": 24,
+          "raw_lines": 24,
+          "decisions": 0,
+          "assertions": 4,
+          "mocks": 0
+        }
+      ]
+    },
+    {
       "file": "internal/coverage/gotimeout_test.go",
       "language": "go",
       "action": "LEAVE_ALONE",
@@ -8991,6 +9024,32 @@
           "raw_lines": 23,
           "decisions": 0,
           "assertions": 1,
+          "mocks": 0
+        }
+      ]
+    },
+    {
+      "file": "internal/coveragetools/blood_test.go",
+      "language": "go",
+      "action": "LEAVE_ALONE",
+      "pressure": 1.6,
+      "examples": 1,
+      "setup_lines": 0,
+      "average_score": 2.6,
+      "max_score": 2.6,
+      "recommendations": [],
+      "clusters": null,
+      "details": [
+        {
+          "name": "TestBloodReachReadsWhatBloodPrints",
+          "start_line": 15,
+          "end_line": 56,
+          "table": true,
+          "score": 2.6,
+          "lines": 23,
+          "raw_lines": 42,
+          "decisions": 0,
+          "assertions": 2,
           "mocks": 0
         }
       ]
@@ -10966,6 +11025,69 @@
           "lines": 7,
           "raw_lines": 8,
           "decisions": 0,
+          "assertions": 1,
+          "mocks": 0
+        }
+      ]
+    },
+    {
+      "file": "internal/lang/blood_targets_test.go",
+      "language": "go",
+      "action": "AUTO_REFACTOR",
+      "pressure": 7.8,
+      "examples": 3,
+      "setup_lines": 0,
+      "average_score": 3.6,
+      "max_score": 6.3,
+      "recommendations": [
+        {
+          "confidence": "MEDIUM",
+          "text": "\"TestBloodTargetNamesEachDefinitionAsItsRunnerDoes\" (lines 46-74) takes 1 branch or loop: a test should not need logic; split the cases"
+        },
+        {
+          "confidence": "MEDIUM",
+          "text": "\"TestBloodSwapsASuffixedZeroOrOneKeepingItsSuffix\" (lines 86-98) takes 1 branch or loop: a test should not need logic; split the cases"
+        }
+      ],
+      "clusters": null,
+      "details": [
+        {
+          "name": "TestBloodTargetNamesEachDefinitionAsItsRunnerDoes",
+          "start_line": 46,
+          "end_line": 74,
+          "table": true,
+          "score": 6.3,
+          "smells": [
+            "logic"
+          ],
+          "lines": 29,
+          "raw_lines": 29,
+          "decisions": 1,
+          "assertions": 3,
+          "mocks": 0
+        },
+        {
+          "name": "TestBloodTestsAreTheTestAndPropBlocks",
+          "start_line": 76,
+          "end_line": 84,
+          "score": 1,
+          "lines": 9,
+          "raw_lines": 9,
+          "decisions": 0,
+          "assertions": 2,
+          "mocks": 0
+        },
+        {
+          "name": "TestBloodSwapsASuffixedZeroOrOneKeepingItsSuffix",
+          "start_line": 86,
+          "end_line": 98,
+          "score": 3.5,
+          "smells": [
+            "logic"
+          ],
+          "lines": 13,
+          "raw_lines": 13,
+          "decisions": 1,
           "assertions": 1,
           "mocks": 0
         }
@@ -13837,8 +13959,8 @@
       "file": "internal/release/release_test.go",
       "language": "go",
       "action": "LEAVE_ALONE",
-      "pressure": 1.4,
-      "examples": 7,
+      "pressure": 1.8,
+      "examples": 9,
       "setup_lines": 0,
       "average_score": 1.2,
       "max_score": 2.4,
@@ -13847,8 +13969,8 @@
       "details": [
         {
           "name": "TestTypeAndBreaking",
-          "start_line": 14,
-          "end_line": 39,
+          "start_line": 17,
+          "end_line": 42,
           "table": true,
           "score": 1,
           "lines": 11,
@@ -13859,8 +13981,8 @@
         },
         {
           "name": "TestNewest",
-          "start_line": 41,
-          "end_line": 78,
+          "start_line": 44,
+          "end_line": 81,
           "table": true,
           "score": 1,
           "lines": 8,
@@ -13871,8 +13993,8 @@
         },
         {
           "name": "TestMoved",
-          "start_line": 84,
-          "end_line": 110,
+          "start_line": 87,
+          "end_line": 113,
           "table": true,
           "score": 1,
           "lines": 13,
@@ -13883,8 +14005,8 @@
         },
         {
           "name": "TestBinaryMoved",
-          "start_line": 116,
-          "end_line": 144,
+          "start_line": 119,
+          "end_line": 147,
           "table": true,
           "score": 2.4,
           "lines": 22,
@@ -13894,9 +14016,31 @@
           "mocks": 0
         },
         {
+          "name": "TestBuiltAtListsAPackageOfCgoAlone",
+          "start_line": 152,
+          "end_line": 168,
+          "score": 1.4,
+          "lines": 17,
+          "raw_lines": 17,
+          "decisions": 0,
+          "assertions": 3,
+          "mocks": 0
+        },
+        {
+          "name": "TestUntarReadsPastTheEndMarker",
+          "start_line": 172,
+          "end_line": 184,
+          "score": 1,
+          "lines": 13,
+          "raw_lines": 13,
+          "decisions": 0,
+          "assertions": 3,
+          "mocks": 0
+        },
+        {
           "name": "TestGoInRunsForTheSystemItIsGiven",
-          "start_line": 150,
-          "end_line": 158,
+          "start_line": 190,
+          "end_line": 198,
           "score": 1,
           "lines": 9,
           "raw_lines": 9,
@@ -13906,8 +14050,8 @@
         },
         {
           "name": "TestBuiltAtReadsTheGoLineWhereNoToolchainLineIs",
-          "start_line": 162,
-          "end_line": 174,
+          "start_line": 202,
+          "end_line": 214,
           "score": 1,
           "lines": 13,
           "raw_lines": 13,
@@ -13917,8 +14061,8 @@
         },
         {
           "name": "TestWriteReportsAFailedCopy",
-          "start_line": 178,
-          "end_line": 183,
+          "start_line": 218,
+          "end_line": 223,
           "score": 1,
           "lines": 6,
           "raw_lines": 6,
@@ -14822,16 +14966,20 @@
     {
       "file": "internal/slices/crap/domain/crap_test.go",
       "language": "go",
-      "action": "LEAVE_ALONE",
-      "pressure": 6.1,
-      "examples": 3,
+      "action": "AUTO_REFACTOR",
+      "pressure": 12.5,
+      "examples": 6,
       "setup_lines": 0,
-      "average_score": 3,
-      "max_score": 5.1,
+      "average_score": 3.1,
+      "max_score": 7.4,
       "recommendations": [
         {
           "confidence": "MEDIUM",
           "text": "\"TestWorstSortsByCRAPThenComplexity\" (lines 92-114) takes 1 branch or loop: a test should not need logic; split the cases"
+        },
+        {
+          "confidence": "MEDIUM",
+          "text": "\"TestByReachPutsZeroesFirstThenProductsThenUnknowns\" (lines 144-165) takes 2 branches or loops: a test should not need logic; split the cases"
         }
       ],
       "clusters": null,
@@ -14871,6 +15019,43 @@
           "raw_lines": 23,
           "decisions": 1,
           "assertions": 3,
+          "mocks": 0
+        },
+        {
+          "name": "TestReachedCountsDistinctTestsAndMultipliesComplexity",
+          "start_line": 116,
+          "end_line": 126,
+          "score": 1,
+          "lines": 11,
+          "raw_lines": 11,
+          "decisions": 0,
+          "assertions": 2,
+          "mocks": 0
+        },
+        {
+          "name": "TestOnlyBloodWithoutCoverageRanksByReach",
+          "start_line": 128,
+          "end_line": 142,
+          "table": true,
+          "score": 1,
+          "lines": 8,
+          "raw_lines": 15,
+          "decisions": 0,
+          "assertions": 1,
+          "mocks": 0
+        },
+        {
+          "name": "TestByReachPutsZeroesFirstThenProductsThenUnknowns",
+          "start_line": 144,
+          "end_line": 165,
+          "score": 7.4,
+          "smells": [
+            "logic"
+          ],
+          "lines": 22,
+          "raw_lines": 22,
+          "decisions": 2,
+          "assertions": 1,
           "mocks": 0
         }
       ]
@@ -15519,8 +15704,8 @@
         },
         {
           "name": "TestTheHandlerIsBuiltOverItsPorts",
-          "start_line": 157,
-          "end_line": 166,
+          "start_line": 158,
+          "end_line": 167,
           "score": 1,
           "lines": 10,
           "raw_lines": 10,
@@ -15530,8 +15715,8 @@
         },
         {
           "name": "TestGraphPrintsWhatItWrote",
-          "start_line": 170,
-          "end_line": 190,
+          "start_line": 171,
+          "end_line": 191,
           "score": 2.2,
           "lines": 21,
           "raw_lines": 21,
@@ -15541,8 +15726,8 @@
         },
         {
           "name": "TestAGraphsFilesAreListedByRepository",
-          "start_line": 194,
-          "end_line": 204,
+          "start_line": 195,
+          "end_line": 205,
           "score": 1,
           "lines": 11,
           "raw_lines": 11,
@@ -15813,6 +15998,65 @@
           "raw_lines": 28,
           "decisions": 0,
           "assertions": 4,
+          "mocks": 0
+        }
+      ]
+    },
+    {
+      "file": "internal/slices/hot/domain/report_test.go",
+      "language": "go",
+      "action": "LEAVE_ALONE",
+      "pressure": 1.4,
+      "examples": 4,
+      "setup_lines": 0,
+      "average_score": 1.4,
+      "max_score": 2,
+      "recommendations": [],
+      "clusters": null,
+      "details": [
+        {
+          "name": "TestALineWithMergesSamplesItsMergesAlone",
+          "start_line": 22,
+          "end_line": 41,
+          "score": 2,
+          "lines": 20,
+          "raw_lines": 20,
+          "decisions": 0,
+          "assertions": 4,
+          "mocks": 0
+        },
+        {
+          "name": "TestOverlapCountsEachPairOfChangesOnce",
+          "start_line": 45,
+          "end_line": 61,
+          "score": 1.4,
+          "lines": 17,
+          "raw_lines": 17,
+          "decisions": 0,
+          "assertions": 3,
+          "mocks": 0
+        },
+        {
+          "name": "TestAHistoryThatFailsIsTheReportsFailure",
+          "start_line": 63,
+          "end_line": 67,
+          "score": 1,
+          "lines": 5,
+          "raw_lines": 5,
+          "decisions": 0,
+          "assertions": 1,
+          "mocks": 0
+        },
+        {
+          "name": "TestFlagsAreThePathsAlone",
+          "start_line": 69,
+          "end_line": 83,
+          "table": true,
+          "score": 1,
+          "lines": 7,
+          "raw_lines": 15,
+          "decisions": 0,
+          "assertions": 1,
           "mocks": 0
         }
       ]
@@ -23703,15 +23947,15 @@
       "recommendations": [
         {
           "confidence": "HIGH",
-          "text": "\"TestNewHandlerIsBuiltOverItsPorts\" (lines 95-141) is 36 lines: split it into examples that each check one behavior"
+          "text": "\"TestNewHandlerIsBuiltOverItsPorts\" (lines 99-145) is 36 lines: split it into examples that each check one behavior"
         }
       ],
       "clusters": null,
       "details": [
         {
           "name": "TestNewHandlerIsBuiltOverItsPorts",
-          "start_line": 95,
-          "end_line": 141,
+          "start_line": 99,
+          "end_line": 145,
           "table": true,
           "score": 5.2,
           "smells": [
@@ -23725,8 +23969,8 @@
         },
         {
           "name": "TestNewHandlerKeepsANilBindingNil",
-          "start_line": 153,
-          "end_line": 170,
+          "start_line": 157,
+          "end_line": 174,
           "score": 1.6,
           "lines": 18,
           "raw_lines": 18,
@@ -27707,7 +27951,7 @@
       "file": "tools/bin/notices/main_test.go",
       "language": "go",
       "action": "AUTO_REFACTOR",
-      "pressure": 28.5,
+      "pressure": 28.7,
       "examples": 12,
       "setup_lines": 0,
       "average_score": 3.4,
@@ -27715,23 +27959,23 @@
       "recommendations": [
         {
           "confidence": "HIGH",
-          "text": "\"TestCheck\" (lines 388-457) is 70 lines: split it into examples that each check one behavior"
+          "text": "\"TestCheck\" (lines 390-459) is 70 lines: split it into examples that each check one behavior"
         },
         {
           "confidence": "MEDIUM",
-          "text": "\"TestAViewerNotInstalledFails\" (lines 291-306) takes 2 branches or loops: a test should not need logic; split the cases"
+          "text": "\"TestAViewerNotInstalledFails\" (lines 292-307) takes 2 branches or loops: a test should not need logic; split the cases"
         },
         {
           "confidence": "MEDIUM",
-          "text": "\"TestAViewerLockfileUnreadableFails\" (lines 310-328) takes 1 branch or loop: a test should not need logic; split the cases"
+          "text": "\"TestAViewerLockfileUnreadableFails\" (lines 311-329) takes 1 branch or loop: a test should not need logic; split the cases"
         },
         {
           "confidence": "MEDIUM",
-          "text": "\"TestCheck\" (lines 388-457) makes 16 assertions: it checks several behaviors; split it"
+          "text": "\"TestCheck\" (lines 390-459) makes 16 assertions: it checks several behaviors; split it"
         },
         {
           "confidence": "LOW",
-          "text": "5 examples share most of their structure (70% alike); a shared helper may read better: \"TestAModuleWithNoNoticeFails\" (229-250), \"TestAGoWithNoLicenseFails\" (254-268), \"TestAViewerPackageWithNoNoticeFails\" (272-287), \"TestAViewerNotInstalledFails\" (291-306), \"TestAChoiceNoLongerOfferedFails\" (345-361)"
+          "text": "5 examples share most of their structure (70% alike); a shared helper may read better: \"TestAModuleWithNoNoticeFails\" (230-251), \"TestAGoWithNoLicenseFails\" (255-269), \"TestAViewerPackageWithNoNoticeFails\" (273-288), \"TestAViewerNotInstalledFails\" (292-307), \"TestAChoiceNoLongerOfferedFails\" (346-362)"
         }
       ],
       "clusters": [
@@ -27741,28 +27985,28 @@
           "examples": [
             {
               "name": "TestAModuleWithNoNoticeFails",
-              "start_line": 229,
-              "end_line": 250
+              "start_line": 230,
+              "end_line": 251
             },
             {
               "name": "TestAGoWithNoLicenseFails",
-              "start_line": 254,
-              "end_line": 268
+              "start_line": 255,
+              "end_line": 269
             },
             {
               "name": "TestAViewerPackageWithNoNoticeFails",
-              "start_line": 272,
-              "end_line": 287
+              "start_line": 273,
+              "end_line": 288
             },
             {
               "name": "TestAViewerNotInstalledFails",
-              "start_line": 291,
-              "end_line": 306
+              "start_line": 292,
+              "end_line": 307
             },
             {
               "name": "TestAChoiceNoLongerOfferedFails",
-              "start_line": 345,
-              "end_line": 361
+              "start_line": 346,
+              "end_line": 362
             }
           ]
         }
@@ -27770,8 +28014,8 @@
       "details": [
         {
           "name": "TestNotices",
-          "start_line": 183,
-          "end_line": 211,
+          "start_line": 184,
+          "end_line": 212,
           "score": 3.8,
           "lines": 29,
           "raw_lines": 29,
@@ -27781,8 +28025,8 @@
         },
         {
           "name": "TestIsNotice",
-          "start_line": 215,
-          "end_line": 225,
+          "start_line": 216,
+          "end_line": 226,
           "table": true,
           "score": 1,
           "lines": 7,
@@ -27793,8 +28037,8 @@
         },
         {
           "name": "TestAModuleWithNoNoticeFails",
-          "start_line": 229,
-          "end_line": 250,
+          "start_line": 230,
+          "end_line": 251,
           "table": true,
           "score": 2.4,
           "lines": 22,
@@ -27805,8 +28049,8 @@
         },
         {
           "name": "TestAGoWithNoLicenseFails",
-          "start_line": 254,
-          "end_line": 268,
+          "start_line": 255,
+          "end_line": 269,
           "table": true,
           "score": 1,
           "lines": 15,
@@ -27817,8 +28061,8 @@
         },
         {
           "name": "TestAViewerPackageWithNoNoticeFails",
-          "start_line": 272,
-          "end_line": 287,
+          "start_line": 273,
+          "end_line": 288,
           "score": 1.2,
           "lines": 16,
           "raw_lines": 16,
@@ -27828,8 +28072,8 @@
         },
         {
           "name": "TestAViewerNotInstalledFails",
-          "start_line": 291,
-          "end_line": 306,
+          "start_line": 292,
+          "end_line": 307,
           "score": 6.2,
           "smells": [
             "logic"
@@ -27842,8 +28086,8 @@
         },
         {
           "name": "TestAViewerLockfileUnreadableFails",
-          "start_line": 310,
-          "end_line": 328,
+          "start_line": 311,
+          "end_line": 329,
           "table": true,
           "score": 4.3,
           "smells": [
@@ -27857,8 +28101,8 @@
         },
         {
           "name": "TestAChoiceWithoutItsTextFails",
-          "start_line": 332,
-          "end_line": 340,
+          "start_line": 333,
+          "end_line": 341,
           "score": 1,
           "lines": 9,
           "raw_lines": 9,
@@ -27868,8 +28112,8 @@
         },
         {
           "name": "TestAChoiceNoLongerOfferedFails",
-          "start_line": 345,
-          "end_line": 361,
+          "start_line": 346,
+          "end_line": 362,
           "table": true,
           "score": 1.4,
           "lines": 17,
@@ -27880,20 +28124,20 @@
         },
         {
           "name": "TestToolchainTexts",
-          "start_line": 365,
-          "end_line": 384,
+          "start_line": 366,
+          "end_line": 386,
           "table": true,
-          "score": 2,
-          "lines": 20,
-          "raw_lines": 20,
+          "score": 2.2,
+          "lines": 21,
+          "raw_lines": 21,
           "decisions": 0,
           "assertions": 3,
           "mocks": 0
         },
         {
           "name": "TestCheck",
-          "start_line": 388,
-          "end_line": 457,
+          "start_line": 390,
+          "end_line": 459,
           "table": true,
           "score": 15,
           "smells": [
@@ -27908,8 +28152,8 @@
         },
         {
           "name": "TestDecode",
-          "start_line": 463,
-          "end_line": 484,
+          "start_line": 465,
+          "end_line": 486,
           "table": true,
           "score": 1.2,
           "lines": 16,
