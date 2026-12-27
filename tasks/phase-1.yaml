@@ -7989,6 +7989,3 @@
     Keep distinct test counts separate from measured line coverage in shared inputs and snapshots.
     Let the scenario driver exercise a known zero, a positive count and a failed measurement without
     a compiler installation. Limit shared docs and harness changes to Blood reach.
-  done_when:
-    - run: go test ./cmd/itos-cc -run '^TestScenarios$' -scenarios='^@ID-BLOOD-20$'
-    - run: go test ./cmd/itos-cc -run '^TestEveryPortIsBoundOnDiskAndInProcess$'

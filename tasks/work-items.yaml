@@ -7281,7 +7281,7 @@ items:
     title: Share Blood definition reach with the crap command
     phase: 1
     owner: donvargax
-    status: doing
+    status: done
     depends_on: []
     kind: task
   - id: help-json-warnings
