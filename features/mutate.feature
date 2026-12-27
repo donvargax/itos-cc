@@ -7523,7 +7523,7 @@ Feature: Mutation testing
         | checks: {mutation: {survivors: true}} | --report-only | 0    | false   |
         | checks: {}                            |               | 0    | false   |
 
-    @slice-115 @ID-MUT-457
+    @slice-115 @ID-MUT-457 @language-tools
     Scenario Outline: sample holds mismatches only when sample is declared
       Given the snapshot records the mutant `>` → `>=` at src/board.ts:5:9 in "Board#place" as killed
       But the tests no longer kill it
@@ -7539,7 +7539,7 @@ Feature: Mutation testing
         | checks: {mutation: {flaky: true}}  |               | 0    |
         | checks: {}                         |               | 0    |
 
-    @slice-115 @ID-MUT-458
+    @slice-115 @ID-MUT-458 @language-tools
     Scenario Outline: sample holds a flaky outcome by its sample rule
       Given the snapshot records a mutant of "Board#place" as survived
       But the tests kill it on one run and miss it on the next, with nothing they hash changed
@@ -7554,7 +7554,7 @@ Feature: Mutation testing
         | checks: {mutation: {sample: true}} | --report-only | 0    |
         | checks: {mutation: {flaky: true}}  |               | 0    |
 
-    @slice-115 @ID-MUT-459
+    @slice-115 @ID-MUT-459 @language-tools
     Scenario Outline: run holds a flaky mutant only when flaky is declared
       Given the snapshot records a mutant of "Board#place" as survived
       But the tests kill it on one run and miss it on the next, with nothing they hash changed
