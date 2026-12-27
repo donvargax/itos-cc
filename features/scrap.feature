@@ -406,3 +406,62 @@ Feature: Test-code structure
       When I run "itos-cc scrap"
       Then stderr says "itos-cc: no test files to measure"
       And the exit code is 0
+
+  # slice-116: a test or prop block of a Blood test file is an example, named
+  # by its text; functions are helpers, never examples. assert asserts, and
+  # so does calling a helper that asserts or one named like an assertion. A
+  # helper whose only assert is in a let ... else is setup, as Go's error
+  # guard is. A prop block and a loop over cases that asserts are tables.
+  Rule: Blood
+
+    @slice-116 @ID-BLOOD-06 @wip
+    Scenario: A Blood test file
+      Given the Blood test file "shop_tests.blood":
+        """
+        namespace shop.tests
+
+        priv fn check_total(n: u64) {
+            assert n > 0u64
+        }
+
+        priv fn parse_ok(s: str) -> u64 {
+            let .Ok(v) = try u64.parse(s) else {
+                assert false
+                return 0u64
+            }
+            v
+        }
+
+        test "adds one" {
+            assert parse_ok("1") == 1u64
+            assert parse_ok("2") != 1u64
+        }
+
+        test "uses a helper" {
+            check_total(parse_ok("5"))
+        }
+
+        test "branches" {
+            if parse_ok("1") > 0u64 {
+                assert parse_ok("1") == 1u64
+            }
+        }
+
+        test "a table of cases" {
+            for c in [1u64, 2u64, 3u64] {
+                assert c > 0u64
+            }
+        }
+
+        prop "holds for any" (n: u64) {
+            assert n >= 0u64
+        }
+        """
+      When it is measured
+      Then the examples are:
+        | example          | assertions | decisions | mocks | table |
+        | adds one         | 2          | 0         | 0     | no    |
+        | uses a helper    | 1          | 0         | 0     | no    |
+        | branches         | 1          | 1         | 0     | no    |
+        | a table of cases | 1          | 0         | 0     | yes   |
+        | holds for any    | 1          | 0         | 0     | yes   |

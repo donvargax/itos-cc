@@ -332,3 +332,47 @@ Feature: Duplicate functions
     When I run "itos-cc dry --json"
     Then the exit code is 0
     And the problems hold one "dry.feature.unparsed" for "broken.feature" with the parser's message
+
+  # slice-116: renamed Blood functions are one function, above the default
+  # minimum of 4 lines and 20 normalized nodes. Called names still matter.
+  @slice-116 @ID-BLOOD-04 @wip
+  Scenario: Renamed Blood functions clear the minimum and score 1
+    Given the file "a.blood" holds the Blood function:
+      """
+      namespace a
+
+      fn total(xs: Vec<u64>) -> u64 {
+          let sum: u64 = 0u64
+          for x in xs {
+              if x > 1u64 && x < 9u64 { sum += weigh(x) }
+          }
+          sum
+      }
+      """
+    And the file "b.blood" holds the Blood function:
+      """
+      namespace b
+
+      fn count(ys: Vec<u64>) -> u64 {
+          let acc: u64 = 5u64
+          for y in ys {
+              if y > 3u64 && y < 7u64 { acc += weigh(y) }
+          }
+          acc
+      }
+      """
+    When I run "itos-cc dry"
+    Then exactly one pair is reported: a.blood#total and b.blood#count
+    And the pair scores 1.00
+
+  @slice-116 @ID-BLOOD-05 @wip
+  Scenario Outline: A Blood function's called functions and operators do matter
+    Given the Blood function "fn f(xs: Vec<u64>) -> u64 { let ys = filter(xs, odd); return fold(ys, inc); }"
+    And a copy of it with <change>
+    When the two functions are compared directly
+    Then their similarity is above 0 and below 1
+
+    Examples:
+      | change                          |
+      | reject called instead of filter |
+      | " - 1" subtracted from the return value |

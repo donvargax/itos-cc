@@ -1296,3 +1296,35 @@ Feature: The architecture graph as a snapshot
     When I request serve's graph
     Then serve's graph has the nodes, edges and rankings of .metrics/graph.json
     And .metrics/graph.json ranks the modules by fan-out as "a 2, b 1, c 1, d 0, e 0"
+
+  # slice-116 and T-264: Blood has no imports. A file reaches another by a
+  # bare name its own namespace declares or by a qualified name, p.thing,
+  # from anywhere. A module is a file, and each reference resolving to a
+  # declaration of another file is its edge: a fn, a Type.fn, a struct,
+  # enum, const, type, trait, service, layer or bundle, the longest
+  # declared name a path starts with. A priv Type.fn is for its file alone.
+  # A name the item binds itself, a parameter, a let, a loop or a pattern,
+  # is its own. Nothing is inferred from a value's type, so v.area() makes
+  # no edge, and a name declared nowhere in the project, such as std's,
+  # makes none either.
+  @slice-116 @ID-BLOOD-07 @wip
+  Scenario: Blood's cross-file references are edges, and no others
+    Given a Blood project whose shapes refer to each other and whose app uses them
+    When I run "itos-cc graph"
+    Then the exit code is 0
+    And .metrics/graph.json holds exactly the import edges:
+      | from          | to            |
+      | app/main      | shapes/scale  |
+      | app/main      | shapes/square |
+      | shapes/scale  | shapes/square |
+      | shapes/square | shapes/scale  |
+
+  @slice-116 @ID-BLOOD-08 @wip
+  Scenario: Blood's cycles and rankings count like other languages'
+    Given a Blood project whose shapes refer to each other and whose app uses them
+    When I run "itos-cc graph"
+    Then its report lists the import cycles:
+      | modules                     | cuts                          |
+      | shapes/scale, shapes/square | shapes/square -> shapes/scale |
+    And .metrics/graph.json ranks the modules by fan-in as "shapes/scale 2, shapes/square 2, app/main 0, lone 0, shapes/shadow 0"
+    And .metrics/graph.json ranks the modules by fan-out as "app/main 2, shapes/scale 1, shapes/square 1, lone 0, shapes/shadow 0"

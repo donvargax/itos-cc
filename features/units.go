@@ -314,6 +314,8 @@ func (u *unitsState) unitsAre(table *godog.Table) error {
 		var cells []string
 		for _, h := range header {
 			switch h.Value {
+			case "language":
+				cells = append(cells, x.Language)
 			case "kind":
 				cells = append(cells, x.Kind)
 			case "namespace":

@@ -59,6 +59,7 @@ func graphSteps(sc *godog.ScenarioContext, w *world) {
 		return ctx, nil
 	})
 	g.cycleSteps(sc)
+	g.bloodSteps(sc)
 	g.baselineSteps(sc)
 	g.componentSteps(sc)
 	g.showFileSteps(sc)

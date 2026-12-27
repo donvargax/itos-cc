@@ -415,3 +415,122 @@ Feature: Units: the functions and methods every tool measures
       """
     When I run "itos-cc units --tests app/test"
     Then the unit is "demo.test.game.board_test#main"
+
+  # slice-116 and T-264, Blood (anomalyco/blood, MIT): itos-cc measures
+  # .blood files with Anomaly's tree-sitter-blood, pinned at
+  # 53868306130cb4039580b2d12bf9d57684f93ab8, which ships no Go binding, so
+  # its generated parser and scanner are compiled in with their MIT notice
+  # and a minimal binding to this project's Tree-sitter; there is no parser
+  # of our own. The fixtures reflect Blood v0.0.24
+  # (41b020de0f8213cccfbd1d538d937ca0eb4b9c1a). Nothing runs Blood. Decided:
+  # 1. Units are the fn items with a body, under any namespace, impl or
+  #    trait; a signature with no body is none, and closures count in the
+  #    unit around them.
+  # 2. The namespace is the last namespace line above the item, none before
+  #    the first. A dotted receiver, fn Version.new, and an impl's type go
+  #    in the namespace, semver.Version#new, and make the unit a method.
+  # 3. A unit is private when declared priv; bare and pub are not.
+  # 4. A test file is named *_test.blood or *_tests.blood, or lies under
+  #    test/ or tests/. Its test and prop blocks are units, named by their
+  #    text. A block in any other file is no unit, so it never counts as
+  #    production code; neither does scrap read it.
+  @slice-116 @T-264 @ID-BLOOD-01 @wip
+  Scenario: Blood units
+    Given the file "shop/cart.blood":
+      """
+      namespace shop.cart
+
+      /// A cart.
+      pub struct Cart { items: u64 }
+
+      @inline
+      pub fn Cart.new() -> Cart { Cart { items: 0u64 } }
+
+      priv fn clamp(n: u64) -> u64 {
+          if n > 10u64 { 10u64 } else { n }
+      }
+
+      pub fn total(c: Cart) -> u64 { clamp(c.items) }
+
+      impl std.Show for Cart {
+          fn show(v: Self, mut s: str) { s.push("cart") }
+      }
+
+      namespace shop.tax
+
+      fn rate() -> u64 { 7u64 }
+
+      test "rate is seven" {
+          assert rate() == 7u64
+      }
+
+      priv fn apply(n: u64) -> u64 { n * rate() }
+      """
+    When the units of shop/cart.blood are listed
+    Then the units are:
+      | language | kind     | namespace       | name  | lines | private |
+      | blood    | method   | shop.cart.Cart  | new   | 6-7   | no      |
+      | blood    | function | shop.cart       | clamp | 9-11  | yes     |
+      | blood    | function | shop.cart       | total | 13-13 | no      |
+      | blood    | method   | shop.cart.Cart  | show  | 16-16 | no      |
+      | blood    | function | shop.tax        | rate  | 21-21 | no      |
+      | blood    | function | shop.tax        | apply | 27-27 | yes     |
+
+  @slice-116 @ID-BLOOD-02 @wip
+  Scenario: Blood test files list their helpers and their test blocks by name
+    Given the file "shop/cart.blood":
+      """
+      namespace shop.cart
+
+      pub fn total() -> u64 { 0u64 }
+      """
+    And the file "shop/cart_tests.blood":
+      """
+      namespace shop.cart.tests
+
+      priv fn zero() -> u64 { 0u64 }
+
+      test "an empty cart totals nothing" {
+          assert shop.cart.total() == zero()
+      }
+
+      prop "totals never pass ten" (n: u64) {
+          assert shop.cart.total() <= 10u64
+      }
+      """
+    When I run "itos-cc units --tests --json shop"
+    Then the units are:
+      | kind     | namespace       | name                         | lines | private |
+      | function | shop.cart.tests | zero                         | 3-3   | yes     |
+      | function | shop.cart.tests | an empty cart totals nothing | 5-7   | no      |
+      | function | shop.cart.tests | totals never pass ten        | 9-11  | no      |
+    When I run "itos-cc units --json shop"
+    Then the units are:
+      | kind     | namespace | name  | lines | private |
+      | function | shop.cart | total | 3-3   | no      |
+
+  @slice-116 @ID-BLOOD-03 @wip
+  Scenario: Blood files are selected and excluded as other languages are
+    Given itos-cc.yaml holds 'exclude: ["gen/**"]'
+    And the file "app/a.blood":
+      """
+      namespace app
+
+      fn kept() -> u64 { 1u64 }
+      """
+    And the file "gen/b.blood":
+      """
+      namespace gen
+
+      fn left_out() -> u64 { 1u64 }
+      """
+    And the file "app/c.py":
+      """
+      def mixed():
+          return 1
+      """
+    When I run "itos-cc units --json app gen"
+    Then the units are:
+      | language | namespace | name  |
+      | blood    | app       | kept  |
+      | python   | app.c     | mixed |

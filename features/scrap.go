@@ -122,7 +122,7 @@ func scrapSteps(sc *godog.ScenarioContext, w *world) {
 	sc.Step(`^"([^"/]*)/([^"]*)" is an example with (\d+) assertions?$`, d.isAnExampleWith)
 
 	// Measuring examples.
-	sc.Step(`^the (TypeScript|Python|Go|Kotlin|Dart) test file "([^"]*)":$`, func(_, name string, text *godog.DocString) error {
+	sc.Step(`^the (TypeScript|Python|Go|Kotlin|Dart|Blood) test file "([^"]*)":$`, func(_, name string, text *godog.DocString) error {
 		return d.writeFile(name, text.Content+"\n")
 	})
 	sc.Step(`^the examples are:$`, d.examplesAre)

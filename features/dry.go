@@ -62,10 +62,10 @@ func drySteps(sc *godog.ScenarioContext, w *world) {
 	})
 
 	// Two functions compared directly.
-	sc.Step(`^the (TypeScript|Go|Kotlin|Python|Dart) functions:$`, func(language string, text *godog.DocString) error {
+	sc.Step(`^the (TypeScript|Go|Kotlin|Python|Dart|Blood) functions:$`, func(language string, text *godog.DocString) error {
 		return d.writeFunctions(language, text.Content)
 	})
-	sc.Step(`^the (TypeScript|Go|Kotlin|Python|Dart) function "(.*)"$`, func(language, source string) error {
+	sc.Step(`^the (TypeScript|Go|Kotlin|Python|Dart|Blood) function "(.*)"$`, func(language, source string) error {
 		d.first = source
 		return d.writeFunctions(language, source)
 	})
@@ -98,6 +98,11 @@ func drySteps(sc *godog.ScenarioContext, w *world) {
 		}
 		return nil
 	})
+
+	sc.Step(`^the file "([^"]*)" holds the Blood function:$`, func(name string, text *godog.DocString) error {
+		return d.writeFile(name, text.Content+"\n")
+	})
+	sc.Step(`^the pair scores 1\.00$`, func() error { return d.itsScoreIs(1, 1.01) })
 
 	// The defaults and their tuning.
 	sc.Step(`^pairs scoring at least (\d+(?:\.\d+)?) are reported$`, d.pairsScoringAtLeastAreReported)
