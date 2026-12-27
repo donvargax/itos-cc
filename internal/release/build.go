@@ -150,11 +150,13 @@ func (m module) version() string {
 }
 
 // goIn runs go in dir, for goos when it is not "", as the release builds
-// (CGO_ENABLED=0), and outside any go.work.
+// (CGO_ENABLED=1: without it go list finds no file in a package of cgo alone,
+// such as internal/lang/blood), and outside any go.work. go list reads build
+// constraints only, so no other system's C compiler is needed.
 func goIn(dir, goos string, args ...string) (string, error) {
 	cmd := exec.Command("go", args...) //nolint:gosec // the release tools name every argument here
 	cmd.Dir = dir
-	cmd.Env = append(os.Environ(), "GOWORK=off", "CGO_ENABLED=0")
+	cmd.Env = append(os.Environ(), "GOWORK=off", "CGO_ENABLED=1")
 	if goos != "" {
 		cmd.Env = append(cmd.Env, "GOOS="+goos, "GOARCH=amd64")
 	}

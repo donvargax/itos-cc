@@ -2,6 +2,7 @@ package release
 
 import (
 	"errors"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -140,6 +141,27 @@ func TestBinaryMoved(t *testing.T) {
 	}
 	if _, err := BinaryMoved("v9.9.9", "HEAD"); err == nil || !strings.Contains(err.Error(), "v9.9.9") {
 		t.Errorf("BinaryMoved from a tag that is not there: %v, want an error naming it", err)
+	}
+}
+
+// A package made of cgo files alone, as a grammar's binding compiled into
+// the module is, has no Go file with cgo off: the modules are listed as the
+// release builds, with it on, or no release could be judged.
+func TestBuiltAtListsAPackageOfCgoAlone(t *testing.T) {
+	repo := releasetest.Example(t, true)
+	dir := filepath.Join(repo, "grammar")
+	if err := os.Mkdir(dir, 0o750); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, "binding.go"), []byte("package grammar\n\nimport \"C\"\n\nconst Name = \"grammar\"\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	releasetest.Change(t, filepath.Join(repo, "cmd", "itos-cc", "main.go"), "import \"example.com/lib\"",
+		"import (\n\t\"example.com/app/grammar\"\n\t\"example.com/lib\"\n)\n\nvar _ = grammar.Name")
+	releasetest.Commit(t, repo, "feat: a grammar")
+	t.Chdir(repo)
+	if _, err := BuiltAt("HEAD"); err != nil {
+		t.Fatal(err)
 	}
 }
 
