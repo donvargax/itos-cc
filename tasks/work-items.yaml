@@ -7301,3 +7301,16 @@ items:
       checks.smoke is absent or --report-only is set. The same finding fails with checks.smoke
       enabled. Explain how to read the exit status and advisory records together in the shared help
       and its examples.
+  - id: mutation-retry-fixture
+    title: Investigate the intermittent second flaky mutant in ID-MUT-345
+    phase: 1
+    owner: null
+    status: todo
+    depends_on: []
+    kind: idea
+    why: >
+      A CD scenarios-b run reported a second flaky mutant during mutation run on src/board.ts.
+      ID-MUT-345 expects only Board#place to alternate. Later runs passed. Check whether concurrent
+      reads during control file rewrites in features/mutate_sample_fixture.go explain it. That race
+      is a hypothesis. Compare bug-17, which covers mutation sample in ID-MUT-348, and preserve the
+      intended alternating outcomes in both cases.
