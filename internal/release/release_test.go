@@ -1,6 +1,8 @@
 package release
 
 import (
+	"archive/tar"
+	"bytes"
 	"errors"
 	"os"
 	"path/filepath"
@@ -162,6 +164,22 @@ func TestBuiltAtListsAPackageOfCgoAlone(t *testing.T) {
 	t.Chdir(repo)
 	if _, err := BuiltAt("HEAD"); err != nil {
 		t.Fatal(err)
+	}
+}
+
+// git archive pads past tar's end marker, and blocks on a pipe too small for
+// what is left unread, so the whole stream is read.
+func TestUntarReadsPastTheEndMarker(t *testing.T) {
+	var stream bytes.Buffer
+	if err := tar.NewWriter(&stream).Close(); err != nil {
+		t.Fatal(err)
+	}
+	stream.Write(make([]byte, 10240))
+	if err := untar(&stream, t.TempDir()); err != nil {
+		t.Fatal(err)
+	}
+	if left := stream.Len(); left != 0 {
+		t.Errorf("untar left %d bytes unread", left)
 	}
 }
 

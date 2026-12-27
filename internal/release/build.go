@@ -183,10 +183,9 @@ func extract(rev, dir string) error {
 		return err
 	}
 	unpacked := untar(pipe, dir)
-	// Read to the end, failed or not: tar stops at its end marker, git pads
-	// past it by up to 10 KB, and Wait hangs when the pipe cannot hold that
-	// (4 KB on Windows).
-	_, _ = io.Copy(io.Discard, pipe)
+	if unpacked != nil {
+		_, _ = io.Copy(io.Discard, pipe)
+	}
 	if err := cmd.Wait(); err != nil {
 		return fmt.Errorf("git archive %s: %v\n%s", rev, err, stderr.String())
 	}
@@ -194,12 +193,15 @@ func extract(rev, dir string) error {
 }
 
 // untar writes a tar stream's folders, files and links into dir, refusing a
-// name that would leave it.
+// name that would leave it. It reads r to its end: tar stops at its end
+// marker, git pads past it by up to 10 KB, and git archive blocks, and Wait
+// with it, when the pipe cannot hold what is left (4 KB on Windows).
 func untar(r io.Reader, dir string) error {
 	archive := tar.NewReader(r)
 	for {
 		h, err := archive.Next()
 		if errors.Is(err, io.EOF) {
+			_, _ = io.Copy(io.Discard, r)
 			return nil
 		}
 		if err != nil {
