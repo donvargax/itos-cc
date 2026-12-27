@@ -7242,13 +7242,9 @@ items:
     title: Show complexity times test reach for Blood in crap
     phase: 1
     owner: donvargax
-    status: doing
+    status: done
     depends_on: [slice-116]
     kind: slice
-    why: >
-      Until Blood supplies coverage, show the number of tests reaching each definition and its
-      product with complexity. Label the measure as test reach and keep it distinct from line or
-      branch coverage. Respect declared rules and --report-only.
     refs: [https://github.com/anomalyco/blood/issues/4158]
   - id: T-264
     title: Bind the Blood grammar and namespace resolver to the shared language engines
