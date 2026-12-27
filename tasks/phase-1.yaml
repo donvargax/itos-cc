@@ -7989,3 +7989,15 @@
     Keep distinct test counts separate from measured line coverage in shared inputs and snapshots.
     Let the scenario driver exercise a known zero, a positive count and a failed measurement without
     a compiler installation. Limit shared docs and harness changes to Blood reach.
+- id: T-267
+  type: chore
+  title: Bind Go test strategy evidence and share scenario coverage inputs
+  why: >
+    Shared paths for slice-119 and issue #134. Give the tests command access to Go project
+    declarations, driver and test evidence, and distinct statement counts for scenario and combined
+    coverage. Keep shared measurement support reusable without coupling command slices. Bind disk
+    and in-process adapters and exercise them through the scenario harness. Keep existing command
+    behavior and limit wiring, ownership, documentation and harness changes to the report.
+  done_when:
+    - run: go test ./cmd/itos-cc -run '^TestScenarios$' -scenarios='^@ID-STRATEGY-01$'
+    - run: go test ./cmd/itos-cc -run '^TestEveryPortIsBoundOnDiskAndInProcess$'

@@ -7369,3 +7369,10 @@ items:
       to a floor. Warn on findings while the report proves itself. Use existing project declarations
       and harnesses without a project-specific script.
     refs: [https://github.com/donvargax/itos-cc/issues/134]
+  - id: T-267
+    title: Bind Go test strategy evidence and share scenario coverage inputs
+    phase: 1
+    owner: null
+    status: todo
+    depends_on: []
+    kind: task
