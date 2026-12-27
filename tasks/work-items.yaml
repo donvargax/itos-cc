@@ -7181,12 +7181,9 @@ items:
     title: Use the configured CRAP threshold by default and allow --report-only
     phase: 1
     owner: donvargax
-    status: doing
+    status: done
     depends_on: []
     kind: slice
-    why: >
-      Issue #133. Keep --threshold as a one-run override as --floor is for coverage. A project can
-      adopt checks.crap_threshold with --report-only while retaining the scores and findings.
     refs: [donvargax/itos-cc#133]
   - id: slice-113
     title: Report smoke set findings and enforce them when declared
