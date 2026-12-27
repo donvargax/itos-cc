@@ -7234,8 +7234,8 @@ items:
   - id: slice-117
     title: Run only Blood tests reaching the definition under mutation
     phase: 1
-    owner: null
-    status: todo
+    owner: donvargax
+    status: doing
     depends_on: [slice-116]
     kind: slice
     why: >
