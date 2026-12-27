@@ -1,7 +1,9 @@
 package main
 
 import (
+	"io/fs"
 	"path/filepath"
+	"syscall"
 
 	"github.com/donvargax/itos-cc/features"
 	fuzzdomain "github.com/donvargax/itos-cc/internal/slices/fuzz/domain"
@@ -34,10 +36,14 @@ type memoryFindings struct {
 
 var _ fuzzdomain.Findings = memoryFindings{}
 
-// Append adds text to the end of the file, making it when there is none.
+// Append adds text to the end of the file, making it when there is none; a
+// directory takes none, as on disk.
 func (f memoryFindings) Append(path, text string) error {
 	if !filepath.IsAbs(path) {
 		path = filepath.Join(f.dir, path)
+	}
+	if len(f.memory.under(filepath.Clean(path))) > 0 {
+		return &fs.PathError{Op: "open", Path: path, Err: syscall.EISDIR}
 	}
 	f.memory.files[filepath.Clean(path)] += text
 	return nil

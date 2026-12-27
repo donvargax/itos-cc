@@ -119,3 +119,63 @@ Feature: Fuzz: run every Go fuzz target for a bounded time
       And its standard output says "fuzz input: testdata/fuzz/FuzzCrash/"
       And its standard output says "git add testdata/fuzz/FuzzCrash/"
       And its standard output says "2 targets in 1 package: 1 ok, 1 failed"
+
+  Rule: A failing target fails the run only when checks.fuzz declares it
+
+    # slice-114 (#133): checks.fuzz in itos-cc.yaml is the declared rule for
+    # fuzz.failed. Every target still runs, and each failing one shows its
+    # input and summary whether the run fails, warns (--report-only) or only
+    # measures (no declaration). --findings is written as before. A failure to
+    # run the tool or to write the findings still fails. Before the slice the
+    # file refuses the key and fuzz run has no --report-only.
+    @slice-114 @ID-FUZZ-08 @in-process-only @wip
+    Scenario Outline: A failing target is shown, and fails only when declared and not reported alone
+      Given the Go module "example.com/fuzzed" has these fuzz targets:
+        | package | target     | fails with              |
+        | codec   | FuzzDecode | go test fuzz v1\nint(7) |
+        | parse   | FuzzParse  |                         |
+      And itos-cc.yaml holds '<config>'
+      And the file "findings.txt":
+        """
+        an earlier finding
+        """
+      When I run "itos-cc fuzz run --findings findings.txt <flags>"
+      Then the exit code is <code>
+      And its standard output says "FAIL example.com/fuzzed/codec FuzzDecode (1s)"
+      And its standard output says "fuzz input: codec/testdata/fuzz/FuzzDecode/0a1b2c3d"
+      And its standard output says "2 targets in 2 packages: 1 ok, 1 failed"
+      And its error output says "FuzzDecode of example.com/fuzzed/codec failed"
+      And the file "findings.txt" says:
+        """
+        an earlier finding
+        fuzz input: codec/testdata/fuzz/FuzzDecode/0a1b2c3d
+        """
+
+      Examples:
+        | config               | flags         | code |
+        | checks: {fuzz: true} |               | 1    |
+        | checks: {fuzz: true} | --report-only | 0    |
+        | checks: {fuzz: false} |              | 0    |
+        | checks: {}           |               | 0    |
+
+    @slice-114 @ID-FUZZ-09 @in-process-only @wip
+    Scenario: A warned run's JSON is true about the status it ends with
+      Given the Go module "example.com/fuzzed" has these fuzz targets:
+        | package | target     | fails with              |
+        | codec   | FuzzDecode | go test fuzz v1\nint(7) |
+      And itos-cc.yaml holds 'checks: {fuzz: true}'
+      When I run "itos-cc fuzz run --report-only --json"
+      Then the exit code is 0
+      And its JSON output has "ok" equal to true
+      And its JSON output has "summary.failed" equal to 1
+      And the problem is "fuzz.failed", with argument "FuzzDecode"
+
+    @slice-114 @ID-FUZZ-10 @in-process-only @wip
+    Scenario: Findings that cannot be written still fail a warned run
+      Given the Go module "example.com/fuzzed" has these fuzz targets:
+        | package | target     | fails with              |
+        | codec   | FuzzDecode | go test fuzz v1\nint(7) |
+      And itos-cc.yaml holds 'checks: {fuzz: true}'
+      When I run "itos-cc fuzz run --report-only --findings . --json"
+      Then the exit code is 100
+      And the problem is "internal"
