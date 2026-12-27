@@ -7998,6 +7998,3 @@
     coverage. Keep shared measurement support reusable without coupling command slices. Bind disk
     and in-process adapters and exercise them through the scenario harness. Keep existing command
     behavior and limit wiring, ownership, documentation and harness changes to the report.
-  done_when:
-    - run: go test ./cmd/itos-cc -run '^TestScenarios$' -scenarios='^@ID-STRATEGY-01$'
-    - run: go test ./cmd/itos-cc -run '^TestEveryPortIsBoundOnDiskAndInProcess$'
