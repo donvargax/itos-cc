@@ -434,6 +434,9 @@ Feature: Units: the functions and methods every tool measures
   #    test/ or tests/. Its test and prop blocks are units, named by their
   #    text. A block in any other file is no unit, so it never counts as
   #    production code; neither does scrap read it.
+  # 5. The pinned grammar reads the body of a function whose requires or
+  #    ensures clause ends in a call, requires i < xs.len(), as a block of
+  #    that call, with no parse error. The function is a unit all the same.
   @slice-116 @T-264 @ID-BLOOD-01 @wip
   Scenario: Blood units
     Given the file "shop/cart.blood":
@@ -465,6 +468,12 @@ Feature: Units: the functions and methods every tool measures
       }
 
       priv fn apply(n: u64) -> u64 { n * rate() }
+
+      fn first(xs: [u8], i: u64) -> u8
+          requires i < xs.len()
+      {
+          xs[i]
+      }
       """
     When the units of shop/cart.blood are listed
     Then the units are:
@@ -475,6 +484,7 @@ Feature: Units: the functions and methods every tool measures
       | blood    | method   | shop.cart.Cart  | show  | 16-16 | no      |
       | blood    | function | shop.tax        | rate  | 21-21 | no      |
       | blood    | function | shop.tax        | apply | 27-27 | yes     |
+      | blood    | function | shop.tax        | first | 29-34 | no      |
 
   @slice-116 @ID-BLOOD-02 @wip
   Scenario: Blood test files list their helpers and their test blocks by name
