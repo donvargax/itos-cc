@@ -7314,3 +7314,15 @@ items:
       reads during control file rewrites in features/mutate_sample_fixture.go explain it. That race
       is a hypothesis. Compare bug-17, which covers mutation sample in ID-MUT-348, and preserve the
       intended alternating outcomes in both cases.
+  - id: readme-config-version
+    title: Align the README with the version policy for new itos-cc.yaml keys
+    phase: 1
+    owner: null
+    status: todo
+    depends_on: []
+    kind: idea
+    why: >
+      The README promises a new file version for every new key. Rule 38 in docs/CLI.md keeps
+      additions within version 1 until itos-cc 1.0. The checks mapping shipped in v0.75.0 under
+      version 1. Explain when a new version is needed and how existing settings files continue to
+      work.
