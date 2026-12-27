@@ -7288,3 +7288,16 @@ items:
     status: todo
     depends_on: []
     kind: task
+  - id: help-json-warnings
+    title: Explain successful JSON reports that still contain problems
+    phase: 1
+    owner: null
+    status: todo
+    depends_on: []
+    kind: idea
+    why: >
+      The shared JSON help says problems appears only when ok is false. With a live scenario missing
+      its smoke tag, tests smoke check --json returns ok true and smoke.missing in problems when
+      checks.smoke is absent or --report-only is set. The same finding fails with checks.smoke
+      enabled. Explain how to read the exit status and advisory records together in the shared help
+      and its examples.
