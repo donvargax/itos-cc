@@ -176,9 +176,9 @@ func bloodIsTest(path string) bool {
 	return underDir(path, "test", "tests") || strings.HasSuffix(base, "_test") || strings.HasSuffix(base, "_tests")
 }
 
-// bloodSuffix is a 0 or 1 with a type suffix, as Blood writes them: 0u64,
-// 1_i32, 0.0 is not one.
-var bloodSuffix = regexp.MustCompile(`^([01])(_?(?:[iu](?:8|16|32|64|128|size)|f32|f64))$`)
+// bloodSuffix is a 0 or 1 with a type suffix, as Blood writes them, 0u64 or
+// 1i32; 0.0 is not one.
+var bloodSuffix = regexp.MustCompile(`^([01])((?:[iu](?:8|16|32|64|128|size)|f32|f64))$`)
 
 // bloodSuffixed swaps a suffixed 0 and 1, keeping the suffix; a bare one is
 // swapped by Literals.
