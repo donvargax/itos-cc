@@ -440,7 +440,7 @@ func settingsError(failure selport.SettingsFailure) error {
 	case *selport.SettingsInvalid:
 		fix := failure.Fix
 		if fix == "" {
-			fix = "Fix it: checks holds crap_threshold, smoke, fuzz and mutation, such as checks: {crap_threshold: 30}; exclude lists globs of sources from the project root, such as **/porttest/**; each entry under mutation.exceptions needs file, function, hash, line_in_function, column, original, replacement, and reason, and 'itos-cc mutation except' writes one; mutation.tests needs list, run with {pattern}, ids_pattern with {ids}, and join with each, holding {id}, and sep."
+			fix = "Fix it: exclude lists globs of sources from the project root, such as **/porttest/**; each entry under mutation.exceptions needs file, function, hash, line_in_function, column, original, replacement, and reason, and 'itos-cc mutation except' writes one; mutation.tests needs list, run with {pattern}, ids_pattern with {ids}, and join with each, holding {id}, and sep; checks holds crap_threshold, smoke, fuzz and mutation, such as checks: {crap_threshold: 30}."
 		}
 		p := cli.NewProblem(cli.CodeUsage, "config.invalid", settings.File+": "+failure.Reason, fix).With("file", settings.File)
 		if failure.Key != "" {
