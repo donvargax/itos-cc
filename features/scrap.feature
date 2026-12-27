@@ -414,7 +414,7 @@ Feature: Test-code structure
   # guard is. A prop block and a loop over cases that asserts are tables.
   Rule: Blood
 
-    @slice-116 @ID-BLOOD-06 @wip
+    @slice-116 @ID-BLOOD-06
     Scenario: A Blood test file
       Given the Blood test file "shop_tests.blood":
         """

@@ -60,6 +60,15 @@ type Spec struct {
 	// otherwise. The walker does not descend into a unit.
 	Unit func(n *sitter.Node, src []byte) (string, bool)
 
+	// TestUnit is Unit for what is a unit only in a test file, such as
+	// Blood's test blocks. Nil when the language has none.
+	TestUnit func(n *sitter.Node, src []byte) (string, bool)
+
+	// Reopen returns the namespace the siblings after n are named under,
+	// where one file can hold several, as Blood's namespace lines do, and
+	// false otherwise. Nil where Namespace holds for the whole file.
+	Reopen func(n *sitter.Node, src []byte) (string, bool)
+
 	// Body returns the sibling after n, a node Unit named, that holds the
 	// unit's body, where the grammar gives a function a signature and a body
 	// as two siblings: the unit then runs from n's start to the body's end,
@@ -184,6 +193,10 @@ type Syntax struct {
 	// Links are the kinds wrapping one link of a selector chain, as Dart's
 	// selector wraps .b and (x).
 	Links map[string]bool
+	// Wrappers are kinds that only hold one name or expression, looked
+	// through to find a call's name, as Blood's primary and one-segment
+	// path are. A wrapper of several is a member access (Members).
+	Wrappers map[string]bool
 	// Identifiers are leaf kinds that name something.
 	Identifiers map[string]bool
 	// Literals are kinds whose whole subtree is one literal value.
@@ -226,6 +239,9 @@ func (s Syntax) IsCallee(n *sitter.Node) bool {
 			return false
 		}
 		n, p = p, p.Parent()
+		for p != nil && s.Wrappers[p.Kind()] && p.NamedChildCount() == 1 {
+			n, p = p, p.Parent()
+		}
 		if p == nil {
 			return false
 		}
@@ -278,6 +294,9 @@ func (s Syntax) Callee(n *sitter.Node, src []byte) (object, name string, ok bool
 	if fn != nil && fn.Kind() == n.Kind() && field == "" {
 		fn = callee(fn, field)
 	}
+	for fn != nil && s.Wrappers[fn.Kind()] && fn.NamedChildCount() == 1 {
+		fn = fn.NamedChild(0)
+	}
 	if fn == nil {
 		return "", "", false
 	}
@@ -291,6 +310,11 @@ func (s Syntax) Callee(n *sitter.Node, src []byte) (object, name string, ok bool
 	member := s.memberName(fn, memberField)
 	if member == nil {
 		return "", "", false
+	}
+	if s.Wrappers[fn.Kind()] {
+		// A dotted path holds its segments side by side: the object is
+		// all of them but the last.
+		return strings.TrimRight(string(src[fn.StartByte():member.StartByte()]), ". \n"), member.Utf8Text(src), true
 	}
 	return fn.NamedChild(0).Utf8Text(src), member.Utf8Text(src), true
 }
@@ -428,7 +452,7 @@ func Parse(ctx context.Context, around port.Surroundings, spec *Spec, path strin
 	w := walker{spec: spec, path: path, src: src, ns: ns, inline: spec.Inline,
 		names: map[string]int{}}
 	if spec.IsTest(path) {
-		w.inline = nil
+		w.inline, w.testUnit = nil, spec.TestUnit
 	}
 	w.walk(root, ns, false)
 	return &File{Path: path, Spec: spec, Src: src, Units: w.units, Root: root, Namespace: ns, tree: tree}, nil
@@ -467,13 +491,14 @@ func UnitsOf(ctx context.Context, around port.Surroundings, path string, src []b
 }
 
 type walker struct {
-	spec   *Spec
-	path   string
-	src    []byte
-	ns     string // the file's namespace, which inline units are named under
-	inline func(n *sitter.Node, src []byte) (string, bool)
-	names  map[string]int // inline names so far, to number repeats
-	units  []Unit
+	spec     *Spec
+	path     string
+	src      []byte
+	ns       string // the file's namespace, which inline units are named under
+	inline   func(n *sitter.Node, src []byte) (string, bool)
+	testUnit func(n *sitter.Node, src []byte) (string, bool) // nil outside test files
+	names    map[string]int                                  // inline names so far, to number repeats
+	units    []Unit
 }
 
 // walk finds the units at and below n. It returns the body sibling n's unit
@@ -484,7 +509,7 @@ func (w *walker) walk(n *sitter.Node, ns string, inClass bool) *sitter.Node {
 		w.walkInner(w.units[len(w.units)-1], len(w.units)-1)
 		return nil
 	}
-	if name, ok := w.spec.Unit(n, w.src); ok {
+	if name, ok := w.unitName(n); ok {
 		u := w.unit(n, ns, name, inClass)
 		w.units = append(w.units, u)
 		w.walkInner(u, len(w.units)-1)
@@ -498,9 +523,25 @@ func (w *walker) walk(n *sitter.Node, ns string, inClass bool) *sitter.Node {
 	for i := uint(0); i < n.NamedChildCount(); i++ {
 		if c := n.NamedChild(i); !sameNode(c, taken) {
 			taken = w.walk(c, ns, inClass)
+			if w.spec.Reopen != nil {
+				if name, ok := w.spec.Reopen(c, w.src); ok {
+					ns = name
+				}
+			}
 		}
 	}
 	return nil
+}
+
+// unitName is n's unit name, in a test file also as TestUnit names it.
+func (w *walker) unitName(n *sitter.Node) (string, bool) {
+	if name, ok := w.spec.Unit(n, w.src); ok {
+		return name, true
+	}
+	if w.testUnit == nil {
+		return "", false
+	}
+	return w.testUnit(n, w.src)
 }
 
 // walkInner finds the inline units in u, the unit at index outer, and

@@ -53,6 +53,8 @@ func Extract(f *lang.File) (examples []Example, setupLines int) {
 		x.kotlin(f.Root, nil)
 	case "dart":
 		x.dart(f.Root, nil, nil)
+	case "blood":
+		x.blood(f.Root)
 	}
 	return x.examples, x.setup
 }
@@ -493,4 +495,29 @@ func (x *extractor) dartTitle(args *sitter.Node) string {
 		}
 	}
 	return ""
+}
+
+// --- Blood: test and prop blocks ---
+
+// blood finds a file's test and prop blocks, named by their text. A prop
+// block is a table: it runs once for each case generated for its parameters.
+// Blood has no setup blocks, so a function is a helper and no more.
+func (x *extractor) blood(root *sitter.Node) {
+	for _, n := range children(root) {
+		if n.Kind() != "test_item" {
+			continue
+		}
+		body := n.ChildByFieldName("body")
+		x.add(strings.Trim(fieldText(n, "name", x.f.Src), `"`), nil, n, body, hasToken(n, "prop"))
+	}
+}
+
+// hasToken says whether n holds the keyword token.
+func hasToken(n *sitter.Node, token string) bool {
+	for i := uint(0); i < n.ChildCount(); i++ {
+		if n.Child(i).Kind() == token {
+			return true
+		}
+	}
+	return false
 }

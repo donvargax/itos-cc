@@ -335,7 +335,7 @@ Feature: Duplicate functions
 
   # slice-116: renamed Blood functions are one function, above the default
   # minimum of 4 lines and 20 normalized nodes. Called names still matter.
-  @slice-116 @ID-BLOOD-04 @wip
+  @slice-116 @ID-BLOOD-04
   Scenario: Renamed Blood functions clear the minimum and score 1
     Given the file "a.blood" holds the Blood function:
       """
@@ -365,7 +365,7 @@ Feature: Duplicate functions
     Then exactly one pair is reported: a.blood#total and b.blood#count
     And the pair scores 1.00
 
-  @slice-116 @ID-BLOOD-05 @wip
+  @slice-116 @ID-BLOOD-05
   Scenario Outline: A Blood function's called functions and operators do matter
     Given the Blood function "fn f(xs: Vec<u64>) -> u64 { let ys = filter(xs, odd); return fold(ys, inc); }"
     And a copy of it with <change>

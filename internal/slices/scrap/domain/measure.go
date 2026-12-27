@@ -105,6 +105,11 @@ func (m *measurer) loopCases(example, loop *sitter.Node) *sitter.Node {
 				cases = loop.Child(i + 1)
 			}
 		}
+	case "blood":
+		cases = loop.ChildByFieldName("iterable")
+		if cases != nil && cases.Kind() == "primary" {
+			cases = m.binding(example, cases.Utf8Text(m.f.Src))
+		}
 	case "dart":
 		// for (final c in cases) holds its iterable in its loop parts.
 		for _, c := range children(loop) {
@@ -137,6 +142,8 @@ func (m *measurer) binding(n *sitter.Node, name string) *sitter.Node {
 		switch x.Kind() {
 		case "short_var_declaration", "assignment":
 			left, right = x.ChildByFieldName("left"), x.ChildByFieldName("right")
+		case "let_statement":
+			left, right = x.ChildByFieldName("pattern"), x.ChildByFieldName("value")
 		case "var_spec", "variable_declarator", "initialized_variable_definition":
 			left, right = x.ChildByFieldName("name"), x.ChildByFieldName("value")
 		case "property_declaration":
@@ -232,6 +239,10 @@ var goFailures = map[string]bool{"Error": true, "Errorf": true, "Fatal": true, "
 
 func (m *measurer) isAssertion(n *sitter.Node) bool {
 	switch m.f.Spec.Name {
+	case "blood":
+		if n.Kind() == "assert_expr" {
+			return true
+		}
 	case "python":
 		if n.Kind() == "assert_statement" {
 			return true
@@ -330,7 +341,7 @@ func (m *measurer) isGuardAssertion(n *sitter.Node) bool {
 }
 
 // loopKinds iterate over a collection, the shape of a hand-written table.
-var loopKinds = map[string]bool{"for_statement": true, "for_in_statement": true}
+var loopKinds = map[string]bool{"for_statement": true, "for_in_statement": true, "for_expr": true}
 
 // isTableLoop is a loop over cases whose body asserts or runs a subtest,
 // a t.Run or a Dart test: the table of a table-driven test, not logic in a
@@ -357,8 +368,12 @@ func (m *measurer) isTableLoop(n *sitter.Node) bool {
 }
 
 // isErrorGuard is a Go guard that fails when a call returned an error,
-// if err != nil { t.Fatal(err) }: it checks the setup worked, not behavior.
+// if err != nil { t.Fatal(err) }, or Blood's let .Ok(v) = … else { assert
+// false }: it checks the setup worked, not behavior.
 func (m *measurer) isErrorGuard(n *sitter.Node) bool {
+	if m.f.Spec.Name == "blood" {
+		return n.Kind() == "let_statement" && n.ChildByFieldName("otherwise") != nil
+	}
 	if m.f.Spec.Name != "go" || !m.isGuardAssertion(n) {
 		return false
 	}

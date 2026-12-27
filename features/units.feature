@@ -437,7 +437,7 @@ Feature: Units: the functions and methods every tool measures
   # 5. The pinned grammar reads the body of a function whose requires or
   #    ensures clause ends in a call, requires i < xs.len(), as a block of
   #    that call, with no parse error. The function is a unit all the same.
-  @slice-116 @T-264 @ID-BLOOD-01 @wip
+  @slice-116 @T-264 @ID-BLOOD-01
   Scenario: Blood units
     Given the file "shop/cart.blood":
       """
@@ -484,9 +484,9 @@ Feature: Units: the functions and methods every tool measures
       | blood    | method   | shop.cart.Cart  | show  | 16-16 | no      |
       | blood    | function | shop.tax        | rate  | 21-21 | no      |
       | blood    | function | shop.tax        | apply | 27-27 | yes     |
-      | blood    | function | shop.tax        | first | 29-34 | no      |
+      | blood    | function | shop.tax        | first | 29-33 | no      |
 
-  @slice-116 @ID-BLOOD-02 @wip
+  @slice-116 @ID-BLOOD-02
   Scenario: Blood test files list their helpers and their test blocks by name
     Given the file "shop/cart.blood":
       """
@@ -519,7 +519,7 @@ Feature: Units: the functions and methods every tool measures
       | kind     | namespace | name  | lines | private |
       | function | shop.cart | total | 3-3   | no      |
 
-  @slice-116 @ID-BLOOD-03 @wip
+  @slice-116 @ID-BLOOD-03
   Scenario: Blood files are selected and excluded as other languages are
     Given itos-cc.yaml holds 'exclude: ["gen/**"]'
     And the file "app/a.blood":

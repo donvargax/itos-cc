@@ -1,7 +1,7 @@
 // Package graph builds the architecture of one or more repositories as a
 // tree with dependency edges: repositories contain directories, directories
 // contain modules, modules contain functions. A module is a file in
-// TypeScript, Python, and Kotlin, and a package in Go. Every level of the tree
+// TypeScript, Python, Kotlin, Dart, and Blood, and a package in Go. Every level of the tree
 // is the same kind of thing to a viewer, so the same drill-down works from a
 // system of repositories down to one function.
 package graph

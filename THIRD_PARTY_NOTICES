@@ -4,12 +4,13 @@ The itos-cc binary compiles in the Go modules below, then links in Go's
 runtime and standard library, and the C runtime of a statically linked
 build: musl on Linux, MinGW-w64's runtime and winpthreads on Windows. Its
 mutation gaps command borrows the design and the wording of oracle-gaps in
-TanStack Oracles (MIT), whose notice follows the C runtimes'. A
-release's binary also carries the architecture viewer serve serves, whose
-bundle holds the npm packages after them, each named by its place under
-node_modules; each package's source is its npm package at the version
-viewer/package-lock.json pins. Each one's license and notice files follow,
-verbatim, under a header naming it.
+TanStack Oracles (MIT), whose notice follows the C runtimes'. The binary
+also compiles in Anomaly's Tree-sitter grammar for Blood (MIT), whose notice
+follows that one. A release's binary also carries the architecture viewer
+serve serves, whose bundle holds the npm packages after them, each named by
+its place under node_modules; each package's source is its npm package at the
+version viewer/package-lock.json pins. Each one's license and notice files
+follow, verbatim, under a header naming it.
 
 Written by go run ./tools/bin/notices from the modules ./cmd/itos-cc compiles
 in on every platform released, the toolchain's texts and the viewer's
@@ -1032,6 +1033,34 @@ TanStack Oracles, whose oracle-gaps' design and wording mutation gaps borrows
 MIT License
 
 Copyright (c) 2026-present Tanner Linsley
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+Anomaly's tree-sitter-blood, the Blood grammar compiled in
+================================================================================
+
+--- LICENSE ---
+
+MIT License
+
+Copyright (c) 2026 Anomaly
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

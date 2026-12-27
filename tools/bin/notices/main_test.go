@@ -163,6 +163,7 @@ func toolchainWant(t *testing.T, goLicense string) string {
 		{"MinGW-w64 runtime, linked into the Windows build", "mingw-w64-runtime/COPYING.MinGW-w64-runtime.txt"},
 		{"MinGW-w64 winpthreads, linked into the Windows build", "winpthreads/COPYING"},
 		{"TanStack Oracles, whose oracle-gaps' design and wording mutation gaps borrows", "tanstack-oracles/LICENSE"},
+		{"Anomaly's tree-sitter-blood, the Blood grammar compiled in", "tree-sitter-blood/LICENSE"},
 	} {
 		text, err := os.ReadFile(filepath.Join("toolchain", filepath.FromSlash(p.file)))
 		if err != nil {
@@ -368,6 +369,7 @@ func TestToolchainTexts(t *testing.T) {
 		"toolchain/mingw-w64-runtime/COPYING.MinGW-w64-runtime.txt": "MinGW-w64 runtime licensing",
 		"toolchain/winpthreads/COPYING":                             "Copyright (c) 2011 mingw-w64 project",
 		"toolchain/tanstack-oracles/LICENSE":                        "MIT License",
+		"toolchain/tree-sitter-blood/LICENSE":                       "MIT License",
 	}
 	if len(toolchain) != len(firsts) {
 		t.Errorf("toolchain names %d texts, want %d", len(toolchain), len(firsts))

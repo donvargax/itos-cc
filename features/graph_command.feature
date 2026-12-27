@@ -1307,7 +1307,7 @@ Feature: The architecture graph as a snapshot
   # is its own. Nothing is inferred from a value's type, so v.area() makes
   # no edge, and a name declared nowhere in the project, such as std's,
   # makes none either.
-  @slice-116 @ID-BLOOD-07 @wip
+  @slice-116 @ID-BLOOD-07
   Scenario: Blood's cross-file references are edges, and no others
     Given a Blood project whose shapes refer to each other and whose app uses them
     When I run "itos-cc graph"
@@ -1319,7 +1319,7 @@ Feature: The architecture graph as a snapshot
       | shapes/scale  | shapes/square |
       | shapes/square | shapes/scale  |
 
-  @slice-116 @ID-BLOOD-08 @wip
+  @slice-116 @ID-BLOOD-08
   Scenario: Blood's cycles and rankings count like other languages'
     Given a Blood project whose shapes refer to each other and whose app uses them
     When I run "itos-cc graph"

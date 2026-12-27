@@ -292,7 +292,7 @@ Feature: Hot: the files the most changes touch, and how often changes overlap
 
   # slice-116: a Blood test file is flagged as test from its path alone, as
   # it was after it is removed.
-  @slice-116 @ID-BLOOD-09 @wip
+  @slice-116 @ID-BLOOD-09
   Scenario: Blood test files are flagged as test
     Given a hot repository on branch "main"
     And hot commits, in order:

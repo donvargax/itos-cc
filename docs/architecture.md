@@ -225,7 +225,11 @@ before the work, and its status line says what changed since.
    named, what a unit is, its syntax kinds and its mutation operators. Where the grammar differs
    from every other the engine grows a hook in `internal/lang/lang.go`, not a special case:
    `Spec.Body` for a signature and body that are siblings, `Syntax.Links` for selector chains
-   with no call node.
+   with no call node, and, for Blood, `Spec.Reopen` for a file holding several namespaces,
+   `Spec.TestUnit` for units only a test file has and `Syntax.Wrappers` for names wrapped in
+   nodes of their own. A grammar with no Go binding is compiled in by a package of its own,
+   `internal/lang/blood`, which says its pinned commit and how to update it; its license goes
+   in `tools/bin/notices`' list, since `go list` names no module for it.
 2. **Selection**, `internal/project/project.go` (`pubspec.yaml` as a build manifest) and
    `internal/project/flutter.go` (platform folders and generated Dart never walked), with the fake's copy in
    `internal/selection/port/porttest/flutter.go`, which `TreeContract` keeps honest. Its steps are

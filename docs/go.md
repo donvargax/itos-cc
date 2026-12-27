@@ -81,6 +81,9 @@ a `context.Context` first (decision 30); pure logic takes none.
   adapter over the fake. It knows no snapshot's format and imports no mutation package: the
   mutation snapshot codec, its `Mutations`, was here until it moved to the mutation slice's
   `snapshots` adapter (T-161, below), which reads and writes through a `Store`.
+- `internal/lang/blood` is the cgo binding of Blood's grammar, which has none of its own: the
+  generated C under `src/`, byte for byte, with the pinned commit and how to update it in the
+  package's comment.
 - `internal/lang` is the measure library every command shares, a domain package (decision 37):
   it parses a source and names its units, their namespaces, complexity, and each language's
   syntax and mutation rules. Every language's rules for a namespace (the markers it walks up
@@ -288,8 +291,8 @@ a `context.Context` first (decision 30); pure logic takes none.
   `Of(root, file)` makes one. `Resolve(ctx, root, files)` is a `Resolution`: `Module(f)` names
   a file's module slash-separated from the root, the package directory for Go and a Python
   `__init__.py`, `(root)` for one at the root, the file without its extension elsewhere;
-  `Edges` counts each module's import statements of another, and Kotlin's uses of a name
-  another file of its package declares, and `External` lists each module's packages from
+  `Edges` counts each module's import statements of another, Kotlin's uses of a name
+  another file of its package declares and Blood's of a name another file declares, and `External` lists each module's packages from
   outside the repository. `Reach(ctx, root, sources, tests)` is the test files that reach
   each source, by its path, and `TestsImporting(ctx, root, sources, tests)` parses the files
   and returns them, or the context's cause once it is done. graph builds its module ids,
@@ -298,7 +301,7 @@ a `context.Context` first (decision 30); pure logic takes none.
   `TestsImporting`. It keeps its own `stopped`, `rel` and `appendUnique` (ADR-0051's small
   duplication) and uses the `internal/covrun` runner's `PythonTestFile`, so pytest's naming rule has
   one copy. A language is a resolver in a file of its own (`golang.go`, `python.go`,
-  `typescript.go` beside `tsconfig.go`, `kotlin.go`, `dart.go`) plus a line in `languages.go`'s table,
+  `typescript.go` beside `tsconfig.go`, `kotlin.go`, `dart.go`, `blood.go`) plus a line in `languages.go`'s table,
   keyed by its `lang.Spec` name (T-163): the unexported `language` says what `Of` keeps of a
   file beyond its imports (`facts`), its `module`, an `index` over its own files of one
   `Resolve` call whose `resolve` names an import's modules or external package and whose

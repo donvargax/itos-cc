@@ -292,6 +292,8 @@ var tableIdiom = map[string]string{
 	"kotlin":     "@ParameterizedTest",
 	// Dart has no built-in parametrize: a loop over cases calls test.
 	"dart": "a for loop over cases calling test",
+	// A property test takes its cases as parameters; a plain test loops.
+	"blood": "a for loop over cases, or a prop block",
 }
 
 const maxRecommendations = 10

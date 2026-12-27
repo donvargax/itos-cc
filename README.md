@@ -1,8 +1,8 @@
 # itos-cc
 
 Code-quality measurements for TypeScript (and JavaScript), Python, Kotlin,
-Dart (Flutter apps and packages) and Go, in one binary, with output meant
-for both people and coding agents.
+Dart (Flutter apps and packages), Go and, so far in part, Blood, in one
+binary, with output meant for both people and coding agents.
 
 > **Experimental.** This is a proof of concept. Its contract with scripts
 > (exit codes, `--json`, and `.metrics/`) changes only in a major release;
@@ -198,6 +198,24 @@ CODE - DO NOT MODIFY BY HAND`, and what `flutter gen-l10n` writes. `build/`
 and `coverage/` beside a `pubspec.yaml` are build output. No setting brings
 platform folders or generated Dart back yet: how one would is an open
 question (q-80).
+
+[Blood](https://github.com/anomalyco/blood) (`.blood`) is read by `units`,
+`dry`, `scrap`, the graph and `hot`, from its source alone: nothing runs
+Blood. The grammar is [Anomaly's](https://github.com/anomalyco/tree-sitter-blood),
+pinned, and reflects Blood v0.0.24; the language is pre-alpha and changes
+daily. A test file is named `*_test.blood` or `*_tests.blood`, or lies under
+`test/` or `tests/`; its `test` and `prop` blocks are units and `scrap`'s
+examples, and a block in any other file is neither. What it does not do yet:
+
+- `crap` lists Blood functions with their complexity and `N/A` coverage.
+- `mutation` makes no Blood mutants, so `mutation run` and `check` pass on a
+  `.blood` file, with `--fail-uncovered` too, having judged nothing in it.
+- The graph follows names written out. A method called on a value,
+  `v.area()`, makes no edge, as nothing here knows the value's type.
+- The grammar reads the body of a function whose `requires` or `ensures`
+  clause ends in a call as that call's block. The function is listed all the
+  same. A file the grammar cannot parse is measured as far as it can be, with
+  no warning.
 
 Scripts rely on three things only, as with itos ([docs/CLI.md](docs/CLI.md)):
 the exit code, the `--json` object less its `message` and `fix` keys, and the
@@ -1654,14 +1672,14 @@ building each archive's binary. The viewer adds about 1.9 MB to the binary (25.9
 24.0 MB on Linux amd64, 8%; 0.6 MB, 9.5%, gzipped). To try a build with it from a checkout,
 `cp -R viewer/dist/. server/ui/` before `go build`, and `git clean -fdX server/ui` after.
 
-- A module is a file in TypeScript, Python, Kotlin and Dart, and a package
-  in Go.
+- A module is a file in TypeScript, Python, Kotlin, Dart and Blood, and a
+  package in Go.
   Directories with a single child collapse into one box, so a deep
   `src/main/kotlin/com/acme` tree is one click, not five.
 - Solid arrows are imports, rolled up to the boxes on the current level;
   boxes sit above what they depend on. Arrows in a dependency cycle are red at
   every level. Kotlin dependencies within a package count even without an
-  import, and Python's `importlib.import_module("x")` counts as an import.
+  import, as do the names a Blood file uses, which has no imports, and Python's `importlib.import_module("x")` counts as an import.
 - Dashed arrows are HTTP: a request (`fetch`, `EventSource`, axios,
   `requests`, `httpx`, `http.Get`, RestTemplate, WebClient, Ktor client)
   whose path matches a route another module serves (`net/http`, chi, gin,

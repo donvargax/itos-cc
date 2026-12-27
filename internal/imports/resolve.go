@@ -8,7 +8,8 @@
 // tsconfig.json, and it imports nothing of ours but internal/lang, project
 // and the coverage runner, so no slice's values reach it and a caller
 // converts its results into its own terms. Each language is a resolver in a
-// file of its own (golang.go, python.go, typescript.go, kotlin.go) and a line
+// file of its own (golang.go, python.go, typescript.go, kotlin.go, blood.go)
+// and a line
 // of languages.go's table (T-163), so Resolve, Reach and Of name none.
 package imports
 
@@ -27,9 +28,10 @@ type File struct {
 	Language  string
 	Namespace string
 	imports   []lang.Import
-	topLevel  []string // Kotlin declarations other files import
-	refs      []string // Kotlin names used, for dependencies within a package
-	test      bool     // test code, a runnable test or a test-support file
+	topLevel  []string        // Kotlin declarations other files import
+	refs      []string        // Kotlin names used, for dependencies within a package
+	uses      []lang.BloodUse // Blood names referred to, its only dependencies
+	test      bool            // test code, a runnable test or a test-support file
 }
 
 // Of is what resolution needs of a parsed file to resolve what it imports,
@@ -42,8 +44,9 @@ func Of(root string, f *lang.File) File {
 }
 
 // Resolution is the module dependencies of some files: Edges counts each
-// module's import statements of another, and Kotlin's uses of a name
-// another module of its own package declares; External lists each module's
+// module's import statements of another, Kotlin's uses of a name another
+// module of its own package declares, and Blood's of a name another module
+// declares; External lists each module's
 // packages imported from outside the repository. Modules are named as
 // Module names them.
 type Resolution struct {
