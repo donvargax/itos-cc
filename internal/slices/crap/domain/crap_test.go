@@ -112,3 +112,54 @@ func TestWorstSortsByCRAPThenComplexity(t *testing.T) {
 		t.Errorf("Score(4, 0.5) = %v, want 16 × 1/8 + 4 = 6", got)
 	}
 }
+
+func TestReachedCountsDistinctTestsAndMultipliesComplexity(t *testing.T) {
+	e := Entry{Complexity: 4}
+	e.Reached([]string{"a", "b", "a"})
+	if *e.TestReach != 2 || *e.ReachProduct != 8 {
+		t.Errorf("reach %d and product %d, want 2 and 8", *e.TestReach, *e.ReachProduct)
+	}
+	e.Reached(nil)
+	if *e.TestReach != 0 || *e.ReachProduct != 0 {
+		t.Errorf("reach %d and product %d, want a known 0", *e.TestReach, *e.ReachProduct)
+	}
+}
+
+func TestOnlyBloodWithoutCoverageRanksByReach(t *testing.T) {
+	covered := 50.0
+	for _, tc := range []struct {
+		e    Entry
+		want bool
+	}{
+		{Entry{Language: "blood"}, true},
+		{Entry{Language: "blood", Coverage: &covered}, false},
+		{Entry{Language: "go"}, false},
+	} {
+		if got := tc.e.RanksByReach(); got != tc.want {
+			t.Errorf("%s with coverage %v: %v, want %v", tc.e.Language, tc.e.Coverage, got, tc.want)
+		}
+	}
+}
+
+func TestByReachPutsZeroesFirstThenProductsThenUnknowns(t *testing.T) {
+	entry := func(name string, cc int, reach ...int) Entry {
+		e := Entry{Name: name, Complexity: cc}
+		if len(reach) > 0 {
+			product := cc * reach[0]
+			e.TestReach, e.ReachProduct = &reach[0], &product
+		}
+		return e
+	}
+	got := ByReach([]Entry{
+		entry("unknown simple", 1), entry("ten", 5, 2), entry("idle", 1, 0), entry("tied", 2, 6),
+		entry("unknown complex", 9), entry("orphan", 3, 0), entry("hot", 4, 3), entry("hot again", 4, 3),
+	})
+	var names []string
+	for _, e := range got {
+		names = append(names, e.Name)
+	}
+	want := []string{"orphan", "idle", "hot", "hot again", "tied", "ten", "unknown complex", "unknown simple"}
+	if !reflect.DeepEqual(names, want) {
+		t.Errorf("ranked %v, want %v", names, want)
+	}
+}
