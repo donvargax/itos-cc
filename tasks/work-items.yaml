@@ -7353,3 +7353,19 @@ items:
       that the measurement is incomplete because scenarios failed. A reader should be able to tell
       without searching the test log. This applies regardless of the cause of the scenario failure.
       The counter mode clash is tracked separately in covdata-mode-clash.
+  - id: slice-119
+    title: Report how a Go project follows the test strategy
+    phase: 1
+    owner: null
+    status: todo
+    depends_on: []
+    kind: slice
+    why: >
+      With itos-cc tests strategy, show which live Gherkin scenarios run through both drivers and
+      which run through one, domain packages with and without property tests, ports whose contract
+      runs against both the fake and the adapter, and example tests missing a written reason. Report
+      scenario coverage and combined coverage by package and in total from one covered program
+      build. Distinguish missing evidence from a measured zero. Only scenario coverage is relevant
+      to a floor. Warn on findings while the report proves itself. Use existing project declarations
+      and harnesses without a project-specific script.
+    refs: [https://github.com/donvargax/itos-cc/issues/134]
