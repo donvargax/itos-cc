@@ -7372,7 +7372,7 @@ items:
   - id: T-267
     title: Bind Go test strategy evidence and share scenario coverage inputs
     phase: 1
-    owner: null
-    status: todo
+    owner: donvargax
+    status: doing
     depends_on: []
     kind: task
