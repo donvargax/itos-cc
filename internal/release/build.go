@@ -183,9 +183,10 @@ func extract(rev, dir string) error {
 		return err
 	}
 	unpacked := untar(pipe, dir)
-	if unpacked != nil {
-		_, _ = io.Copy(io.Discard, pipe)
-	}
+	// Read to the end, failed or not: tar stops at its end marker, git pads
+	// past it by up to 10 KB, and Wait hangs when the pipe cannot hold that
+	// (4 KB on Windows).
+	_, _ = io.Copy(io.Discard, pipe)
 	if err := cmd.Wait(); err != nil {
 		return fmt.Errorf("git archive %s: %v\n%s", rev, err, stderr.String())
 	}
