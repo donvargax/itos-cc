@@ -7191,8 +7191,8 @@ items:
   - id: slice-113
     title: Report smoke set findings and enforce them when declared
     phase: 1
-    owner: null
-    status: todo
+    owner: donvargax
+    status: doing
     depends_on: []
     kind: slice
     why: >
