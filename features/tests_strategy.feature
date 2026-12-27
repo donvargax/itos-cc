@@ -1,6 +1,6 @@
 Feature: How a project follows the test strategy
   "Is this project tested the way we said?" itos-cc tests strategy reports, for
-  a Go module, five things, and only warns: no finding changes the exit code, and
+  a Go module, six things, and only warns: no finding changes the exit code, and
   --report-only, the tool's one switch to warn, is accepted and changes nothing.
 
   1. Scenarios. Every live row of the feature files (their folder is itos.yaml's
@@ -36,6 +36,13 @@ Feature: How a project follows the test strategy
      narrows the driver's scenarios and --unit-run the other tests, and either
      labels the report a sample. A run that failed, or wrote nothing, is said to
      be failed or missing, never a measured zero.
+  6. Per package, the source files and lines only example tests cover, whether
+     or not an example has a written reason: a line a scenario, a property, a
+     contract, a regression or any other test covers too is not one. The
+     comparison is complete, and an empty list of it the proof that the
+     package's unit tests can go, only when every test it compares ran and
+     passed and none was narrowed or skipped; else it is partial, or
+     unavailable where nothing could be run.
 
   What it recognizes is read from the code and the config; what it cannot read
   is in the report's limits, and nothing is listed twice.
@@ -80,7 +87,7 @@ Feature: How a project follows the test strategy
       Given the Go module "shop", tested in every way the strategy names
       When I run "itos-cc tests strategy --json"
       Then the examples without a reason are "TestCount" alone
-      And the tests are counted as 1 properties, 1 stateful, 1 regression, 3 contract runs, 2 drivers and 2 examples
+      And the tests are counted as 1 properties, 1 stateful, 1 regression, 3 contract runs, 2 drivers and 3 examples
 
     @slice-119 @ID-STRATEGY-06 @wip
     Scenario: The coverage counts a statement once, for scenarios alone and with every test
@@ -101,12 +108,15 @@ Feature: How a project follows the test strategy
       And its standard output says "warning: internal/cart/domain.Mailer has no contract run"
       And its standard output says "warning: TestCount has no written reason"
       And its standard output says "internal/price/domain: scenarios 33.3% (1 of 3), every test 66.7% (2 of 3)"
+      And its standard output says "internal/stock/domain: stock.go 4, 7 (complete)"
+      And its standard output says "internal/price/domain: none (complete)"
 
     @slice-119 @ID-STRATEGY-08 @wip
     Scenario: A run narrowed to some tests is labeled a sample
       Given the Go module "shop", tested in every way the strategy names
       When I run "itos-cc tests strategy --scenarios ^@ID-SHOP-01$ --unit-run ^TestCount$ --json"
       Then the coverage is a sample of scenarios "^@ID-SHOP-01$" and other tests "^TestCount$"
+      And the comparison of "internal/price/domain" is "partial"
 
     @slice-119 @ID-STRATEGY-09 @wip
     Scenario: A scenario run that fails is shown failed, with no figure and no zero
@@ -116,6 +126,7 @@ Feature: How a project follows the test strategy
       Then the exit code is 0
       And the coverage is "failed" for scenarios and "partial" for every test
       And "internal/price/domain" has no scenario figure
+      And the comparison of "internal/price/domain" is "partial"
 
     @slice-119 @ID-STRATEGY-10 @wip
     Scenario: A module with no scenario harness has no scenario figures
@@ -130,3 +141,19 @@ Feature: How a project follows the test strategy
       Given the Go module "shop", tested in every way the strategy names
       When I run "itos-cc tests strategy --json"
       Then the binary driver was seen to pass 2 and the in-process driver was not run
+
+    @slice-119 @ID-STRATEGY-12 @wip
+    Scenario: The lines only example tests cover are listed by package and file
+      Given the Go module "shop", tested in every way the strategy names
+      When I run "itos-cc tests strategy --json"
+      Then only example tests cover lines "4 7" of "internal/stock/domain/stock.go"
+      And only example tests cover no line of "internal/price/domain"
+      And the comparison of "internal/stock/domain" is "complete"
+      And the comparison of "internal/price/domain" is "complete"
+
+    @slice-119 @ID-STRATEGY-13 @wip
+    Scenario: Where nothing can be run the comparison is unavailable, not empty
+      Given the Go module "unbuildable", which does not compile
+      When I run "itos-cc tests strategy --json"
+      Then the exit code is 0
+      And the comparison is "unavailable"

@@ -309,6 +309,9 @@ type Coverage struct {
 	// IntegrationReport is the actual subprocess collector report, separately
 	// from Report, in the same existing formats. Empty means no subprocess data.
 	IntegrationReport string
+	// ExampleReport is what a Go project's example tests alone ran, apart
+	// from Report, the other tests', for tests strategy, which compares them.
+	ExampleReport string
 	// WithoutC8 declares TypeScript's actual missing built-in collector. Binary
 	// fixtures own a facade of pinned tools excluding c8; no integration report
 	// can accompany that absence. Raw reports/no-coverage remain unaffected.

@@ -5,7 +5,9 @@ package features
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
+	"path"
 	"slices"
 	"strings"
 
@@ -55,6 +57,17 @@ type strategyReport struct {
 		Packages       []strategyFigure  `json:"packages"`
 		Total          strategyFigure    `json:"total"`
 	} `json:"coverage"`
+	ExampleOnly *struct {
+		Status   string `json:"status"`
+		Packages []struct {
+			Name   string `json:"name"`
+			Status string `json:"status"`
+			Files  []struct {
+				File  string `json:"file"`
+				Lines []int  `json:"lines"`
+			} `json:"files"`
+		} `json:"packages"`
+	} `json:"example_only"`
 }
 
 type strategyFigure struct {
@@ -110,6 +123,24 @@ func strategyShown(n *int) string {
 	return fmt.Sprint(*n)
 }
 
+// onlyOf is each file and line only example tests cover in the package name,
+// and its comparison's status.
+func (r strategyReport) onlyOf(name string) (map[string]string, string, error) {
+	if r.ExampleOnly == nil {
+		return nil, "", errors.New("no example_only in the report")
+	}
+	for _, p := range r.ExampleOnly.Packages {
+		if p.Name == name {
+			files := map[string]string{}
+			for _, f := range p.Files {
+				files[f.File] = strings.Trim(fmt.Sprint(f.Lines), "[]")
+			}
+			return files, p.Status, nil
+		}
+	}
+	return nil, "", fmt.Errorf("no package %s in example_only", name)
+}
+
 func testsStrategySteps(sc *godog.ScenarioContext, w *world) {
 	read := func(check func(strategyReport) error) error {
 		r, err := strategyOf(w)
@@ -123,6 +154,7 @@ func testsStrategySteps(sc *godog.ScenarioContext, w *world) {
 	}
 	sc.Step(`^the Go module "shop", tested in every way the strategy names$`, func() error { return strategyShop(w) })
 	sc.Step(`^the Go module "bare", with a unit test and no feature files$`, func() error { return strategyBare(w) })
+	sc.Step(`^the Go module "unbuildable", which does not compile$`, func() error { return strategyUnbuildable(w) })
 	sc.Step(`^its binary driver fails before running any scenario$`, func() error { return strategyBroken(w) })
 	sc.Step(`^the report has scenarios, domain packages, ports, examples without a reason and coverage$`, func() error {
 		return read(func(r strategyReport) error {
@@ -242,6 +274,41 @@ func testsStrategySteps(sc *godog.ScenarioContext, w *world) {
 			}
 			if p.ScenarioCovered != nil || r.Coverage.Total.ScenarioCovered != nil {
 				return fmt.Errorf("%s: scenario covered %s, total %s", name, strategyShown(p.ScenarioCovered), strategyShown(r.Coverage.Total.ScenarioCovered))
+			}
+			return nil
+		})
+	})
+	sc.Step(`^only example tests cover lines "([^"]*)" of "([^"]*)"$`, func(lines, file string) error {
+		return read(func(r strategyReport) error {
+			files, _, err := r.onlyOf(path.Dir(file))
+			if err == nil && (len(files) != 1 || files[file] != lines) {
+				err = fmt.Errorf("only example tests cover %v", files)
+			}
+			return err
+		})
+	})
+	sc.Step(`^only example tests cover no line of "([^"]*)"$`, func(name string) error {
+		return read(func(r strategyReport) error {
+			files, _, err := r.onlyOf(name)
+			if err == nil && len(files) != 0 {
+				err = fmt.Errorf("only example tests cover %v", files)
+			}
+			return err
+		})
+	})
+	sc.Step(`^the comparison of "([^"]*)" is "([^"]*)"$`, func(name, status string) error {
+		return read(func(r strategyReport) error {
+			_, got, err := r.onlyOf(name)
+			if err == nil && got != status {
+				err = fmt.Errorf("the comparison of %s is %q", name, got)
+			}
+			return err
+		})
+	})
+	sc.Step(`^the comparison is "([^"]*)"$`, func(status string) error {
+		return read(func(r strategyReport) error {
+			if r.ExampleOnly == nil || r.ExampleOnly.Status != status {
+				return fmt.Errorf("the comparison is %+v", r.ExampleOnly)
 			}
 			return nil
 		})

@@ -132,7 +132,7 @@ func TestFeatures(t *testing.T) {
 	bin := filepath.Join(t.TempDir(), "shop.exe")
 	args := []string{"build"}
 	if os.Getenv("GOCOVERDIR") != "" {
-		args = append(args, "-cover", "-coverpkg=./...")
+		args = append(args, "-cover")
 	}
 	build := exec.Command("go", append(args, "-o", bin, "../cmd/shop")...)
 	if out, err := build.CombinedOutput(); err != nil {
@@ -203,6 +203,13 @@ func TestTotalIsEven(t *testing.T) {
 			t.Fatal("not even")
 		}
 	})
+}
+
+// Ten is the price the README names.
+func TestHalfOfTen(t *testing.T) {
+	if Half(10) != 5 {
+		t.Fatal("Half(10) is not 5")
+	}
 }
 `,
 	"internal/stock/domain/stock.go": `package domain
@@ -329,23 +336,39 @@ func TestDiskStoreContract(t *testing.T) {
 }
 
 // strategyBlock is one statement a module's tools would measure: its file,
-// its line and whether the scenarios' binary or the other tests run it.
+// its line and whether the scenarios' binary, the example tests or the other
+// tests run it.
 type strategyBlock struct {
-	file           string
-	line           int
-	scenario, test bool
+	file                     string
+	line                     int
+	scenario, example, other bool
 }
 
 // strategyShopBlocks are what the tools measure of the shop: the binary runs
-// main and Total, the other tests Total, Half, Count, Name and the porttest
-// and store code.
+// main and Total, the property Total and Half, one example Half, the stock
+// examples Count and Name.
 var strategyShopBlocks = []strategyBlock{
-	{"cmd/shop/main.go", 9, true, false},
-	{"internal/price/domain/price.go", 4, true, true},
-	{"internal/price/domain/price.go", 7, false, true},
-	{"internal/price/domain/price.go", 10, false, false},
-	{"internal/stock/domain/stock.go", 4, false, true},
-	{"internal/stock/domain/stock.go", 7, false, true},
+	{"cmd/shop/main.go", 9, true, false, false},
+	{"internal/price/domain/price.go", 4, true, false, true},
+	{"internal/price/domain/price.go", 7, false, true, true},
+	{"internal/price/domain/price.go", 10, false, false, false},
+	{"internal/stock/domain/stock.go", 4, false, true, false},
+	{"internal/stock/domain/stock.go", 7, false, true, false},
+}
+
+// strategyDeclare declares what the tools measure of blocks in module, the
+// scenarios' only when scenarios says they ran.
+func strategyDeclare(w *world, module string, blocks []strategyBlock, scenarios bool, exit int) error {
+	c := Coverage{
+		Language:      "go",
+		Report:        strategyProfile(module, blocks, func(b strategyBlock) bool { return b.other }),
+		ExampleReport: strategyProfile(module, blocks, func(b strategyBlock) bool { return b.example }),
+		CommandExit:   exit,
+	}
+	if scenarios {
+		c.IntegrationReport = strategyProfile(module, blocks, func(b strategyBlock) bool { return b.scenario })
+	}
+	return w.d.Coverage(w.dir, c)
 }
 
 // strategyProfile is a Go cover profile of blocks, each run when ran says.
@@ -377,11 +400,7 @@ func strategyShop(w *world) error {
 	if err := strategyWrite(w, strategyStubs, strategyShopFiles); err != nil {
 		return err
 	}
-	return w.d.Coverage(w.dir, Coverage{
-		Language:          "go",
-		Report:            strategyProfile("example.com/shop", strategyShopBlocks, func(b strategyBlock) bool { return b.test }),
-		IntegrationReport: strategyProfile("example.com/shop", strategyShopBlocks, func(b strategyBlock) bool { return b.scenario }),
-	})
+	return strategyDeclare(w, "example.com/shop", strategyShopBlocks, true, 0)
 }
 
 // strategyBroken makes the shop's binary driver fail before it builds.
@@ -390,15 +409,10 @@ func strategyBroken(w *world) error {
 	if err := w.write("features/features_test.go", broken); err != nil {
 		return err
 	}
-	return w.d.Coverage(w.dir, Coverage{
-		Language:    "go",
-		Report:      strategyProfile("example.com/shop", strategyShopBlocks, func(b strategyBlock) bool { return b.test }),
-		CommandExit: 1,
-	})
+	return strategyDeclare(w, "example.com/shop", strategyShopBlocks, false, 1)
 }
 
 func strategyBare(w *world) error {
-	blocks := []strategyBlock{{"bare.go", 4, false, true}}
 	if err := strategyWrite(w, map[string]string{
 		"go.mod":       "module example.com/bare\n\ngo 1.22\n",
 		"bare.go":      "package bare\n\n// One is 1.\nfunc One() int { return 1 }\n",
@@ -406,5 +420,17 @@ func strategyBare(w *world) error {
 	}); err != nil {
 		return err
 	}
-	return w.d.Coverage(w.dir, Coverage{Language: "go", Report: strategyProfile("example.com/bare", blocks, func(b strategyBlock) bool { return b.test })})
+	return strategyDeclare(w, "example.com/bare", []strategyBlock{{"bare.go", 4, false, true, false}}, false, 0)
+}
+
+// strategyUnbuildable is a module go cannot compile, so nothing is declared
+// measured in it.
+func strategyUnbuildable(w *world) error {
+	if err := strategyWrite(w, map[string]string{
+		"go.mod":  "module example.com/broken\n\ngo 1.22\n",
+		"main.go": "package broken\n\nfunc One() int { return \"one\" }\n",
+	}); err != nil {
+		return err
+	}
+	return w.d.Coverage(w.dir, Coverage{Language: "go"})
 }
