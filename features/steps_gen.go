@@ -27,5 +27,6 @@ var stepped = []featureFile{
 	scrapFeature,
 	testsFeature,
 	testsReportFeature,
+	testsStrategyFeature,
 	unitsFeature,
 }
