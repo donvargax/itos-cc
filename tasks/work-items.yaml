@@ -7189,12 +7189,9 @@ items:
     title: Report smoke set findings and enforce them when declared
     phase: 1
     owner: donvargax
-    status: doing
+    status: done
     depends_on: []
     kind: slice
-    why: >
-      Issue #133. tests smoke check measures by default, holds checks.smoke when declared and
-      reports all findings with --report-only.
     refs: [donvargax/itos-cc#133]
   - id: slice-114
     title: Report fuzz findings and enforce them when declared
