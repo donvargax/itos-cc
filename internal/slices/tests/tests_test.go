@@ -107,3 +107,5 @@ func TestRunReportsAFailedPortAsInternal(t *testing.T) {
 		t.Errorf("code %d, stderr %q", code, stderr)
 	}
 }
+
+func (p ports) SmokeHeld(context.Context) (bool, error) { return true, nil }

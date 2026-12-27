@@ -78,6 +78,8 @@ type Handler struct {
 	History domain.History
 	// Env is an environment variable's value, "" when it is not set.
 	Env func(name string) string
+	// SmokeHeld is checks.smoke, which the smoke check alone reads.
+	SmokeHeld func(ctx context.Context) (bool, error)
 }
 
 // Ports are what the tests group reaches the world through, which cmd's
@@ -87,9 +89,10 @@ type Ports interface {
 	TestsLanguages() []domain.Language
 	TestsHistory() domain.History
 	TestsEnv() func(name string) string
+	SmokeHeld(ctx context.Context) (bool, error)
 }
 
 // NewHandler is the handler over p's files and languages.
 func NewHandler(_ context.Context, p Ports) (Handler, error) {
-	return Handler{Files: p.TestsFiles(), Languages: p.TestsLanguages(), History: p.TestsHistory(), Env: p.TestsEnv()}, nil
+	return Handler{Files: p.TestsFiles(), Languages: p.TestsLanguages(), History: p.TestsHistory(), Env: p.TestsEnv(), SmokeHeld: p.SmokeHeld}, nil
 }

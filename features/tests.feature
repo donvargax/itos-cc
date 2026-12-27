@@ -251,6 +251,7 @@ Feature: Tests: which tests a project's CI runs, whatever the language
         Scenario: Paying
           When I pay
       """
+    And itos-cc.yaml holds 'checks: {smoke: true}'
     When I run "itos-cc tests smoke check"
     Then it exits with code 1
     And the problem is "smoke.missing", with file "pay.feature"
@@ -283,6 +284,7 @@ Feature: Tests: which tests a project's CI runs, whatever the language
         Scenario: Removing an item later
           When I remove an item
       """
+    And itos-cc.yaml holds 'checks: {smoke: true}'
     When I run "itos-cc tests smoke check"
     Then it exits with code 1
     And the problem is "smoke.missing", with file "cart.feature"
@@ -303,6 +305,7 @@ Feature: Tests: which tests a project's CI runs, whatever the language
         Scenario: Removing an item later
           When I remove an item
       """
+    And itos-cc.yaml holds 'checks: {smoke: true}'
     When I run "itos-cc tests smoke check"
     Then it exits with code 1
     And the problem is "smoke.wip", with file and line
@@ -351,6 +354,7 @@ Feature: Tests: which tests a project's CI runs, whatever the language
 
       func TestPay(t *testing.T) {}
       """
+    And itos-cc.yaml holds 'checks: {smoke: true}'
     When I run "itos-cc tests smoke check"
     Then it exits with code 1
     And the problem is "smoke.missing", with file "./pay"
@@ -414,6 +418,7 @@ Feature: Tests: which tests a project's CI runs, whatever the language
         Scenario: Adding an item
           When I add an item
       """
+    And itos-cc.yaml holds 'checks: {smoke: true}'
     When I run "itos-cc tests smoke check --features specs"
     Then it exits with code 1
     And the problem is "smoke.missing", with file "cart.feature"
@@ -438,6 +443,7 @@ Feature: Tests: which tests a project's CI runs, whatever the language
           - id: "@ID-CART-01"
             why: the cart's one central path
       """
+    And itos-cc.yaml holds 'checks: {smoke: true}'
     When I run "itos-cc tests smoke check --json"
     Then it exits with code 1
     And the problem is "smoke.missing", with file "cart.feature"
@@ -470,6 +476,7 @@ Feature: Tests: which tests a project's CI runs, whatever the language
         Scenario: Not built yet
           When it is built
       """
+    And itos-cc.yaml holds 'checks: {smoke: true}'
     When I run "itos-cc tests smoke check --json"
     Then it exits with code 1
     And its problems in --json are:
@@ -499,7 +506,7 @@ Feature: Tests: which tests a project's CI runs, whatever the language
   # finding stay as they are, and a wrong command line or a file that cannot
   # be read still fails. Before the slice the file refuses the key and the
   # check has no --report-only.
-  @ID-TESTS-313 @slice-113 @wip
+  @ID-TESTS-313 @slice-113
   Scenario Outline: The smoke set's findings fail only when declared and not reported alone
     Given "features/cart.feature" holds:
       """
@@ -528,7 +535,7 @@ Feature: Tests: which tests a project's CI runs, whatever the language
       | checks: {smoke: false} |               | 0    | true  |
       | checks: {}             |               | 0    | true  |
 
-  @ID-TESTS-314 @slice-113 @wip
+  @ID-TESTS-314 @slice-113
   Scenario Outline: A Go package with no smoke test follows the same rule
     Given "go.mod" holds:
       """
@@ -555,7 +562,7 @@ Feature: Tests: which tests a project's CI runs, whatever the language
       | checks: {smoke: true} | --report-only | 0    |
       | checks: {}            |               | 0    |
 
-  @ID-TESTS-315 @slice-113 @wip
+  @ID-TESTS-315 @slice-113
   Scenario: A passing declared smoke set stays a pass
     Given "features/cart.feature" holds:
       """
@@ -570,7 +577,7 @@ Feature: Tests: which tests a project's CI runs, whatever the language
     Then it exits with code 0
     And its standard output says "smoke set complete: 1 feature file, 1 scenario, 0 unit tests"
 
-  @ID-TESTS-316 @slice-113 @wip
+  @ID-TESTS-316 @slice-113
   Scenario: --report-only does not pass a config that cannot be read
     Given itos-cc.yaml holds 'checks: {smoke: 3}'
     When I run "itos-cc tests smoke check --report-only --json"
