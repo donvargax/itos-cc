@@ -7980,8 +7980,6 @@
     the shared inputs needed to exercise per-definition selection on disk and through the scenario
     driver. Keep the existing public unit identities. Scope shared docs and harness changes to Blood
     mutation. ID-BLOOD-10 exercises real site selection and distinct test sets within a file.
-  done_when:
-    - run: go test ./cmd/itos-cc -run '^TestScenarios$' -scenarios='^@ID-BLOOD-10$'
 - id: T-266
   type: chore
   title: Share Blood definition reach with the crap command

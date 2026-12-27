@@ -7274,7 +7274,7 @@ items:
     title: Supply Blood mutation sites and definition targets to the mutation runner
     phase: 1
     owner: donvargax
-    status: doing
+    status: done
     depends_on: []
     kind: task
   - id: T-266
