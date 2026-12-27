@@ -7512,6 +7512,7 @@ Feature: Mutation testing
     @slice-115 @ID-MUT-456
     Scenario Outline: A warning stops no fail-fast run
       Given a project with two distinct mutants that survive their tests
+      And itos-cc makes counted runs on this system
       And itos-cc.yaml holds '<config>'
       When I run "itos-cc mutation run --workers 1 --fail-fast --json main.go <flags>"
       Then the exit code is <code>
