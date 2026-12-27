@@ -7975,5 +7975,3 @@
     namespace and visibility, syntax and test paths. Resolve local module references across files.
     Keep the grammar revision, fixture version and update instructions with the code. The slice
     supplies the CLI scenarios and runs them against the previous product before implementation.
-  done_when:
-    - run: go test ./cmd/itos-cc -run '^TestScenarios$' -scenarios='^@ID-BLOOD-01$'

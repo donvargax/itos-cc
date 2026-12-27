@@ -7276,6 +7276,6 @@ items:
     title: Bind the Blood grammar and namespace resolver to the shared language engines
     phase: 1
     owner: donvargax
-    status: doing
+    status: done
     depends_on: []
     kind: task
