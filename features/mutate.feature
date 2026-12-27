@@ -7763,6 +7763,7 @@ Feature: Mutation testing
     @slice-117 @ID-BLOOD-17 @in-process-only
     Scenario: A named site runs only the tests that reach its definition
       Given a Blood cart whose test runner says which tests reach each definition
+      And itos-cc makes counted runs on this system
       And the cart is committed
       When I run "itos-cc mutation run --json --workers 1 --site cart.blood:9:16 --site cart.blood:17:7"
       Then the named Blood sites are "survived" and "killed"
