@@ -7368,3 +7368,43 @@ items:
     status: done
     depends_on: []
     kind: task
+  - id: adopt-test-strategy
+    title: Bring itos-cc’s own tests into line with the documented test strategy
+    phase: 1
+    owner: null
+    status: todo
+    depends_on: []
+    kind: idea
+    why: >
+      Done when a full itos-cc tests strategy run in CI on this repository reports no gaps,
+      docs/engineering.md carries the same Tests section as the templates, and AGENTS.md points to
+      that section. Read the findings even on exit 0. Keep the report advisory. Add no guard,
+      refusal, exact-match check or new build failure. On 2026-12-27 at 4d6e1911, itos-cc v0.78.0
+      tests strategy --scenarios '^@ID-CRAP-(03|06|07|09)$' --unit-run
+      '^TestRunScoresAndRecordsEveryFunction$' --json found 1,140 rows supported by both drivers,
+      215 binary only and 37 in process only (183 one-way IDs). Four rows passed on each driver in
+      the sample. Of 13 domain packages, two had plain properties only and 11 had none. No stateful
+      properties were detected. Only 28 of 40 ports showed contracts on both adapters. The report
+      flagged 623 examples without a written reason. Sample coverage was 2.5% from scenarios and
+      8.1% combined. All 80 package comparisons were partial, six with lines reached only by
+      examples. These figures cannot set floors or justify deletions. Today docs/engineering.md
+      prescribes domain unit tests. tools/bin/domain-coverage measures each domain package’s own
+      tests against 80% (see domain-coverage-vs-scenarios). Nightly combines coverage in memory for
+      crap alone. tools/bin/assemble generates features/steps_gen.go. Use shared tooling for step
+      registration and measurement. Put missing measurements in itos-cc commands. Use no
+      repository-local tools or scripts for this work. Apply the strategy now to new and changed
+      code. Most tests are end-to-end Gherkin scenarios selected by ID. Run every scenario from one
+      set of features and steps both in process with fakes and against the built program with real
+      dependencies. Tag any one-way limitation while resolving it and never copy a scenario. Allow
+      only five other kinds of test. Use stateful properties for domain behaviour and plain
+      properties for pure calculations. Run one contract suite per port against both fake and real
+      adapter as the only integration tests. Document on each example unit test what no scenario or
+      property can reach. Keep failing property cases as fixed regressions. Keep architecture
+      checks. Prefer stateful fakes and assert on state. Use stubs for one-off answers or errors and
+      spies only for outgoing commands confined by an architecture check. No mocks. Build once with
+      coverage for all binary scenarios. Report scenario-only and combined coverage per package and
+      overall. Only scenarios count toward floors, including domain and ports. Start each package at
+      its measured scenario figure and raise it toward 80%. Replace existing unit tests package by
+      package with scenarios or properties. Delete examples only when the complete package
+      comparison lists no source line covered solely by examples. Existing nightly mutation runs
+      report losses afterwards. No mutation comparison per deletion.
