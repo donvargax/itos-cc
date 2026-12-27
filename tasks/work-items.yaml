@@ -7180,8 +7180,8 @@ items:
   - id: slice-112
     title: Use the configured CRAP threshold by default and allow --report-only
     phase: 1
-    owner: null
-    status: todo
+    owner: donvargax
+    status: doing
     depends_on: []
     kind: slice
     why: >
