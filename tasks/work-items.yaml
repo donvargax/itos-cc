@@ -7235,13 +7235,9 @@ items:
     title: Run only Blood tests reaching the definition under mutation
     phase: 1
     owner: donvargax
-    status: doing
+    status: done
     depends_on: [slice-116]
     kind: slice
-    why: >
-      Use the Blood test runner to identify which tests reach each mutated definition and run only
-      those tests. Distinguish no reaching tests from a failed measurement. Preserve the configured
-      findings policy and --report-only.
   - id: slice-118
     title: Show complexity times test reach for Blood in crap
     phase: 1
