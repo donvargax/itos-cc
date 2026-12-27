@@ -3,7 +3,7 @@
   "file": "internal/release/build.go",
   "language": "go",
   "tests": {
-    "internal/release/release_test.go": "3070d84f5946135323b3e32f57c61caf34f2c35a4da082022f3d8da3fb6faea9",
+    "internal/release/release_test.go": "28f953ff5e916f395c8f2a3cbbb89669c9e7999b2397b28d097070dbc5dc66c4",
     "tools/bin/release-notes/main_test.go": "d5210d4264a4d515650a9468f2b0b344ce91adfc4680ab3a47958a6afa9fcf4c",
     "tools/bin/release-version/main_test.go": "66dec11c9c18f9edd28147ff89c98ed820752a88e7efedfca11c5f631d45ff99"
   },
@@ -239,16 +239,16 @@
     {
       "namespace": "github.com/donvargax/itos-cc/internal/release",
       "name": "goIn",
-      "hash": "d16e9bfa1462939c",
-      "start_line": 154,
-      "end_line": 168,
+      "hash": "25a06f4628aa4fd8",
+      "start_line": 156,
+      "end_line": 170,
       "killed": 3,
       "survived": 0,
       "uncovered": 0,
       "sites": 3,
       "mutants": [
         {
-          "line": 158,
+          "line": 160,
           "column": 10,
           "offset": 185,
           "original": "!=",
@@ -256,7 +256,7 @@
           "outcome": "killed"
         },
         {
-          "line": 159,
+          "line": 161,
           "column": 36,
           "offset": 228,
           "original": "+",
@@ -264,7 +264,7 @@
           "outcome": "killed"
         },
         {
-          "line": 164,
+          "line": 166,
           "column": 9,
           "offset": 335,
           "original": "!=",
@@ -277,15 +277,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/release",
       "name": "extract",
       "hash": "eb830c4ae00e4903",
-      "start_line": 172,
-      "end_line": 191,
+      "start_line": 174,
+      "end_line": 193,
       "killed": 3,
       "survived": 1,
       "uncovered": 0,
       "sites": 4,
       "mutants": [
         {
-          "line": 177,
+          "line": 179,
           "column": 9,
           "offset": 184,
           "original": "!=",
@@ -293,7 +293,7 @@
           "outcome": "killed"
         },
         {
-          "line": 180,
+          "line": 182,
           "column": 29,
           "offset": 237,
           "original": "!=",
@@ -301,7 +301,7 @@
           "outcome": "killed"
         },
         {
-          "line": 184,
+          "line": 186,
           "column": 14,
           "offset": 305,
           "original": "!=",
@@ -309,7 +309,7 @@
           "outcome": "survived"
         },
         {
-          "line": 187,
+          "line": 189,
           "column": 28,
           "offset": 379,
           "original": "!=",
@@ -321,34 +321,34 @@
     {
       "namespace": "github.com/donvargax/itos-cc/internal/release",
       "name": "untar",
-      "hash": "151666b90711c7e5",
-      "start_line": 195,
-      "end_line": 221,
+      "hash": "d00eea9f1582770e",
+      "start_line": 199,
+      "end_line": 226,
       "killed": 3,
       "survived": 0,
       "uncovered": 0,
       "sites": 3,
       "mutants": [
         {
-          "line": 202,
+          "line": 207,
           "column": 10,
-          "offset": 164,
+          "offset": 197,
           "original": "!=",
           "replacement": "==",
           "outcome": "killed"
         },
         {
-          "line": 205,
+          "line": 210,
           "column": 6,
-          "offset": 196,
+          "offset": 229,
           "original": "!",
           "replacement": "",
           "outcome": "killed"
         },
         {
-          "line": 217,
+          "line": 222,
           "column": 10,
-          "offset": 607,
+          "offset": 640,
           "original": "!=",
           "replacement": "==",
           "outcome": "killed"
@@ -359,15 +359,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/release",
       "name": "write",
       "hash": "44483a3f8aa48fdc",
-      "start_line": 223,
-      "end_line": 236,
+      "start_line": 228,
+      "end_line": 241,
       "killed": 3,
       "survived": 0,
       "uncovered": 0,
       "sites": 3,
       "mutants": [
         {
-          "line": 224,
+          "line": 229,
           "column": 56,
           "offset": 118,
           "original": "!=",
@@ -375,7 +375,7 @@
           "outcome": "killed"
         },
         {
-          "line": 228,
+          "line": 233,
           "column": 9,
           "offset": 222,
           "original": "!=",
@@ -383,7 +383,7 @@
           "outcome": "killed"
         },
         {
-          "line": 231,
+          "line": 236,
           "column": 34,
           "offset": 280,
           "original": "!=",

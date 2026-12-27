@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "file": "internal/lang/blood/binding.go",
+  "language": "go",
+  "tests": {
+    "internal/lang/blood_targets_test.go": "135b0d2978104dbc705cd4ace06d8bf9082a40d9407d9ad3d72b9b173c3c5d7c",
+    "internal/lang/dart_test.go": "3e7eabe43f0a7dc9eff34a3d7f0552d69301971cf0cbd1f1693275498c5e3690",
+    "internal/lang/fingerprint_test.go": "d9d19bcbb5523cf591a37c17e6dd11805ef7dc9e9ff95a05aa9196539733f8ad",
+    "internal/lang/gopackages_test.go": "91191d3409ba351d3d484c6b4f61eee3594b8a76fd1cf4bbe53f478ba92b8934",
+    "internal/lang/http_test.go": "3d1b0c12a824e4854c4842804ccc1a12be2bb16c295c8a6eadc8fb7d868aa830",
+    "internal/lang/lang_test.go": "c5bccd370a3600be38f431641dc4c2b0aac9ba7a5dc51fb9f50650eb83d94a79",
+    "internal/lang/namespace_test.go": "cee26183535b1360f8bc54e221f261b8827b0ec78d236db594877fe57dc24acd",
+    "internal/lang/statement_test.go": "b2c75e35a62b40ed8438b59fe7a07517adafd739b8ee1164ee07374fb5ff9c4c"
+  },
+  "units": [
+    {
+      "namespace": "github.com/donvargax/itos-cc/internal/lang/blood",
+      "name": "Language",
+      "hash": "e1d6a1d6f3b198ca",
+      "start_line": 22,
+      "end_line": 22,
+      "killed": 0,
+      "survived": 0,
+      "uncovered": 0,
+      "sites": 0,
+      "mutants": []
+    }
+  ]
+}

@@ -3,7 +3,7 @@
   "file": "internal/release/releasetest/releasetest.go",
   "language": "go",
   "tests": {
-    "internal/release/release_test.go": "3070d84f5946135323b3e32f57c61caf34f2c35a4da082022f3d8da3fb6faea9",
+    "internal/release/release_test.go": "28f953ff5e916f395c8f2a3cbbb89669c9e7999b2397b28d097070dbc5dc66c4",
     "tools/bin/release-notes/main_test.go": "d5210d4264a4d515650a9468f2b0b344ce91adfc4680ab3a47958a6afa9fcf4c",
     "tools/bin/release-version/main_test.go": "66dec11c9c18f9edd28147ff89c98ed820752a88e7efedfca11c5f631d45ff99"
   },
