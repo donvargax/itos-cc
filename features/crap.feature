@@ -151,3 +151,95 @@ Feature: CRAP scores
     When I run "itos-cc crap"
     Then stderr says "itos-cc: no source files to score"
     And the exit code is 0
+
+  # slice-112 (#133, the person 2026-12-26): what itos-cc.yaml declares is
+  # held, --report-only is the one switch that warns, and with nothing
+  # declared crap only measures. checks.crap_threshold is the declared rule:
+  # a score strictly above it fails, 0 is a threshold and no key is none.
+  # --threshold N is a one-run declaration over the file, as coverage floors
+  # --floor is. --report-only keeps the score and the finding and exits 0,
+  # while coverage that could not be measured keeps its status, since the
+  # threshold cannot be checked for it. --top only limits the display.
+  # Before the slice the file refuses the key and crap has no --report-only.
+  @slice-112 @ID-CRAP-16 @wip
+  Scenario: A declared threshold is held with no flag
+    Given a function scores 42.0
+    And itos-cc.yaml holds 'checks: {crap_threshold: 30}'
+    When I run "itos-cc crap"
+    Then stderr says "itos-cc: board#place scores 42.0, above the threshold 30.0. Cover it with tests or split it."
+    And the exit code is 1
+
+  @slice-112 @ID-CRAP-17 @wip
+  Scenario: --report-only warns about a declared threshold
+    Given a function scores 42.0
+    And itos-cc.yaml holds 'checks: {crap_threshold: 30}'
+    When I run "itos-cc crap --report-only --json"
+    Then the exit code is 0
+    And its JSON output has "ok" equal to true
+    And its JSON output has "problems.0.rule" equal to "crap.threshold"
+    And its JSON output has "problems.0.threshold" equal to 30
+
+  @slice-112 @ID-CRAP-18 @wip
+  Scenario: With no declared threshold crap only measures
+    Given a function scores 42.0
+    When I run "itos-cc crap --report-only"
+    Then the exit code is 0
+    And its error output does not say "above the threshold"
+    When I run "itos-cc crap"
+    Then the exit code is 0
+    And its error output does not say "above the threshold"
+
+  @slice-112 @ID-CRAP-19 @wip
+  Scenario Outline: --threshold declares the run's threshold over the file, and 0 is one
+    Given a function scores 42.0
+    And itos-cc.yaml holds 'checks: {crap_threshold: <declared>}'
+    When I run "itos-cc crap <flags>"
+    Then the exit code is <code>
+
+    Examples:
+      | declared | flags                          | code |
+      | 30       | --threshold 500                | 0    |
+      | 500      | --threshold 30                 | 1    |
+      | 500      |                                | 0    |
+      | 0        |                                | 1    |
+      | 30       | --threshold 30 --report-only   | 0    |
+      | 500      | --threshold 30 --report-only   | 0    |
+
+  @slice-112 @ID-CRAP-20 @wip
+  Scenario: A score that ties the declared threshold passes
+    Given a function scores 42.0
+    And itos-cc.yaml holds 'checks: {crap_threshold: 42}'
+    When I run "itos-cc crap --top 1"
+    Then its error output says "board#score scores"
+    And its error output does not say "board#place scores"
+    And the exit code is 1
+
+  @slice-112 @ID-CRAP-21 @wip
+  Scenario Outline: --report-only does not pass a threshold coverage could not check
+    Given a project whose <problem>
+    And "board/itos-cc.yaml" holds:
+      """
+      checks: {crap_threshold: 30}
+      """
+    And "web/itos-cc.yaml" holds:
+      """
+      checks: {crap_threshold: 30}
+      """
+    When I run "itos-cc crap --report-only --json"
+    Then the problem is "<rule>"
+    And the exit code is <code>
+
+    Examples:
+      | problem                                         | rule                       | code |
+      | tests do not compile                            | coverage.measured-nothing  | 1    |
+      | coverage tool is not installed                  | coverage.tool-missing      | 82   |
+      | report is missing, with --use-existing-coverage | coverage.no-report         | 82   |
+
+  @slice-112 @ID-CRAP-22 @wip
+  Scenario: A threshold that is no number is refused with an example
+    Given a function scores 42.0
+    And itos-cc.yaml holds 'checks: {crap_threshold: high}'
+    When I run "itos-cc crap --report-only --json"
+    Then the problem is "config.invalid"
+    And its fix says "checks: {crap_threshold: 30}"
+    And the exit code is 80
