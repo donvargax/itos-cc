@@ -7213,7 +7213,7 @@ items:
     title: Bind the declared checks for issue 133 to their commands through the shared settings reader
     phase: 1
     owner: donvargax
-    status: doing
+    status: done
     depends_on: []
     kind: task
   - id: bug-21

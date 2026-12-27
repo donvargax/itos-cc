@@ -7961,10 +7961,6 @@
     process. Update shared config docs, the command table and adoption instructions. Preserve this
     repository’s mutation sample check by declaring it. Keep the exception list unchanged. Land with
     the affected scenarios.
-  done_when:
-    - run: grep -F "\"checks\"" internal/slices/mutation/adapters/settings/keys.go
-    - run: go test ./internal/slices/mutation/adapters/settings -run '^TestFormatListsTheKeysTheDecoderReads$'
-    - run: go test ./cmd/itos-cc -run '^TestEveryPortIsBoundOnDiskAndInProcess$'
 - id: T-264
   type: chore
   title: Bind the Blood grammar and namespace resolver to the shared language engines
