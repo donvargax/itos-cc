@@ -7318,3 +7318,19 @@ items:
       additions within version 1 until itos-cc 1.0. The checks mapping shipped in v0.75.0 under
       version 1. Explain when a new version is needed and how existing settings files continue to
       work.
+  - id: bug-23
+    title: crap --report-only should warn and exit 0 when a measurement tool is missing
+    phase: 1
+    owner: null
+    status: todo
+    depends_on: []
+    kind: bug
+    why: >
+      In v0.77.0, set checks.crap_threshold to 30 in itos-cc.yaml and run itos-cc crap --report-only
+      on a Blood package with blood absent from PATH. It exits 82, just as it does without the flag.
+      ID-BLOOD-25 currently expects this failure. With --report-only, warn that Blood test reach was
+      not measured because blood is missing and exit 0. Keep reach unknown, never zero, and retain
+      the reason in the JSON unmeasured list. Without --report-only, a threshold still makes the
+      missing tool a failure. Apply the same rule to missing coverage tools. With the same
+      threshold, Python also exits 82 (coverage.tool-missing), while a missing go executable gives
+      exit 1 (coverage.measured-nothing). Both fail even with --report-only.
