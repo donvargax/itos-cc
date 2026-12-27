@@ -319,3 +319,5 @@ func windowsName(rel string) string {
 	}
 	return strings.ReplaceAll(rel, "/", `\`)
 }
+
+func (p ports) CrapThreshold(context.Context) (*float64, error) { return nil, nil }

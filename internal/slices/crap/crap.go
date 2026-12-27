@@ -62,7 +62,8 @@ type CLI struct {
 	AllTests            bool     `name:"all-tests" help:"run the whole test suite, integration and end-to-end tests included"`
 	CoverageCommand     string   `name:"coverage-command" placeholder:"CMD" help:"run this shell command instead of the per-language commands (with --coverage-report)"`
 	CoverageReport      []string `name:"coverage-report" placeholder:"FILE" sep:"none" help:"read this LCOV, Go cover profile, or JaCoCo XML report"`
-	Threshold           *float64 `placeholder:"N" help:"say no (exit 1) when a function scores above N"`
+	Threshold           *float64 `placeholder:"N" help:"say no (exit 1) when a function scores above N; overrides checks.crap_threshold"`
+	ReportOnly          bool     `name:"report-only" help:"report functions above the threshold without failing on them"`
 	Top                 int      `placeholder:"N" help:"print only the N worst functions"`
 	JSON                bool     `name:"json" help:"print one JSON object on stdout instead of text (shape below)"`
 }
@@ -78,10 +79,16 @@ Scores each function: CRAP = CC² × (1 − coverage)³ + CC. 1–5 is low risk,
 tests with coverage unless told otherwise, prints the worst first, and writes
 .metrics/crap.json.
 
+A score above the threshold fails: checks.crap_threshold in itos-cc.yaml, or
+--threshold N for one run, over the file. A score equal to it passes, and 0 is
+a threshold. --report-only reports those functions and exits 0, so a project
+can adopt the threshold before it declares it. With no threshold, crap only
+measures.
+
 With paths or --changed, Go and TypeScript coverage runs only the tests that
 load those files; Python, Kotlin and Dart run their whole suite. A build root whose coverage could not be measured shows
-N/A, not 0%: a warning, and with --threshold a problem, since the threshold
-cannot be checked for it. A file no test loads is 0%, untested, when the
+N/A, not 0%: a warning, and with a threshold a problem, --report-only or not,
+since the threshold cannot be checked for it. A file no test loads is 0%, untested, when the
 coverage run for its language succeeded, even with paths that name it alone.
 
 The sources itos-cc.yaml's exclude names, globs from the project root such
@@ -91,20 +98,20 @@ as **/porttest/**, are left out, however they are chosen: a path or
    "end_line", "complexity", "coverage", "crap"}], "unmeasured": [{"dir",
    "language", "report", "cause", "reason"}]`,
 		Rules: []string{
-			"crap.threshold             a function scores above --threshold",
-			"coverage.measured-nothing  with --threshold, a coverage run measured none of its files",
-			"coverage.tool-missing      with --threshold, a tool coverage needs is not installed",
-			"coverage.no-report         with --threshold and --use-existing-coverage, no report measures the files",
-			"coverage.report-unreadable with --threshold, a --coverage-report cannot be read",
+			"crap.threshold             a function scores above the threshold",
+			"coverage.measured-nothing  with a threshold, a coverage run measured none of its files",
+			"coverage.tool-missing      with a threshold, a tool coverage needs is not installed",
+			"coverage.no-report         with a threshold and --use-existing-coverage, no report measures the files",
+			"coverage.report-unreadable with a threshold, a --coverage-report cannot be read",
 			"coverage.cleanup-failed    a coverage command's owned process group did not end by its deadline: process_group, command",
 			"interrupted                SIGINT or SIGTERM stopped it",
-			"config.invalid             itos-cc.yaml cannot be read: file, and key for an exclude glob",
+			"config.invalid             itos-cc.yaml cannot be read: file, and key where one is at fault",
 		},
 		Exits: []cli.Exit{
-			{Code: 0, Meaning: "success"},
-			{Code: 1, Meaning: "a function scores above --threshold, or with --threshold, the tests measured nothing"},
+			{Code: 0, Meaning: "success, functions above the threshold under --report-only included"},
+			{Code: 1, Meaning: "a function scores above the threshold, or with a threshold, the tests measured nothing"},
 			{Code: cli.CodeUsage, Meaning: "a usage or config error: a bad flag, path, or --coverage-report, or an itos-cc.yaml that cannot be read"},
-			{Code: cli.CodeEnvironment, Meaning: "with --threshold, a coverage tool or report is missing; --changed outside git"},
+			{Code: cli.CodeEnvironment, Meaning: "with a threshold, a coverage tool or report is missing; --changed outside git"},
 		},
 		Examples: []string{
 			"itos-cc crap --top 20",
@@ -137,6 +144,9 @@ type Handler struct {
 	Store        snapport.Store
 	Coverage     coverage.Measurer
 	Exclude      selection.Exclusion
+	// Declared is checks.crap_threshold, nil when the project declares
+	// none.
+	Declared *float64
 }
 
 // Ports are what the crap command reaches the world through, which cmd's
@@ -152,6 +162,7 @@ type Ports interface {
 	SnapshotStore() snapport.Store
 	CoverageMeasurer() coverage.Measurer
 	SelectionExclusion(ctx context.Context) (selection.Exclusion, error)
+	CrapThreshold(ctx context.Context) (*float64, error)
 }
 
 // NewHandler is the handler over p's tree, surroundings, store and coverage
@@ -163,7 +174,11 @@ func NewHandler(ctx context.Context, p Ports) (Handler, error) {
 	if err != nil {
 		return Handler{}, err
 	}
-	return Handler{Tree: p.SelectionTree(), Surroundings: p.LangSurroundings(), Store: p.SnapshotStore(),
+	declared, err := p.CrapThreshold(ctx)
+	if err != nil {
+		return Handler{}, err
+	}
+	return Handler{Declared: declared, Tree: p.SelectionTree(), Surroundings: p.LangSurroundings(), Store: p.SnapshotStore(),
 		Coverage: p.CoverageMeasurer(), Exclude: exclude}, nil
 }
 
@@ -247,10 +262,12 @@ type result struct {
 }
 
 // Run scores the functions the command line selects, through h and with
-// the context cmd made, and prints the worst first, or the object; with
-// --threshold it reports each function above it, and each build root or
-// report coverage did not measure, since the threshold cannot be checked
-// for it, and without it warns of those. A failure is reported with the
+// the context cmd made, and prints the worst first, or the object; with a
+// threshold, --threshold or else the declared checks.crap_threshold, it
+// reports each function above it, which --report-only keeps without
+// failing on it, and each build root or report coverage did not measure,
+// since the threshold cannot be checked for it, and without one it warns
+// of those. A failure is reported with the
 // empty object. It returns the exit code the UI gives it.
 func (c CLI) Run(ctx context.Context, ui *cli.UI, h Handler) int {
 	out := result{Entries: []domain.Entry{}, Unmeasured: []coverage.Unmeasured{}}
@@ -287,7 +304,11 @@ func (c CLI) Run(ctx context.Context, ui *cli.UI, h Handler) int {
 	if !c.JSON {
 		printTable(ui, worst)
 	}
-	if c.Threshold == nil {
+	declared := c.Threshold
+	if declared == nil {
+		declared = h.Declared
+	}
+	if declared == nil {
 		// A coverage command whose owned group did not end is a problem
 		// with or without one (ADR-0021).
 		var problems []*cli.Problem
@@ -310,16 +331,18 @@ func (c CLI) Run(ctx context.Context, ui *cli.UI, h Handler) int {
 	for _, m := range out.Unmeasured {
 		problems = append(problems, ui.Problems(m)...)
 	}
-	threshold := *c.Threshold
+	threshold := *declared
 	for _, e := range domain.Worst(found.Entries) {
 		if e.CRAP == nil || *e.CRAP <= threshold {
 			continue
 		}
-		problems = append(problems, cli.NewProblem(cli.CodeNo, "crap.threshold",
+		above := cli.NewProblem(cli.CodeNo, "crap.threshold",
 			fmt.Sprintf("%s#%s scores %.1f, above the threshold %.1f", e.Namespace, e.Name, *e.CRAP, threshold),
 			"Cover it with tests or split it.").
 			With("file", ui.Show(e.File).System()).With("line", e.StartLine).With("function", e.Namespace+"#"+e.Name).
-			With("crap", *e.CRAP).With("threshold", threshold))
+			With("crap", *e.CRAP).With("threshold", threshold)
+		above.Advisory = c.ReportOnly
+		problems = append(problems, above)
 	}
 	return ui.Emit(c.JSON, out, problems)
 }
