@@ -38,6 +38,7 @@ Feature: Fuzz: run every Go fuzz target for a bounded time
         | package | target     | fails with                       |
         | codec   | FuzzDecode | go test fuzz v1\nint(7)  |
         | parse   | FuzzParse  |                                  |
+      And itos-cc.yaml holds 'checks: {fuzz: true}'
       When I run "itos-cc fuzz run"
       Then the exit code is 1
       And its standard output says "FAIL example.com/fuzzed/codec FuzzDecode (1s)"
@@ -54,6 +55,7 @@ Feature: Fuzz: run every Go fuzz target for a bounded time
         | package | target     | fails with                      |
         | codec   | FuzzDecode | go test fuzz v1\nint(7) |
         | parse   | FuzzParse  |                                 |
+      And itos-cc.yaml holds 'checks: {fuzz: true}'
       When I run "itos-cc fuzz run --fuzztime 5s --json"
       Then the exit code is 1
       And its JSON output has "fuzztime" equal to "5s"
@@ -79,6 +81,7 @@ Feature: Fuzz: run every Go fuzz target for a bounded time
         """
         an earlier finding
         """
+      And itos-cc.yaml holds 'checks: {fuzz: true}'
       When I run "itos-cc fuzz run --findings findings.txt"
       Then the exit code is 1
       And the file "findings.txt" says:
@@ -112,6 +115,7 @@ Feature: Fuzz: run every Go fuzz target for a bounded time
     @slice-98 @ID-FUZZ-07 @binary-only
     Scenario: A real go test -fuzz finds the failing input and writes it as a seed
       Given the Go module "crashy" with a target that passes and one that fails on any input
+      And itos-cc.yaml holds 'checks: {fuzz: true}'
       When I run "itos-cc fuzz run --fuzztime 1s"
       Then the exit code is 1
       And its standard output says "ok   crashy FuzzSteady ("
@@ -128,7 +132,7 @@ Feature: Fuzz: run every Go fuzz target for a bounded time
     # measures (no declaration). --findings is written as before. A failure to
     # run the tool or to write the findings still fails. Before the slice the
     # file refuses the key and fuzz run has no --report-only.
-    @slice-114 @ID-FUZZ-08 @in-process-only @wip
+    @slice-114 @ID-FUZZ-08 @in-process-only
     Scenario Outline: A failing target is shown, and fails only when declared and not reported alone
       Given the Go module "example.com/fuzzed" has these fuzz targets:
         | package | target     | fails with              |
@@ -158,7 +162,7 @@ Feature: Fuzz: run every Go fuzz target for a bounded time
         | checks: {fuzz: false} |              | 0    |
         | checks: {}           |               | 0    |
 
-    @slice-114 @ID-FUZZ-09 @in-process-only @wip
+    @slice-114 @ID-FUZZ-09 @in-process-only
     Scenario: A warned run's JSON is true about the status it ends with
       Given the Go module "example.com/fuzzed" has these fuzz targets:
         | package | target     | fails with              |
@@ -170,7 +174,7 @@ Feature: Fuzz: run every Go fuzz target for a bounded time
       And its JSON output has "summary.failed" equal to 1
       And the problem is "fuzz.failed", with argument "FuzzDecode"
 
-    @slice-114 @ID-FUZZ-10 @in-process-only @wip
+    @slice-114 @ID-FUZZ-10 @in-process-only
     Scenario: Findings that cannot be written still fail a warned run
       Given the Go module "example.com/fuzzed" has these fuzz targets:
         | package | target     | fails with              |

@@ -44,6 +44,8 @@ target of one package at a time, so fuzz run runs each one in turn.`, Examples: 
 type Handler struct {
 	Toolchain domain.Toolchain
 	Findings  domain.Findings
+	// FuzzHeld is checks.fuzz.
+	FuzzHeld func(ctx context.Context) (bool, error)
 }
 
 // Ports are what the fuzz group reaches the world through, which cmd's
@@ -51,9 +53,10 @@ type Handler struct {
 type Ports interface {
 	FuzzToolchain() domain.Toolchain
 	FuzzFindings() domain.Findings
+	FuzzHeld(ctx context.Context) (bool, error)
 }
 
 // NewHandler is the handler over p's ports.
 func NewHandler(_ context.Context, p Ports) (Handler, error) {
-	return Handler{Toolchain: p.FuzzToolchain(), Findings: p.FuzzFindings()}, nil
+	return Handler{Toolchain: p.FuzzToolchain(), Findings: p.FuzzFindings(), FuzzHeld: p.FuzzHeld}, nil
 }

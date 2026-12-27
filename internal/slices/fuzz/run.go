@@ -15,9 +15,11 @@ import (
 // Run is fuzz run's command line.
 type Run struct {
 	Fuzztime time.Duration `name:"fuzztime" default:"60s" placeholder:"DURATION" help:"how long each target is fuzzed, as go test -fuzztime takes it"`
-	Findings string        `name:"findings" placeholder:"FILE" help:"append a 'fuzz input: PATH' line for each failing input to FILE"`
-	JSON     bool          `name:"json" help:"print one JSON object on stdout instead of text (shape below)"`
-	Packages []string      `arg:"" optional:"" name:"PACKAGES" help:"the packages to fuzz, as go list names them; the module's own, ./..., by default"`
+	// ReportOnly reports failed targets without failing on them.
+	ReportOnly bool     `name:"report-only" help:"report failed targets without failing on them"`
+	Findings   string   `name:"findings" placeholder:"FILE" help:"append a 'fuzz input: PATH' line for each failing input to FILE"`
+	JSON       bool     `name:"json" help:"print one JSON object on stdout instead of text (shape below)"`
+	Packages   []string `arg:"" optional:"" name:"PACKAGES" help:"the packages to fuzz, as go list names them; the module's own, ./..., by default"`
 }
 
 // Contract is what fuzz run's help says beyond its flags.
@@ -35,18 +37,20 @@ under the package's testdata/fuzz: its path from the working directory, what
 it holds, and the line to commit it as a regression seed (git add its path).
 --findings appends a "fuzz input: PATH" line for each to a file, which a
 nightly's report can read. After every target has run the exit code is 1 if
-any failed. Fuzzing is bounded by --fuzztime alone, and is for a nightly job,
+any failed and itos-cc.yaml declares checks: {fuzz: true}; --report-only
+reports them and exits 0, as a run with nothing declared does. Fuzzing is bounded by --fuzztime alone, and is for a nightly job,
 not every push.`,
 		JSON: `"fuzztime", "targets": [{"package", "target", "outcome", "duration_ms", "inputs": [{"path", "contents"}]}], "summary": {"packages", "targets", "failed"}
    outcome is "ok" or "failed"`,
 		Rules: []string{
 			"fuzz.failed   a target failed: argument (the target), package",
 			"fuzz.no-go    no go tool on the PATH",
+			"config.invalid itos-cc.yaml cannot be read: file, and key where one is at fault",
 		},
 		Exits: []cli.Exit{
-			{Code: 0, Meaning: "every target ran and none failed, or there is none"},
-			{Code: cli.CodeNo, Meaning: "a target failed"},
-			{Code: cli.CodeUsage, Meaning: "a usage error"},
+			{Code: 0, Meaning: "every target ran and none failed, or there is none, or failures are only reported: --report-only, or no checks.fuzz"},
+			{Code: cli.CodeNo, Meaning: "a target failed, with checks.fuzz declared"},
+			{Code: cli.CodeUsage, Meaning: "a usage error, or itos-cc.yaml cannot be read"},
 			{Code: cli.CodeEnvironment, Meaning: "no go tool"},
 		},
 		Examples: []string{
@@ -77,6 +81,10 @@ func (c Run) Run(ctx context.Context, ui *cli.UI, h Handler) int {
 			printResult(ui, r)
 		}
 	}
+	held, err := h.FuzzHeld(ctx)
+	if err != nil {
+		return ui.Emit(c.JSON, out, ui.Problems(err))
+	}
 	results, err := domain.Run(ctx, h.Toolchain, c.Packages, c.Fuzztime, each)
 	out.Targets = results
 	if err != nil {
@@ -91,8 +99,10 @@ func (c Run) Run(ctx context.Context, ui *cli.UI, h Handler) int {
 			continue
 		}
 		out.Summary.Failed++
-		problems = append(problems, cli.NewProblem(cli.CodeNo, "fuzz.failed", fmt.Sprintf("%s of %s failed", r.Target, r.Package),
-			"Fix what its input shows, and commit the input as a regression seed.").With("argument", r.Target).With("package", r.Package))
+		failed := cli.NewProblem(cli.CodeNo, "fuzz.failed", fmt.Sprintf("%s of %s failed", r.Target, r.Package),
+			"Fix what its input shows, and commit the input as a regression seed.").With("argument", r.Target).With("package", r.Package)
+		failed.Advisory = c.ReportOnly || !held
+		problems = append(problems, failed)
 		for _, in := range r.Inputs {
 			lines.WriteString("fuzz input: " + in.Path + "\n")
 		}
@@ -100,7 +110,7 @@ func (c Run) Run(ctx context.Context, ui *cli.UI, h Handler) int {
 	out.Summary.Packages, out.Summary.Targets = len(packages), len(results)
 	if lines.Len() > 0 && c.Findings != "" {
 		if err := h.Findings.Append(c.Findings, lines.String()); err != nil {
-			return ui.Emit(c.JSON, out, []*cli.Problem{cli.Internal(err)})
+			return ui.Emit(c.JSON, out, append(problems, cli.Internal(err)))
 		}
 	}
 	if !c.JSON {
