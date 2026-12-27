@@ -132,7 +132,7 @@ so a misspelt key never passes for an option: its `key` is the path from
 the top (`mutation.exceptions[0].line_txt`), and its fix asks "Did you mean
 `line_text`?" naming each listed key at that place that starts with it or
 is within two edits of it, as the command line's "Did you mean" does, or
-else names the keys listed there (`version, exclude, mutation, tests, coverage, graph` at the top
+else names the keys listed there (`version, exclude, mutation, tests, coverage, graph, checks` at the top
 level). The keys are `version`, `exclude` and `mutation`, which holds
 `exceptions`, `tests` and `copy`. Remove or rename each key it does not
 list; releases older than this one ignore such a key.
@@ -260,6 +260,65 @@ itos-cc dry --changed             # changed files against the whole project
 itos-cc mutation run src/billing/invoice.ts
 itos-cc scrap --verbose
 ```
+
+### Declared checks
+
+One rule holds for every command. What `itos-cc.yaml` declares is enforced:
+a violation fails the command. What it does not declare is measured: the
+findings are reported and the command exits 0. `--report-only` turns every
+finding into a warning, declared ones included, and is the one switch that
+does.
+
+```yaml
+version: 1
+checks:
+  crap_threshold: 30      # a function scoring above it fails crap
+  smoke: true             # tests smoke check
+  fuzz: true              # fuzz run
+  mutation:
+    survivors: true       # mutation run and check
+    flaky: true           # mutation run and check
+    freshness: true       # mutation check: missing and stale results
+    uncovered: lines      # mutation run and check: functions or lines
+    sample: true          # mutation sample
+```
+
+A key left out declares nothing, and `false` is the same. To adopt a check,
+declare it and run the command with `--report-only` until it passes. An
+itos-cc older than these keys refuses them as `config.invalid`, so upgrade
+the binary before adding them.
+
+A broken tool, an unreadable `itos-cc.yaml`, a failed build or test
+preparation, an incomplete measurement, an interruption and a failed write
+fail as before, declared or not, `--report-only` or not.
+
+| Command | Declaration | With no declaration | `--report-only` | Fails whatever is declared |
+| --- | --- | --- | --- | --- |
+| `crap` | `checks.crap_threshold`, or `--threshold` for one run | scores reported, exit 0 | warns | coverage asked for that measured nothing, bad config |
+| `tests smoke check` | `checks.smoke` | missing and `@wip` scenarios reported, exit 0 | warns | malformed invocation, unreadable features |
+| `fuzz run` | `checks.fuzz` | failed targets reported, exit 0 | warns | a tool that will not run, findings that cannot be written |
+| `mutation run` | `checks.mutation.survivors`, `flaky`, `uncovered` (or `--fail-uncovered`); `mutation.exceptions` for a stale entry | findings reported, exit 0 | warns | failed baseline or trial, missing coverage asked for, stopped run |
+| `mutation check` | `checks.mutation.survivors`, `flaky`, `freshness`, `uncovered` (or `--fail-uncovered`); `mutation.exceptions` | findings reported, exit 0 | warns | missing or stale coverage evidence asked for, bad config |
+| `mutation sample` | `checks.mutation.sample` | mismatches and flaky outcomes reported, exit 0 | warns | failed baseline, bad config |
+| `coverage floors` | `coverage.floors` (or `--floor`) | figures reported, exit 0 | warns | coverage that cannot be measured |
+| `coverage changed` | none | reports the changed lines | no switch | coverage that cannot be measured |
+| `graph` | `graph.levels`, `graph.components`, `graph.baseline` | graph written, exit 0 | warns | unusable config or baseline |
+| `hot` | none | ranks files, exit 0 | no switch | not a git repository, bad input |
+| `dry` | none (`--threshold` filters by similarity) | duplicates reported, exit 0 | no switch | bad input |
+| `scrap` | none | advice reported, exit 0 | no switch | bad input |
+| `tests report` | none | reads a report, a failing one too, exit 0 | no switch | a report it cannot read |
+| `tests plan`, `units`, `mutation list`, `show`, `gaps`, `version`, `serve` | none | list, measure or serve | no switch | their own errors |
+| `mutation except` | none: it edits `itos-cc.yaml` | edits | no switch | a refused edit |
+
+**Upgrading.** Survivors, flaky mutants, missing and stale results, sample
+mismatches, failed smoke scenarios and failed fuzz targets no longer fail
+unless declared. To keep failing on them, set `survivors`, `flaky`,
+`freshness` and `sample` under `checks.mutation`, and `checks.smoke` and
+`checks.fuzz`, to `true`. `crap` fails only with `checks.crap_threshold` or
+`--threshold`. `--report-only` now warns about uncovered changed lines too:
+to block on the changed lines while survivors stay advisory, use
+`mutation run --since <base> --fail-uncovered=lines` with no `--report-only`
+and no `survivors` declaration, or set `checks.mutation.uncovered: lines`.
 
 ### coverage
 
@@ -512,7 +571,8 @@ run counts for nothing, and the tests under `integration_test/` and
 
 A build root whose coverage could not be measured (tests that do not
 compile, a missing tool, no report) shows `N/A`, not 0%, and is named on
-stderr. With `--threshold`, a function above it exits 1, and so does a
+stderr. With `--threshold`, or `checks.crap_threshold`, a function above it exits 1
+(`--report-only` warns instead), and so does a
 coverage run that measured nothing, such as tests that do not compile; a
 missing tool or report exits 82. A broken test setup never passes the gate.
 A file no test loads is untested, not unmeasured: when the coverage run for
@@ -561,8 +621,9 @@ itos-cc fuzz run --findings fuzz-findings.txt --json
 A failing target never stops the next. Each failing input is printed with its
 path, what it holds, and the line to commit it as a regression seed; `--findings
 FILE` appends a `fuzz input: PATH` line for each to a file a report can read,
-and `--json` lists them. The exit code is 1 once every target has run if any
-failed.
+and `--json` lists them. With `checks: {fuzz: true}`, the exit code is 1 once
+every target has run if any failed; `--report-only` warns instead, and without
+the declaration the failures are only reported.
 
 ### hot
 
@@ -1568,7 +1629,8 @@ scenario (not `@wip`) has no live `@smoke` scenario (`smoke.missing`), or a
 `@smoke` tag sits on a `@wip` scenario (`smoke.wip`). A project with no
 feature file needs a `//itoscc:smoke` test in every package with a unit test.
 `--json` prints the counts and the problems. There is no smoke file: itos-cc
-reads no `smoke.yaml`.
+reads no `smoke.yaml`. These problems fail the command where `checks.smoke` is
+declared and `--report-only` is not given.
 
 `itos-cc tests plan FROM TO [--shards N] [--timings FILE] [--prior-checks FILE]`
 plans the tests a change runs, from git alone: the smoke set (every live

@@ -10,6 +10,13 @@ version: 1
 # generator, whose own tests and CI's check that the file is current hold it.
 exclude: ["**/porttest/**", "features/**", "cmd/itos-cc/commands_gen.go"]
 
+# The findings that fail a command here (README, "Declared checks"). cd.yml's
+# sample of recorded results blocks a release on a mismatch. The code proof and
+# the nightly run with --report-only, so no rule for survivors is declared.
+checks:
+  mutation:
+    sample: true
+
 # The mutants no test can kill, each with why it changes no behaviour, so no
 # test could tell it from the code as it stands. Reviewed like the code it
 # excuses: mutation run and mutation check count a site listed here as
