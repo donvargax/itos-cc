@@ -63,6 +63,16 @@ func ChooseCommand(request CommandRequest, facts ToolFacts) Command {
 			// as it needs, and may need no flutter at all.
 			c.Ready = nil
 		}
+	case "blood":
+		// Its package, the folder its runner runs in; a verdict it cached is
+		// no run of a test.
+		c.Dir, c.Env = facts.Module, []string{"BLOOD_NO_VERDICT_CACHE=1"}
+		switch {
+		case request.All:
+			c.Args = []string{"blood", "test", "--json"}
+		case request.Shell == "":
+			c.PerDefinition = true
+		}
 	case "kotlin":
 		if facts.Runner == "mvn" {
 			c = mavenChoice(request, facts)

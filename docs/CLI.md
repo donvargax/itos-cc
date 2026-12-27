@@ -220,6 +220,7 @@ the command exits 0 (README, "Declared checks").
 | `tests.list-failed`          | 1    | mutation run; mutation check, sample and except when they date a kill by a fingerprint | `command`, `exit_code` |
 | `tests.coverage-failed`      | 1    | mutation run   | `command`, `exit_code`                                      |
 | `tests.selection-failed`     | 1    | mutation run, mutation sample | `ids`, `command`, `exit_code`                 |
+| `tests.reach-failed`         | 1    | mutation run, mutation sample | `command`                                     |
 | `serve.repo-unreadable`      | 80   | serve          | none                                                        |
 | `serve.port-in-use`          | 75   | serve          | `port`                                                      |
 | `mutation.cleanup-failed`    | 100  | mutation run   | `process_group`, `command`                                  |

@@ -6,6 +6,8 @@ import (
 	"testing"
 
 	"github.com/donvargax/itos-cc/internal/coverage"
+	covport "github.com/donvargax/itos-cc/internal/coverage/port"
+	reachporttest "github.com/donvargax/itos-cc/internal/coverage/port/porttest"
 	coverageporttest "github.com/donvargax/itos-cc/internal/coverage/porttest"
 	langport "github.com/donvargax/itos-cc/internal/lang/port"
 	langporttest "github.com/donvargax/itos-cc/internal/lang/port/porttest"
@@ -34,6 +36,7 @@ type ports struct {
 	toolchain    mutants.Toolchain
 	fingerprints mutants.Fingerprints
 	reach        mutants.Reach
+	staticReach  covport.StaticReach
 	workers      mutants.Workers
 	snapshots    mutants.MutationSnapshots
 	edits        mutants.SourceEdits
@@ -60,6 +63,7 @@ func (p ports) MutationHistory() mutants.History               { return p.histor
 func (p ports) MutationToolchain() mutants.Toolchain           { return p.toolchain }
 func (p ports) MutationFingerprints() mutants.Fingerprints     { return p.fingerprints }
 func (p ports) MutationReach() mutants.Reach                   { return p.reach }
+func (p ports) MutationStaticReach() covport.StaticReach       { return p.staticReach }
 func (p ports) MutationWorkers() mutants.Workers               { return p.workers }
 func (p ports) MutationSnapshots() mutants.MutationSnapshots   { return p.snapshots }
 func (p ports) MutationSourceEdits() mutants.SourceEdits       { return p.edits }
@@ -98,7 +102,7 @@ func TestNewHandlerIsBuiltOverItsPorts(t *testing.T) {
 		tree: &selporttest.Tree{}, surroundings: &langporttest.Surroundings{}, store: &snapporttest.Store{},
 		settings: &mutantstest.Settings{}, reader: &mutantstest.Snapshots{}, catalog: &mutantstest.Snapshots{},
 		presence: &mutantstest.SourceEdits{}, status: &mutantstest.SourceEdits{}, history: &mutantstest.History{},
-		toolchain: &mutantstest.Inputs{}, fingerprints: &mutantstest.Inputs{}, reach: &mutantstest.Inputs{},
+		toolchain: &mutantstest.Inputs{}, fingerprints: &mutantstest.Inputs{}, reach: &mutantstest.Inputs{}, staticReach: &reachporttest.StaticReach{},
 		workers: &mutantstest.Workers{}, snapshots: &mutantstest.Snapshots{}, edits: &mutantstest.SourceEdits{},
 		lister: &mutantstest.Lister{}, fresh: &mutantstest.Fresh{}, freshWorkers: &mutantstest.Workers{},
 		coverage: &coverageporttest.Measurer{}, cache: &coverageCache{}, platform: "plan9", dir: "/work",
@@ -117,7 +121,7 @@ func TestNewHandlerIsBuiltOverItsPorts(t *testing.T) {
 		{"Tree", h.Tree, p.tree}, {"Surroundings", h.Surroundings, p.surroundings}, {"Metrics", h.Metrics, p.store},
 		{"Settings", h.Settings, p.settings}, {"Store", h.Store, p.reader}, {"Catalog", h.Catalog, p.catalog},
 		{"Presence", h.Presence, p.presence}, {"Status", h.Status, p.status}, {"History", h.History, p.history},
-		{"Toolchain", h.Toolchain, p.toolchain}, {"Fingerprints", h.Fingerprints, p.fingerprints}, {"Reach", h.Reach, p.reach},
+		{"Toolchain", h.Toolchain, p.toolchain}, {"Fingerprints", h.Fingerprints, p.fingerprints}, {"Reach", h.Reach, p.reach}, {"StaticReach", h.StaticReach, p.staticReach},
 		{"Workers", h.Workers, p.workers}, {"Snapshots", h.Snapshots, p.snapshots}, {"SourceEdits", h.SourceEdits, p.edits},
 		{"TestLister", h.TestLister, p.lister}, {"Fresh", h.Fresh, p.fresh}, {"FreshWorkers", h.FreshWorkers, p.freshWorkers},
 		{"Coverage", h.Coverage, p.coverage}, {"CoverageCache", h.CoverageCache, p.cache}, {"Platform", h.Platform, p.platform}, {"Dir", h.Dir, p.dir},

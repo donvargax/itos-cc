@@ -30,7 +30,7 @@ func CheckParsed(ctx context.Context, f *lang.File, path string, opt CheckOption
 	if opt.Tests != nil {
 		paths = opt.Tests(path)
 	}
-	now, err := opt.Fingerprints.Tests(ctx, opt.Root, paths)
+	now, err := testHashes(ctx, opt.Fingerprints, opt.Root, path, paths)
 	if err != nil {
 		return result, err
 	}

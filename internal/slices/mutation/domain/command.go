@@ -22,11 +22,18 @@ type Command struct {
 	// which resolves a Flutter package's copy from the pub cache alone, so
 	// its tests run with --no-pub.
 	Ready []string
+	// Env are variables, NAME=value, its runs add to their environment.
+	Env []string
+	// PerDefinition says the command is chosen by the definition a mutant
+	// changes (slice-117): Root and Dir are a Blood package's, and the
+	// mutants of a definition run the tests Blood's runner says reach it
+	// (selectDefinitions). It has no Args of its own.
+	PerDefinition bool
 }
 
 // Key identifies a command for sharing one baseline between files.
 func (c Command) Key() string {
-	return c.Root + "\x00" + c.Dir + "\x00" + strings.Join(c.Args, "\x00") + c.Shell
+	return c.Root + "\x00" + c.Dir + "\x00" + strings.Join(c.Args, "\x00") + c.Shell + "\x00" + strings.Join(c.Env, "\x00")
 }
 
 func (c Command) String() string {
@@ -39,5 +46,5 @@ func (c Command) String() string {
 // RunsNothing says whether c runs no command at all: the own tests of a
 // Python, Kotlin or Dart file no test reaches.
 func (c Command) RunsNothing() bool {
-	return len(c.Args) == 0 && c.Shell == ""
+	return len(c.Args) == 0 && c.Shell == "" && !c.PerDefinition
 }

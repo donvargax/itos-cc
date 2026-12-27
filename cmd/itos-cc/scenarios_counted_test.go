@@ -42,7 +42,7 @@ func (m *memory) counted(dir string, tree *selporttest.Tree, inputs *mutantstest
 			History:  mutantstest.History{Root: root, Dir: dir, Repository: repository, Working: m.files},
 			Coverage: measurer, Commands: workers, Lister: lister, Tools: m.preparationTools(inputs),
 			DecodeConfig: decodeFreshSettings, DecodeChecks: decodeFreshChecks, Inputs: inputs, Tree: tree,
-			Measured: m.freshMeasured, Log: measurer.Log,
+			Measured: m.freshMeasured, Log: measurer.Log, StaticReach: m.staticReach(),
 		},
 		FreshWorkers: workers,
 		Repository: func(ctx context.Context) (string, error) {
@@ -149,6 +149,13 @@ func (m *memory) preparationTools(inputs *mutantstest.Inputs) []mutation.Prepara
 	for _, name := range hostTools {
 		if !leftOff(name, inputs.Without, inputs.Runtime.Platform) {
 			tools = append(tools, mutation.PreparationTool{Name: name, Path: filepath.Join(string(filepath.Separator)+"memory-host", "bin", name)})
+		}
+	}
+	// A Blood runner the scenario declared installed.
+	for _, runner := range m.blood {
+		if !runner.Missing {
+			tools = append(tools, mutation.PreparationTool{Name: "blood", Path: filepath.Join(string(filepath.Separator)+"memory-host", "bin", "blood")})
+			break
 		}
 	}
 	for _, path := range slices.Sorted(maps.Keys(m.files)) {

@@ -38,7 +38,7 @@ func plan(ctx context.Context, files []string, opt Options) ([]*Execution, error
 		if err := s.follow(ctx, opt, path, &snap); err != nil {
 			return states, err
 		}
-		s.tests, err = opt.Fingerprints.Tests(ctx, opt.Root, tests)
+		s.tests, err = testHashes(ctx, opt.Fingerprints, opt.Root, path, tests)
 		if err != nil {
 			return states, err
 		}
@@ -229,7 +229,13 @@ func markUncovered(ctx context.Context, states []*Execution, opt Options) error 
 	if opt.Coverage == nil && opt.Measurement == nil {
 		return nil
 	}
+	// A mutant whose tests are chosen by definition is judged by the
+	// runner's static reach, which measures no line (selectDefinitions).
 	var sources []string
+	states = slices.DeleteFunc(slices.Clone(states), func(s *Execution) bool { return s.commands != nil })
+	if len(states) == 0 {
+		return nil
+	}
 	for _, s := range states {
 		sources = append(sources, s.file.Path)
 	}

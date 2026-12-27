@@ -3,6 +3,7 @@ package lang
 import (
 	"context"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"unsafe"
 
@@ -62,7 +63,16 @@ func init() {
 				"boolean", "unit"),
 			Comments: set("line_comment", "doc_comment"),
 		},
-		Comment:  "//",
+		Comment: "//",
+		Mutations: Mutations{
+			Swaps:         swaps(map[string]string{"&&": "||", "||": "&&"}),
+			SwapParents:   set("binary_expr"),
+			Deletions:     set("!", "-"),
+			DeleteParents: set("unary_expr"),
+			Literals:      cLikeLiterals,
+			LiteralKinds:  set("true", "false", "number"),
+			Other:         bloodSuffixed,
+		},
 		Decision: bloodDecision,
 		IsTest:   bloodIsTest,
 	})
@@ -164,4 +174,21 @@ func bloodDecision(n *sitter.Node, src []byte) bool {
 func bloodIsTest(path string) bool {
 	base := strings.TrimSuffix(filepath.Base(path), ".blood")
 	return underDir(path, "test", "tests") || strings.HasSuffix(base, "_test") || strings.HasSuffix(base, "_tests")
+}
+
+// bloodSuffix is a 0 or 1 with a type suffix, as Blood writes them: 0u64,
+// 1_i32, 0.0 is not one.
+var bloodSuffix = regexp.MustCompile(`^([01])(_?(?:[iu](?:8|16|32|64|128|size)|f32|f64))$`)
+
+// bloodSuffixed swaps a suffixed 0 and 1, keeping the suffix; a bare one is
+// swapped by Literals.
+func bloodSuffixed(n *sitter.Node, src []byte) (string, bool) {
+	if n.Kind() != "number" {
+		return "", false
+	}
+	m := bloodSuffix.FindStringSubmatch(n.Utf8Text(src))
+	if m == nil {
+		return "", false
+	}
+	return cLikeLiterals[m[1]] + m[2], true
 }

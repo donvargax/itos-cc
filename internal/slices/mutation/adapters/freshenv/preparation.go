@@ -361,6 +361,9 @@ func resolvePreparationTools(platform string, plans []covrun.Plan, baselines []m
 		}
 	}
 	for _, b := range baselines {
+		if b.Command.RunsNothing() {
+			continue
+		}
 		needs = append(needs, need{b.Command.Args[0], b.Command.Dir})
 	}
 	if listed {

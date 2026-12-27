@@ -80,6 +80,7 @@ func (Run) Contract() cli.Contract {
 			"config.invalid            itos-cc.yaml cannot be read: file, and key for an exclude glob",
 			"tests.list-failed         the list command of mutation.tests failed: command, exit_code",
 			"tests.coverage-failed     the listed tests' coverage run failed without any mutant: command, exit_code",
+			"tests.reach-failed        blood cannot list the tests that reach a Blood definition: command",
 			"tests.selection-failed    a selection of listed tests fails without any mutant: ids, command, exit_code",
 			"since.bad-ref             --since names no commit: ref",
 			"since.no-git              --since outside a git repository",

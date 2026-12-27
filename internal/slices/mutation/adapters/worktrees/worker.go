@@ -32,6 +32,9 @@ var skipDirs = map[string]bool{
 	".git": true, ".hg": true, ".svn": true, ".metrics": true, ".idea": true, ".vscode": true,
 	".gradle": true, "__pycache__": true, ".pytest_cache": true, ".mypy_cache": true, ".tox": true,
 	".dart_tool": true,
+	// Blood's index of a package, which its commands cancel each other on:
+	// each copy builds its own.
+	".blood": true,
 }
 
 // worker owns private copies of project trees, so mutants run in parallel

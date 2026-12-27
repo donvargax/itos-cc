@@ -108,6 +108,10 @@ func (p *FreshPlan) ChangedLines(rel string, start, end int) bool {
 type FreshBaseline struct {
 	Command Command
 	Paths   []string
+	// Sites, when not empty, are the identities of the selected sites the
+	// baseline is for, of a file whose command is chosen by definition
+	// (AddFreshDefinitionBaselines); else it is for every site of Paths.
+	Sites   []string
 	Elapsed time.Duration
 	// Output is the bytes its run wrote and Memory the most memory its
 	// process group held, where MemoryMeasured says the system measured

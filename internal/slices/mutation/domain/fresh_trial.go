@@ -307,6 +307,9 @@ func runFreshTrial(ctx context.Context, w Worker, plan *FreshPlan, trial FreshTr
 // running it may take, sized by factors as its trials are.
 func ReportFreshBaselines(progress Progress, baselines []FreshBaseline, factors Factors) {
 	for _, b := range baselines {
+		if b.Command.RunsNothing() {
+			continue
+		}
 		report(progress, RunEvent{Kind: FreshBaselinePassed, Command: b.Command, Elapsed: b.Elapsed, Timeout: factors.LimitsOf(b.Usage()).Timeout})
 	}
 }

@@ -122,7 +122,7 @@ func (h Handler) loadCoverage(ctx context.Context, q RunQuery, s strictCoverage,
 // root whose coverage command failed after writing its report
 // (coverage.Report.Failed) measured nothing either, whatever the report
 // names: a failed command proves nothing.
-func (h Handler) unmeasuredToJudge(report *coverage.Report, sources []string, checks []mutants.FileCheck, mutateAll bool) []coverage.Unmeasured {
+func (h Handler) unmeasuredToJudge(report *coverage.Report, sources []string, checks []mutants.FileCheck, mutateAll, byDefinition bool) []coverage.Unmeasured {
 	var found []coverage.Unmeasured
 	seen := map[string]bool{}
 	// under adds each of gaps of spec's language whose build root holds
@@ -147,6 +147,11 @@ func (h Handler) unmeasuredToJudge(report *coverage.Report, sources []string, ch
 	}
 	for i, source := range sources {
 		spec := lang.Detect(source)
+		// A Blood mutant's tests are chosen by definition, by its runner's
+		// static reach: no line coverage is measured or missed.
+		if spec != nil && spec.Name == "blood" && byDefinition {
+			continue
+		}
 		if spec == nil || spec.Name == "go" || i >= len(checks) || !mutants.NeedsMutationCoverage(checks[i:i+1], mutateAll) {
 			continue
 		}

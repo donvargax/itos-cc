@@ -13,6 +13,7 @@ import (
 
 	"github.com/donvargax/itos-cc/internal/covrun"
 	"github.com/donvargax/itos-cc/internal/lang"
+	langport "github.com/donvargax/itos-cc/internal/lang/port"
 	"github.com/donvargax/itos-cc/internal/project"
 	mutants "github.com/donvargax/itos-cc/internal/slices/mutation/domain"
 )
@@ -37,6 +38,7 @@ func (e Environment) baselineCommands(ctx context.Context, plan *FreshPlan, all 
 	paths := mutants.FreshSelectedPaths(plan)
 	var baselines []FreshBaseline
 	var executions []covrun.CommandExecution
+	definitions := mutants.NewDefinitions(e.StaticReach)
 	for _, rel := range paths {
 		if err := ctx.Err(); err != nil {
 			return nil, executions, err
@@ -67,13 +69,29 @@ func (e Environment) baselineCommands(ctx context.Context, plan *FreshPlan, all 
 			}
 		}
 		var err error
-		baselines, err = mutants.AddFreshBaseline(baselines, plan.FrozenRoot, rel, c)
+		if c.PerDefinition {
+			var file *lang.File
+			if file, err = parseFrozen(ctx, e.Surroundings, spec, path); err == nil {
+				baselines, err = mutants.AddFreshDefinitionBaselines(ctx, baselines, definitions, plan, file, rel, c)
+				file.Close()
+			}
+		} else {
+			baselines, err = mutants.AddFreshBaseline(baselines, plan.FrozenRoot, rel, c)
+		}
 		if err != nil {
 			return nil, executions, err
 		}
 
 	}
 	return baselines, executions, nil
+}
+
+func parseFrozen(ctx context.Context, around langport.Surroundings, spec *lang.Spec, path string) (*lang.File, error) {
+	src, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	return lang.Parse(ctx, around, spec, path, src)
 }
 
 // freshPythonCommand is pythonCommand with its pytest probe supervised. A
@@ -124,12 +142,17 @@ func runFreshBaselines(ctx context.Context, baselines []FreshBaseline, log io.Wr
 			return out, executions, err
 		}
 		c := b.Command
+		if len(b.Sites) > 0 && c.RunsNothing() {
+			// No test reaches its definitions: nothing to run.
+			out = append(out, b)
+			continue
+		}
 		if len(c.Args) == 0 {
 			return out, executions, fmt.Errorf("baseline of %s has no command", strings.Join(b.Paths, ", "))
 		}
 		cmd := exec.CommandContext(ctx, c.Args[0], c.Args[1:]...)
 		cmd.Dir = c.Dir
-		cmd.Env = project.NoBytecodeEnv(nil)
+		cmd.Env = append(project.NoBytecodeEnv(nil), c.Env...)
 		if c.PathEnv != "" {
 			var paths []string
 			for _, p := range c.PathDirs {

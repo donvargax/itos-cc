@@ -40,9 +40,11 @@ type Fresh struct {
 	// Log, when set, is where preparation says what it runs, as the real
 	// preparation says it on itos-cc's stderr: each own-tests baseline's
 	// command, before it runs.
-	Log      io.Writer
-	sequence uint64
-	plans    map[*mutants.FreshPlan]bool
+	Log io.Writer
+	// StaticReach is the runner asked which tests reach a definition.
+	StaticReach covport.StaticReach
+	sequence    uint64
+	plans       map[*mutants.FreshPlan]bool
 }
 
 var _ mutants.Fresh = (*Fresh)(nil)

@@ -7,6 +7,7 @@ import (
 
 	"github.com/donvargax/itos-cc/internal/cli"
 	"github.com/donvargax/itos-cc/internal/coverage"
+	covport "github.com/donvargax/itos-cc/internal/coverage/port"
 	mutants "github.com/donvargax/itos-cc/internal/slices/mutation/domain"
 )
 
@@ -305,6 +306,12 @@ func runFailure(err error) error {
 		return cli.NewProblem(cli.CodeNo, "tests.list-failed",
 			fmt.Sprintf("the list command of mutation.tests in %s failed (%s), so no mutant was judged: %s", "itos-cc.yaml", listing.Reason, listing.Command),
 			"Make the command print the tests, one a line, and exit 0, then run again.").With("command", listing.Command).With("exit_code", listing.ExitCode)
+	}
+	var unreached covport.ReachFailed
+	if errors.As(err, &unreached) {
+		return cli.NewProblem(cli.CodeNo, "tests.reach-failed",
+			fmt.Sprintf("the tests that reach a definition could not be listed (%s), so no mutant was judged: %s", unreached.Reason, unreached.Command),
+			"Make the command list the tests, with the runner installed and the package checking, then run again; or choose the tests yourself with --test-command or --all-tests.").With("command", unreached.Command)
 	}
 	var failed mutants.CoverageRunFailed
 	if errors.As(err, &failed) {

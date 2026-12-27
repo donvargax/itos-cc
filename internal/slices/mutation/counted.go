@@ -275,7 +275,12 @@ func (h Handler) trials(ctx context.Context, q CountedQuery, plan *mutants.Fresh
 		if listed != nil {
 			reach = prep.Report.LineTests(path, line)
 		}
-		baseline, ok := baselineOf(prep.Baselines, c.Path)
+		baseline, ok := baselineOf(prep.Baselines, c)
+		if ok && len(baseline.Sites) > 0 && baseline.Command.RunsNothing() {
+			// No test reaches its definition.
+			site.State, site.Outcome = "uncovered", mutants.Uncovered
+			continue
+		}
 		if !ok && len(reach) > 0 {
 			// Preparation runs no own baseline for a Python or Kotlin file
 			// whose own tests run nothing, as no own test reaches it: its
@@ -494,12 +499,10 @@ func countedUncovered(report *coverage.Report, path string, line int) bool {
 	return measured && !covered
 }
 
-func baselineOf(baselines []mutants.FreshBaseline, path string) (mutants.FreshBaseline, bool) {
+func baselineOf(baselines []mutants.FreshBaseline, c mutants.FreshCandidate) (mutants.FreshBaseline, bool) {
 	for _, b := range baselines {
-		for _, p := range b.Paths {
-			if p == path {
-				return b, true
-			}
+		if slices.Contains(b.Paths, c.Path) && (len(b.Sites) == 0 || slices.Contains(b.Sites, c.Identity)) {
+			return b, true
 		}
 	}
 	return mutants.FreshBaseline{}, false

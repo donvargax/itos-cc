@@ -101,6 +101,7 @@ func (f *Fresh) prepare(ctx context.Context, p *mutants.FreshPlan, scope covport
 	}
 	stage("coverage-plan", "complete", nil)
 	var baselines []mutants.FreshBaseline
+	definitions := mutants.NewDefinitions(frozenReach{StaticReach: f.StaticReach, frozen: p.FrozenRoot, root: p.Root})
 	for _, rel := range mutants.FreshSelectedPaths(p) {
 		path := filepath.Join(p.FrozenRoot, filepath.FromSlash(rel))
 		request := mutants.CommandRequest{Path: path, All: scope == covport.AllTests, Tests: reach[path]}
@@ -121,7 +122,19 @@ func (f *Fresh) prepare(ctx context.Context, p *mutants.FreshPlan, scope covport
 			prep.Commands = append(prep.Commands, coverage.CommandExecution{Args: []string{facts.Interpreter, "-c", "import pytest"}, Dir: facts.Root, Err: err})
 		}
 		var err error
-		baselines, err = mutants.AddFreshBaseline(baselines, p.FrozenRoot, rel, command)
+		if command.PerDefinition {
+			text, known := inputs.Read(ctx, path)
+			if !known {
+				return stop("baseline-plan", fmt.Errorf("frozen %s cannot be read", rel))
+			}
+			var file *lang.File
+			if file, err = lang.Parse(ctx, &inputs, lang.Detect(path), path, text); err == nil {
+				baselines, err = mutants.AddFreshDefinitionBaselines(ctx, baselines, definitions, p, file, rel, command)
+				file.Close()
+			}
+		} else {
+			baselines, err = mutants.AddFreshBaseline(baselines, p.FrozenRoot, rel, command)
+		}
 		if err != nil {
 			return stop("baseline-plan", err)
 		}
@@ -133,6 +146,9 @@ func (f *Fresh) prepare(ctx context.Context, p *mutants.FreshPlan, scope covport
 		return stop("tools", errors.New("fresh collector observations are missing"))
 	}
 	for _, b := range baselines {
+		if b.Command.RunsNothing() {
+			continue
+		}
 		wanted := b.Command.Args[0]
 		found := false
 		for _, tool := range f.Tools {
@@ -219,7 +235,7 @@ func (f *Fresh) prepare(ctx context.Context, p *mutants.FreshPlan, scope covport
 	if err != nil {
 		return stop("coverage", err)
 	}
-	if f.Measured != nil {
+	if f.Measured != nil && len(sources) > 0 {
 		if err := f.Measured(ctx, p, nil); err != nil {
 			return stop("coverage", err)
 		}
@@ -309,6 +325,10 @@ func (f *Fresh) prepare(ctx context.Context, p *mutants.FreshPlan, scope covport
 				return stop("baseline", cause)
 			}
 			c := b.Command
+			if len(b.Sites) > 0 && c.RunsNothing() {
+				prep.Baselines = append(prep.Baselines, b)
+				continue
+			}
 			if f.Log != nil {
 				_, _ = fmt.Fprintf(f.Log, "itos-cc: baseline %s$ %s\n", c.Dir, c)
 			}
@@ -338,4 +358,26 @@ func (f *Fresh) prepare(ctx context.Context, p *mutants.FreshPlan, scope covport
 	}
 	stage("preparation", "complete", nil)
 	return prep, nil
+}
+
+// frozenReach answers for a package of the frozen tree as for the one it
+// was read from, as a runner does of a copy of its code.
+type frozenReach struct {
+	covport.StaticReach
+	frozen, root string
+}
+
+func (r frozenReach) original(dir string) string {
+	if rel, err := filepath.Rel(r.frozen, dir); err == nil && filepath.IsLocal(rel) {
+		return filepath.Join(r.root, rel)
+	}
+	return dir
+}
+
+func (r frozenReach) Definitions(ctx context.Context, dir, file string) ([]lang.BloodDefinition, error) {
+	return r.StaticReach.Definitions(ctx, r.original(dir), file)
+}
+
+func (r frozenReach) Reaching(ctx context.Context, dir, target string) ([]string, error) {
+	return r.StaticReach.Reaching(ctx, r.original(dir), target)
 }

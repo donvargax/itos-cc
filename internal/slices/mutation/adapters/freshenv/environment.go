@@ -10,6 +10,7 @@ import (
 	"path/filepath"
 
 	"github.com/donvargax/itos-cc/internal/coverage"
+	covport "github.com/donvargax/itos-cc/internal/coverage/port"
 	"github.com/donvargax/itos-cc/internal/covrun"
 	langport "github.com/donvargax/itos-cc/internal/lang/port"
 	"github.com/donvargax/itos-cc/internal/selection"
@@ -35,6 +36,7 @@ type Environment struct {
 	Reach        mutants.Reach
 	Tree         selport.Tree
 	Surroundings langport.Surroundings
+	StaticReach  covport.StaticReach
 }
 
 func (e Environment) Plan(ctx context.Context, r mutants.FreshRequest) (*mutants.FreshPlan, mutants.FreshFailure) {

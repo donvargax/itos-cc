@@ -94,6 +94,11 @@ func (g Graph) Judge(ctx context.Context, top, path string, snap *Snapshot, fact
 	if snap == nil {
 		return out
 	}
+	// Blood's outcomes rest on every test of its package, not on the files
+	// that import the source (testHashes).
+	if spec := lang.Detect(path); spec != nil && spec.Name == "blood" {
+		tests, _ = g.Fingerprints.Suite(ctx, path, top)
+	}
 	listed := ListedChangedWithInputs(ctx, snap, top, support, g.Fingerprints)
 	var moduleTests map[string]string
 	if HasBroadOutcome(snap.Units) {

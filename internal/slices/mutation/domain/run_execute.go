@@ -3,6 +3,7 @@ package domain
 import (
 	"context"
 	"iter"
+	"slices"
 	"sync"
 	"time"
 )
@@ -23,6 +24,9 @@ func execute(ctx context.Context, states []*Execution, opt Options, ff *FailFast
 	purpose := MutationRun
 	if ff != nil {
 		purpose = FailFastJudgments
+	}
+	if err := selectDefinitions(ctx, states, opt); err != nil {
+		return nil, err
 	}
 	pool, err := opt.WorkerFactory.Open(ctx, purpose, max(1, opt.Workers))
 	if err != nil {
@@ -83,10 +87,11 @@ func execute(ctx context.Context, states []*Execution, opt Options, ff *FailFast
 				}
 				continue
 			}
-			key := s.command.Key()
+			command := s.commandOf(i)
+			key := command.Key()
 			if _, done := limits[key]; !done && failed[key] == nil && !st.stopped() {
-				report(opt.Progress, RunEvent{Kind: "baseline", Command: s.command})
-				r, err := workers[0].Run(ctx, s.command, nil, Limits{})
+				report(opt.Progress, RunEvent{Kind: "baseline", Command: command})
+				r, err := workers[0].Run(ctx, command, nil, Limits{})
 				if cancelledBy(ctx, err) {
 					// The run stopped during the baseline: nothing of
 					// the file is admitted.
@@ -98,12 +103,12 @@ func execute(ctx context.Context, states []*Execution, opt Options, ff *FailFast
 				if !r.Passed {
 					kept := r.Kept()
 					failed[key] = &kept
-					if copies[key], err = copyOnly(ctx, pool, s.command, opt.Progress); err != nil {
+					if copies[key], err = copyOnly(ctx, pool, command, opt.Progress); err != nil {
 						return nil, err
 					}
 				} else {
 					limits[key] = factors.LimitsOf(r.Usage())
-					report(opt.Progress, RunEvent{Kind: BaselinePassed, Command: s.command, Elapsed: r.Elapsed, Timeout: limits[key].Timeout})
+					report(opt.Progress, RunEvent{Kind: BaselinePassed, Command: command, Elapsed: r.Elapsed, Timeout: limits[key].Timeout})
 					if !r.MemoryMeasured && !unmeasured {
 						// No memory cap holds on this system: said once.
 						unmeasured = true
@@ -130,15 +135,16 @@ func execute(ctx context.Context, states []*Execution, opt Options, ff *FailFast
 	// A baseline that ran is every file's sharing its command, whether or
 	// not one of its own mutants needed it.
 	for _, s := range states {
-		if s.command.RunsNothing() {
-			// No test reaches the file: no baseline runs for it in any
-			// run, and run says BaselineNotRun.
-			continue
-		}
-		if _, ran := limits[s.command.Key()]; ran {
-			s.result.Baseline = "passed"
-		} else if s.result.BaselineFailed {
+		// No command: no test reaches the file, or its definitions, so no
+		// baseline runs for it in any run, and run says BaselineNotRun.
+		commands := s.commandsRan()
+		ran := slices.ContainsFunc(commands, func(c Command) bool { _, ok := limits[c.Key()]; return ok })
+		switch {
+		case len(commands) == 0:
+		case s.result.BaselineFailed:
 			s.result.Baseline = "failed"
+		case ran:
+			s.result.Baseline = "passed"
 		}
 	}
 
@@ -162,7 +168,7 @@ func execute(ctx context.Context, states []*Execution, opt Options, ff *FailFast
 			// worker, adding a run to the total.
 			var again []job
 			for j := range queued(queue, &again) {
-				r, err := runMutant(ctx, w, j, limits[j.state.command.Key()], sels)
+				r, err := runMutant(ctx, w, j, limits[j.state.commandOf(j.site).Key()], sels)
 				mu.Lock()
 				if err != nil && firstErr == nil {
 					firstErr = err
@@ -300,9 +306,9 @@ func runMutant(ctx context.Context, w Worker, j job, limits Limits, sels *Select
 	site := s.sites[j.site]
 	// Own tests that run nothing survive every mutant without running.
 	run, err := mutantRun{outcome: Survived, started: true}, error(nil)
-	if !s.command.RunsNothing() {
+	if command := s.commandOf(j.site); !command.RunsNothing() {
 		var r CommandResult
-		r, err = w.Run(ctx, s.command, &Mutation{Path: s.file.Path, Source: s.file.Src, Site: site}, limits)
+		r, err = w.Run(ctx, command, &Mutation{Path: s.file.Path, Source: s.file.Src, Site: site}, limits)
 		run = mutantRun{outcome: Judged(r), limit: r.OverLimit, limits: limits, elapsed: r.Elapsed, started: true}
 		if c, ok := cleanupFailed(err); ok {
 			return mutantRun{cancelled: true, started: true, elapsed: r.Elapsed, cleanup: &c}, nil

@@ -106,6 +106,7 @@ func (h Handler) Sample(ctx context.Context, q SampleQuery) (SampleFound, error)
 	opt := mutants.SampleOptions{
 		CheckOptions:  h.options(root, judge, tests, support, nil, h.listing(root, cfg)),
 		WorkerFactory: h.Workers,
+		StaticReach:   h.StaticReach,
 		Workers:       q.Workers,
 		TimeoutFactor: q.TimeoutFactor,
 		OutputFactor:  q.OutputFactor,

@@ -4,6 +4,7 @@ import (
 	"context"
 
 	"github.com/donvargax/itos-cc/internal/coverage"
+	covport "github.com/donvargax/itos-cc/internal/coverage/port"
 	"github.com/donvargax/itos-cc/internal/lang"
 	langport "github.com/donvargax/itos-cc/internal/lang/port"
 	selport "github.com/donvargax/itos-cc/internal/selection/port"
@@ -50,6 +51,9 @@ type Options struct {
 	// (SupportHashes): what a listed outcome records, and holds while they
 	// are unchanged.
 	Support map[string]string
+	// StaticReach is the runner asked which tests reach a definition, where
+	// a command is chosen by definition.
+	StaticReach covport.StaticReach
 	// Listed, when set, runs the listed tests whose coverage reaches a
 	// mutant's line (coverage.Report.LineTests) once the file's own tests
 	// survived it.
@@ -97,6 +101,9 @@ type Listed struct {
 }
 
 type Execution struct {
+	// commands are each pending mutant's command, where command is chosen
+	// by definition (selectDefinitions), and nil elsewhere.
+	commands []Command
 	file     *lang.File
 	rel      string // the file's path as output names it, from the working directory
 	key      string // the file's path as its snapshot names it, from the project root
@@ -214,6 +221,9 @@ func run(ctx context.Context, files []string, opt Options, ff *FailFast) ([]File
 			}
 		}
 		if stop == nil {
+			if err := selectDefinitions(ctx, states, opt); err != nil {
+				return nil, nil, stopped(ctx, err)
+			}
 			if err := markUncovered(ctx, states, opt); err != nil {
 				return nil, nil, err
 			}

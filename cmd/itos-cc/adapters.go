@@ -10,6 +10,7 @@ import (
 
 	"github.com/donvargax/itos-cc/internal/cli"
 	"github.com/donvargax/itos-cc/internal/coverage"
+	covport "github.com/donvargax/itos-cc/internal/coverage/port"
 	"github.com/donvargax/itos-cc/internal/coveragetools"
 	langport "github.com/donvargax/itos-cc/internal/lang/port"
 	"github.com/donvargax/itos-cc/internal/metricsdir"
@@ -76,6 +77,8 @@ type adapters struct {
 	Toolchain    mutation.Toolchain
 	Fingerprints mutation.Fingerprints
 	Reach        mutation.Reach
+	// StaticReach is Blood's runner asked which tests reach a definition.
+	StaticReach covport.StaticReach
 	// FloorsMeasure measures the project coverage floors holds.
 	FloorsMeasure floorsdomain.Measurer
 	// ChangedDiff is what coverage changed's pull request changed.
@@ -249,6 +252,10 @@ func (a adapters) MutationFingerprints() mutation.Fingerprints { return a.Finger
 // MutationReach is which tests reach a source, a slice's Ports method.
 func (a adapters) MutationReach() mutation.Reach { return a.Reach }
 
+// MutationStaticReach asks a test runner which tests reach a definition, a
+// slice's Ports method.
+func (a adapters) MutationStaticReach() covport.StaticReach { return a.StaticReach }
+
 // MutationWorkers runs mutants in copies of the working tree, a slice's
 // Ports method.
 func (a adapters) MutationWorkers() mutation.Workers { return a.Workers }
@@ -337,8 +344,10 @@ func diskAdapters(log io.Writer, hold func() (release func())) adapters {
 	tools := testtools.Toolchain{Dir: dir, Env: project.InheritedEnv()}
 	fingerprints := testinputs.Fingerprints{Runtime: testinputs.CurrentRuntime()}
 	fresh := freshenv.Environment{Platform: runtime.GOOS, Log: log, Execute: owner.Run, Command: ownedCommand(owner), Measure: ownedCommand(owner), Toolchain: tools, Fingerprints: fingerprints, Reach: importgraph.Reach{}, Tree: workdir.Tree{}, Surroundings: workdir.Surroundings{}}
+	staticReach := coveragetools.BloodReach{Execute: coverageCommand(coverageRun)}
+	fresh.StaticReach = staticReach
 	reader := settings.Reader{Source: diskConfig{}}
-	return adapters{Settings: reader, SnapshotReaders: func(root string) mutation.MutationSnapshotReader {
+	return adapters{StaticReach: staticReach, Settings: reader, SnapshotReaders: func(root string) mutation.MutationSnapshotReader {
 		return snapshots.Mutations{Store: metricsdir.Store{RootDir: root}}
 	}, Fresh: fresh, FreshWorkers: worktrees.Workers{Platform: runtime.GOOS, Owner: owner, Prepare: freshenv.CommandEnvironment}, Exceptions: func(root string) mutation.Exceptions { return exceptions.Exceptions{RootDir: root} }, SourceStatus: sources.SourceEdits{}, SnapshotReader: snapshots.Mutations{Store: metricsdir.Store{}}, Catalog: snapshots.Mutations{Store: metricsdir.Store{}}, Presence: sources.SourceEdits{}, Snapshots: snapshots.Mutations{Store: metricsdir.Store{}}, SourceEdits: sources.SourceEdits{}, TestLister: testtools.Lister{Platform: runtime.GOOS, Log: log}, GapRunner: &gaptests.Runner{Platform: runtime.GOOS, Log: log}, FloorsMeasure: gotool.Go{Dir: dir, Shell: gotool.Shell(runtime.GOOS)}, ChangedDiffer: gitdiff.Diff{Dir: dir}, FuzzGo: fuzzgotool.Go{Dir: dir, Env: project.InheritedEnv(), Log: log}, FuzzFindingsFile: fuzzfindings.File{Dir: dir}, History: githistory.History{Dir: dir}, Toolchain: testtools.Toolchain{Dir: dir, Env: project.InheritedEnv()}, Fingerprints: testinputs.Fingerprints{Runtime: testinputs.CurrentRuntime()}, Reach: importgraph.Reach{}, Workers: worktrees.Workers{Platform: runtime.GOOS, Hold: hold, Dir: dir, Settings: reader}, Dir: dir, Tree: workdir.Tree{}, Surroundings: workdir.Surroundings{}, Store: metricsdir.Store{},
 		Past:     pastCommits(dir, workdir.Git{Dir: dir}, workdir.Disk{}),

@@ -5,6 +5,7 @@ import (
 	"errors"
 	"sort"
 
+	covport "github.com/donvargax/itos-cc/internal/coverage/port"
 	"github.com/donvargax/itos-cc/internal/lang"
 )
 
@@ -140,7 +141,7 @@ func Sample(ctx context.Context, files []string, count int, seed string, opt Sam
 		r.Recheck(c.site, c.recorded)
 		drawn[c.state] = append(drawn[c.state], c)
 	}
-	if _, err := Execute(ctx, order, Options{WorkerFactory: opt.WorkerFactory, Workers: opt.Workers, TimeoutFactor: opt.TimeoutFactor,
+	if _, err := Execute(ctx, order, Options{StaticReach: opt.StaticReach, WorkerFactory: opt.WorkerFactory, Workers: opt.Workers, TimeoutFactor: opt.TimeoutFactor,
 		OutputFactor: opt.OutputFactor, MemoryFactor: opt.MemoryFactor, Listed: opt.Listed, Progress: opt.Progress}, nil); err != nil {
 		return result, stopped(ctx, err)
 	}
@@ -200,7 +201,10 @@ type SampleOptions struct {
 	TestCommand                string
 	AllTests                   bool
 	Listed                     *Listed
-	Progress                   Progress
+	// StaticReach is the runner asked which tests reach a definition, where
+	// a command is chosen by definition.
+	StaticReach covport.StaticReach
+	Progress    Progress
 	// Repeat is how many times each sampled mutant runs at least,
 	// --repeat; below 2 it runs once, unless it disagrees.
 	Repeat int

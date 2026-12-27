@@ -36,6 +36,12 @@ func (t Toolchain) Observe(ctx context.Context, r mutants.CommandRequest) (mutan
 	}
 	f.Language = spec.Name
 	switch spec.Name {
+	case "blood":
+		// Its package, which its runner runs in, within its workspace.
+		f.Module = Base(ctx, r.Path, "package.blood")
+		if f.Root = project.FindUp(ctx, r.Path, "workspace.blood"); f.Root == "" {
+			f.Root = f.Module
+		}
 	case "dart":
 		// Its package, each pub workspace member a build root of its own,
 		// run by the flutter coverage runs it with, FVM's preferred.

@@ -199,6 +199,7 @@ func (h Handler) Run(ctx context.Context, q RunQuery) (RunFound, error) {
 		Fingerprints:  h.Fingerprints,
 		Support:       support,
 		Tests:         tests,
+		StaticReach:   h.StaticReach,
 		Workers:       q.Workers,
 		MutateAll:     q.MutateAll,
 		TimeoutFactor: q.TimeoutFactor,
@@ -251,7 +252,7 @@ func (h Handler) Run(ctx context.Context, q RunQuery) (RunFound, error) {
 				if err != nil {
 					return found, ranInto(err)
 				}
-				others := h.unmeasuredToJudge(report, sources, checks, q.MutateAll)
+				others := h.unmeasuredToJudge(report, sources, checks, q.MutateAll, q.TestCommand == nil && !q.AllTests)
 				others = append(others, h.integrationToJudge(report, filesToJudge(sources, checks, q.MutateAll))...)
 				if len(others) > 0 {
 					found.Gaps = &CoverageGaps{Unmeasured: others}
@@ -410,7 +411,7 @@ func (h Handler) strict(ctx context.Context, q RunQuery, opt *mutants.Options, s
 	}
 	// Another language that measured nothing fails closed as Go does, and
 	// stops the run with it.
-	others := h.unmeasuredToJudge(report, s.sources, mutationChecks, q.MutateAll)
+	others := h.unmeasuredToJudge(report, s.sources, mutationChecks, q.MutateAll, q.TestCommand == nil && !q.AllTests)
 	others = append(others, h.integrationToJudge(report, filesToJudge(s.sources, mutationChecks, q.MutateAll))...)
 	if s.strictGo && measure["go"] && (missingGo || !report.Measures("go")) {
 		return &CoverageGaps{Go: goMissing, GoNoReport: !missingGo, Unmeasured: others}, nil

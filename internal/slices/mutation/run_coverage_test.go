@@ -105,10 +105,10 @@ func TestAStrictRunTakesAFailedCoverageCommandForNoProof(t *testing.T) {
 	report.SetFailed(failed)
 	judge := []mutants.FileCheck{{Functions: []mutants.FunctionCheck{{State: mutants.Missing}}}}
 	h := Handler{Dir: dir}
-	if gaps := h.unmeasuredToJudge(report, []string{src, filepath.Join(app, "other.py")}, append(judge, judge...), false); len(gaps) != 1 || gaps[0] != failed {
+	if gaps := h.unmeasuredToJudge(report, []string{src, filepath.Join(app, "other.py")}, append(judge, judge...), false, true); len(gaps) != 1 || gaps[0] != failed {
 		t.Fatalf("gaps %+v; want the failed command's root once", gaps)
 	}
-	if gaps := h.unmeasuredToJudge(report, []string{src}, []mutants.FileCheck{{}}, false); len(gaps) != 0 {
+	if gaps := h.unmeasuredToJudge(report, []string{src}, []mutants.FileCheck{{}}, false, true); len(gaps) != 0 {
 		t.Fatalf("a file with nothing to judge: gaps %+v", gaps)
 	}
 }

@@ -21,6 +21,18 @@ or Kotlin test that runs code only through a subprocess, the CLI or
 reflection reaches nothing: run --all-tests or --test-command for such
 code.
 
+In Blood the tests are chosen for each mutant's definition, by Blood's own
+static reach on the code as it is: blood test --list --all-reaching, a
+method standing for its impl and a trait's method with a body for its
+trait. The baseline and the mutant alike run those tests with blood test
+--exact -k <test>, BLOOD_NO_VERDICT_CACHE=1. A definition no test reaches
+is uncovered and runs nothing. When blood cannot say (it is missing, does
+not know the definition, or the package does not check) the run fails as
+tests.reach-failed. Static reach is no measured coverage: no line of a
+Blood file is counted covered. --test-command and --all-tests (blood test
+--json) run as given and ask nothing. A change to any test of the package
+makes its results stale.
+
 Each command's tests first run once without any mutant, its baseline, in
 a worker's copy. A baseline that fails is mutation.baseline-failed: none
 of its files' mutants is judged, and the report gives its output, whole up

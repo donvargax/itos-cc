@@ -192,6 +192,11 @@ func (s *Inputs) Observe(ctx context.Context, r mutants.CommandRequest) (mutants
 	}
 	f.Language = spec.Name
 	switch f.Language {
+	case "blood":
+		f.Module = s.base(ctx, r.Path, "package.blood")
+		if f.Root = s.nearest(ctx, r.Path, "workspace.blood"); f.Root == "" {
+			f.Root = f.Module
+		}
 	case "dart":
 		// Its package, each pub workspace member a build root of its own,
 		// run by the flutter on the PATH: the real toolchain's FVM

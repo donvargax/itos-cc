@@ -15,6 +15,9 @@ func FreshMeasurementSources(plan *FreshPlan) []string {
 			judged[spec.Name] = true
 		}
 	}
+	// Nothing measures Blood's lines: its mutants' tests are chosen by
+	// definition.
+	delete(judged, "blood")
 	var sources []string
 	seen := map[string]bool{}
 	for _, unit := range plan.Units {

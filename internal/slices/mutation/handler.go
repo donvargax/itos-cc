@@ -7,6 +7,7 @@ import (
 	"strings"
 
 	"github.com/donvargax/itos-cc/internal/coverage"
+	covport "github.com/donvargax/itos-cc/internal/coverage/port"
 	langport "github.com/donvargax/itos-cc/internal/lang/port"
 	"github.com/donvargax/itos-cc/internal/selection"
 	selport "github.com/donvargax/itos-cc/internal/selection/port"
@@ -28,7 +29,9 @@ type Handler struct {
 	Toolchain    mutants.Toolchain
 	Fingerprints mutants.Fingerprints
 	Reach        mutants.Reach
-	Workers      mutants.Workers
+	// StaticReach is the test runner asked which tests reach a definition.
+	StaticReach covport.StaticReach
+	Workers     mutants.Workers
 	// Exceptions makes the writer of the settings at a root, which except
 	// and renew update; cmd selects it.
 	Exceptions func(root string) mutants.Exceptions
@@ -81,6 +84,7 @@ type Ports interface {
 	MutationToolchain() mutants.Toolchain
 	MutationFingerprints() mutants.Fingerprints
 	MutationReach() mutants.Reach
+	MutationStaticReach() covport.StaticReach
 	MutationWorkers() mutants.Workers
 	MutationSnapshots() mutants.MutationSnapshots
 	MutationSourceEdits() mutants.SourceEdits
@@ -106,7 +110,7 @@ func NewHandler(_ context.Context, p Ports) (Handler, error) {
 		Settings: p.MutationSettings(), Tree: p.SelectionTree(), Surroundings: p.LangSurroundings(),
 		Store: p.MutationSnapshotReader(), Catalog: p.MutationCatalog(), Presence: p.MutationSourcePresence(),
 		Status: p.MutationSourceStatus(), History: p.MutationHistory(), Toolchain: p.MutationToolchain(),
-		Fingerprints: p.MutationFingerprints(), Reach: p.MutationReach(), Workers: p.MutationWorkers(),
+		Fingerprints: p.MutationFingerprints(), Reach: p.MutationReach(), StaticReach: p.MutationStaticReach(), Workers: p.MutationWorkers(),
 		Exceptions: p.MutationExceptions(), Dir: p.WorkingDir(),
 		Snapshots: p.MutationSnapshots(), SourceEdits: p.MutationSourceEdits(), TestLister: p.MutationTestLister(),
 		Coverage: p.CoverageMutationMeasurer(), Metrics: p.SnapshotStore(), CoverageCache: p.MutationCoverageCache(),

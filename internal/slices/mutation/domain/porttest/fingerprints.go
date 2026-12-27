@@ -61,6 +61,11 @@ func (s *Inputs) Support(ctx context.Context, root string, globs []string) (map[
 }
 func (s *Inputs) suiteRoot(ctx context.Context, language, path string) string {
 	switch language {
+	case "blood":
+		if root := s.nearest(ctx, path, "workspace.blood"); root != "" {
+			return root
+		}
+		return s.nearest(ctx, path, "package.blood")
 	case "go":
 		return s.nearest(ctx, path, "go.mod")
 	case "typescript":
@@ -100,11 +105,29 @@ func (s *Inputs) Suite(ctx context.Context, source, root string) (map[string]str
 			}
 		}
 		tree := selporttest.TreeOf(build, files, nil)
-		_, discovered, failure := tree.Discover(ctx, []string{build})
+		sources, discovered, failure := tree.Discover(ctx, []string{build})
 		if failure != nil {
 			return nil, inputError(failure)
 		}
 		paths = discovered
+		if spec.Name == "blood" {
+			// A production file's test blocks, and they alone, are tests.
+			for _, path := range sources {
+				if s.suiteRoot(ctx, spec.Name, path) != build {
+					continue
+				}
+				text, _ := s.Read(ctx, path)
+				blocks, err := lang.BloodTests(path, []byte(text))
+				if err != nil {
+					return nil, inputError(err)
+				}
+				if blocks == "" {
+					continue
+				}
+				name, _ := filepath.Rel(root, path)
+				out[filepath.ToSlash(name)] = inputHash(blocks)
+			}
+		}
 	}
 	for _, path := range paths {
 		testSpec := lang.Detect(path)

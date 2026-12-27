@@ -2,6 +2,8 @@ package testinputs
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"os"
 	"path/filepath"
 	"strings"
@@ -39,6 +41,11 @@ func SuiteTestHashes(ctx context.Context, source, projectRoot string) (map[strin
 		return nil, err
 	}
 	out := map[string]string{}
+	if spec.Name == "blood" {
+		if err := bloodBlocks(ctx, root, projectRoot, files.Sources, out); err != nil {
+			return nil, err
+		}
+	}
 	for _, test := range files.Tests {
 		if s := lang.Detect(test); s == nil || s.Name != spec.Name || suiteRoot(ctx, spec.Name, test) != root {
 			continue
@@ -52,10 +59,44 @@ func SuiteTestHashes(ctx context.Context, source, projectRoot string) (map[strin
 	return out, nil
 }
 
+// bloodBlocks adds to out each of sources, Blood files of the build root
+// that are not test files, that holds test blocks, hashed by those blocks
+// alone: an edit of its code, as mutate --annotate's, changes no test.
+func bloodBlocks(ctx context.Context, root, projectRoot string, sources []string, out map[string]string) error {
+	for _, source := range sources {
+		if s := lang.Detect(source); s == nil || s.Name != "blood" || suiteRoot(ctx, "blood", source) != root {
+			continue
+		}
+		src, err := os.ReadFile(source)
+		if err != nil {
+			return err
+		}
+		blocks, err := lang.BloodTests(source, src)
+		if err != nil {
+			return err
+		}
+		if blocks == "" {
+			continue
+		}
+		rel, err := filepath.Rel(projectRoot, source)
+		if err != nil {
+			return err
+		}
+		sum := sha256.Sum256([]byte(blocks))
+		out[filepath.ToSlash(rel)] = hex.EncodeToString(sum[:])
+	}
+	return nil
+}
+
 // suiteRoot is the build root of path, a file of language, as
 // SuiteTestHashes names it; "" for none.
 func suiteRoot(ctx context.Context, language, path string) string {
 	switch language {
+	case "blood":
+		if root := project.FindUp(ctx, path, "workspace.blood"); root != "" {
+			return root
+		}
+		return project.FindUp(ctx, path, "package.blood")
 	case "typescript":
 		return project.FindUp(ctx, path, "package.json")
 	case "python":

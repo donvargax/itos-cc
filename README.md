@@ -200,16 +200,25 @@ platform folders or generated Dart back yet: how one would is an open
 question (q-80).
 
 [Blood](https://github.com/anomalyco/blood) (`.blood`) is read by `units`,
-`dry`, `scrap`, the graph and `hot`, from its source alone: nothing runs
-Blood. The grammar is [Anomaly's](https://github.com/anomalyco/tree-sitter-blood),
+`dry`, `scrap`, the graph and `hot`, from its source alone, and by
+`mutation`, which alone runs Blood. The grammar is [Anomaly's](https://github.com/anomalyco/tree-sitter-blood),
 pinned, and reflects Blood v0.0.24; the language is pre-alpha and changes
 daily. A test file is named `*_test.blood` or `*_tests.blood`, or lies under
 `test/` or `tests/`; its `test` and `prop` blocks are units and `scrap`'s
 examples, and a block in any other file is neither. What it does not do yet:
 
 - `crap` lists Blood functions with their complexity and `N/A` coverage.
-- `mutation` makes no Blood mutants, so `mutation run` and `check` pass on a
-  `.blood` file, with `--fail-uncovered` too, having judged nothing in it.
+- `mutation` changes operators (`!` and unary `-` are deleted), booleans and
+  0/1, suffixed or not. It needs `blood` on the PATH (tried with 0.0.19). Each
+  mutant runs the tests Blood's static reach gives its definition
+  (`blood test --list --all-reaching`), a method standing for its impl and a
+  trait's method with a body for its trait; its baseline runs the same ones.
+  A definition no test reaches is uncovered. When Blood cannot say, the run
+  fails as `tests.reach-failed`: an unknown definition, a package that does
+  not check, or no `blood`. That reach is not line coverage: no Blood line is
+  counted covered. `--test-command` and `--all-tests` run as given. A change
+  to any test of the package makes its results stale. Definitions in a
+  `service` or `layer` block are untried.
 - The graph follows names written out. A method called on a value,
   `v.area()`, makes no edge, as nothing here knows the value's type.
 - The grammar reads the body of a function whose `requires` or `ensures`
