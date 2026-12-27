@@ -7274,3 +7274,10 @@ items:
       no mutations to test and changes the file from 29 to 30 bytes with four spaces of indentation.
       A Blood file containing only a namespace and an identity function also gains a newline. A run
       with no summary to add or remove should leave those source bytes unchanged.
+  - id: T-265
+    title: Supply Blood mutation sites and definition targets to the mutation runner
+    phase: 1
+    owner: null
+    status: todo
+    depends_on: []
+    kind: task

@@ -7971,3 +7971,14 @@
     namespace and visibility, syntax and test paths. Resolve local module references across files.
     Keep the grammar revision, fixture version and update instructions with the code. The slice
     supplies the CLI scenarios and runs them against the previous product before implementation.
+- id: T-265
+  type: chore
+  title: Supply Blood mutation sites and definition targets to the mutation runner
+  why: >
+    Shared paths for slice-117. Use the existing Blood grammar and language model for operator and
+    literal changes in production units and for the definition names the Blood runner accepts. Bind
+    the shared inputs needed to exercise per-definition selection on disk and through the scenario
+    driver. Keep the existing public unit identities. Scope shared docs and harness changes to Blood
+    mutation. ID-BLOOD-10 exercises real site selection and distinct test sets within a file.
+  done_when:
+    - run: go test ./cmd/itos-cc -run '^TestScenarios$' -scenarios='^@ID-BLOOD-10$'
