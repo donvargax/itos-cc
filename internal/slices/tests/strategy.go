@@ -121,8 +121,7 @@ func (c Strategy) Run(ctx context.Context, ui *cli.UI, h Handler) int {
 		return fail(cli.NewProblem(cli.CodeUsage, "strategy.args", "--scenarios narrows the binary driver's run, and "+plan.Command+" is a scenario command",
 			"Narrow the scenario command itself, or take it away."))
 	}
-	var log io.Writer = ui.Stderr
-	m, err := h.Coverage.Measure(ctx, plan, log)
+	m, err := h.Coverage.Measure(ctx, plan, ui.Stderr)
 	if err != nil {
 		return fail(cli.Internal(err))
 	}

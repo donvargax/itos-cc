@@ -9,9 +9,14 @@ import (
 
 	"github.com/donvargax/itos-cc/features"
 	"github.com/donvargax/itos-cc/internal/coverage"
+	"github.com/donvargax/itos-cc/internal/slices/tests/adapters/gostrategy"
 	"github.com/donvargax/itos-cc/internal/slices/tests/domain"
 	testsporttest "github.com/donvargax/itos-cc/internal/slices/tests/domain/porttest"
 )
+
+// strategyInspector is tests strategy's Inspector, the real one, which reads
+// through the Files the memory holds.
+var strategyInspector = gostrategy.Inspector{}
 
 // strategyCoverage is tests strategy's fake Coverage over what the scenario
 // declared the tools measure in dir, read when it measures, as every run of
