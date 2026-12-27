@@ -63,6 +63,8 @@ var format = shape{keys: []listed{
 		{name: "levels", value: shape{entry: &shape{keys: plain("name", "paths")}}},
 		{name: "components", value: shape{entry: &shape{keys: plain("name", "paths", "allow")}}},
 	}}},
+	{name: "checks", value: shape{keys: append(plain("crap_threshold", "smoke", "fuzz"),
+		listed{name: "mutation", value: shape{keys: plain("survivors", "flaky", "freshness", "sample", "uncovered")}})}},
 }}
 
 // Extension is the prefix of an extension key, as Docker Compose and

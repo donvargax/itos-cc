@@ -22,6 +22,8 @@ type Config struct {
 	// project root, of paths a worker's copy leaves out, ignored by git or
 	// build output, that it brings back, a folder whole.
 	Copy []string
+	// Checks are the rules the project declares (checks).
+	Checks Checks
 }
 
 // SettingsReader rereads the current settings at each admission boundary.

@@ -1,6 +1,7 @@
 // Package settings reads itos-cc.yaml, the project's settings, kept at the
 // project root under version control and reviewed like the code. It holds
 // version, the version of the format it is written in (Version),
+// checks, the rules each command holds,
 // exclude, globs of the sources no command measures or mutates,
 // mutation.exceptions, the equivalent mutants a person excepted, each with
 // a reason, mutation.tests, how to list the project's tests and run a
@@ -75,8 +76,9 @@ func (e *InvalidError) Error() string { return File + ": " + e.Reason }
 type raw struct {
 	// Version is checked on the node tree before the walk (version), so
 	// decoding only reads what it already accepted.
-	Version  *int     `yaml:"version"`
-	Exclude  []string `yaml:"exclude"`
+	Version  *int       `yaml:"version"`
+	Exclude  []string   `yaml:"exclude"`
+	Checks   *rawChecks `yaml:"checks"`
 	Mutation *struct {
 		Exceptions []struct {
 			File           *string `yaml:"file"`
@@ -124,6 +126,47 @@ type raw struct {
 			Scenarios *string `yaml:"scenarios"`
 		} `yaml:"go"`
 	} `yaml:"tests"`
+}
+
+// rawChecks is checks as decoded.
+type rawChecks struct {
+	CrapThreshold *float64 `yaml:"crap_threshold"`
+	Smoke         *bool    `yaml:"smoke"`
+	Fuzz          *bool    `yaml:"fuzz"`
+	Mutation      *struct {
+		Survivors *bool   `yaml:"survivors"`
+		Flaky     *bool   `yaml:"flaky"`
+		Freshness *bool   `yaml:"freshness"`
+		Sample    *bool   `yaml:"sample"`
+		Uncovered *string `yaml:"uncovered"`
+	} `yaml:"mutation"`
+}
+
+// checksFix is how to mend checks, an example of every key it takes.
+const checksFix = "Write each rule you hold, such as checks: {crap_threshold: 30}, checks: {smoke: true}, checks: {fuzz: true} or checks: {mutation: {uncovered: lines}}; " +
+	"crap_threshold is a number, smoke, fuzz and mutation's survivors, flaky, freshness and sample are true or false, and uncovered is functions or lines."
+
+// parse is checks as the domain holds it, an absent key no rule.
+func (r *rawChecks) parse() (mutants.Checks, error) {
+	var c mutants.Checks
+	if r == nil {
+		return c, nil
+	}
+	held := func(v *bool) bool { return v != nil && *v }
+	c.CrapThreshold, c.Smoke, c.Fuzz = r.CrapThreshold, held(r.Smoke), held(r.Fuzz)
+	m := r.Mutation
+	if m == nil {
+		return c, nil
+	}
+	c.Mutation = mutants.MutationChecks{Survivors: held(m.Survivors), Flaky: held(m.Flaky), Freshness: held(m.Freshness), Sample: held(m.Sample)}
+	if m.Uncovered == nil {
+		return c, nil
+	}
+	if *m.Uncovered != mutants.UncoveredFunctions && *m.Uncovered != mutants.UncoveredLines {
+		return c, &InvalidError{Reason: fmt.Sprintf("checks.mutation.uncovered is %q, and takes functions or lines", *m.Uncovered), Key: "checks.mutation.uncovered", Fix: checksFix}
+	}
+	c.Mutation.Uncovered = *m.Uncovered
+	return c, nil
 }
 
 // rawTests is mutation.tests as decoded.
@@ -216,10 +259,25 @@ func parse(data []byte) (*Config, *yaml.Node, error) {
 // keys parse accepted.
 func decode(doc *yaml.Node) (*Config, error) {
 	c := &Config{}
+	// checks is decoded alone first, so a value of the wrong type is mended
+	// with its own example.
+	var declared struct {
+		Checks *rawChecks `yaml:"checks"`
+	}
+	if err := doc.Decode(&declared); err != nil {
+		invalid := invalidYAML(err).(*InvalidError)
+		invalid.Key, invalid.Fix = "checks", checksFix
+		return nil, invalid
+	}
 	var r raw
 	if err := doc.Decode(&r); err != nil {
 		return nil, invalidYAML(err)
 	}
+	checks, err := declared.Checks.parse()
+	if err != nil {
+		return nil, err
+	}
+	c.Checks = checks
 	for i, glob := range r.Exclude {
 		if err := checkGlob(fmt.Sprintf("exclude[%d]", i), glob); err != nil {
 			return nil, err

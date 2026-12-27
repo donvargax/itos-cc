@@ -392,6 +392,45 @@ func exclusion(ctx context.Context, reader selport.SettingsReader) (selection.Ex
 	return selection.Exclusion(settings), nil
 }
 
+// checks is what itos-cc.yaml declares under checks, read through the
+// settings reader each time: a nil reader is a missing binding, and a
+// failure is worded by settingsError.
+func (a adapters) checks(ctx context.Context) (mutation.Checks, error) {
+	if a.Settings == nil {
+		return mutation.Checks{}, errors.New("settings binding is missing")
+	}
+	config, failure := a.Settings.Read(ctx)
+	switch failure := failure.(type) {
+	case nil:
+		return config.Checks, nil
+	case mutation.SettingsInvalid:
+		return mutation.Checks{}, settingsError(&selport.SettingsInvalid{Reason: failure.Reason, Key: failure.Key, Fix: failure.Fix})
+	case mutation.InputCancelled:
+		return mutation.Checks{}, failure.Cause
+	case mutation.InputFailed:
+		return mutation.Checks{}, failure.Cause
+	}
+	return mutation.Checks{}, failure
+}
+
+// CrapThreshold is checks.crap_threshold, a slice's Ports method.
+func (a adapters) CrapThreshold(ctx context.Context) (*float64, error) {
+	c, err := a.checks(ctx)
+	return c.CrapThreshold, err
+}
+
+// SmokeHeld is checks.smoke, a slice's Ports method.
+func (a adapters) SmokeHeld(ctx context.Context) (bool, error) {
+	c, err := a.checks(ctx)
+	return c.Smoke, err
+}
+
+// FuzzHeld is checks.fuzz, a slice's Ports method.
+func (a adapters) FuzzHeld(ctx context.Context) (bool, error) {
+	c, err := a.checks(ctx)
+	return c.Fuzz, err
+}
+
 // settingsError is failure, from reading itos-cc.yaml, as a person reads it:
 // a file that cannot be read, or read as a config, is config.invalid, with
 // the refusal's own fix, else saying what each key needs, and a read that
@@ -401,7 +440,7 @@ func settingsError(failure selport.SettingsFailure) error {
 	case *selport.SettingsInvalid:
 		fix := failure.Fix
 		if fix == "" {
-			fix = "Fix it: exclude lists globs of sources from the project root, such as **/porttest/**; each entry under mutation.exceptions needs file, function, hash, line_in_function, column, original, replacement, and reason, and 'itos-cc mutation except' writes one; mutation.tests needs list, run with {pattern}, ids_pattern with {ids}, and join with each, holding {id}, and sep."
+			fix = "Fix it: checks holds crap_threshold, smoke, fuzz and mutation, such as checks: {crap_threshold: 30}; exclude lists globs of sources from the project root, such as **/porttest/**; each entry under mutation.exceptions needs file, function, hash, line_in_function, column, original, replacement, and reason, and 'itos-cc mutation except' writes one; mutation.tests needs list, run with {pattern}, ids_pattern with {ids}, and join with each, holding {id}, and sep."
 		}
 		p := cli.NewProblem(cli.CodeUsage, "config.invalid", settings.File+": "+failure.Reason, fix).With("file", settings.File)
 		if failure.Key != "" {
