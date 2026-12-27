@@ -9,6 +9,7 @@ import (
 	"net"
 	"os"
 	"os/exec"
+	"path"
 	"path/filepath"
 	"runtime"
 	"strings"
@@ -210,7 +211,8 @@ func ViewerPage(says string) string {
 const embeddedViewer = "server/ui/.gitignore"
 
 // moduleFiles are the files of the module at root a build needs, by
-// slash-separated path: go.mod, go.sum, each Go source that is no test and
+// slash-separated path: go.mod, go.sum, each Go source that is no test, the
+// C sources and headers cgo compiles (internal/lang/blood's grammar) and
 // the embedded viewer's .gitignore, outside hidden folders, node_modules,
 // vendor, testdata and folders of other modules.
 func (b binary) moduleFiles() ([]string, error) {
@@ -237,12 +239,23 @@ func (b binary) moduleFiles() ([]string, error) {
 			}
 			return nil
 		}
-		if rel == "go.mod" || rel == "go.sum" || rel == embeddedViewer || strings.HasSuffix(rel, ".go") && !strings.HasSuffix(rel, "_test.go") {
+		if rel == "go.mod" || rel == "go.sum" || rel == embeddedViewer || isSource(rel) {
 			files = append(files, rel)
 		}
 		return nil
 	})
 	return files, err
+}
+
+// isSource says whether rel is a source a build compiles.
+func isSource(rel string) bool {
+	switch path.Ext(rel) {
+	case ".go":
+		return !strings.HasSuffix(rel, "_test.go")
+	case ".c", ".h":
+		return true
+	}
+	return false
 }
 
 // copyModule copies the module's files into dir.
