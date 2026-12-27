@@ -128,7 +128,8 @@ func (m *memory) measurer(dir string) *covtest.Measurer {
 	groups := map[group][]string{}
 	for _, path := range slices.Sorted(maps.Keys(m.files)) {
 		spec := lang.Detect(path)
-		if spec == nil || spec.IsTest(path) || covrun.Markers(spec.Name) == nil || under(path, filepath.Join(m.scratch(path), ".metrics")) {
+		// Blood has build roots and no coverage plan, as covrun plans none.
+		if spec == nil || spec.IsTest(path) || spec.Name == "blood" || covrun.Markers(spec.Name) == nil || under(path, filepath.Join(m.scratch(path), ".metrics")) {
 			continue
 		}
 		g := group{spec.Name, m.buildRoot(path, covrun.Markers(spec.Name))}

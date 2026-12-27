@@ -2,10 +2,9 @@ package domain
 
 import (
 	"context"
-	"errors"
-	"path/filepath"
 	"slices"
 
+	"github.com/donvargax/itos-cc/internal/coverage"
 	covport "github.com/donvargax/itos-cc/internal/coverage/port"
 	"github.com/donvargax/itos-cc/internal/lang"
 )
@@ -16,58 +15,11 @@ import (
 // reaches is uncovered, and nothing runs; a runner that cannot answer fails
 // the run. That reach is static: it is no measure of the lines run.
 
-// Definitions asks runner which tests reach the units of files, each
-// package's definitions and each target asked once, one command at a time.
-type Definitions struct {
-	runner  covport.StaticReach
-	names   map[string][]lang.BloodDefinition
-	reached map[string][]string
-}
+// Definitions is the coverage domain's: which tests reach each definition.
+type Definitions = coverage.Definitions
 
 // NewDefinitions asks runner; a nil one fails the first question.
-func NewDefinitions(runner covport.StaticReach) *Definitions {
-	return &Definitions{runner: runner, names: map[string][]lang.BloodDefinition{}, reached: map[string][]string{}}
-}
-
-// Tests are the tests that reach unit of f, whose package's folder is dir.
-func (d *Definitions) Tests(ctx context.Context, f *lang.File, unit int, dir string) ([]string, error) {
-	if d.runner == nil {
-		return nil, errors.New("mutation StaticReach binding is missing")
-	}
-	target := lang.BloodTarget(f, f.Units[unit])
-	name := target.Name
-	if target.Impl != "" {
-		rel, err := filepath.Rel(dir, f.Path)
-		if err != nil {
-			return nil, err
-		}
-		rel = filepath.ToSlash(rel)
-		defs, ok := d.names[dir+"\x00"+rel]
-		if !ok {
-			found, err := d.runner.Definitions(ctx, dir, rel)
-			if err != nil {
-				return nil, err
-			}
-			for _, def := range found {
-				defs = append(defs, lang.BloodDefinition(def))
-			}
-			d.names[dir+"\x00"+rel] = defs
-		}
-		if name, err = target.ImplName(defs); err != nil {
-			return nil, covport.ReachFailed{Command: "blood map --file " + rel, Reason: err.Error()}
-		}
-	}
-	key := dir + "\x00" + name
-	tests, ok := d.reached[key]
-	if !ok {
-		var err error
-		if tests, err = d.runner.Reaching(ctx, dir, name); err != nil {
-			return nil, err
-		}
-		d.reached[key] = tests
-	}
-	return tests, nil
-}
+func NewDefinitions(runner covport.StaticReach) *Definitions { return coverage.NewDefinitions(runner) }
 
 // DefinitionCommand is base run over tests alone, by their exact names.
 func DefinitionCommand(base Command, tests []string) Command {

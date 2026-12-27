@@ -133,7 +133,10 @@ a `context.Context` first (decision 30); pure logic takes none.
   line at a time for the packages it stopped at their `-timeout` (slice-47), and an
   `Unmeasured`'s `WithTimeouts` names each after its reason and marks it `TimedOut`: the
   runner reads a Go plan's output through it as it passes the output on, and crap warns of a
-  `Failed` root so marked. Its tests are package
+  `Failed` root so marked. `Definitions` asks a `port.StaticReach` which tests reach a unit
+  of a Blood file, finding the name its runner knows it by with lang's `BloodTarget` and
+  asking each target once: mutation chooses a mutant's tests by it, and crap counts them.
+  Its tests are package
   `coverage_test`, since its `porttest` imports it.
 - `internal/coverage/port` declares `Files`, what the report-path matcher asks of the disk:
   `SameFile(ctx, path, among)`, whether a path names a regular file and which of the sources
@@ -472,7 +475,9 @@ a `context.Context` first (decision 30); pure logic takes none.
   `SelectionExclusion`, as `dry` declares them, and `CoverageMeasurer`, the coverage domain's
   `Measurer`, which `adapters` answers with `coveragetools`' measurer over the coverage runner,
   its commands run through `internal/processes`' executor (`coverageCommand`), never through a
-  mutation adapter. `NewHandler` returns the exclusion's failure as `adapters` worded it, so a
+  mutation adapter. `DefinitionReach` is the coverage domain's `StaticReach`, which `Handle`
+  asks, through `coverage.Definitions`, for each Blood function coverage says nothing of.
+  `NewHandler` returns the exclusion's failure as `adapters` worded it, so a
   file that cannot be read is `config.invalid` for `crap` alone, and never for its help. Its
   `CLI` takes the coverage flags crap always took: `--coverage-report` is the first cumulative
   flag, each a report, a comma no separator (`sep:"none"`), and `--threshold` is a pointer, nil
@@ -486,7 +491,8 @@ a `context.Context` first (decision 30); pure logic takes none.
   with `--threshold` reports each as its gap's problem through the UI's classifiers, beside
   each function above it. It has no classifier: the coverage domain's is cmd's.
 - `internal/slices/crap/domain` is the `crap` slice's own domain (decision 37, ADR-0051),
-  scoring functions by CRAP; it was `internal/changerisk`. `Analyze(f, name, report,
+  scoring functions by CRAP, and ranking Blood's by test reach (`Reached`, `ByReach`); it was
+  `internal/changerisk`. `Analyze(f, name, report,
   measured)` takes a file `internal/lang` parsed, the name its caller gives it and a coverage
   `Report`; `Measured(report, files)` is the languages the report speaks for among every file a
   run scores, so a file it never names is untested rather than unknown. It reads nothing and

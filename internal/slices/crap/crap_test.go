@@ -321,3 +321,4 @@ func windowsName(rel string) string {
 }
 
 func (p ports) CrapThreshold(context.Context) (*float64, error) { return nil, nil }
+func (p ports) DefinitionReach() covport.StaticReach            { return covporttest.StaticReach{} }

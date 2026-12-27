@@ -200,8 +200,8 @@ the command exits 0 (README, "Declared checks").
 | `site.unmatched`             | 80, 82 (`not-built`) | mutation run --site, mutation show | `argument`, `why` (`no-site`, `gone`, `changed`, with `hash` the function's hash now, `excluded`, or `not-built`, with `platform`; `mutation show` says only `gone`, `changed` and `excluded`, all 80) |
 | `fail-fast.platform`         | 82   | mutation run --fail-fast | `platform`                                        |
 | `coverage.command-needs-report` | 80 | crap, mutation run | none                                                    |
-| `coverage.measured-nothing`  | 1    | crap --threshold, mutation run --fail-uncovered (a coverage command that failed, even after writing its report, or wrote none, where its language has mutants to judge) | `dir`, `language`, or `report`                            |
-| `coverage.tool-missing`      | 82   | crap --threshold, mutation run --fail-uncovered (a coverage tool, or the collector of the processes tests start, missing where its language has mutants to judge) | `dir`, `language`                                         |
+| `coverage.measured-nothing`  | 1    | crap --threshold (Blood test reach its runner could not answer too), mutation run --fail-uncovered (a coverage command that failed, even after writing its report, or wrote none, where its language has mutants to judge) | `dir`, `language`, or `report`                            |
+| `coverage.tool-missing`      | 82   | crap --threshold (no `blood` for Blood test reach too), mutation run --fail-uncovered (a coverage tool, or the collector of the processes tests start, missing where its language has mutants to judge) | `dir`, `language`                                         |
 | `coverage.no-report`         | 82   | crap --threshold | `dir`, `language`                                         |
 | `coverage.report-unreadable` | 80   | crap --threshold | `report`                                                  |
 | `crap.threshold`             | 1    | crap           | `file`, `line`, `function`, `crap`, `threshold`             |

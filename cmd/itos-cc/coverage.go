@@ -84,6 +84,15 @@ func gapProblem(m coverage.Unmeasured) *cli.Problem {
 			p = cli.Interrupted()
 		}
 	}
+	// Blood's test reach is asked of its runner, which --coverage-command and
+	// a test run do not stand in for.
+	if m.Language == "blood" {
+		if _, missing := m.Cause.(covport.ToolMissing); missing {
+			p.Fix = "Install blood on the PATH, or run with --no-coverage."
+		} else if _, unanswered := m.Cause.(covport.MeasuredNothing); unanswered {
+			p.Fix = "Make blood check the package and list its tests, then run itos-cc again."
+		}
+	}
 	if m.Dir != "" {
 		p = p.With("dir", m.Dir)
 	}

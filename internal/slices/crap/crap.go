@@ -24,13 +24,16 @@ package crap
 
 import (
 	"context"
+	"errors"
 	"fmt"
+	"path/filepath"
 	"slices"
 	"text/tabwriter"
 
 	"github.com/donvargax/itos-cc/internal/cli"
 	"github.com/donvargax/itos-cc/internal/coverage"
 	covport "github.com/donvargax/itos-cc/internal/coverage/port"
+	"github.com/donvargax/itos-cc/internal/lang"
 	langport "github.com/donvargax/itos-cc/internal/lang/port"
 	"github.com/donvargax/itos-cc/internal/selection"
 	"github.com/donvargax/itos-cc/internal/selection/port"
@@ -79,6 +82,17 @@ Scores each function: CRAP = CC² × (1 − coverage)³ + CC. 1–5 is low risk,
 tests with coverage unless told otherwise, prints the worst first, and writes
 .metrics/crap.json.
 
+Blood has no coverage yet, so its definitions are ranked apart, by test reach:
+the number of distinct tests Blood's runner lists for a definition (blood test
+--list --all-reaching; no test runs), and CC×REACH, complexity times that
+count. Reach is no line or branch coverage, and more tests reaching a function
+is a larger product, not more risk. A reach of 0 means no test reaches it;
+those come first, most complex first, then the products from the highest. A
+runner that cannot answer (not installed, an unknown target, a package it
+cannot check) leaves the reach N/A, never 0: a warning, and with a threshold a
+problem, --report-only or not. A threshold holds CRAP scores alone, never
+reach. --no-coverage asks the runner nothing, and --top limits each ranking.
+
 A score above the threshold fails: checks.crap_threshold in itos-cc.yaml, or
 --threshold N for one run, over the file. A score equal to it passes, and 0 is
 a threshold. --report-only reports those functions and exits 0, so a project
@@ -95,7 +109,9 @@ The sources itos-cc.yaml's exclude names, globs from the project root such
 as **/porttest/**, are left out, however they are chosen: a path or
 --changed naming one selects nothing.`,
 		JSON: `"entries": [{"namespace", "name", "language", "file", "start_line",
-   "end_line", "complexity", "coverage", "crap"}], "unmeasured": [{"dir",
+   "end_line", "complexity", "coverage", "crap", "test_reach",
+   "reach_product"}] (the last two for Blood reach only, coverage and crap
+   then null), "unmeasured": [{"dir",
    "language", "report", "cause", "reason"}]`,
 		Rules: []string{
 			"crap.threshold             a function scores above the threshold",
@@ -144,6 +160,9 @@ type Handler struct {
 	Store        snapport.Store
 	Coverage     coverage.Measurer
 	Exclude      selection.Exclusion
+	// Reach asks Blood's runner which tests reach a definition, for the
+	// definitions no coverage applies to.
+	Reach covport.StaticReach
 	// Declared is checks.crap_threshold, nil when the project declares
 	// none.
 	Declared *float64
@@ -163,6 +182,7 @@ type Ports interface {
 	CoverageMeasurer() coverage.Measurer
 	SelectionExclusion(ctx context.Context) (selection.Exclusion, error)
 	CrapThreshold(ctx context.Context) (*float64, error)
+	DefinitionReach() covport.StaticReach
 }
 
 // NewHandler is the handler over p's tree, surroundings, store and coverage
@@ -179,7 +199,7 @@ func NewHandler(ctx context.Context, p Ports) (Handler, error) {
 		return Handler{}, err
 	}
 	return Handler{Declared: declared, Tree: p.SelectionTree(), Surroundings: p.LangSurroundings(), Store: p.SnapshotStore(),
-		Coverage: p.CoverageMeasurer(), Exclude: exclude}, nil
+		Coverage: p.CoverageMeasurer(), Exclude: exclude, Reach: p.DefinitionReach()}, nil
 }
 
 // Select is the sources and tests q's paths and changed select, less the
@@ -200,7 +220,9 @@ type Found struct {
 }
 
 // Handle scores every function of sources, which Select chose, by the
-// coverage q asks for, measured through the coverage Measurer, and records
+// coverage q asks for, measured through the coverage Measurer, counts the
+// test reach of each Blood definition that coverage says nothing of, and
+// records
 // the scores in crap.json, each file by its path from the project root
 // (snapshot.Key), passing ctx on to the domains, lang and the ports. A
 // failure to measure, read or record stops it with nothing found.
@@ -221,13 +243,21 @@ func (h Handler) Handle(ctx context.Context, q Query, sources []string) (Found, 
 	}
 	measured := domain.Measured(report, sources)
 	var entries, recorded []domain.Entry
+	var unreached []coverage.Unmeasured
+	definitions := coverage.NewDefinitions(h.Reach)
 	for _, path := range sources {
 		f, err := selection.Parse(ctx, h.Tree, h.Surroundings, path)
 		if err != nil {
 			return Found{}, err
 		}
 		scored := domain.Analyze(f, path, report, measured)
+		if q.Measure {
+			err = h.reach(ctx, definitions, f, scored, &unreached)
+		}
 		f.Close()
+		if err != nil {
+			return Found{}, err
+		}
 		entries = append(entries, scored...)
 		for _, e := range scored {
 			e.File = snapshot.Key(root, path)
@@ -243,7 +273,40 @@ func (h Handler) Handle(ctx context.Context, q Query, sources []string) (Found, 
 			timedOut = append(timedOut, f)
 		}
 	}
-	return Found{Entries: entries, Unmeasured: report.Missing(), TimedOut: timedOut}, nil
+	return Found{Entries: entries, Unmeasured: append(slices.Clone(report.Missing()), unreached...), TimedOut: timedOut}, nil
+}
+
+// reach counts the tests that reach each of scored, the entries of f's units
+// in order, that ranks by reach, asking about f's package, the nearest folder
+// holding package.blood. A definition the runner cannot answer for keeps its
+// reach unknown, and unreached gains its package once, with the first reason.
+func (h Handler) reach(ctx context.Context, definitions *coverage.Definitions, f *lang.File, scored []domain.Entry, unreached *[]coverage.Unmeasured) error {
+	for i := range scored {
+		if !scored[i].RanksByReach() {
+			continue
+		}
+		dir := lang.Nearest(ctx, h.Surroundings, f.Path, "package.blood")
+		if dir == "" {
+			dir, _ = h.Surroundings.Abs(ctx, filepath.Dir(f.Path))
+		}
+		tests, err := definitions.Tests(ctx, f, i, dir)
+		var failed covport.ReachFailed
+		switch {
+		case err == nil:
+			scored[i].Reached(tests)
+		case !errors.As(err, &failed):
+			return err
+		case !slices.ContainsFunc(*unreached, func(u coverage.Unmeasured) bool { return u.Dir == dir }):
+			var cause covport.Gap = covport.MeasuredNothing{}
+			if failed.Cleanup != nil {
+				cause = *failed.Cleanup
+			} else if failed.Missing {
+				cause = covport.ToolMissing{}
+			}
+			*unreached = append(*unreached, coverage.Unmeasured{Dir: dir, Language: "blood", Cause: cause, Reason: "test reach: " + failed.Error()})
+		}
+	}
+	return nil
 }
 
 // snapshotOf is crap.json: the format version and every function scored,
@@ -290,11 +353,17 @@ func (c CLI) Run(ctx context.Context, ui *cli.UI, h Handler) int {
 	if err != nil {
 		return ui.Emit(c.JSON, out, ui.Problems(err))
 	}
-	worst := domain.Worst(found.Entries)
-	if c.Top > 0 && c.Top < len(worst) {
-		worst = worst[:c.Top]
+	// Blood's definitions are a ranking of their own, --top limiting each.
+	var scored, reached []domain.Entry
+	for _, e := range found.Entries {
+		if q.Measure && e.RanksByReach() {
+			reached = append(reached, e)
+		} else {
+			scored = append(scored, e)
+		}
 	}
-	out.Entries = slices.Clone(worst)
+	worst, byReach := top(domain.Worst(scored), c.Top), top(domain.ByReach(reached), c.Top)
+	out.Entries = append(append(out.Entries, worst...), byReach...)
 	for i := range out.Entries {
 		out.Entries[i].File = ui.Show(out.Entries[i].File).System()
 	}
@@ -302,7 +371,15 @@ func (c CLI) Run(ctx context.Context, ui *cli.UI, h Handler) int {
 		out.Unmeasured = append(out.Unmeasured, systemForm(ui, m))
 	}
 	if !c.JSON {
-		printTable(ui, worst)
+		if len(worst) > 0 || len(byReach) == 0 {
+			printTable(ui, worst)
+		}
+		if len(byReach) > 0 {
+			if len(worst) > 0 {
+				_, _ = fmt.Fprintln(ui.Stdout)
+			}
+			printReach(ui, byReach)
+		}
 	}
 	declared := c.Threshold
 	if declared == nil {
@@ -347,6 +424,14 @@ func (c CLI) Run(ctx context.Context, ui *cli.UI, h Handler) int {
 	return ui.Emit(c.JSON, out, problems)
 }
 
+// top is the first n of entries, all of them when n is not positive.
+func top(entries []domain.Entry, n int) []domain.Entry {
+	if n > 0 && n < len(entries) {
+		return entries[:n]
+	}
+	return entries
+}
+
 // query is the Query of the command line: with paths or --changed, Go and
 // TypeScript coverage runs only the tests that load the sources, and
 // otherwise every test.
@@ -386,6 +471,23 @@ func printTable(ui *cli.UI, entries []domain.Entry) {
 			pct = fmt.Sprintf("%.1f", *e.Coverage)
 		}
 		_, _ = fmt.Fprintf(t, "%s\t%d\t%s\t \t%s#%s  %s:%d\n", score, e.Complexity, pct, e.Namespace, e.Name, ui.Show(e.File), e.StartLine)
+	}
+	_ = t.Flush()
+}
+
+// printReach writes entries on ui's stdout as the test-reach table: what the
+// count is, then the REACH, CC and CC×REACH columns aligned right, the
+// function and where it starts.
+func printReach(ui *cli.UI, entries []domain.Entry) {
+	_, _ = fmt.Fprintln(ui.Stdout, "Blood test reach counts tests that reach a definition. It does not measure line or branch coverage.")
+	t := tabwriter.NewWriter(ui.Stdout, 0, 0, 2, ' ', tabwriter.AlignRight)
+	_, _ = fmt.Fprintln(t, "REACH\tCC\tCC×REACH\t \t")
+	for _, e := range entries {
+		reach, product := "N/A", "N/A"
+		if e.TestReach != nil {
+			reach, product = fmt.Sprint(*e.TestReach), fmt.Sprint(*e.ReachProduct)
+		}
+		_, _ = fmt.Fprintf(t, "%s\t%d\t%s\t \t%s#%s  %s:%d\n", reach, e.Complexity, product, e.Namespace, e.Name, ui.Show(e.File), e.StartLine)
 	}
 	_ = t.Flush()
 }

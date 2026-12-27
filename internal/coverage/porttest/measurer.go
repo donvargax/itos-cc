@@ -335,7 +335,8 @@ func (m *Measurer) groups(sources []string) map[coverage.Unloaded][]string {
 	groups := map[coverage.Unloaded][]string{}
 	for _, source := range sources {
 		spec := lang.Detect(source)
-		if spec == nil {
+		// covrun plans no coverage of Blood, which has none yet.
+		if spec == nil || spec.Name == "blood" {
 			continue
 		}
 		best := ""

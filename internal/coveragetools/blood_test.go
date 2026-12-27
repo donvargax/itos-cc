@@ -6,6 +6,8 @@ import (
 	"os/exec"
 	"slices"
 	"testing"
+
+	"github.com/donvargax/itos-cc/internal/coverage/port"
 )
 
 // The scenarios run Blood's runner as a fake (CI has no blood), so what it
@@ -34,8 +36,21 @@ func TestBloodReachReadsWhatBloodPrints(t *testing.T) {
 			}
 		})
 	}
-	missing := BloodReach{Execute: func(context.Context, *exec.Cmd) error { return errors.New("blood is not installed") }}
-	if _, err := missing.Reaching(t.Context(), t.TempDir(), "x"); err == nil {
-		t.Fatal("a missing runner answered")
+	for _, tc := range []struct {
+		name    string
+		failure error
+		missing bool
+		group   int
+	}{
+		{"not installed", &exec.Error{Name: "blood", Err: exec.ErrNotFound}, true, 0},
+		{"group left", port.CleanupFailed{ProcessGroup: 7, Command: "blood test"}, false, 7},
+	} {
+		reach := BloodReach{Execute: func(context.Context, *exec.Cmd) error { return tc.failure }}
+		_, err := reach.Reaching(t.Context(), t.TempDir(), "x")
+		var failed port.ReachFailed
+		if !errors.As(err, &failed) || failed.Missing != tc.missing || (failed.Cleanup != nil) != (tc.group != 0) ||
+			tc.group != 0 && failed.Cleanup.ProcessGroup != tc.group {
+			t.Errorf("%s: got %#v", tc.name, err)
+		}
 	}
 }

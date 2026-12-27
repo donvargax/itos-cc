@@ -207,7 +207,8 @@ daily. A test file is named `*_test.blood` or `*_tests.blood`, or lies under
 `test/` or `tests/`; its `test` and `prop` blocks are units and `scrap`'s
 examples, and a block in any other file is neither. What it does not do yet:
 
-- `crap` lists Blood functions with their complexity and `N/A` coverage.
+- `crap` has no Blood coverage to read, and ranks Blood by test reach instead
+  ([below](#blood-test-reach)).
 - `mutation` changes operators (`!` and unary `-` are deleted), booleans and
   0/1, suffixed or not. It needs `blood` on the PATH (tried with 0.0.19). Each
   mutant runs the tests Blood's static reach gives its definition
@@ -606,6 +607,38 @@ are reported and left unmeasured. Python and TypeScript coverage is measured fro
 of the body, because loading a module executes every `def` and
 `export const f = …` line. A Dart function's is measured from its
 signature line, which the Dart VM counts at each call.
+
+#### Blood test reach
+
+Blood reports no line or branch coverage yet
+([anomalyco/blood#4158](https://github.com/anomalyco/blood/issues/4158)), so
+`crap` ranks its definitions by test reach: how many distinct tests Blood's
+runner lists for each (`blood test --list --all-reaching`, asked in the
+folder of the definition's `package.blood`; no test runs, and `blood` must be
+on the PATH). A method of an impl has the reach of its impl. `CC×REACH` is
+complexity times that count: more tests reaching a function makes a larger
+product, which says nothing about risk. A reach of 0 says no test reaches the
+definition, by the runner's static reading of the code. Definitions of reach 0
+come first, most complex first, then the products from the highest.
+
+```
+Blood test reach counts tests that reach a definition. It does not measure line or branch coverage.
+  REACH  CC  CC×REACH
+      0   6         0  semver.BuildMetadata#cmp  ident.blood:513
+      9  64       576  semver#cmp_pre_nonempty  ident.blood:218
+```
+
+In a project with other languages, their CRAP table is as it always was and
+Blood's follows it; `--top N` prints the N first of each. In `--json` and
+`.metrics/crap.json` a Blood entry's `coverage` and `crap` are null, and
+`test_reach` and `reach_product` are keys of their own. `checks.crap_threshold`
+and `--threshold` hold CRAP scores only, never reach. A runner that cannot
+answer leaves the reach `N/A`, never 0: a warning, and with a threshold a
+problem, as for coverage that could not be measured. `--no-coverage` asks the
+runner nothing. Definitions are asked about one at a time, and the first run is
+as slow as Blood's own checking: the 96 definitions of Blood v0.0.24's
+`pkg/semver` took 273 s on a busy 8-core machine with no `.blood` yet, and 3 s
+on the next run.
 
 ### dry
 

@@ -25,6 +25,12 @@ type Definition struct{ Name, Kind, Signature string }
 
 // ReachFailed is a question the runner could not answer: the command that
 // asked it and why it failed.
-type ReachFailed struct{ Command, Reason string }
+type ReachFailed struct {
+	Command, Reason string
+	// Missing says the runner is not installed.
+	Missing bool
+	// Cleanup is set when the command's owned process group did not end.
+	Cleanup *CleanupFailed
+}
 
 func (f ReachFailed) Error() string { return f.Command + ": " + f.Reason }

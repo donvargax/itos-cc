@@ -261,7 +261,7 @@ Feature: CRAP scores
   #   and with a threshold a problem, --report-only or not, as for coverage
   #   that could not be measured.
 
-  @slice-118 @T-266 @ID-BLOOD-20 @in-process-only @wip
+  @slice-118 @T-266 @ID-BLOOD-20 @in-process-only
   Scenario: Blood definitions are ranked by test reach, the unreached first
     Given a Blood package whose test runner lists the tests reaching each definition
     When I run "itos-cc crap"
@@ -275,7 +275,7 @@ Feature: CRAP scores
       | 2     | 5  | 10      | shop#warm   |
     And the exit code is 0
 
-  @slice-118 @ID-BLOOD-21 @in-process-only @wip
+  @slice-118 @ID-BLOOD-21 @in-process-only
   Scenario: --json and the snapshot give the reach apart from coverage, and --top only limits
     Given a Blood package whose test runner lists the tests reaching each definition
     When I run "itos-cc crap --top 3 --json"
@@ -292,7 +292,7 @@ Feature: CRAP scores
       | 6     | 2  | 12      | shop#tied   |
       | 2     | 5  | 10      | shop#warm   |
 
-  @slice-118 @ID-BLOOD-22 @in-process-only @wip
+  @slice-118 @ID-BLOOD-22 @in-process-only
   Scenario Outline: In a mixed project the CRAP scores keep their order and their threshold
     Given a Blood package whose test runner lists the tests reaching each definition
     And a Go module beside it whose place scores 30.0 and score 20.0
@@ -311,7 +311,7 @@ Feature: CRAP scores
       |               | 1    |
       | --report-only | 0    |
 
-  @slice-118 @ID-BLOOD-23 @in-process-only @wip
+  @slice-118 @ID-BLOOD-23 @in-process-only
   Scenario: --no-coverage is complexity only and asks no runner
     Given a Blood package whose test runner lists the tests reaching each definition
     And the Blood test runner of the package is not installed
@@ -321,7 +321,7 @@ Feature: CRAP scores
     And its error output does not say "blood"
     And the exit code is 0
 
-  @slice-118 @ID-BLOOD-24 @in-process-only @wip
+  @slice-118 @ID-BLOOD-24 @in-process-only
   Scenario Outline: A runner that cannot answer leaves the reach unknown, not zero
     Given a Blood package whose test runner lists the tests reaching each definition
     And the Blood test runner of the package <cannot>
@@ -335,7 +335,7 @@ Feature: CRAP scores
       | is not installed        | shop#orphan, shop#idle, shop#hot, shop#tied, and shop#warm |
       | does not know shop#hot  | shop#hot                                                   |
 
-  @slice-118 @ID-BLOOD-25 @in-process-only @wip
+  @slice-118 @ID-BLOOD-25 @in-process-only
   Scenario Outline: A threshold is not passed by --report-only when reach could not be measured
     Given a Blood package whose test runner lists the tests reaching each definition
     And the Blood test runner of the package <cannot>
@@ -349,7 +349,7 @@ Feature: CRAP scores
       | is not installed       | coverage.tool-missing     | 82   |
       | does not know shop#hot | coverage.measured-nothing | 1    |
 
-  @slice-118 @ID-BLOOD-26 @in-process-only @wip
+  @slice-118 @ID-BLOOD-26 @in-process-only
   Scenario: Only the selected definitions are asked about
     Given a Blood package whose test runner lists the tests reaching each definition
     And other.blood holds a definition two tests reach, the only one the runner knows
@@ -360,12 +360,12 @@ Feature: CRAP scores
     And its error output does not say "no coverage"
     And the exit code is 0
 
-  @slice-118 @ID-BLOOD-27 @in-process-only @wip
+  @slice-118 @ID-BLOOD-27 @in-process-only
   Scenario: A method of an impl has the reach of its impl
     Given a Blood package with an impl of two methods, which its runner knows by the impl
     When I run "itos-cc crap"
     Then the Blood ranking is:
       | reach | cc | product | function    |
-      | 2     | 1  | 2       | shop#Box.eq |
-      | 2     | 1  | 2       | shop#Box.ne |
+      | 2     | 1  | 2       | shop.Box#eq |
+      | 2     | 1  | 2       | shop.Box#ne |
     And the exit code is 0

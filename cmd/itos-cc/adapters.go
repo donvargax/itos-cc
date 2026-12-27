@@ -256,6 +256,10 @@ func (a adapters) MutationReach() mutation.Reach { return a.Reach }
 // slice's Ports method.
 func (a adapters) MutationStaticReach() covport.StaticReach { return a.StaticReach }
 
+// DefinitionReach asks a test runner which tests reach a definition, for
+// crap's ranking, a slice's Ports method.
+func (a adapters) DefinitionReach() covport.StaticReach { return a.StaticReach }
+
 // MutationWorkers runs mutants in copies of the working tree, a slice's
 // Ports method.
 func (a adapters) MutationWorkers() mutation.Workers { return a.Workers }

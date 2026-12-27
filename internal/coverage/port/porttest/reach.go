@@ -29,7 +29,7 @@ func (s StaticReach) answer(dir, command string) (Package, error) {
 	case !ok:
 		return p, port.ReachFailed{Command: command, Reason: "no Blood workspace or package found"}
 	case p.Missing:
-		return p, port.ReachFailed{Command: command, Reason: `exec: "blood": executable file not found in $PATH`}
+		return p, port.ReachFailed{Command: command, Reason: `exec: "blood": executable file not found in $PATH`, Missing: true}
 	}
 	return p, nil
 }

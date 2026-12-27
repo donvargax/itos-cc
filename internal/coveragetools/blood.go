@@ -40,7 +40,12 @@ func (b BloodReach) ask(ctx context.Context, dir string, args []string, into any
 	}
 	var exited *exec.ExitError
 	if err != nil && !errors.As(err, &exited) {
-		return command, port.ReachFailed{Command: command, Reason: err.Error()}
+		failed := port.ReachFailed{Command: command, Reason: err.Error(), Missing: errors.Is(err, exec.ErrNotFound)}
+		var cleanup port.CleanupFailed
+		if errors.As(err, &cleanup) {
+			failed.Cleanup = &cleanup
+		}
+		return command, failed
 	}
 	text := bytes.TrimSpace(out.Bytes())
 	var refused struct {
