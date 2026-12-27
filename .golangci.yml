@@ -822,6 +822,19 @@ linters:
           deny:
             - pkg: github.com/donvargax/itos-cc
               desc: "the tests Go adapter imports only the tests domain, whose Language port it implements; no other adapters, libraries, UI or fakes"
+        tests-gostrategy:
+          list-mode: lax
+          files:
+            - "**/internal/slices/tests/adapters/gostrategy/**"
+            - "!$test"
+          allow:
+            - github.com/donvargax/itos-cc/internal/slices/tests/domain$
+            - github.com/donvargax/itos-cc/internal/coverage$
+            - github.com/donvargax/itos-cc/internal/covrun$
+            - github.com/donvargax/itos-cc/internal/project$
+          deny:
+            - pkg: github.com/donvargax/itos-cc
+              desc: "the tests gostrategy adapter imports only the tests domain, whose Inspector and Coverage ports it implements, the coverage domain and the engines that run go; no other adapters, slices, UI or fakes"
         mocks:
           files:
             - $all
@@ -843,6 +856,7 @@ linters:
             - $all
             - "!**/internal/selection/*_test.go"
             - "!**/internal/processes/*_test.go"
+            - "!**/internal/slices/tests/domain/*_test.go"
           deny:
             - pkg: pgregory.net/rapid
               desc: "rapid is only for the domains' property tests, in a domain package's own tests; test anything else with ordinary tests and porttest's fakes"

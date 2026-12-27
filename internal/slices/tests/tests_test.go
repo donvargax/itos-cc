@@ -27,6 +27,8 @@ func (p ports) TestsFiles() domain.Files          { return p.files }
 func (p ports) TestsLanguages() []domain.Language { return p.languages }
 func (p ports) TestsEnv() func(string) string     { return func(string) string { return "" } }
 func (p ports) TestsHistory() domain.History      { return p.history }
+func (ports) TestsInspector() domain.Inspector    { return nil }
+func (ports) TestsCoverage() domain.Coverage      { return nil }
 
 func run(t *testing.T, files domain.Files, c Check) (code int, stdout, stderr string) {
 	t.Helper()

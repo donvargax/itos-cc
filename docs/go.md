@@ -199,6 +199,13 @@ a `context.Context` first (decision 30); pure logic takes none.
   is the port's fake. `adapters/git` reads the line and each commit's paths against its first parent with
   git; cmd binds it (`Touched`), the in-process driver a fake over its fixture repository
   (`cmd/itos-cc/scenarios_hot_test.go`).
+- `tests strategy` (slice-119) is in the tests slice: `domain.Judge`, `TallyOf` and `CompareOf`
+  are the pure judgement (`domain/strategy.go`, `tally.go`, `compare.go`), over two ports,
+  `Inspector` and `Coverage` (fake and contract in `domain/porttest`).
+  `internal/slices/tests/adapters/gostrategy` reads a Go module's facts through `Files` with
+  Go's parser, so the in-process driver uses it as it is, and runs `go` for the two figures;
+  what it recognizes is in its `Limits`. The Go steps it shares with `coverage floors` are
+  `internal/covrun/gomodule.go`.
 - `internal/slices/tests` is the tests group's slice (slice-85): `tests smoke check`, `tests report` and `tests plan` (slice-86), a group whose `smoke` is a group of its own (`dispatch` and `cli.Dispatch` walk
   a group's groups). `internal/slices/tests/domain` is its own language-neutral domain, on the
   `domain` and `domain-io` rules: `ParseFeature` reads a feature file's scenarios and their `@ID-...`

@@ -159,6 +159,7 @@ the command exits 0 (README, "Declared checks").
 | `args.invalid`               | 80   | mutation except, mutation show | `argument`                                  |
 | `smoke.missing`              | 1    | tests smoke check | `file` (a feature file from the feature folder, or a package) |
 | `smoke.wip`                  | 1    | tests smoke check | `file`, `id` (or `line` when the scenario has no ID) |
+| `strategy.args`              | 80   | tests strategy | none |
 | `report.unreadable`          | 80   | tests report | `file` (the report, or standard input) |
 | `report.unknown-format`      | 80   | tests report | `file` (the report, or standard input) |
 | `report.args`                | 80   | tests report | `file` (the argument or flag) |

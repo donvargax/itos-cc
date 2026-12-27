@@ -30,6 +30,7 @@ import (
 	"github.com/donvargax/itos-cc/internal/slices/mutation/adapters/snapshots"
 	mutation "github.com/donvargax/itos-cc/internal/slices/mutation/domain"
 	mutantstest "github.com/donvargax/itos-cc/internal/slices/mutation/domain/porttest"
+	"github.com/donvargax/itos-cc/internal/slices/tests/adapters/gostrategy"
 	testsdomain "github.com/donvargax/itos-cc/internal/slices/tests/domain"
 	testsporttest "github.com/donvargax/itos-cc/internal/slices/tests/domain/porttest"
 	snapport "github.com/donvargax/itos-cc/internal/snapshot/port"
@@ -577,8 +578,9 @@ func (m *memory) inProcessAdapters(r features.Run, stderr io.Writer) (adapters, 
 		Coverage:     measurer, MutationCoverage: measurer, CoverageCache: snapshots.CoverageCache{Store: observed},
 		Selection: settings.Reader{Source: file},
 		Fresh:     c.Fresh, FreshWorkers: c.FreshWorkers, Repository: c.Repository, PhysicalDir: c.PhysicalDir, Platform: c.Platform,
-		Origin: m.origin,
-		Files:  projectFiles, Languages: []testsdomain.Language{goInMemory{files: projectFiles}}, CommitLog: memoryCommits{history: m.history(dir)}, Env: variable(r.Env), Touched: memoryTouched(m.history(dir)),
+		Origin:    m.origin,
+		Inspector: gostrategy.Inspector{}, Strategy: m.strategyCoverage(dir),
+		Files: projectFiles, Languages: []testsdomain.Language{goInMemory{files: projectFiles}}, CommitLog: memoryCommits{history: m.history(dir)}, Env: variable(r.Env), Touched: memoryTouched(m.history(dir)),
 	}
 	finish := func() error {
 		// What the tests command wrote to the project is in the memory too.

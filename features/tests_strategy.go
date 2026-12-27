@@ -313,14 +313,11 @@ func testsStrategySteps(sc *godog.ScenarioContext, w *world) {
 			return nil
 		})
 	})
-	sc.Step(`^the binary driver was seen to pass (\d+) and the in-process driver was not run$`, func(passed int) error {
+	sc.Step(`^each driver was seen to pass (\d+)$`, func(passed int) error {
 		return read(func(r strategyReport) error {
 			for _, d := range r.Scenarios.Drivers {
-				switch {
-				case d.Kind == "binary" && (d.Observed == nil || d.Observed.Passed != passed || d.Observed.Failed != 0):
-					return fmt.Errorf("binary driver observed %+v", d.Observed)
-				case d.Kind == "in-process" && d.Observed != nil:
-					return fmt.Errorf("in-process driver observed %+v", d.Observed)
+				if d.Observed == nil || d.Observed.Passed != passed || d.Observed.Failed != 0 {
+					return fmt.Errorf("the %s driver observed %+v", d.Kind, d.Observed)
 				}
 			}
 			if len(r.Scenarios.Drivers) != 2 {

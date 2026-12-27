@@ -42,6 +42,7 @@ import (
 	"github.com/donvargax/itos-cc/internal/slices/tests/adapters/files"
 	testsgit "github.com/donvargax/itos-cc/internal/slices/tests/adapters/git"
 	"github.com/donvargax/itos-cc/internal/slices/tests/adapters/golang"
+	"github.com/donvargax/itos-cc/internal/slices/tests/adapters/gostrategy"
 	testsdomain "github.com/donvargax/itos-cc/internal/slices/tests/domain"
 	snapport "github.com/donvargax/itos-cc/internal/snapshot/port"
 	"github.com/donvargax/itos-cc/internal/version"
@@ -124,6 +125,10 @@ type adapters struct {
 	// Languages the adapters that find each language's unit tests.
 	Files     testsdomain.Files
 	Languages []testsdomain.Language
+	// Inspector reads a project's facts for tests strategy, and Strategy
+	// measures its two coverage figures.
+	Inspector testsdomain.Inspector
+	Strategy  testsdomain.Coverage
 	// TestsHistory is the commits a plan reads: the repository's git log.
 	CommitLog testsdomain.History
 	// Env is the environment variable lookup the tests command reads, the
@@ -179,6 +184,13 @@ func (a adapters) TestsHistory() testsdomain.History { return a.CommitLog }
 // TestsEnv is the tests command's port to the environment, a slice's Ports
 // method.
 func (a adapters) TestsEnv() func(string) string { return a.Env }
+
+// TestsInspector reads the facts tests strategy judges, a slice's Ports
+// method.
+func (a adapters) TestsInspector() testsdomain.Inspector { return a.Inspector }
+
+// TestsCoverage measures tests strategy's coverage, a slice's Ports method.
+func (a adapters) TestsCoverage() testsdomain.Coverage { return a.Strategy }
 
 // TestsLanguages are the languages whose unit tests the tests command
 // reads, a slice's Ports method.
@@ -358,7 +370,8 @@ func diskAdapters(log io.Writer, hold func() (release func())) adapters {
 		Coverage: measurer, MutationCoverage: measurer, CoverageCache: snapshots.CoverageCache{Store: metricsdir.Store{}}, Selection: reader,
 		Repository: countedRoot, PhysicalDir: physicalDir, Platform: countedPlatform, Origin: project.OriginAt,
 		Files: files.Disk{}, Languages: []testsdomain.Language{golang.Language{Dir: dir}}, CommitLog: testsgit.History{Dir: dir}, Env: os.Getenv,
-		Touched: hotgit.History{Dir: dir}}
+		Touched:   hotgit.History{Dir: dir},
+		Inspector: gostrategy.Inspector{}, Strategy: gostrategy.Measurer{Dir: dir, Shell: gotool.Shell(runtime.GOOS)}}
 }
 
 // pastCommits are the commits --at opens: those of the repository holding

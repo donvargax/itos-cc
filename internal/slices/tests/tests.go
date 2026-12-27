@@ -27,15 +27,16 @@ import (
 // top-level help lists it by, and a fresh command line for each parser.
 var Command = cli.Declaration{
 	Name: "tests",
-	Help: "which tests CI runs, whatever the language: the smoke set, a plan, a report",
+	Help: "which tests CI runs, whatever the language: the smoke set, a plan, a report, the strategy",
 	New:  func() any { return &CLI{} },
 }
 
 // CLI is one invocation's tests group and its subcommands.
 type CLI struct {
-	Smoke  Smoke  `cmd:"" help:"the smoke set: a @smoke scenario of each feature file, and unit tests"`
-	Plan   Plan   `cmd:"" help:"plan the tests a change runs: the smoke set and what its commits and diff select, in sharded jobs"`
-	Report Report `cmd:"" help:"read a test run's report: its log, skipped tests, timings, step summary and nightly issue body"`
+	Strategy Strategy `cmd:"" help:"report how a Go project follows the test strategy, warning only"`
+	Smoke    Smoke    `cmd:"" help:"the smoke set: a @smoke scenario of each feature file, and unit tests"`
+	Plan     Plan     `cmd:"" help:"plan the tests a change runs: the smoke set and what its commits and diff select, in sharded jobs"`
+	Report   Report   `cmd:"" help:"read a test run's report: its log, skipped tests, timings, step summary and nightly issue body"`
 }
 
 // Contract is the group's description and examples.
@@ -48,8 +49,10 @@ range all name those IDs. What differs by language, how its unit
 tests are named and found, is one adapter each; Go's is the first.
 tests smoke check holds the smoke set, the @smoke scenarios and the
 //itoscc:smoke tests, complete and live. tests report reads a run's go test -json
-or Cucumber JSON report: its log, the skipped tests, timings, a step summary.`, Examples: []string{
+or Cucumber JSON report: its log, the skipped tests, timings, a step summary.
+tests strategy reports how a Go project follows the test strategy.`, Examples: []string{
 		"itos-cc tests smoke check",
+		"itos-cc tests strategy",
 		"itos-cc tests report unit.json --timings timings.json",
 	}}
 }
@@ -80,6 +83,9 @@ type Handler struct {
 	Env func(name string) string
 	// SmokeHeld is checks.smoke, which the smoke check alone reads.
 	SmokeHeld func(ctx context.Context) (bool, error)
+	// Inspector and Coverage are what tests strategy reads and measures.
+	Inspector domain.Inspector
+	Coverage  domain.Coverage
 }
 
 // Ports are what the tests group reaches the world through, which cmd's
@@ -89,10 +95,12 @@ type Ports interface {
 	TestsLanguages() []domain.Language
 	TestsHistory() domain.History
 	TestsEnv() func(name string) string
+	TestsInspector() domain.Inspector
+	TestsCoverage() domain.Coverage
 	SmokeHeld(ctx context.Context) (bool, error)
 }
 
 // NewHandler is the handler over p's files and languages.
 func NewHandler(_ context.Context, p Ports) (Handler, error) {
-	return Handler{Files: p.TestsFiles(), Languages: p.TestsLanguages(), History: p.TestsHistory(), Env: p.TestsEnv(), SmokeHeld: p.SmokeHeld}, nil
+	return Handler{Files: p.TestsFiles(), Languages: p.TestsLanguages(), History: p.TestsHistory(), Env: p.TestsEnv(), SmokeHeld: p.SmokeHeld, Inspector: p.TestsInspector(), Coverage: p.TestsCoverage()}, nil
 }

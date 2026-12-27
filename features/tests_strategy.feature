@@ -49,21 +49,21 @@ Feature: How a project follows the test strategy
 
   Rule: The report gives all five, and warns only
 
-    @slice-119 @T-267 @ID-STRATEGY-01 @wip
+    @slice-119 @T-267 @ID-STRATEGY-01 @smoke
     Scenario: A Go module's report gives all five points and exits 0
       Given the Go module "shop", tested in every way the strategy names
       When I run "itos-cc tests strategy --json"
       Then the exit code is 0
       And the report has scenarios, domain packages, ports, examples without a reason and coverage
 
-    @slice-119 @ID-STRATEGY-02 @wip
+    @slice-119 @ID-STRATEGY-02
     Scenario: A row counts by the drivers its tags and deferrals leave it
       Given the Go module "shop", tested in every way the strategy names
       When I run "itos-cc tests strategy --json"
       Then 2 rows run both ways, 3 run only against the binary, 1 runs only in process and none runs nowhere
       And the one-way rows are "ID-SHOP-02 binary", "ID-SHOP-02 binary", "ID-SHOP-03 in-process" and "ID-SHOP-04 binary"
 
-    @slice-119 @ID-STRATEGY-03 @wip
+    @slice-119 @ID-STRATEGY-03
     Scenario: A domain package is shown with stateful properties, plain ones or none
       Given the Go module "shop", tested in every way the strategy names
       When I run "itos-cc tests strategy --json"
@@ -73,7 +73,7 @@ Feature: How a project follows the test strategy
         | internal/price/domain | plain    |
         | internal/stock/domain | none     |
 
-    @slice-119 @ID-STRATEGY-04 @wip
+    @slice-119 @ID-STRATEGY-04
     Scenario: A port's contract is run against its fake and its adapter, or not
       Given the Go module "shop", tested in every way the strategy names
       When I run "itos-cc tests strategy --json"
@@ -82,14 +82,14 @@ Feature: How a project follows the test strategy
         | internal/cart/domain.Mailer | none |
         | internal/cart/domain.Store  | both |
 
-    @slice-119 @ID-STRATEGY-05 @wip
+    @slice-119 @ID-STRATEGY-05
     Scenario: Only an example test with no written reason is listed
       Given the Go module "shop", tested in every way the strategy names
       When I run "itos-cc tests strategy --json"
       Then the examples without a reason are "TestCount" alone
       And the tests are counted as 1 properties, 1 stateful, 1 regression, 3 contract runs, 2 drivers and 3 examples
 
-    @slice-119 @ID-STRATEGY-06 @wip
+    @slice-119 @ID-STRATEGY-06
     Scenario: The coverage counts a statement once, for scenarios alone and with every test
       Given the Go module "shop", tested in every way the strategy names
       When I run "itos-cc tests strategy --json"
@@ -98,7 +98,7 @@ Feature: How a project follows the test strategy
       And the total is the sum of the packages
       And the coverage is "ok" for scenarios and "ok" for every test
 
-    @slice-119 @ID-STRATEGY-07 @wip
+    @slice-119 @ID-STRATEGY-07
     Scenario: A person reads the findings as warnings, and --report-only changes nothing
       Given the Go module "shop", tested in every way the strategy names
       When I run "itos-cc tests strategy --report-only"
@@ -111,14 +111,14 @@ Feature: How a project follows the test strategy
       And its standard output says "internal/stock/domain: stock.go 4, 7 (complete)"
       And its standard output says "internal/price/domain: none (complete)"
 
-    @slice-119 @ID-STRATEGY-08 @wip
+    @slice-119 @ID-STRATEGY-08
     Scenario: A run narrowed to some tests is labeled a sample
       Given the Go module "shop", tested in every way the strategy names
       When I run "itos-cc tests strategy --scenarios ^@ID-SHOP-01$ --unit-run ^TestCount$ --json"
       Then the coverage is a sample of scenarios "^@ID-SHOP-01$" and other tests "^TestCount$"
       And the comparison of "internal/price/domain" is "partial"
 
-    @slice-119 @ID-STRATEGY-09 @wip
+    @slice-119 @ID-STRATEGY-09
     Scenario: A scenario run that fails is shown failed, with no figure and no zero
       Given the Go module "shop", tested in every way the strategy names
       And its binary driver fails before running any scenario
@@ -128,7 +128,7 @@ Feature: How a project follows the test strategy
       And "internal/price/domain" has no scenario figure
       And the comparison of "internal/price/domain" is "partial"
 
-    @slice-119 @ID-STRATEGY-10 @wip
+    @slice-119 @ID-STRATEGY-10
     Scenario: A module with no scenario harness has no scenario figures
       Given the Go module "bare", with a unit test and no feature files
       When I run "itos-cc tests strategy --json"
@@ -136,13 +136,13 @@ Feature: How a project follows the test strategy
       And the coverage is "missing" for scenarios and "ok" for every test
       And "." has no scenario figure
 
-    @slice-119 @ID-STRATEGY-11 @binary-only @wip
+    @slice-119 @ID-STRATEGY-11 @binary-only
     Scenario: What was seen to run is given apart from what the harness supports
       Given the Go module "shop", tested in every way the strategy names
       When I run "itos-cc tests strategy --json"
-      Then the binary driver was seen to pass 2 and the in-process driver was not run
+      Then each driver was seen to pass 2
 
-    @slice-119 @ID-STRATEGY-12 @wip
+    @slice-119 @ID-STRATEGY-12
     Scenario: The lines only example tests cover are listed by package and file
       Given the Go module "shop", tested in every way the strategy names
       When I run "itos-cc tests strategy --json"
@@ -151,9 +151,16 @@ Feature: How a project follows the test strategy
       And the comparison of "internal/stock/domain" is "complete"
       And the comparison of "internal/price/domain" is "complete"
 
-    @slice-119 @ID-STRATEGY-13 @wip
+    @slice-119 @ID-STRATEGY-13
     Scenario: Where nothing can be run the comparison is unavailable, not empty
       Given the Go module "unbuildable", which does not compile
       When I run "itos-cc tests strategy --json"
       Then the exit code is 0
       And the comparison is "unavailable"
+
+    @slice-119 @ID-STRATEGY-14
+    Scenario: A scenario command of one's own is not narrowed by --scenarios
+      Given the Go module "shop", tested in every way the strategy names
+      When I run "itos-cc tests strategy --scenario-command true --scenarios ^@ID-SHOP-01$"
+      Then the exit code is 80
+      And the problem is "strategy.args"

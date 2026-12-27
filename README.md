@@ -316,6 +316,7 @@ fail as before, declared or not, `--report-only` or not.
 | `hot` | none | ranks files, exit 0 | no switch | not a git repository, bad input |
 | `dry` | none (`--threshold` filters by similarity) | duplicates reported, exit 0 | no switch | bad input |
 | `scrap` | none | advice reported, exit 0 | no switch | bad input |
+| `tests strategy` | none, warning only so far | every finding and a failed test run are reported, exit 0 | `--report-only`, which changes nothing | a bad invocation, unreadable project |
 | `tests report` | none | reads a report, a failing one too, exit 0 | no switch | a report it cannot read |
 | `tests plan`, `units`, `mutation list`, `show`, `gaps`, `version`, `serve` | none | list, measure or serve | no switch | their own errors |
 | `mutation except` | none: it edits `itos-cc.yaml` | edits | no switch | a refused edit |
@@ -1748,6 +1749,32 @@ tag only when every row of it passed: a plain scenario is one row, an outline on
 `Examples` row, counted in the checkout's live feature files (`--features DIR`, default
 `features`) and told apart by their line in the report. A missing, skipped, failed or
 repeated row, and an ID that is no live scenario there, is no check.
+
+`itos-cc tests strategy` reports how a Go project follows the test strategy, and only
+warns: no finding changes its exit code (`--report-only` is accepted and changes nothing).
+It reads the project's own declarations and code, with no script or manifest of its own:
+
+1. **Scenarios.** Which live example rows both drivers run, and which run only against the
+   binary or only in process, from the `godog.TestSuite` tests (those `itos.yaml`'s scenario
+   run names), the `@binary-only`, `@in-process-only` and `@wip` tags and a `Deferred` list.
+   What a run was seen to do is shown apart from what the harness supports.
+2. **Domain packages**, named by a `depguard` rule `domain...` in `.golangci.yml` or a folder
+   named `domain`: stateful properties, plain ones or none.
+3. **Ports**, the exported interfaces of domain and `port` packages: whether a `...Contract`
+   function reaching each is run against the fake, the adapter, both or neither.
+4. **Example tests with no doc comment.**
+5. **Coverage** from one covered build, per package and in total: scenarios alone, which is
+   all a floor judges, and every test. The scenarios run by `coverage.scenario_command`,
+   `--scenario-command`, or the binary driver's `go test` with its `..._BINARY_DRIVER`
+   variable set.
+6. **Lines only example tests cover**, per package, file and line. An empty list marked
+   `complete` is the proof that the package's unit tests can go. A sample, a failed run or a
+   skipped example test marks it `partial`, and `unavailable` means nothing was compared.
+
+`--scenarios REGEXP` and `--unit-run REGEXP` narrow the runs for a quick look, and label the
+report a sample. It compares this system's build, and line level: statements only examples run
+on a line another test reaches are not listed. `--json` and `--help` give the whole shape and
+the other limits.
 
 ## The architecture viewer
 

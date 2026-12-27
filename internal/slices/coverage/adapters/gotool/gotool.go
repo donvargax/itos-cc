@@ -108,51 +108,31 @@ func (g Go) Measure(ctx context.Context, req domain.Request, log io.Writer) (dom
 }
 
 // statements lists every statement of the module at 0 hits, so a package no
-// scenario's binary links is in the Report at 0%. go test -coverpkg=./...
-// -run '^$' compiles each package with coverage and runs no test; the counts
-// it wrote, which an init or a TestMain may have raised, are set to 0 here, so
+// scenario's binary links is in the Report at 0% (covrun.GoStatements), and
 // nothing a unit test binary ran counts.
 func (g Go) statements(ctx context.Context, tmp string, log io.Writer) ([]coverage.Entry, error) {
-	profile := filepath.Join(tmp, "statements.out")
-	var out bytes.Buffer
-	cmd := g.command(ctx, "go", g.env(), "test", "-coverpkg=./...", "-run", "^$", "-coverprofile="+profile, "./...")
-	if err := run(cmd, &out); err != nil {
-		_, _ = log.Write(out.Bytes())
+	entries, said, err := covrun.GoStatements(ctx, g.goCommand, tmp, coverage.InProcess)
+	if said != nil {
+		_, _ = log.Write(said)
 		return nil, domain.BuildFailed{Err: err}
 	}
-	text, err := os.ReadFile(profile) //nolint:gosec // the profile go wrote in scratch
-	if err != nil {
-		return nil, err
-	}
-	lines := strings.Split(string(text), "\n")
-	for i, line := range lines {
-		if at := strings.LastIndexByte(line, ' '); at > 0 && !strings.HasPrefix(line, "mode:") {
-			lines[i] = line[:at] + " 0"
-		}
-	}
-	if err := os.WriteFile(profile, []byte(strings.Join(lines, "\n")), 0o600); err != nil { //nolint:gosec // the profile in scratch
-		return nil, err
-	}
-	return readProfile(profile, coverage.InProcess)
+	return entries, err
+}
+
+// goCommand is a go command in Dir.
+func (g Go) goCommand(ctx context.Context, args ...string) *exec.Cmd {
+	return g.command(ctx, "go", g.env(), args...)
 }
 
 // sources is every non-test Go file of the module, absolute, and fails with
 // ErrNoModule where there is no module.
 func (g Go) sources(ctx context.Context) ([]string, error) {
-	var out, errs bytes.Buffer
-	cmd := g.command(ctx, "go", g.env(), "list", "-f", `{{$d := .Dir}}{{range .GoFiles}}{{$d}}{{"\t"}}{{.}}{{"\n"}}{{end}}`, "./...")
-	cmd.Stdout, cmd.Stderr = &out, &errs
-	if err := cmd.Run(); err != nil {
-		if errors.Is(err, exec.ErrNotFound) {
-			return nil, err
-		}
-		return nil, fmt.Errorf("%w: %s", domain.ErrNoModule, strings.TrimSpace(errs.String()))
+	files, err := covrun.GoSources(ctx, g.goCommand)
+	if errors.Is(err, exec.ErrNotFound) {
+		return nil, err
 	}
-	var files []string
-	for _, line := range strings.Split(out.String(), "\n") {
-		if dir, name, ok := strings.Cut(line, "\t"); ok {
-			files = append(files, filepath.Join(dir, name))
-		}
+	if err != nil {
+		return nil, fmt.Errorf("%w: %s", domain.ErrNoModule, err.Error())
 	}
 	return files, nil
 }
@@ -167,7 +147,7 @@ func (g Go) unit(ctx context.Context, tmp string, log io.Writer) ([]coverage.Ent
 		_, _ = log.Write(out.Bytes())
 		return nil, domain.TestsFailed{Err: err}
 	}
-	return readProfile(profile, coverage.InProcess)
+	return covrun.GoProfile(profile, coverage.InProcess)
 }
 
 // scenario runs the scenario command against the binaries built with
@@ -202,21 +182,7 @@ func (g Go) scenario(ctx context.Context, tmp string, req domain.Request, log io
 	if err := run(g.command(ctx, "go", g.env(), "tool", "covdata", "textfmt", "-i="+data, "-o="+profile), &said); err != nil {
 		return nil, fmt.Errorf("go tool covdata: %w: %s", err, strings.TrimSpace(said.String()))
 	}
-	return readProfile(profile, coverage.Integration)
-}
-
-// readProfile reads a Go cover profile into entries of source.
-func readProfile(file string, source coverage.Source) ([]coverage.Entry, error) {
-	f, err := os.Open(file) //nolint:gosec // the profile go wrote in scratch
-	if err != nil {
-		return nil, err
-	}
-	defer func() { _ = f.Close() }()
-	entries, err := coverage.ParseGo(f)
-	for i := range entries {
-		entries[i].Source = source
-	}
-	return entries, err
+	return covrun.GoProfile(profile, coverage.Integration)
 }
 
 // build builds each main package of binaries into bin, none when there is
