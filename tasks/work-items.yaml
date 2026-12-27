@@ -7213,8 +7213,8 @@ items:
   - id: slice-115
     title: Enforce declared mutation findings across run, check and sample unless --report-only
     phase: 1
-    owner: null
-    status: todo
+    owner: donvargax
+    status: doing
     depends_on: []
     kind: slice
     why: >
