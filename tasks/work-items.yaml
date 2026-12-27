@@ -7356,8 +7356,8 @@ items:
   - id: slice-119
     title: Report how a Go project follows the test strategy
     phase: 1
-    owner: null
-    status: todo
+    owner: donvargax
+    status: doing
     depends_on: []
     kind: slice
     why: >
