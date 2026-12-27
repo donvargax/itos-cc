@@ -7280,8 +7280,8 @@ items:
   - id: T-266
     title: Share Blood definition reach with the crap command
     phase: 1
-    owner: null
-    status: todo
+    owner: donvargax
+    status: doing
     depends_on: []
     kind: task
   - id: help-json-warnings
