@@ -136,6 +136,10 @@ func (q *strictMutation) otherModes(ctx context.Context) error {
 	}
 	q.file = "main.go"
 	q.selected = nil
+	// The survivor and the stale result fail as declared (#133).
+	if err := w.write("itos-cc.yaml", everyMutationCheck); err != nil {
+		return err
+	}
 	tests := strings.Replace(strictBaseTest, "Compare(5)", "!Compare(6)", 1)
 	if err := w.write("main_test.go", tests); err != nil {
 		return err

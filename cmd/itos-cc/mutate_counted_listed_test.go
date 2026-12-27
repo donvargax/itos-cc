@@ -126,7 +126,11 @@ func TestFreshOutcomesPreserveSurvivorExceptionAndOwnTimeoutMeanings(t *testing.
 	dir := wd(t)
 
 	config := filepath.Join(dir, "itos-cc.yaml")
-	writeFile(t, config, declaredChecks+readText(t, config))
+	text, err := os.ReadFile(config)
+	if err != nil {
+		t.Fatal(err)
+	}
+	writeFile(t, config, declaredChecks+string(text))
 	gitIn(t, dir, "add", "itos-cc.yaml")
 	gitIn(t, dir, "commit", "-qm", "declare every mutation check")
 	// The complete sequence passes on line 11's n*2 → n/2: own test, then
