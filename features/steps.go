@@ -24,6 +24,9 @@ import (
 // Driver is the world the steps reach: folders and files, git, and runs of
 // itos-cc. Every path it takes is absolute, in the system's form.
 type Driver interface {
+	// Blood declares what the Blood test runner of the project in dir answers
+	// (BloodRunner). The binary driver runs the real blood and refuses it.
+	Blood(dir string, runner BloodRunner) error
 	// Folder makes a fresh, empty folder and gives its absolute path.
 	Folder() (string, error)
 	// Write writes data to the file at path, making the folders above it.

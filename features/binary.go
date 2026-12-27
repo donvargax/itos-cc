@@ -342,6 +342,11 @@ func (b binary) Tests(_ string, t Tests) error {
 	return nil
 }
 
+// Blood refuses a declaration: the binary driver runs the real blood.
+func (binary) Blood(string, BloodRunner) error {
+	return fmt.Errorf("the binary driver runs the real blood; a scenario declaring its answers is @in-process-only")
+}
+
 // quickRun is the time under which tests run only as quickly as said on
 // the systems quickRunsOn names.
 const quickRun = 100 * time.Millisecond

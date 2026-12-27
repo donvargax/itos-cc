@@ -107,6 +107,7 @@ func mutateSteps(sc *godog.ScenarioContext, w *world) {
 	phaseProgressSteps(sc, m)
 	scopedConversionSteps(sc, m)
 	gherkinExamplesSteps(sc, m)
+	bloodMutationSteps(sc, m)
 
 	// Mutation sites.
 	sc.Step(`^the sites are:$`, m.sitesAre)

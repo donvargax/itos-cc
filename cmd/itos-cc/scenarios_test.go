@@ -150,6 +150,8 @@ type memory struct {
 	links map[string]string
 	// fuzz is the fuzz targets a scenario declared, by folder, for fuzz run's fake.
 	fuzz map[string]features.Fuzz
+	// blood is what each folder's Blood test runner answers.
+	blood map[string]features.BloodRunner
 }
 
 // repo is independent staged/committed Git state owned by the History fake.
@@ -310,6 +312,15 @@ func (m *memory) Coverage(dir string, c features.Coverage) error {
 			return err
 		}
 	}
+	return nil
+}
+
+// Blood records what the Blood test runner of dir answers.
+func (m *memory) Blood(dir string, runner features.BloodRunner) error {
+	if m.blood == nil {
+		m.blood = map[string]features.BloodRunner{}
+	}
+	m.blood[filepath.Clean(dir)] = runner
 	return nil
 }
 

@@ -3882,7 +3882,7 @@ Feature: Mutation testing
     Scenario Outline: A <language> test that reaches a file through another module is among its tests
       Given a <language> project whose test imports module A, where A imports module B and no test imports B directly
       And B's mutant has a recorded result
-      When that test changes
+      When that Blood test changes
       And itos-cc.yaml also declares every mutation check
       Then "itos-cc mutation check" reports B's result stale, naming the test
       And a test that reaches neither A nor B changing leaves B's result fresh
@@ -3909,7 +3909,7 @@ Feature: Mutation testing
       Given a Flutter package "demo" whose test reaches lib/a.dart only through <link>
       And a mutant of lib/a.dart has a recorded result
       And itos-cc.yaml also declares every mutation check
-      When that test changes
+      When that Blood test changes
       Then "itos-cc mutation check" reports that result stale, naming the test
       And a test that reaches no library linking to lib/a.dart changing leaves that result fresh
 
@@ -4051,7 +4051,7 @@ Feature: Mutation testing
       Given a <language> project whose test reaches module A only through <support>, which imports A
       And A's mutant has a recorded result
       And itos-cc.yaml also declares every mutation check
-      When that test changes
+      When that Blood test changes
       Then "itos-cc mutation check" reports A's result stale, naming the test
       And a test that uses no support reaching A changing leaves A's result fresh
 
@@ -7647,3 +7647,132 @@ Feature: Mutation testing
       When I run mutation run on features/cart.feature with "--workers 1 --json"
       Then the problem is "tests.unconfigured", naming mutation.tests
       And the exit code is 80
+
+  # slice-117: Blood (decisions.md:945). A Blood definition's mutants run only
+  # the tests Blood's test runner says reach it on the original code:
+  #
+  # - The runner lists them with blood test --json --list --all-reaching NAME,
+  #   NAME as Blood knows the definition: a function by its dotted name, after
+  #   the file's namespace line if it has one; a method of an impl by the impl
+  #   as blood map --outline names it, such as shop.Eq_for_Box; a trait's
+  #   default method by the trait.
+  # - The baseline and every mutant of the definition run
+  #   blood test --json --exact -k TEST for each of those tests, with
+  #   BLOOD_NO_VERDICT_CACHE=1, in the worker's copy. No file union and no
+  #   suite is a fallback, and a mutant that changes what reaches the
+  #   definition keeps the selection.
+  # - No reaching test ("no matching tests") is uncovered, and nothing runs: a
+  #   fact of the runner's static reach, not of measured line coverage. Any
+  #   other refusal, an unknown name, or a missing runner is
+  #   tests.reach-failed, an execution problem that --report-only keeps, as is
+  #   a baseline that fails.
+  # - --test-command and --all-tests run what they name, asking the runner
+  #   nothing.
+  # - A result rests on the project's Blood tests: its test files and the test
+  #   blocks of its other files.
+  Rule: A Blood definition's mutants run only the tests that reach it
+
+    @wip @slice-117 @T-265 @ID-BLOOD-10 @in-process-only
+    Scenario: Each Blood definition's baseline and mutants run only the tests that reach it
+      Given a Blood cart whose test runner says which tests reach each definition
+      When I run "itos-cc mutation list cart.blood"
+      Then the sites are:
+        | line | original | replacement |
+        | 9    | ==       | !=          |
+        | 9    | 0u64     | 1u64        |
+        | 17   | +        | -           |
+      When I run "itos-cc mutation run --json --workers 1 cart.blood"
+      Then the Blood mutants of cart.blood are:
+        | line | original | outcome  |
+        | 9    | ==       | killed   |
+        | 9    | 0u64     | survived |
+        | 17   | +        | killed   |
+      And each Blood definition's baseline and mutants ran only the tests that reach it
+      And the exit code is 0
+
+    @wip @slice-117 @ID-BLOOD-11 @in-process-only
+    Scenario Outline: A Blood definition no test reaches is uncovered and none runs
+      Given a Blood cart whose test runner says which tests reach each definition
+      And cart.blood also has a definition no test reaches
+      And itos-cc.yaml holds "<settings>"
+      When I run "itos-cc mutation run --json --workers 1 <flags> cart.blood"
+      Then the Blood mutant of unused is "uncovered" and no test ran for it
+      And the exit code is <code>
+
+      Examples:
+        | settings                                    | flags         | code |
+        |                                             |               | 0    |
+        | checks: {mutation: {uncovered: functions}}  |               | 1    |
+        | checks: {mutation: {uncovered: functions}}  | --report-only | 0    |
+
+    @wip @slice-117 @ID-BLOOD-12 @in-process-only
+    Scenario Outline: A definition the runner cannot answer for is an execution problem
+      Given a Blood cart whose test runner says which tests reach each definition
+      And the Blood test runner <fault>
+      When I run "itos-cc mutation run --json --workers 1 --report-only cart.blood"
+      Then the run fails with "tests.reach-failed", whose message says "<says>", and no test ran
+      And the exit code is 1
+
+      Examples:
+        | fault                         | says                |
+        | does not know the definitions | unknown test target |
+        | is not installed              | blood               |
+
+    @wip @slice-117 @ID-BLOOD-13 @in-process-only
+    Scenario: A Blood selection that fails without a mutant is an execution problem
+      Given a Blood cart whose test runner says which tests reach each definition
+      And the tests that reach total fail without any mutant
+      When I run "itos-cc mutation run --json --workers 1 --report-only cart.blood"
+      Then the run fails with "mutation.baseline-failed", whose message says "cart.blood", and no mutant of total ran
+      And the exit code is 1
+
+    @wip @slice-117 @ID-BLOOD-14 @in-process-only
+    Scenario Outline: A scope given by hand runs that scope and asks the runner nothing
+      Given a Blood cart whose test runner says which tests reach each definition
+      And the Blood test runner is not installed
+      And the cart's "<command>" kills every mutant
+      When I run "itos-cc mutation run --json --workers 1 <flags> cart.blood"
+      Then every Blood mutant of cart.blood is "killed"
+      And the exit code is 0
+
+      Examples:
+        | flags                       | command           |
+        | --all-tests                 | blood test --json |
+        | --test-command ./check.sh   | ./check.sh        |
+
+    @wip @slice-117 @ID-BLOOD-15 @in-process-only
+    Scenario Outline: A changed Blood test makes the recorded results stale
+      Given a Blood cart whose test runner says which tests reach each definition
+      And <where> holds a Blood test
+      And "itos-cc mutation run cart.blood" has recorded its results
+      When that Blood test changes
+      Then "itos-cc mutation check --json cart.blood" reports its results stale
+
+      Examples:
+        | where            |
+        | cart_tests.blood |
+        | extra.blood      |
+
+    @wip @slice-117 @ID-BLOOD-16 @in-process-only
+    Scenario: A method runs the tests of its impl, a trait's default method the trait's
+      Given a Blood package with an impl method and a trait's default method, whose runner names both as Blood does
+      When I run "itos-cc mutation run --json --workers 1 shapes.blood"
+      Then each Blood definition's baseline and mutants ran only the tests that reach it
+      And the exit code is 0
+
+    @wip @slice-117 @ID-BLOOD-17 @in-process-only
+    Scenario: A named site runs only the tests that reach its definition
+      Given a Blood cart whose test runner says which tests reach each definition
+      And the cart is committed
+      When I run "itos-cc mutation run --json --workers 1 --site cart.blood:9:16 --site cart.blood:17:7"
+      Then the named Blood sites are "survived" and "killed"
+      And each Blood definition's baseline and mutants ran only the tests that reach it
+      And the exit code is 0
+
+    @wip @slice-117 @ID-BLOOD-18 @in-process-only
+    Scenario: A sample runs each recorded mutant with the tests that reach its definition
+      Given a Blood cart whose test runner says which tests reach each definition
+      And "itos-cc mutation run cart.blood" has recorded its results
+      When I run "itos-cc mutation sample --json --workers 1 --seed 1 --count 3 cart.blood"
+      Then the sample agrees with all 3 recorded results
+      And the exit code is 0
