@@ -7982,3 +7982,15 @@
     mutation. ID-BLOOD-10 exercises real site selection and distinct test sets within a file.
   done_when:
     - run: go test ./cmd/itos-cc -run '^TestScenarios$' -scenarios='^@ID-BLOOD-10$'
+- id: T-266
+  type: chore
+  title: Share Blood definition reach with the crap command
+  why: >
+    Shared paths for slice-118. Bind the Blood runner’s per-definition test listing on disk and in
+    process, sharing the language and reach work of slice-117 without coupling the command slices.
+    Keep distinct test counts separate from measured line coverage in shared inputs and snapshots.
+    Let the scenario driver exercise a known zero, a positive count and a failed measurement without
+    a compiler installation. Limit shared docs and harness changes to Blood reach.
+  done_when:
+    - run: go test ./cmd/itos-cc -run '^TestScenarios$' -scenarios='^@ID-BLOOD-20$'
+    - run: go test ./cmd/itos-cc -run '^TestEveryPortIsBoundOnDiskAndInProcess$'
