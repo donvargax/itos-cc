@@ -3,6 +3,7 @@ package features
 import (
 	"errors"
 	"io/fs"
+	"strings"
 
 	"github.com/cucumber/godog"
 )
@@ -20,6 +21,10 @@ func checksSteps(sc *godog.ScenarioContext, w *world) {
 		text, err := w.readIn(w.dir, "itos-cc.yaml")
 		if err != nil && !errors.Is(err, fs.ErrNotExist) {
 			return err
+		}
+		// A fixture may have declared them already; the key is taken once.
+		if strings.Contains(string(text), everyMutationCheck) {
+			return nil
 		}
 		return w.write("itos-cc.yaml", string(text)+everyMutationCheck)
 	}

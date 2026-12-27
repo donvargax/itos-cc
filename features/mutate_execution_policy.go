@@ -79,7 +79,8 @@ func (q *mutationExecution) nonActionableProject() error {
 	if err := q.listedProject("label"); err != nil {
 		return err
 	}
-	if err := q.listedRun(false, 1); err != nil {
+	// The recording run only reports: the fixture's rules would fail it.
+	if err := q.run("mutation run --report-only --json --workers 1 --timeout-factor 10000 --since base"); err != nil {
 		return err
 	}
 	label, err := executionMutant(q.result, "main.go", "label")
