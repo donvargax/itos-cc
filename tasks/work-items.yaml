@@ -7202,8 +7202,8 @@ items:
   - id: slice-114
     title: Report fuzz findings and enforce them when declared
     phase: 1
-    owner: null
-    status: todo
+    owner: donvargax
+    status: doing
     depends_on: []
     kind: slice
     why: >
