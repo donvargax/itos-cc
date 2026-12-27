@@ -21,12 +21,18 @@ func (q *strictMutation) reportOnlySteps(sc *godog.ScenarioContext) {
 		return q.reportOnlyChanged()
 	})
 	sc.Step(`^a committed change with one selectable mutant that survives on a covered line$`, q.reportOnlyCoveredChange)
+	sc.Step(`^a commit adds itos-cc\.yaml holding '([^']*)'$`, func(text string) error {
+		if err := w.write("itos-cc.yaml", text+"\n"); err != nil {
+			return err
+		}
+		return q.s.commit("declare checks")
+	})
 	sc.Step(`^the failed JSON report names the uncovered file and line$`, q.reportOnlyUncoveredFailed)
 	sc.Step(`^a project whose original tests fail before mutation$`, q.reportOnlyBaseline)
 	sc.Step(`^a committed project whose configured test list command fails$`, func() error {
 		return q.reportOnlyCounted(true)
 	})
-	sc.Step(`^I run mutation run with (--report-only.*) on that (?:project|change)$`, func(flags string) error {
+	sc.Step(`^I run mutation run with (--.*) on that (?:project|change)$`, func(flags string) error {
 		return q.run("mutation run --workers 1 " + flags + " " + q.file)
 	})
 	sc.Step(`^the report names each surviving site on a separate line$`, func() error {

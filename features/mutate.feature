@@ -7286,6 +7286,245 @@ Feature: Mutation testing
       And the exit code is 0
       And stderr has a "flaky" line for its site, in the shape of a survivor's
 
+  # slice-115 (#133, the person 2026-12-26): a mutation finding of a completed
+  # measurement fails only when itos-cc.yaml declares its rule, under
+  # checks.mutation, and --report-only warns about every one, declared ones
+  # included: survivors and flaky each by their own key, in run and check;
+  # uncovered (functions, or lines with --since) in run and check;
+  # freshness, check's missing and stale results; sample, sample's mismatches
+  # and flaky outcomes. --fail-uncovered[=functions|lines] declares the run's
+  # uncovered rule over the file. A stale entry of mutation.exceptions is
+  # declared by the entry itself, so it fails with nothing under checks. A
+  # warning stops no --fail-fast run. A failed baseline or preparation,
+  # coverage evidence a declared check needs and lacks, and an interrupt keep
+  # their status. This supersedes bug-19 (ID-MUT-444, 445). Before the slice
+  # the file refuses the key, so each declared row fails at its exit code.
+  Rule: Mutation findings fail only when declared and not reported alone
+
+    @slice-115 @ID-MUT-447 @wip
+    Scenario Outline: A completed run holds survivors only when they are declared
+      Given a project with two distinct mutants that survive their tests
+      And itos-cc.yaml holds '<config>'
+      When I run "itos-cc mutation run --workers 1 --json main.go <flags>"
+      Then the exit code is <code>
+      And its JSON output has "ok" equal to <ok>
+      And its JSON output has "files.0.survived" equal to 2
+      And its JSON output has "problems.0.rule" equal to "mutation.survived"
+      And its JSON output has "problems.1.rule" equal to "mutation.survived"
+
+      Examples:
+        | config                                  | flags         | code | ok    |
+        | checks: {mutation: {survivors: true}}   |               | 1    | false |
+        | checks: {mutation: {survivors: true}}   | --report-only | 0    | true  |
+        | checks: {mutation: {survivors: false}}  |               | 0    | true  |
+        | checks: {mutation: {flaky: true}}       |               | 0    | true  |
+        | checks: {}                              |               | 0    | true  |
+
+    @slice-115 @ID-MUT-448 @wip
+    Scenario Outline: A counted run holds its survivor the same way
+      Given a committed project with one selectable mutant that survives its tests
+      And a commit adds itos-cc.yaml holding '<config>'
+      When I run "itos-cc mutation run --workers 1 --count 1 --json main.go <flags>"
+      Then the exit code is <code>
+      And its JSON output has "ok" equal to <ok>
+      And its JSON output has "problems.0.rule" equal to "mutation.survived"
+
+      Examples:
+        | config                                | flags         | code | ok    |
+        | checks: {mutation: {survivors: true}} |               | 1    | false |
+        | checks: {mutation: {survivors: true}} | --report-only | 0    | true  |
+        | checks: {}                            |               | 0    | true  |
+
+    @slice-115 @ID-MUT-449 @wip
+    Scenario Outline: A declared uncovered rule judges the run's functions or changed lines
+      Given a committed change adding an executable line the tests do not reach
+      And a commit adds itos-cc.yaml holding '<config>'
+      When I run mutation run with --json <flags> on that change
+      Then the exit code is <code>
+
+      Examples:
+        | config                                      | flags                                              | code |
+        | checks: {mutation: {uncovered: lines}}      | --since base                                       | 1    |
+        | checks: {mutation: {uncovered: lines}}      | --since base --report-only                         | 0    |
+        | checks: {mutation: {uncovered: lines}}      |                                                    | 0    |
+        | checks: {mutation: {uncovered: lines}}      | --fail-uncovered                                   | 1    |
+        | checks: {mutation: {uncovered: functions}}  |                                                    | 1    |
+        | checks: {mutation: {uncovered: functions}}  | --report-only                                      | 0    |
+        | checks: {}                                  | --since base                                       | 0    |
+
+    @slice-115 @ID-MUT-450 @wip
+    Scenario Outline: A changed-line check blocks without --report-only, survivors undeclared
+      Given a committed change adding an executable line the tests do not reach
+      And itos-cc makes counted runs on this system
+      When I run mutation run with --since base --fail-uncovered=lines --json <mode> on that change
+      Then the failed JSON report names the uncovered file and line
+      And the exit code is 1
+
+      Examples:
+        | mode                     |
+        |                          |
+        | --count 1 --seed 4813e48 |
+
+    @slice-115 @ID-MUT-451 @wip
+    Scenario: A covered survivor does not fail a changed-line check that declares no survivor rule
+      Given a committed change with one selectable mutant that survives on a covered line
+      When I run mutation run with --since base --fail-uncovered=lines --json on that change
+      Then the exit code is 0
+      And its JSON output has "problems.0.rule" equal to "mutation.survived"
+
+    @slice-115 @ID-MUT-452 @wip
+    Scenario Outline: check holds missing results only when freshness is declared
+      Given a project with two distinct mutants that survive their tests
+      And itos-cc.yaml holds '<config>'
+      When I run "itos-cc mutation check --json main.go <flags>"
+      Then the exit code is <code>
+      And its JSON output has "ok" equal to <ok>
+      And its JSON output has "problems.0.rule" equal to "mutation.missing"
+
+      Examples:
+        | config                                | flags         | code | ok    |
+        | checks: {mutation: {freshness: true}} |               | 1    | false |
+        | checks: {mutation: {freshness: true}} | --report-only | 0    | true  |
+        | checks: {mutation: {survivors: true}} |               | 0    | true  |
+        | checks: {}                            |               | 0    | true  |
+
+    @slice-115 @ID-MUT-453 @wip
+    Scenario Outline: check holds recorded survivors and stale results each by its own rule
+      Given a project with two distinct mutants that survive their tests
+      And itos-cc.yaml holds '<config>'
+      When I run "itos-cc mutation run --workers 1 --report-only main.go"
+      Then the exit code is 0
+      When I run "itos-cc mutation check --json main.go <flags>"
+      Then the exit code is <recorded>
+      And its JSON output has "problems.0.rule" equal to "mutation.survived"
+      When "main.go" holds:
+        """
+        package main
+
+        func Compare(n int) bool { return n > 50 }
+
+        func Other(n int) bool { return n > 90 }
+        """
+      And I run "itos-cc mutation check --json main.go <flags>"
+      Then the exit code is <stale>
+      And its JSON output has "problems.0.rule" equal to "mutation.stale"
+
+      Examples:
+        | config                                | flags         | recorded | stale |
+        | checks: {mutation: {survivors: true}} |               | 1        | 0     |
+        | checks: {mutation: {freshness: true}} |               | 0        | 1     |
+        | checks: {mutation: {survivors: true, freshness: true}} | --report-only | 0 | 0 |
+        | checks: {}                            |               | 0        | 0     |
+
+    @slice-115 @ID-MUT-454 @wip
+    Scenario Outline: Coverage evidence a declared check lacks fails a warned check
+      Given a project with two distinct mutants that survive their tests
+      And itos-cc.yaml holds '<config>'
+      When I run "itos-cc mutation check --report-only --json main.go <flags>"
+      Then the exit code is 1
+      And its standard output says "mutation.coverage-missing"
+
+      Examples:
+        | config                                     | flags            |
+        | checks: {mutation: {uncovered: functions}} |                  |
+        | checks: {}                                 | --fail-uncovered |
+
+    @slice-115 @ID-MUT-455 @wip
+    Scenario Outline: An exception that no longer holds fails unless it is reported alone
+      Given a project with two distinct mutants that survive their tests
+      And itos-cc.yaml holds:
+        """
+        mutation:
+          exceptions:
+            - file: main.go
+              function: example.com/strict#Gone
+              hash: "0000000000000000"
+              line_in_function: 1
+              column: 1
+              original: ">"
+              replacement: ">="
+              reason: names a function the file no longer has
+        """
+      When I run "itos-cc mutation <command> --json main.go <flags>"
+      Then the exit code is <code>
+      And its standard output says "mutation.exception-stale"
+
+      Examples:
+        | command          | flags         | code |
+        | run --workers 1  |               | 1    |
+        | run --workers 1  | --report-only | 0    |
+        | check            |               | 1    |
+        | check            | --report-only | 0    |
+
+    @slice-115 @ID-MUT-456 @wip
+    Scenario Outline: A warning stops no fail-fast run
+      Given a project with two distinct mutants that survive their tests
+      And itos-cc.yaml holds '<config>'
+      When I run "itos-cc mutation run --workers 1 --fail-fast --json main.go <flags>"
+      Then the exit code is <code>
+      And its JSON output has "stop.stopped" equal to <stopped>
+
+      Examples:
+        | config                                | flags         | code | stopped |
+        | checks: {mutation: {survivors: true}} |               | 1    | true    |
+        | checks: {mutation: {survivors: true}} | --report-only | 0    | false   |
+        | checks: {}                            |               | 0    | false   |
+
+    @slice-115 @ID-MUT-457 @wip
+    Scenario Outline: sample holds mismatches only when sample is declared
+      Given the snapshot records the mutant `>` → `>=` at src/board.ts:5:9 in "Board#place" as killed
+      But the tests no longer kill it
+      And itos-cc.yaml holds '<config>'
+      When I run "itos-cc mutation sample --json src/board.ts <flags>"
+      Then the exit code is <code>
+      And its standard output says "mutation.mismatch"
+
+      Examples:
+        | config                             | flags         | code |
+        | checks: {mutation: {sample: true}} |               | 1    |
+        | checks: {mutation: {sample: true}} | --report-only | 0    |
+        | checks: {mutation: {flaky: true}}  |               | 0    |
+        | checks: {}                         |               | 0    |
+
+    @slice-115 @ID-MUT-458 @wip
+    Scenario Outline: sample holds a flaky outcome by its sample rule
+      Given the snapshot records a mutant of "Board#place" as survived
+      But the tests kill it on one run and miss it on the next, with nothing they hash changed
+      And itos-cc.yaml holds '<config>'
+      When I run "itos-cc mutation sample --json src/board.ts <flags>"
+      Then the exit code is <code>
+      And its standard output says "mutation.flaky"
+
+      Examples:
+        | config                             | flags         | code |
+        | checks: {mutation: {sample: true}} |               | 1    |
+        | checks: {mutation: {sample: true}} | --report-only | 0    |
+        | checks: {mutation: {flaky: true}}  |               | 0    |
+
+    @slice-115 @ID-MUT-459 @wip
+    Scenario Outline: run holds a flaky mutant only when flaky is declared
+      Given the snapshot records a mutant of "Board#place" as survived
+      But the tests kill it on one run and miss it on the next, with nothing they hash changed
+      And itos-cc.yaml holds '<config>'
+      When I run "itos-cc mutation run --json src/board.ts <flags>"
+      Then the exit code is <code>
+      And its standard output says "mutation.flaky"
+
+      Examples:
+        | config                            | flags         | code |
+        | checks: {mutation: {flaky: true}} |               | 1    |
+        | checks: {mutation: {flaky: true}} | --report-only | 0    |
+        | checks: {}                        |               | 0    |
+
+    @slice-115 @ID-MUT-460 @wip
+    Scenario: An uncovered rule that is neither functions nor lines is refused with an example
+      Given a project with two distinct mutants that survive their tests
+      And itos-cc.yaml holds 'checks: {mutation: {uncovered: some}}'
+      When I run "itos-cc mutation run --json main.go"
+      Then the problem is "config.invalid"
+      And its fix says "checks: {mutation: {uncovered: lines}}"
+      And the exit code is 80
+
   # slice-94 (the person, 2026-12-03; unclebob/Acceptance-Pipeline-Specification
   # accaa33, mutator-spec.md): mutation run also mutates the values of the
   # Examples tables of a Gherkin feature file and runs the scenarios, to find a
