@@ -7226,8 +7226,8 @@ items:
   - id: T-263
     title: Bind the declared checks for issue 133 to their commands through the shared settings reader
     phase: 1
-    owner: null
-    status: todo
+    owner: donvargax
+    status: doing
     depends_on: []
     kind: task
   - id: bug-21
