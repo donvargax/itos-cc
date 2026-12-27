@@ -3882,7 +3882,7 @@ Feature: Mutation testing
     Scenario Outline: A <language> test that reaches a file through another module is among its tests
       Given a <language> project whose test imports module A, where A imports module B and no test imports B directly
       And B's mutant has a recorded result
-      When that Blood test changes
+      When that test changes
       And itos-cc.yaml also declares every mutation check
       Then "itos-cc mutation check" reports B's result stale, naming the test
       And a test that reaches neither A nor B changing leaves B's result fresh
@@ -3909,7 +3909,7 @@ Feature: Mutation testing
       Given a Flutter package "demo" whose test reaches lib/a.dart only through <link>
       And a mutant of lib/a.dart has a recorded result
       And itos-cc.yaml also declares every mutation check
-      When that Blood test changes
+      When that test changes
       Then "itos-cc mutation check" reports that result stale, naming the test
       And a test that reaches no library linking to lib/a.dart changing leaves that result fresh
 
@@ -4051,7 +4051,7 @@ Feature: Mutation testing
       Given a <language> project whose test reaches module A only through <support>, which imports A
       And A's mutant has a recorded result
       And itos-cc.yaml also declares every mutation check
-      When that Blood test changes
+      When that test changes
       Then "itos-cc mutation check" reports A's result stale, naming the test
       And a test that uses no support reaching A changing leaves A's result fresh
 

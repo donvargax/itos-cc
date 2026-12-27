@@ -20,8 +20,6 @@ import (
 	"github.com/cucumber/godog"
 
 	"github.com/donvargax/itos-cc/features"
-	covporttest "github.com/donvargax/itos-cc/internal/coverage/port/porttest"
-	"github.com/donvargax/itos-cc/internal/lang"
 	"github.com/donvargax/itos-cc/internal/metricsdir"
 	selport "github.com/donvargax/itos-cc/internal/selection/port"
 	selporttest "github.com/donvargax/itos-cc/internal/selection/port/porttest"
@@ -318,28 +316,6 @@ func (m *memory) Coverage(dir string, c features.Coverage) error {
 	return nil
 }
 
-// Blood records what the Blood test runner of dir answers.
-func (m *memory) Blood(dir string, runner features.BloodRunner) error {
-	if m.blood == nil {
-		m.blood = map[string]features.BloodRunner{}
-	}
-	m.blood[filepath.Clean(dir)] = runner
-	return nil
-}
-
-// staticReach answers as the recorded Blood runners do.
-func (m *memory) staticReach() covporttest.StaticReach {
-	reach := covporttest.StaticReach{Packages: map[string]covporttest.Package{}}
-	for dir, runner := range m.blood {
-		p := covporttest.Package{Reaching: runner.Reaching, Definitions: map[string][]lang.BloodDefinition{}, Missing: runner.Missing}
-		for _, d := range runner.Definitions {
-			p.Definitions[d.File] = append(p.Definitions[d.File], lang.BloodDefinition{Name: d.Name, Kind: d.Kind, Signature: d.Signature})
-		}
-		reach.Packages[dir] = p
-	}
-	return reach
-}
-
 // Tests records what the project's own tests do in dir.
 func (m *memory) Tests(dir string, t features.Tests) error {
 	dir = filepath.Clean(dir)
@@ -589,14 +565,12 @@ func (m *memory) inProcessAdapters(r features.Run, stderr io.Writer) (adapters, 
 	c := m.counted(dir, &tree, input, measurer.base, workers, lister)
 	held := m.under(dir)
 	projectFiles := testsporttest.Files(maps.Clone(held))
-	a := adapters{
-		StaticReach: m.staticReach(),
-		Settings:    settings.Reader{Source: memoryConfig{memory: m, root: root}},
-		Exceptions:  func(root string) mutation.Exceptions { return memoryExceptions{memory: m, root: root} }, SourceStatus: source,
+	a := adapters{StaticReach: m.staticReach(),
+		Settings:   settings.Reader{Source: memoryConfig{memory: m, root: root}},
+		Exceptions: func(root string) mutation.Exceptions { return memoryExceptions{memory: m, root: root} }, SourceStatus: source,
 		SnapshotReader: snapshots.Mutations{Store: observed}, Catalog: snapshots.Mutations{Store: observed}, Presence: source, Snapshots: snapshots.Mutations{Store: observed}, SourceEdits: source, TestLister: lister, GapRunner: &gaptests.Runner{Platform: runtime.GOOS, Log: stderr}, FloorsMeasure: gotool.Go{Dir: dir, Shell: gotool.Shell(runtime.GOOS)}, ChangedDiffer: gitdiff.Diff{Dir: dir},
 		Toolchain: input, FuzzGo: m.fuzzToolchain(dir), FuzzFindingsFile: memoryFindings{memory: m, dir: dir}, Fingerprints: input, Reach: input, History: m.history(dir),
-		Workers: workers, Dir: dir,
-		Tree:         &tree,
+		Workers: workers, Dir: dir, Tree: &tree,
 		Surroundings: input,
 		Store:        observedStore{Store: store, memory: m, dir: metricsDir},
 		Past:         m.past(dir),

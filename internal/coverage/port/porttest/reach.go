@@ -6,7 +6,6 @@ import (
 	"slices"
 
 	"github.com/donvargax/itos-cc/internal/coverage/port"
-	"github.com/donvargax/itos-cc/internal/lang"
 )
 
 // StaticReach is port.StaticReach in memory: what each package's runner
@@ -18,7 +17,7 @@ type StaticReach struct{ Packages map[string]Package }
 // each file, and whether it is installed.
 type Package struct {
 	Reaching    map[string][]string
-	Definitions map[string][]lang.BloodDefinition
+	Definitions map[string][]port.Definition
 	Missing     bool
 }
 
@@ -36,7 +35,7 @@ func (s StaticReach) answer(dir, command string) (Package, error) {
 }
 
 // Definitions are the file's declared definitions.
-func (s StaticReach) Definitions(_ context.Context, dir, file string) ([]lang.BloodDefinition, error) {
+func (s StaticReach) Definitions(_ context.Context, dir, file string) ([]port.Definition, error) {
 	p, err := s.answer(dir, "blood map --file "+file)
 	return slices.Clone(p.Definitions[file]), err
 }

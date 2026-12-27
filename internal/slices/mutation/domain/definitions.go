@@ -44,8 +44,12 @@ func (d *Definitions) Tests(ctx context.Context, f *lang.File, unit int, dir str
 		rel = filepath.ToSlash(rel)
 		defs, ok := d.names[dir+"\x00"+rel]
 		if !ok {
-			if defs, err = d.runner.Definitions(ctx, dir, rel); err != nil {
+			found, err := d.runner.Definitions(ctx, dir, rel)
+			if err != nil {
 				return nil, err
+			}
+			for _, def := range found {
+				defs = append(defs, lang.BloodDefinition(def))
 			}
 			d.names[dir+"\x00"+rel] = defs
 		}

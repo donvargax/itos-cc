@@ -374,7 +374,7 @@ func (r frozenReach) original(dir string) string {
 	return dir
 }
 
-func (r frozenReach) Definitions(ctx context.Context, dir, file string) ([]lang.BloodDefinition, error) {
+func (r frozenReach) Definitions(ctx context.Context, dir, file string) ([]covport.Definition, error) {
 	return r.StaticReach.Definitions(ctx, r.original(dir), file)
 }
 

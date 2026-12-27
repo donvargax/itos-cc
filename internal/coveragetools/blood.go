@@ -9,7 +9,6 @@ import (
 	"strings"
 
 	"github.com/donvargax/itos-cc/internal/coverage/port"
-	"github.com/donvargax/itos-cc/internal/lang"
 )
 
 // BloodReach is the coverage domain's StaticReach over Blood's own command
@@ -61,14 +60,14 @@ func (b BloodReach) ask(ctx context.Context, dir string, args []string, into any
 }
 
 // Definitions are what blood map --outline names in file.
-func (b BloodReach) Definitions(ctx context.Context, dir, file string) ([]lang.BloodDefinition, error) {
+func (b BloodReach) Definitions(ctx context.Context, dir, file string) ([]port.Definition, error) {
 	var found []struct{ Name, Kind, Sig string }
 	if _, err := b.ask(ctx, dir, []string{"map", "--outline", "--all", "--json", "--file", file}, &found); err != nil {
 		return nil, err
 	}
-	out := make([]lang.BloodDefinition, len(found))
+	out := make([]port.Definition, len(found))
 	for i, d := range found {
-		out[i] = lang.BloodDefinition{Name: d.Name, Kind: d.Kind, Signature: d.Sig}
+		out[i] = port.Definition{Name: d.Name, Kind: d.Kind, Signature: d.Sig}
 	}
 	return out, nil
 }

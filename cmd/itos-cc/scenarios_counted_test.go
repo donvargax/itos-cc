@@ -12,7 +12,10 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/donvargax/itos-cc/features"
 	"github.com/donvargax/itos-cc/internal/coverage"
+	covport "github.com/donvargax/itos-cc/internal/coverage/port"
+	covporttest "github.com/donvargax/itos-cc/internal/coverage/port/porttest"
 	covtest "github.com/donvargax/itos-cc/internal/coverage/porttest"
 	selporttest "github.com/donvargax/itos-cc/internal/selection/port/porttest"
 	"github.com/donvargax/itos-cc/internal/slices/mutation/adapters/settings"
@@ -178,4 +181,26 @@ func leftOff(name string, without []string, platform string) bool {
 		}
 	}
 	return false
+}
+
+// Blood records what the Blood test runner of dir answers.
+func (m *memory) Blood(dir string, runner features.BloodRunner) error {
+	if m.blood == nil {
+		m.blood = map[string]features.BloodRunner{}
+	}
+	m.blood[filepath.Clean(dir)] = runner
+	return nil
+}
+
+// staticReach answers as the recorded Blood runners do.
+func (m *memory) staticReach() covporttest.StaticReach {
+	reach := covporttest.StaticReach{Packages: map[string]covporttest.Package{}}
+	for dir, runner := range m.blood {
+		p := covporttest.Package{Reaching: runner.Reaching, Definitions: map[string][]covport.Definition{}, Missing: runner.Missing}
+		for _, d := range runner.Definitions {
+			p.Definitions[d.File] = append(p.Definitions[d.File], covport.Definition{Name: d.Name, Kind: d.Kind, Signature: d.Signature})
+		}
+		reach.Packages[dir] = p
+	}
+	return reach
 }
