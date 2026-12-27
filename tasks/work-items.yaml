@@ -7334,3 +7334,22 @@ items:
       missing tool a failure. Apply the same rule to missing coverage tools. With the same
       threshold, Python also exits 82 (coverage.tool-missing), while a missing go executable gives
       exit 1 (coverage.measured-nothing). Both fail even with --report-only.
+  - id: bug-24
+    title: Nightly snapshots report success when binary scenarios fail
+    phase: 1
+    owner: null
+    status: todo
+    depends_on: []
+    kind: bug
+    why: >
+      In .github/workflows/nightly.yml the snapshots job runs itos-cc crap --top 20. On 9db5179a,
+      TestFeatures reported 1196 scenarios (1181 passed, 15 failed), yet the crap step and job
+      succeeded (https://github.com/donvargax/itos-cc/actions/runs/51926102664/job/160544333027).
+      The next job on a3e853ff (same product code as v0.77.0) repeated it with 1341 scenarios (1326
+      passed, 15 failed). Both the step and job succeeded and commit 9d5d7b3e published
+      .metrics/crap.json
+      (https://github.com/donvargax/itos-cc/actions/runs/52085929891/job/161053255271). When a
+      scenario fails during measurement, fail the snapshots job or state plainly in the job summary
+      that the measurement is incomplete because scenarios failed. A reader should be able to tell
+      without searching the test log. This applies regardless of the cause of the scenario failure.
+      The counter mode clash is tracked separately in covdata-mode-clash.
