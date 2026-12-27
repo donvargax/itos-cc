@@ -27,8 +27,8 @@ func (i *identityException) sameNameSteps(sc *godog.ScenarioContext) {
 		if err := w.runWith(w.env(), "mutation run "+sameNameFile); err != nil {
 			return err
 		}
-		if w.exit != 1 {
-			return fmt.Errorf("mutation run exited %d, not 1 for two survivors\n%s", w.exit, w.report())
+		if w.exit != 0 {
+			return fmt.Errorf("mutation run exited %d, not 0 for two survivors\n%s", w.exit, w.report())
 		}
 		return nil
 	})

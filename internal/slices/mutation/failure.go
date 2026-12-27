@@ -14,6 +14,10 @@ type Failure interface {
 // LinesWithoutSince is --fail-uncovered=lines without a --since range.
 type LinesWithoutSince struct{}
 
+// UncoveredWithoutCoverage is --no-coverage beside a declared
+// checks.mutation.uncovered, which needs coverage measured.
+type UncoveredWithoutCoverage struct{}
+
 // SinceWithChanged is --since beside --changed.
 type SinceWithChanged struct{}
 
@@ -112,26 +116,30 @@ type ExamplesNeedTests struct {
 	Path string
 }
 
-func (ExamplesNeedTests) failure()  {}
-func (LinesWithoutSince) failure()  {}
-func (SinceWithChanged) failure()   {}
-func (SinceUnavailable) failure()   {}
-func (SeedUnavailable) failure()    {}
-func (SiteExcluded) failure()       {}
-func (NoSurvivor) failure()         {}
-func (IdentityStale) failure()      {}
-func (ReasonMissing) failure()      {}
-func (MutantUnmatched) failure()    {}
-func (StrictCoverageFlag) failure() {}
-func (CountedNoGit) failure()       {}
-func (OutsideRepository) failure()  {}
-func (CountedPlanFailed) failure()  {}
+func (ExamplesNeedTests) failure()        {}
+func (LinesWithoutSince) failure()        {}
+func (UncoveredWithoutCoverage) failure() {}
+func (SinceWithChanged) failure()         {}
+func (SinceUnavailable) failure()         {}
+func (SeedUnavailable) failure()          {}
+func (SiteExcluded) failure()             {}
+func (NoSurvivor) failure()               {}
+func (IdentityStale) failure()            {}
+func (ReasonMissing) failure()            {}
+func (MutantUnmatched) failure()          {}
+func (StrictCoverageFlag) failure()       {}
+func (CountedNoGit) failure()             {}
+func (OutsideRepository) failure()        {}
+func (CountedPlanFailed) failure()        {}
 
 func (f ExamplesNeedTests) Error() string {
 	return f.Path + " is judged through mutation.tests, which is not set"
 }
 func (LinesWithoutSince) Error() string { return "--fail-uncovered=lines without --since" }
-func (SinceWithChanged) Error() string  { return "--since beside --changed" }
+func (UncoveredWithoutCoverage) Error() string {
+	return "--no-coverage beside checks.mutation.uncovered"
+}
+func (SinceWithChanged) Error() string { return "--since beside --changed" }
 func (f SinceUnavailable) Error() string {
 	return "--since " + f.Ref + ": " + f.Failure.Error()
 }

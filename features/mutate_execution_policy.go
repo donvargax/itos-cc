@@ -86,7 +86,7 @@ func (q *mutationExecution) nonActionableProject() error {
 	if err != nil {
 		return err
 	}
-	if q.m.w.exit != 1 || label["outcome"] != "survived" {
+	if q.m.w.exit != 0 || label["outcome"] != "survived" {
 		return fmt.Errorf("reviewed label survivor: %v", q.result)
 	}
 	location := fmt.Sprintf("main.go:%.0f:%.0f", label["line"], label["column"])
@@ -162,6 +162,10 @@ func (q *mutationExecution) aggregateShape() error {
 		return err
 	}
 	if err := q.three(); err != nil {
+		return err
+	}
+	// The survivor fails as declared (#133).
+	if err := q.m.w.write("itos-cc.yaml", everyMutationCheck); err != nil {
 		return err
 	}
 	plain, err := q.capture("mutation", "run", "--no-coverage", "--no-annotate", "--workers", "1", "--test-command", q.command)

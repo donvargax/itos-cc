@@ -158,8 +158,8 @@ func (u *unjudgedEvidence) command(partial bool) error {
 	if err != nil {
 		return err
 	}
-	if code != 1 {
-		return fmt.Errorf("mutation run exit%d, want survived exit1: %s%s", code, stdout, stderr)
+	if code != 0 {
+		return fmt.Errorf("mutation run exit%d, want survived exit0: %s%s", code, stdout, stderr)
 	}
 	if err := json.Unmarshal([]byte(stdout), &u.result); err != nil {
 		return err

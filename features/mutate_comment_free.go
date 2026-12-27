@@ -244,7 +244,7 @@ func (c *commentMutation) languageFresh(language string) error {
 	if err != nil {
 		return err
 	}
-	if code != 1 {
+	if code != 0 {
 		return fmt.Errorf("recording %s exit %d\n%s%s", p.file, code, out, log)
 	}
 	snap, err := c.s.snapshot(p.file)

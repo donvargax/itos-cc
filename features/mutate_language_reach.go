@@ -100,11 +100,11 @@ func (l *languageMutation) recordReach() error {
 	if err := w.d.Tests(root, t); err != nil {
 		return err
 	}
-	a, log, code, err := l.capture("mutation run --json --no-coverage --test-command 'go version' " + l.file)
+	a, log, code, err := l.capture("mutation run --report-only --json --no-coverage --test-command 'go version' " + l.file)
 	if err != nil {
 		return err
 	}
-	if code != 1 {
+	if code != 0 {
 		return fmt.Errorf("record reach result exit%d: %v\n%s", code, a, log)
 	}
 	snap, err := l.s.snapshot(l.file)

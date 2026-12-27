@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"maps"
 	"os"
 	"path/filepath"
 	"slices"
@@ -69,6 +70,10 @@ func writeExceptions(t *testing.T, head string, entries ...exceptionYAML) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	// The rules a fixture declared stay declared.
+	if old, err := os.ReadFile(inWD(t, "itos-cc.yaml")); err == nil && strings.HasPrefix(string(old), declaredChecks) {
+		head = declaredChecks + head
+	}
 	writeFile(t, "itos-cc.yaml", head+string(data))
 }
 
@@ -89,6 +94,18 @@ func readExceptions(t *testing.T) []exceptionYAML {
 		t.Fatalf("itos-cc.yaml: %v\n%s", err, data)
 	}
 	return file.Mutation.Exceptions
+}
+
+// declaredChecks declares the rules under which the fixtures' findings fail
+// (#133).
+const declaredChecks = "checks: {mutation: {survivors: true, flaky: true, freshness: true, sample: true}}\n"
+
+// declared is extra with declaredChecks ahead of its itos-cc.yaml.
+func declared(extra map[string]string) map[string]string {
+	files := map[string]string{}
+	maps.Copy(files, extra)
+	files["itos-cc.yaml"] = declaredChecks + files["itos-cc.yaml"]
+	return files
 }
 
 // survivorRun runs mutation run over src/board.go, which records clear's
@@ -153,7 +170,7 @@ func TestOnlyARecordedSurvivorCanBeExcepted(t *testing.T) {
 // the scenario does not assert (T-101).
 func TestAnExceptedSurvivorFailsNothing(t *testing.T) {
 	t.Parallel()
-	boardRepo(t, nil)
+	boardRepo(t, declared(nil))
 	survivorRun(t)
 	writeExceptions(t, "", clearException(t, "clear is never called"))
 	// With no snapshot, every mutant runs.
@@ -177,7 +194,7 @@ func TestAnExceptedSurvivorFailsNothing(t *testing.T) {
 // again, which no scenario asserts (T-101).
 func TestAnExceptedSurvivorIsReusedWhileNothingChanged(t *testing.T) {
 	t.Parallel()
-	boardRepo(t, nil)
+	boardRepo(t, declared(nil))
 	survivorRun(t)
 	writeExceptions(t, "", clearException(t, "clear is never called"))
 
@@ -208,7 +225,7 @@ func TestAnExceptedSurvivorIsReusedWhileNothingChanged(t *testing.T) {
 // which the scenario does not assert (T-101).
 func TestAfterItsTestsChangeAnExceptedMutantThatStillSurvivesStaysExcepted(t *testing.T) {
 	t.Parallel()
-	boardRepo(t, nil)
+	boardRepo(t, declared(nil))
 	survivorRun(t)
 	writeExceptions(t, "", clearException(t, "clear is never called"))
 	changeBoardTest(t)
@@ -229,7 +246,7 @@ func TestAfterItsTestsChangeAnExceptedMutantThatStillSurvivesStaysExcepted(t *te
 // scenario only comments (T-101).
 func TestAnEntryWhoseFunctionChangedIsStale(t *testing.T) {
 	t.Parallel()
-	boardRepo(t, nil)
+	boardRepo(t, declared(nil))
 	survivorRun(t)
 	writeExceptions(t, "", clearException(t, "clear is never called"))
 	// A move is not a change.
@@ -254,7 +271,7 @@ func TestAnEntryWhoseFunctionChangedIsStale(t *testing.T) {
 // scenario deletes the function (T-101).
 func TestAnEntryWhoseSiteIsGoneIsStale(t *testing.T) {
 	t.Parallel()
-	boardRepo(t, nil)
+	boardRepo(t, declared(nil))
 	survivorRun(t)
 	writeExceptions(t, "", clearException(t, "clear is never called"))
 
@@ -313,7 +330,7 @@ func TestAnEntryDoesNotExcuseAnUncoveredMutant(t *testing.T) {
 // exits 0, which the scenario does not assert (T-101).
 func TestWithSinceOnlyTheJudgedFunctionsEntriesAreChecked(t *testing.T) {
 	t.Parallel()
-	boardRepo(t, nil)
+	boardRepo(t, declared(nil))
 	survivorRun(t)
 	// Written for another version of clear, the entry is stale.
 	stale := clearException(t, "clear is never called")
@@ -365,7 +382,7 @@ func TestAnInvalidItosCcYamlIsAConfigError(t *testing.T) {
 // exit 0, which the scenario does not assert (T-101).
 func TestExceptedMutantsAsJSON(t *testing.T) {
 	t.Parallel()
-	boardRepo(t, nil)
+	boardRepo(t, declared(nil))
 	survivorRun(t)
 	writeExceptions(t, "", clearException(t, "clear is never called"))
 

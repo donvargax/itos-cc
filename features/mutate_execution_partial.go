@@ -67,7 +67,7 @@ func main(){f,err:=os.OpenFile(os.Getenv("T80_LIST"),os.O_CREATE|os.O_APPEND|os.
 	if err := q.m.w.write("support/dep.txt", "original support\n"); err != nil {
 		return err
 	}
-	if err := q.m.w.write("itos-cc.yaml", `mutation:
+	if err := q.m.w.write("itos-cc.yaml", everyMutationCheck+`mutation:
   tests:
     list: go run ./testdata/list.go
     run: go test -count=1 -run '{pattern}' .

@@ -98,7 +98,7 @@ func (e *exceptionMutation) reviewRenew() error {
 	if err := e.run("mutation run --json"); err != nil {
 		return err
 	}
-	if e.s.m.w.exit != 1 {
+	if e.s.m.w.exit != 0 {
 		return fmt.Errorf("renewal first run exit%d", e.s.m.w.exit)
 	}
 	for _, site := range []string{renewSite, "other.go:6:7", "other.go:15:7", "size.go:6:7"} {

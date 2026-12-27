@@ -8,6 +8,10 @@
 // Command declares the group to cmd, which assembles it into its one model
 // (ADR-0051), and Ports are the ports its handler is built over, which
 // cmd's adapters satisfy.
+//
+// Whether a finding fails is decided after the run, from itos-cc.yaml's
+// checks (domain.Checks), by Presentation.judge, which marks the rest
+// advisory; a run stopping early takes the same rules.
 package mutation
 
 import "github.com/donvargax/itos-cc/internal/cli"
@@ -86,7 +90,7 @@ type Run struct {
 	NoAnnotate          bool        `name:"no-annotate" help:"do not write the summary comment into source files"`
 	Since               string      `placeholder:"REF" help:"judge only the functions the commits since REF changed (git diff REF...HEAD)"`
 	FailUncovered       *cli.Choice `enum:"functions,lines" help:"fail on uncovered mutants, executable Go coverage blocks and executable Python, TypeScript, Kotlin and Dart lines; =lines, with --since, only on the lines the range changed"`
-	ReportOnly          bool        `help:"report survivors and uncovered findings without failing a completed run; an explicit --fail-uncovered=lines still fails"`
+	ReportOnly          bool        `help:"report every finding without failing on it, declared ones included"`
 	FailFast            bool        `help:"stop at the first actionable failure, cancelling the work still running; Linux and macOS"`
 	Count               int         `placeholder:"N" help:"judge at most N committed mutation sites freshly, drawn across the whole selection; Linux and macOS"`
 	Seed                string      `placeholder:"TEXT" help:"with --count, seed the draw with TEXT instead of the HEAD commit's id"`
@@ -109,6 +113,7 @@ type Check struct {
 	cli.NoPast
 	Since         *string     `placeholder:"REF" help:"check only the functions the commits since REF changed (git diff REF...HEAD)"`
 	FailUncovered *cli.Choice `enum:"functions,lines" help:"fail on uncovered mutants, executable Go coverage blocks and executable Python, TypeScript, Kotlin and Dart lines; =lines, with --since, only on the lines the range changed"`
+	ReportOnly    bool        `help:"report every finding without failing on it, declared ones included"`
 	JSON          bool        `name:"json" help:"print one JSON object on stdout instead of text (shape below)"`
 }
 
@@ -127,6 +132,7 @@ type Sample struct {
 	MemoryFactor  float64 `placeholder:"N" default:"4" help:"a mutant is killed once its tests hold more than N times the baseline's peak memory, plus 256 MiB; Linux"`
 	TestCommand   string  `placeholder:"CMD" help:"shell command that runs the tests for every mutant, instead of its recorded scope"`
 	AllTests      bool    `help:"run the whole test suite for every mutant, instead of its recorded scope"`
+	ReportOnly    bool    `help:"report mismatches and flaky outcomes without failing on them"`
 	JSON          bool    `name:"json" help:"print one JSON object on stdout instead of text (shape below)"`
 }
 

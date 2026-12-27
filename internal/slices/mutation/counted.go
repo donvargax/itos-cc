@@ -72,6 +72,8 @@ type CountedFound struct {
 	Prep               *mutants.FreshPreparation
 	Strict, StrictGo   bool
 	LinesOnly          bool
+	// Uncovered is what the run judged uncovered by, "" for none.
+	Uncovered string
 	// Named is whether the sites were named (--site): an uncovered one
 	// fails the run, strict or not.
 	Named bool
@@ -157,6 +159,8 @@ func (h Handler) Counted(ctx context.Context, q CountedQuery) error {
 		result.Selected = append(result.Selected, countedSite{Identity: c.Identity, File: c.Path, Line: c.Site.Line, Column: c.Site.Column,
 			Function: c.Function, Original: c.Site.Original, Replacement: c.Site.Replacement, State: "unattempted"})
 	}
+	uncovered := plan.Checks.UncoveredFor(uncoveredFlag(q.FailUncovered, q.LinesOnly), q.Since != "")
+	q.FailUncovered, q.LinesOnly = uncovered != "", uncovered == mutants.UncoveredLines
 	strict := q.FailUncovered
 	strictGo := strict && hasGoUnit(plan.Units)
 	if len(plan.Eligible) == 0 {
@@ -223,7 +227,7 @@ func (h Handler) Counted(ctx context.Context, q CountedQuery) error {
 		return err
 	}
 	interrupted := ctx.Err() != nil
-	found := CountedFound{Report: result, Judged: true, Stale: stale, Plan: plan, Prep: prep, Strict: strict, StrictGo: strictGo, LinesOnly: q.LinesOnly, Named: named}
+	found := CountedFound{Report: result, Judged: true, Stale: stale, Plan: plan, Prep: prep, Strict: strict, StrictGo: strictGo, LinesOnly: q.LinesOnly, Uncovered: uncovered, Named: named}
 	if interrupted {
 		s.Completion, s.Stop = "interrupted", "interrupted while selected sites were judged"
 		found.Interrupted = context.Cause(ctx)

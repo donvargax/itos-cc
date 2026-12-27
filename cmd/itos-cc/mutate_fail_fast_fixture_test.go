@@ -293,7 +293,7 @@ func TestFeatures(t *testing.T) {
 	}
 }
 `,
-	"itos-cc.yaml": `mutation:
+	"itos-cc.yaml": declaredChecks + `mutation:
   tests:
     list: printf "ID-A-01\nID-A-02\n"
     run: go test -count=1 ./e2e -args -tests={pattern}

@@ -19,31 +19,76 @@ type Presentation struct {
 	UI         *cli.UI
 	JSON       bool
 	ReportOnly bool
-	// ChangedLines is an explicit --fail-uncovered=lines, whose uncovered
-	// findings fail under --report-only too.
-	ChangedLines bool
-	Root         string
-	Tree         selport.Tree
-	Problems     []*cli.Problem
+	// Rules are checks.mutation as declared, Uncovered what the run judges
+	// uncovered by, "" for none, and Sampling whether it is sample's, whose
+	// flaky outcomes are held by sample's rule.
+	Rules     mutants.MutationChecks
+	Uncovered string
+	Sampling  bool
+	Root      string
+	Tree      selport.Tree
+	Problems  []*cli.Problem
 }
 
 func (p *Presentation) report(problem *cli.Problem) { p.Problems = append(p.Problems, problem) }
 
-// reportFindings keeps the usual finding records and removes their effect on
-// the exit status (flaky ones too) after a completed report-only run. With
-// ChangedLines the uncovered ones still fail (bug-19).
-func (p *Presentation) reportFindings(completed bool) {
-	if !p.ReportOnly || !completed {
-		return
-	}
+// judge marks each finding the project does not hold, and with
+// --report-only every one, advisory: it stays in the report and leaves the
+// exit status alone. A finding is held when checks.mutation declares its
+// rule, a stale exception by the entry itself. Every other problem, a failed
+// baseline, preparation or selection, coverage evidence a declared check
+// lacks, or an interrupt, keeps its status.
+func (p *Presentation) judge() {
 	for _, problem := range p.Problems {
-		switch problem.Rule {
-		case "mutation.survived", "mutation.flaky":
-			problem.Advisory = true
-		case "mutation.uncovered", "mutation.uncovered-statement":
-			problem.Advisory = !p.ChangedLines
+		if held, finding := p.held(problem.Rule); finding {
+			problem.Advisory = p.ReportOnly || !held
 		}
 	}
+}
+
+// held says whether rule is a finding, and whether the project holds it.
+func (p *Presentation) held(rule string) (held, finding bool) {
+	if rule == "mutation.flaky" && p.Sampling {
+		return p.Rules.Sample, true
+	}
+	switch rule {
+	case "mutation.survived":
+		return p.Rules.Survivors, true
+	case "mutation.flaky":
+		return p.Rules.Flaky, true
+	case "mutation.uncovered", "mutation.uncovered-statement":
+		return p.Uncovered != "", true
+	case "mutation.missing", "mutation.stale":
+		return p.Rules.Freshness, true
+	case "mutation.mismatch":
+		return p.Rules.Sample, true
+	case "mutation.exception-stale":
+		return true, true
+	}
+	return false, false
+}
+
+// warned are the rules a fail-fast run only reports, which never stop it.
+func warned(rules mutants.MutationChecks, uncovered string, reportOnly bool) map[string]bool {
+	p := Presentation{Rules: rules, Uncovered: uncovered, ReportOnly: reportOnly}
+	out := map[string]bool{}
+	for _, rule := range []string{"mutation.survived", "mutation.flaky", "mutation.uncovered", "mutation.uncovered-statement", "mutation.exception-stale"} {
+		if held, _ := p.held(rule); !held || reportOnly {
+			out[rule] = true
+		}
+	}
+	return out
+}
+
+// uncoveredFlag is --fail-uncovered as given: "functions", "lines" or "".
+func uncoveredFlag(fail, lines bool) string {
+	switch {
+	case lines:
+		return mutants.UncoveredLines
+	case fail:
+		return mutants.UncoveredFunctions
+	}
+	return ""
 }
 
 // baselineFailed is the problem of the file rel whose baseline failed, so

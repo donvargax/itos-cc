@@ -107,6 +107,7 @@ func release(t *testing.T, ff string) {
 // never comes; Surv's survives once Hold's started; it kills Later's.
 var partialFiles = map[string]string{
 	"go.mod":       "module example.com/ff\n\ngo 1.22\n",
+	"itos-cc.yaml": declaredChecks,
 	"main.go":      "package main\n\nfunc Done(n int) bool { return n > 4 }\n\nfunc Hold(n int) bool { return n > 5 }\n\nfunc Surv(n int) bool { return n > 6 }\n\nfunc Later(n int) bool { return n > 7 }\n\nfunc main() {}\n",
 	"main_test.go": "package main\n\nimport \"testing\"\n\nfunc TestNothing(t *testing.T) {}\n",
 	"prior.sh":     ffScript("grep -q 'n > 4' main.go || exit 1", "exit 0"),

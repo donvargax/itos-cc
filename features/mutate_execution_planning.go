@@ -36,7 +36,7 @@ func (q *mutationExecution) stalePolicy() error {
 	if err != nil {
 		return err
 	}
-	if q.m.w.exit != 1 || mu["outcome"] != "survived" {
+	if q.m.w.exit != 0 || mu["outcome"] != "survived" {
 		return fmt.Errorf("stale policy reviewed survivor: %v", q.result)
 	}
 	location := fmt.Sprintf("main.go:%.0f:%.0f", mu["line"], mu["column"])

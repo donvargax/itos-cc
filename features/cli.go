@@ -414,6 +414,8 @@ func (c *cliState) layOut(what, dir string) ([]string, func(), error) {
 			"go.mod":        goModule,
 			"board.go":      "package board\n\nfunc Over(a int) bool {\n\treturn a > 10\n}\n",
 			"board_test.go": "package board\n\nimport \"testing\"\n\nfunc TestOver(t *testing.T) {\n\tif !Over(100) || Over(1) {\n\t\tt.Fatal(\"over\")\n\t}\n}\n",
+			// A survivor fails only where the project declares it.
+			"itos-cc.yaml": "checks: {mutation: {survivors: true}}\n",
 		}
 		for name, text := range files {
 			if err := w.writeIn(dir, name, text); err != nil {

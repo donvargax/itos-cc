@@ -208,7 +208,7 @@ func (q *countedMutation) checkMissingProof() error {
 			found = true
 		}
 	}
-	if o.result.Exit != 1 || !found || len(o.traces) != 0 {
+	if o.result.Exit != 0 || !found || len(o.traces) != 0 {
 		return fmt.Errorf("sampled work mistaken for complete proof: %v trace%v", o.object, o.traces)
 	}
 	return strictNoCommands(o.result.Stderr)

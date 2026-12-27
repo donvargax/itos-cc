@@ -29,6 +29,8 @@ type Fresh struct {
 	Lister       mutants.TestLister
 	Tools        []mutants.PreparationTool
 	DecodeConfig func([]byte) ([]string, *mutants.Tests, []mutants.Exception, *mutants.FreshInvalid)
+	// DecodeChecks is the same codec's checks.mutation; nil declares none.
+	DecodeChecks func([]byte) mutants.MutationChecks
 	Inputs       *Inputs
 	Tree         *selt.Tree
 	// Measured, when set, observes each collection preparation completes
@@ -162,6 +164,9 @@ func (f *Fresh) Plan(ctx context.Context, r mutants.FreshRequest) (*mutants.Fres
 	}
 	plan := &mutants.FreshPlan{Root: root, FrozenRoot: frozen, Commit: head, SinceRef: r.Since, SinceBase: base, Seed: seed, Algorithm: mutants.FreshPlanVersion, Files: all,
 		Uncommitted: f.History.uncommitted(committed), OwnTestsOnly: r.OwnTestsOnly}
+	if f.DecodeChecks != nil {
+		plan.Checks = f.DecodeChecks(configBytes)
+	}
 	if changed != nil {
 		plan.Changed = map[string][]mutants.LineRange{}
 		for name, ranges := range changed {

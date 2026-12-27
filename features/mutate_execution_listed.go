@@ -19,7 +19,8 @@ func (q *mutationExecution) listedProject(selected ...string) error {
 	q.source = map[string]string{"main.go": executionListedMain}
 	for name, text := range executionListedFiles {
 		if name == "itos-cc.yaml" {
-			text = strings.Replace(text, `printf "ID-A-01\nID-A-02\n"`, "go run ./testdata/list.go", 1) + "    support: [\"support/*.txt\"]\n"
+			// Its findings fail, as declared (#133).
+			text = everyMutationCheck + strings.Replace(text, `printf "ID-A-01\nID-A-02\n"`, "go run ./testdata/list.go", 1) + "    support: [\"support/*.txt\"]\n"
 		}
 		if err := w.write(name, text); err != nil {
 			return err

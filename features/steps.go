@@ -590,6 +590,7 @@ func initialize(sc *godog.ScenarioContext, d Driver, own ...func(*godog.Scenario
 	// Split before anything else is expanded, so a word with a space in it
 	// stays one argument. Quotes also preserve empty words for completion
 	// requests.
+	checksSteps(sc, w)
 	sc.Step(`^itos-cc runs with "([^"]*)"$`, func(args string) error {
 		return w.runWith(w.env(), args)
 	})

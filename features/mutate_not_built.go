@@ -377,7 +377,7 @@ func (n *notBuiltState) recordedElsewhere() error {
 	if err := n.declare(n.otherSites()[:1], notBuiltHereProfile); err != nil {
 		return err
 	}
-	if err := n.recordRun("mutation run --no-coverage --no-annotate --json "+n.other, 1); err != nil {
+	if err := n.recordRun("mutation run --no-coverage --no-annotate --json "+n.other, 0); err != nil {
 		return err
 	}
 	snapshot := n.m.read(snapshotOf(n.other))

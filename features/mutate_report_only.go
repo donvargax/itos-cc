@@ -28,6 +28,7 @@ func (q *strictMutation) reportOnlySteps(sc *godog.ScenarioContext) {
 		return q.s.commit("declare checks")
 	})
 	sc.Step(`^the failed JSON report names the uncovered file and line$`, q.reportOnlyUncoveredFailed)
+	sc.Step(`^the warning JSON report names the uncovered file and line$`, q.reportOnlyUncoveredWarned)
 	sc.Step(`^a project whose original tests fail before mutation$`, q.reportOnlyBaseline)
 	sc.Step(`^a committed project whose configured test list command fails$`, func() error {
 		return q.reportOnlyCounted(true)
@@ -278,6 +279,20 @@ func (q *strictMutation) reportOnlyUncoveredFailed() error {
 	}
 	if a["ok"] != false || !q.onAddedLine(a) {
 		return fmt.Errorf("want a failed report naming %s:%d: %s", q.file, q.changed.addedLine, w.report())
+	}
+	return nil
+}
+
+// reportOnlyUncoveredWarned is a report that passes and still names the
+// added line no test reaches, and nothing else of coverage.
+func (q *strictMutation) reportOnlyUncoveredWarned() error {
+	w := q.m.w
+	a, err := w.json()
+	if err != nil {
+		return err
+	}
+	if a["ok"] != true || !q.onAddedLine(a) {
+		return fmt.Errorf("want a passing report naming %s:%d: %s", q.file, q.changed.addedLine, w.report())
 	}
 	return nil
 }

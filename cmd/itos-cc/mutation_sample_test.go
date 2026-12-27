@@ -220,7 +220,7 @@ func TestARerunOfOneCommitSamplesTheSameMutants(t *testing.T) {
 // the scenario asserts only that each is there.
 func TestTheSampleAsJSON(t *testing.T) {
 	t.Parallel()
-	boardRepo(t, nil)
+	boardRepo(t, declared(nil))
 	if o := mutateRun(t, boardSource); o.code != 1 {
 		t.Fatalf("the run: exit %d, want 1 for clear's survivor\n%s%s", o.code, o.stdout, o.stderr)
 	}

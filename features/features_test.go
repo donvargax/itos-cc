@@ -34,6 +34,10 @@
 //	                                                   either, <n> scenarios at
 //	                                                   once, not one a CPU
 //
+// A scenario asserting that a finding fails declares its rule in itos-cc.yaml
+// (checks.go, #133), and a fixture whose run starts in a Given declares it
+// there.
+//
 // -scenarios takes the regular expression itos's run templates join the IDs
 // they select into, which TagFilter turns into godog's filter. A scenario
 // tagged @wip never runs.

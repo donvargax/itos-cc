@@ -44,6 +44,7 @@ func TestMutationCheckUsesActualReadOnlyBindings(t *testing.T) {
 	if code, out := f.invoke(t, f.adapters, "--no-coverage", "--no-annotate"); code != 0 {
 		t.Fatalf("actual recorded setup: %d %s", code, out)
 	}
+	writeFile(t, filepath.Join(f.root, "itos-cc.yaml"), declaredChecks)
 	base := f.adapters
 	base.SnapshotReader = f.snapshots
 	beforeWrites := len(f.snapshots.Written)
@@ -123,6 +124,7 @@ func TestMutationListUsesBoundTreeAndRendersPrefixBeforeLaterReadFailure(t *test
 
 func TestMutationOrphansUseActualCatalogAndIndependentPresence(t *testing.T) {
 	f := newMutationRunFixture(t)
+	writeFile(t, filepath.Join(f.root, "itos-cc.yaml"), declaredChecks)
 	gone := filepath.Join(f.root, "gone.go")
 	catalog := &mutantstest.Snapshots{RootDir: f.root, CatalogFiles: map[string]string{"mutate/gone.go.json": "gone.go"}}
 	source := &mutantstest.SourceEdits{}

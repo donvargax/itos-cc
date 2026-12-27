@@ -216,7 +216,7 @@ func (c *checkMutation) added() error {
 	if err := c.project(); err != nil {
 		return err
 	}
-	obj, _, err := c.captureCheck(1)
+	obj, _, err := c.captureCheck(0)
 	if err != nil {
 		return err
 	}
@@ -270,8 +270,13 @@ func (c *checkMutation) rangeFresh() error {
 	if err != nil {
 		return err
 	}
-	_, _, err = c.captureCheck(1)
-	return err
+	// Undeclared, the whole check passes and still reports the survivor the
+	// range leaves out.
+	obj, _, err := c.captureCheck(0)
+	if err != nil {
+		return err
+	}
+	return c.wantProblems(obj, "mutation.survived", []string{"Board#clear"}, "")
 }
 
 func (c *checkMutation) noSite() error {

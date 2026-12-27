@@ -121,7 +121,7 @@ func (q *strictMutation) listedIntegrationRun() error {
 	if err != nil {
 		return err
 	}
-	if code != 1 {
+	if code != 0 {
 		return fmt.Errorf("listed integration run exit%d: %v\n%s", code, a, log)
 	}
 	ms, err := q.integrationMutants(a)

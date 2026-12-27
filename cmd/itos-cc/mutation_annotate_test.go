@@ -48,7 +48,7 @@ func summaryComment(t *testing.T) string {
 // entry for one excepts nothing there either.
 func TestUnderSinceTheSummaryCommentExceptsTheSurvivorsOfFunctionsNotJudged(t *testing.T) {
 	t.Parallel()
-	boardRepo(t, nil)
+	boardRepo(t, declared(nil))
 	survivorRun(t)
 	writeExceptions(t, "", clearException(t, "clear is never called"))
 	changePlace(t)

@@ -53,6 +53,9 @@ func TestMemoryMutationListCheckSampleAndExceptUseCurrentIndependentBytes(t *tes
 			t.Fatal(err)
 		}
 	}
+	if err := m.Write(filepath.Join(root, settings.File), []byte(declaredChecks)); err != nil {
+		t.Fatal(err)
+	}
 	if err := m.Tests(root, features.Tests{Imports: map[string][]string{"board.go": {}, "board_test.go": {"board.go"}}}); err != nil {
 		t.Fatal(err)
 	}

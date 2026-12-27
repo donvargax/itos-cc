@@ -219,7 +219,7 @@ func execute(ctx context.Context, states []*Execution, opt Options, ff *FailFast
 				if st != nil && err == nil && !more {
 					if r.failed != nil {
 						st.trigger(&Stop{Rule: "tests.selection-failed", File: j.state.rel, Selection: r.failed})
-					} else if stop := j.state.actionable(j.site); stop != nil {
+					} else if stop := j.state.actionable(j.site); stop != nil && !ff.Warns[stop.Rule] {
 						st.trigger(stop)
 					}
 				}

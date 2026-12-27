@@ -125,6 +125,10 @@ func TestFreshOutcomesPreserveSurvivorExceptionAndOwnTimeoutMeanings(t *testing.
 	countedListedRepo(t)
 	dir := wd(t)
 
+	config := filepath.Join(dir, "itos-cc.yaml")
+	writeFile(t, config, declaredChecks+readText(t, config))
+	gitIn(t, dir, "add", "itos-cc.yaml")
+	gitIn(t, dir, "commit", "-qm", "declare every mutation check")
 	// The complete sequence passes on line 11's n*2 → n/2: own test, then
 	// both listed tests. Line 27's mutant, drawn after it, is killed by the
 	// own test, and is still judged.

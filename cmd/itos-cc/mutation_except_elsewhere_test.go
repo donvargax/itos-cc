@@ -44,7 +44,7 @@ func wantNoLine(t *testing.T, p map[string]any, stdout string) {
 // is a survivor, as if it had no entry.
 func TestAnEntryWhoseFileWasRenamedAndWhoseFunctionChangedIsGone(t *testing.T) {
 	t.Parallel()
-	boardRepo(t, nil)
+	boardRepo(t, declared(nil))
 	survivorRun(t)
 	writeExceptions(t, "", clearException(t, "clear is never called"))
 	gitIn(t, ".", "mv", "src/board.go", "src/grid.go")
@@ -71,7 +71,7 @@ func TestAnEntryWhoseFileWasRenamedAndWhoseFunctionChangedIsGone(t *testing.T) {
 // that file is gone.
 func TestWithPathsAnEntryWhoseFileIsGoneIsNotJudged(t *testing.T) {
 	t.Parallel()
-	boardRepo(t, countFiles)
+	boardRepo(t, declared(countFiles))
 	if o := mutateRun(t); o.code != 1 {
 		t.Fatalf("the first run: exit %d, want 1 for clear's survivor\n%s%s", o.code, o.stdout, o.stderr)
 	}

@@ -117,7 +117,12 @@ func (q *mutationExecution) installOwned(mode string, closed, two bool) error {
 	if err := q.m.w.write("main_test.go", fixture); err != nil {
 		return err
 	}
-	if err := q.m.w.d.Git(q.m.w.dir, "add", "main_test.go"); err != nil {
+	// The run starts inside the Given, so its findings are declared to fail
+	// here (#133).
+	if err := q.m.w.write("itos-cc.yaml", everyMutationCheck); err != nil {
+		return err
+	}
+	if err := q.m.w.d.Git(q.m.w.dir, "add", "main_test.go", "itos-cc.yaml"); err != nil {
 		return err
 	}
 	if err := q.m.w.d.Git(q.m.w.dir, "commit", "-qm", "owned fixture"); err != nil {

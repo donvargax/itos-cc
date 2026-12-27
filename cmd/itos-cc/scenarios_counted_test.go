@@ -41,7 +41,7 @@ func (m *memory) counted(dir string, tree *selporttest.Tree, inputs *mutantstest
 		Fresh: &mutantstest.Fresh{
 			History:  mutantstest.History{Root: root, Dir: dir, Repository: repository, Working: m.files},
 			Coverage: measurer, Commands: workers, Lister: lister, Tools: m.preparationTools(inputs),
-			DecodeConfig: decodeFreshSettings, Inputs: inputs, Tree: tree,
+			DecodeConfig: decodeFreshSettings, DecodeChecks: decodeFreshChecks, Inputs: inputs, Tree: tree,
 			Measured: m.freshMeasured, Log: measurer.Log,
 		},
 		FreshWorkers: workers,
@@ -110,6 +110,16 @@ func (m *memory) freshMeasured(_ context.Context, p *mutation.FreshPlan, listed 
 		}
 	}
 	return nil
+}
+
+// decodeFreshChecks is checks.mutation of the same codec, none for bytes
+// decodeFreshSettings refuses.
+func decodeFreshChecks(data []byte) mutation.MutationChecks {
+	c, err := settings.Parse(data)
+	if err != nil {
+		return mutation.MutationChecks{}
+	}
+	return c.Checks.Mutation
 }
 
 // decodeFreshSettings is the one settings codec over committed bytes.

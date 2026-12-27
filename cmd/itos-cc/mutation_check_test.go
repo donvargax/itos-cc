@@ -169,7 +169,7 @@ func TestFreshResultsWithEveryMutantKilledPass(t *testing.T) {
 // is asserted by no scenario.
 func TestAFunctionWithNoResultsIsMissing(t *testing.T) {
 	t.Parallel()
-	boardRepo(t, killedTests)
+	boardRepo(t, declared(killedTests))
 	// With no snapshot at all, every function with a site is missing.
 	o := mutationCheck(t, "--json", boardSource)
 	m := o.json(t)
@@ -196,7 +196,7 @@ func TestAFunctionWithNoResultsIsMissing(t *testing.T) {
 // prints it, is asserted by no scenario.
 func TestARecordedSurvivorFailsTheCheck(t *testing.T) {
 	t.Parallel()
-	boardRepo(t, nil)
+	boardRepo(t, declared(nil))
 	if o := mutateRun(t, boardSource); o.code != 1 {
 		t.Fatalf("the run: exit %d, want 1 for clear's survivor\n%s%s", o.code, o.stdout, o.stderr)
 	}

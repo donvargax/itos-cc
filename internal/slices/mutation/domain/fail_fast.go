@@ -29,6 +29,10 @@ type FailFast struct {
 	// when any mutant has to run, the run stops before any of them, and
 	// before coverage.
 	Known *Stop
+	// Warns are the rules whose findings the run only reports, by the rule
+	// of the Stop they would make: none of them stops it. Nil stops on
+	// every one.
+	Warns map[string]bool
 }
 
 // Stop is the judgment that stopped a fail-fast run. Rule is the rule its

@@ -257,7 +257,8 @@ mutant judge it once. Every argument is resolved before any command
 runs: one that names no mutant is site.unmatched, a problem for each, its
 why no-site, gone, changed, excluded or not-built. It exits 0 when every
 named mutant is killed, timed out, over a cap or excepted; a survivor
-and an uncovered named mutant fail, --fail-uncovered or not. It writes
+and an uncovered named mutant fail where itos-cc.yaml declares their rule,
+survivors or uncovered. It writes
 nothing, refuses what --count refuses, and --count, --seed, --since and
 paths, and runs on Linux and macOS.
 
@@ -323,10 +324,11 @@ before any command runs (#29). It refuses --count, whose runs stay
 aggregate. Without it, scheduling, output, snapshots and comments are as
 they always were.
 
---fail-uncovered makes each uncovered mutant a failure, listed like a
-survivor. For Go, Python, TypeScript, Kotlin and Dart it also requires fresh
-measured executable coverage for every judged function, including functions
-with no mutation sites, and fails, as mutation.uncovered-statement, each
+--fail-uncovered, or checks.mutation.uncovered, makes each uncovered mutant a
+failure, listed like a survivor. For Go, Python, TypeScript, Kotlin and Dart it
+also requires fresh measured executable coverage for every judged function,
+including functions with no mutation sites, and fails, as
+mutation.uncovered-statement, each
 uncovered positive-weight Go coverage block, each line a Python, TypeScript
 or Dart LCOV report names executable that no test executed, and each
 line of a Kotlin JaCoCo or Kover XML report none of whose instructions ran
@@ -394,14 +396,21 @@ same snapshot judges them whole. --fail-uncovered alone is
 --fail-uncovered=functions, whole functions. =lines holds in --count and
 --fail-fast runs too; without --since it is flags.conflict.
 
---report-only exits 0 when a completed run finds only survivors, flaky mutants
-or uncovered mutants or statements, --count runs too; an explicit
---fail-uncovered=lines still fails uncovered changed lines. Each unexcepted
+A finding fails the run only where itos-cc.yaml declares it, under
+checks.mutation: survivors, flaky, and uncovered (functions or lines).
+--fail-uncovered declares uncovered for one run and overrides that key; a
+configured uncovered: lines applies to runs with --since. Without a rule a
+completed run reports its findings and exits 0: an unexcepted survivor, a
+flaky mutant, and an uncovered mutant a --site names alike.
+
+--report-only warns about every finding, declared ones and an explicit
+--fail-uncovered alike, and exits 0 when the run completes. Each unexcepted
 survivor and each flaky mutant (rule mutation.flaky, with its outcomes, a sign
 of a nondeterministic test) gets its own line, on stderr with --json. The JSON
 keeps the finding records in "problems" and includes "itos_proof" on success.
 Failed baselines, missing coverage evidence, failed trials and other errors
-still fail the command, as does a run that stops early.
+still fail the command, as does a run that stops early. A warning never stops
+a --fail-fast run.
 
 A .feature file given as a path is judged by its Examples cells, one change at
 a time (n+1, a flipped true/false or yes/no, else a last character changed,
@@ -606,8 +615,8 @@ Each line keeps its coverage's sources, "in-process" and "integration".`,
 			"interrupted               SIGINT or SIGTERM stopped the run, whose report keeps what it finished",
 		},
 		Exits: []cli.Exit{
-			{Code: 0, Meaning: "every mutant that ran was killed, or --report-only completed with just survivor, flaky or (without --fail-uncovered=lines) uncovered findings"},
-			{Code: 1, Meaning: "a mutant survived or is flaky, a mutant is uncovered with --fail-uncovered or named by --site, coverage measured nothing where it has mutants to judge, an exception is stale, a file's tests fail before any mutant, the list command of mutation.tests failed, a selection of listed tests fails without any mutant, or with --count or --site a preparation step failed or a selected mutant is not judged"},
+			{Code: 0, Meaning: "the run completed with no finding under a declared rule, or with --report-only"},
+			{Code: 1, Meaning: "under a declared rule and without --report-only, a mutant survived or is flaky, or is uncovered; coverage measured nothing where it has mutants to judge, an exception is stale, a file's tests fail before any mutant, the list command of mutation.tests failed, a selection of listed tests fails without any mutant, or with --count or --site a preparation step failed or a selected mutant is not judged"},
 			{Code: cli.CodeUsage, Meaning: "a usage or config error: a bad flag or path, a --since ref that is no commit, --since with --changed, --fail-uncovered=lines without --since, a --count or --repeat below 1, --seed or --repeat without --count or --site, committed content --count cannot judge, a --site that names no mutant, or an itos-cc.yaml that cannot be read"},
 			{Code: cli.CodeEnvironment, Meaning: "--changed or --since outside a git repository; with --fail-uncovered, a coverage tool missing where it has mutants to judge; --count or --site outside a Git repository with a commit, on Windows, or with a required tool missing; a --site in a file only another system builds; --fail-fast on Windows"},
 		},

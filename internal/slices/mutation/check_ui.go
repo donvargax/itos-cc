@@ -47,7 +47,7 @@ func (c Check) Run(ctx context.Context, ui *cli.UI, h Handler) int {
 		result.Orphans = append(result.Orphans, Orphan{File: ui.Rel(orphan.Path), Snapshot: orphan.Snapshot, Why: orphan.Why})
 	}
 	sayExcluded(ui, found.Excluded)
-	p := &Presentation{UI: ui, JSON: c.JSON, Root: found.Root, Tree: h.Tree}
+	p := &Presentation{UI: ui, JSON: c.JSON, ReportOnly: c.ReportOnly, Rules: found.Rules, Uncovered: found.Uncovered, Root: found.Root, Tree: h.Tree}
 	result.NotBuilt = p.sayNotBuilt(found.NotBuilt)
 	if err != nil {
 		return ui.Emit(c.JSON, result, ui.Problems(readError(err, ui.Rel)))
@@ -56,10 +56,11 @@ func (c Check) Run(ctx context.Context, ui *cli.UI, h Handler) int {
 		ui.Line("no source files to check")
 		p.Elsewhere(ctx, found.Elsewhere)
 		p.Orphans(result.Orphans, "is an orphan, which mutation run removes")
+		p.judge()
 		result.Proof = checkProof(result.Files, p.Problems)
 		return ui.Emit(c.JSON, result, p.Problems)
 	}
-	if languages := found.Coverage; c.FailUncovered != nil && len(languages) > 0 {
+	if languages := found.Coverage; found.Uncovered != "" && len(languages) > 0 {
 		for _, coverageCheck := range languages {
 			language := coverageCheck.Language
 			if !found.Lines.Judges(coverageCheck.File, coverageCheck.Line, coverageCheck.EndLine) {
@@ -104,7 +105,7 @@ func (c Check) Run(ctx context.Context, ui *cli.UI, h Handler) int {
 			case mutants.Stale:
 				p.Function(file.Rel, fn, "mutation.stale", staleBecause(fn))
 			default:
-				p.Failed(file.Rel, fn.Function, fn.Mutants, uncoveredFails(c.FailUncovered != nil, found.Lines, file.Rel))
+				p.Failed(file.Rel, fn.Function, fn.Mutants, uncoveredFails(found.Uncovered != "", found.Lines, file.Rel))
 				p.LeftOut(file.Rel, fn)
 			}
 		}
@@ -112,6 +113,7 @@ func (c Check) Run(ctx context.Context, ui *cli.UI, h Handler) int {
 	}
 	p.Elsewhere(ctx, found.Elsewhere)
 	p.Orphans(result.Orphans, "is an orphan, which mutation run removes")
+	p.judge()
 	result.Proof = checkProof(result.Files, p.Problems)
 	return ui.Emit(c.JSON, result, p.Problems)
 }

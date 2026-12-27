@@ -99,7 +99,7 @@ func (c Sample) Run(ctx context.Context, ui *cli.UI, h Handler, given cli.Writte
 		Progress: selectionProgress{Progress: Progress{Log: ui.Stderr, Rel: ui.Rel}, ui: ui},
 	})
 	result.Seed = found.Seed
-	p := &Presentation{UI: ui, JSON: c.JSON}
+	p := &Presentation{UI: ui, JSON: c.JSON, ReportOnly: c.ReportOnly, Rules: found.Rules, Sampling: true}
 	result.NotBuilt = p.sayNotBuilt(found.NotBuilt)
 	if errors.Is(err, errNoWorkers) {
 		return ui.Emit(c.JSON, nil, ui.Problems(err))
@@ -123,6 +123,7 @@ func (c Sample) Run(ctx context.Context, ui *cli.UI, h Handler, given cli.Writte
 	for _, f := range sampled.Files {
 		p.sampledFile(f, &result, reported)
 	}
+	p.judge()
 	return ui.Emit(c.JSON, result, p.Problems)
 }
 

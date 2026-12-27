@@ -157,6 +157,7 @@ func (e Environment) plan(ctx context.Context, repoRoot string, paths []string, 
 	if err != nil {
 		return nil, err
 	}
+	plan.Checks = cfg.Checks.Mutation
 	exclude := fileselection.Exclusion(cfg.Selection)
 	for chosen := range selectedPaths {
 		found := false

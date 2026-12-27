@@ -22,6 +22,10 @@ type CheckFound struct {
 	Elsewhere []mutants.StaleException
 	Orphans   []mutants.Orphan
 	Lines     mutants.LineScope
+	// Rules are checks.mutation as the settings declare them, and
+	// Uncovered what the check judged uncovered by, "" for none.
+	Rules     mutants.MutationChecks
+	Uncovered string
 	Excluded  int
 	NoSources bool
 	// NotBuilt are the selected Go files only another system builds,
@@ -38,7 +42,10 @@ func (h Handler) Check(ctx context.Context, q CheckQuery) (CheckFound, error) {
 	if err != nil {
 		return found, err
 	}
-	found.Root = root
+	found.Root, found.Rules = root, cfg.Checks.Mutation
+	uncovered := cfg.Checks.Mutation.UncoveredFor(uncoveredFlag(q.FailUncovered, q.LinesOnly), q.Since != nil)
+	q.FailUncovered, q.LinesOnly = uncovered != "", uncovered == mutants.UncoveredLines
+	found.Uncovered = uncovered
 	var support map[string]string
 	if cfg.Tests != nil {
 		if h.Fingerprints == nil {

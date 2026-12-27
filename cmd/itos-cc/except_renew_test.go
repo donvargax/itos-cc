@@ -118,6 +118,7 @@ func TestALegacyExceptionRenewsByItsPlaceAcrossARenamedModule(t *testing.T) {
 	for name, text := range renewFiles {
 		writeFile(t, filepath.Join(dir, name), text)
 	}
+	writeFile(t, filepath.Join(dir, "itos-cc.yaml"), declaredChecks)
 	useDir(t, dir)
 	if o := mutateRun(t); o.code != 1 {
 		t.Fatalf("the first run: exit %d, want 1 for the survivors\n%s%s", o.code, o.stdout, o.stderr)
@@ -159,7 +160,7 @@ func TestAStaleExceptionWhoseFunctionChangedNamesTheRenewalAsItsFix(t *testing.T
 	t.Parallel()
 	// Given itos-cc.yaml excepts a survivor of clear, and clear changed
 	// since the entry was written
-	boardRepo(t, nil)
+	boardRepo(t, declared(nil))
 	survivorRun(t)
 	writeExceptions(t, "", clearException(t, "clear is never called"))
 	edit(t, boardSource, "i < 3", "i < 4")

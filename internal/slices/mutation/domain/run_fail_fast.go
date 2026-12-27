@@ -130,7 +130,7 @@ func coverageStop(ctx context.Context, states []*Execution, opt Options, ff *Fai
 		slices.SortStableFunc(order, func(a, b int) int { return LineOrder(s.sites[a], s.sites[b]) })
 		for _, i := range order {
 			site := s.sites[i]
-			if s.outcomes[i] != Uncovered || (s.judged != nil && !s.judged[site.Unit]) || !ff.Lines.Judges(s.file.Path, site.Line, site.Line) {
+			if ff.Warns["mutation.uncovered"] || s.outcomes[i] != Uncovered || (s.judged != nil && !s.judged[site.Unit]) || !ff.Lines.Judges(s.file.Path, site.Line, site.Line) {
 				continue
 			}
 			u := s.file.Units[site.Unit]
@@ -152,7 +152,7 @@ func coverageStop(ctx context.Context, states []*Execution, opt Options, ff *Fai
 				return &Stop{Rule: "mutation.coverage-missing", File: s.rel, Function: id, Line: u.StartLine}, nil
 			}
 			for _, block := range evidence[i].Blocks {
-				if !block.Covered && ff.Lines.JudgesBlock(s.file.Path, block) {
+				if !ff.Warns["mutation.uncovered-statement"] && !block.Covered && ff.Lines.JudgesBlock(s.file.Path, block) {
 					return &Stop{Rule: "mutation.uncovered-statement", File: s.rel, Function: id, Line: block.Line}, nil
 				}
 			}

@@ -614,7 +614,7 @@ func (c *capsState) hundredLines() error {
 		return err
 	}
 	code, stdout, stderr, err := m.w.capture(m.w.dir, m.w.env(), "mutation", "run", filepath.FromSlash(m.file))
-	if s, ok := summaryOf(stdout, m.file); err != nil || code != 1 || !ok || s.killed != 1 || s.survived != 1 {
+	if s, ok := summaryOf(stdout, m.file); err != nil || code != 0 || !ok || s.killed != 1 || s.survived != 1 {
 		return fmt.Errorf("the run that records %s did not kill one mutant and leave one surviving: exit %d, %v\n%s%s", m.file, code, err, stdout, stderr)
 	}
 	printed := strings.Join(capsHundred(), "\n") + "\n"

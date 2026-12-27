@@ -491,6 +491,7 @@ Feature: Mutation testing
         """
       And testdata/ is ignored by git and holds golden.txt, "committed", and keep.txt, both committed
       And its test, which checks no result, fails when <found>, and then <changes>
+      And itos-cc.yaml also declares every mutation check
       When I run "itos-cc mutation run --no-coverage --workers 1 --no-annotate --json leak.go"
       Then leak.go's baseline passed and every mutant of leak.go survived
       And the exit code is 1
@@ -568,6 +569,7 @@ Feature: Mutation testing
         """
       And testdata/ is ignored by git and holds golden.txt, "committed", and keep.txt, both committed
       And its test, which checks no result, fails when <found>, and then writes testdata/left-behind
+      And itos-cc.yaml also declares every mutation check
       When I run "itos-cc mutation run --workers 1 --no-annotate --json leak.go"
       Then leak.go's baseline passed and every mutant of leak.go survived
       And the exit code is 1
@@ -595,6 +597,7 @@ Feature: Mutation testing
       And gen/ is ignored by git and holds table.txt, which the project generated and never committed
       And its test, which checks no result, fails when gen/table.txt is missing
       And itos-cc.yaml holds '<yaml>'
+      And itos-cc.yaml also declares every mutation check
       When I run "itos-cc mutation run --workers 1 --no-annotate --json leak.go"
       Then leak.go's baseline passed and every mutant of leak.go survived
       And the exit code is 1
@@ -628,6 +631,7 @@ Feature: Mutation testing
         """
       And the module is in no git repository and holds gen/table.txt
       And its test, which checks no result, fails when gen/table.txt is missing
+      And itos-cc.yaml also declares every mutation check
       When I run "itos-cc mutation run --workers 1 --no-annotate --json leak.go"
       Then leak.go's baseline passed and every mutant of leak.go survived
       And the exit code is 1
@@ -642,6 +646,7 @@ Feature: Mutation testing
         """
       And nested/ is a git repository of its own, holding marker.txt, which git in the module neither tracks nor ignores
       And its test, which checks no result, fails when nested/marker.txt is there
+      And itos-cc.yaml also declares every mutation check
       When I run "itos-cc mutation run --no-coverage --workers 1 --no-annotate --json leak.go"
       Then leak.go's baseline passed and every mutant of leak.go survived
       And the exit code is 1
@@ -656,6 +661,7 @@ Feature: Mutation testing
         """
       And sub/ is a git submodule of the module, holding data.txt
       And its test, which checks no result, fails when sub/data.txt is missing
+      And itos-cc.yaml also declares every mutation check
       When I run "itos-cc mutation run --no-coverage --workers 1 --no-annotate --json leak.go"
       Then leak.go's baseline passed and every mutant of leak.go survived
       And the exit code is 1
@@ -686,6 +692,7 @@ Feature: Mutation testing
         func A(x int) bool { return x > 0 }
         """
       And its test, which checks no result, fails when GOCOVERDIR is set
+      And itos-cc.yaml also declares every mutation check
       When itos-cc runs with "mutation run --no-coverage --workers 1 --no-annotate --json leak.go" and the environment "GOCOVERDIR=<a folder of its own>"
       Then leak.go's baseline passed and every mutant of leak.go survived
       And the exit code is 1
@@ -837,6 +844,7 @@ Feature: Mutation testing
     @slice-24 @ID-MUT-300
     Scenario: A mutant whose tests write output without end is killed over its output cap
       Given a Go package whose test prints 2 MiB with nothing mutated, where one mutant makes it print 30 MiB and pass, and another makes it print without end
+      And itos-cc.yaml also declares every mutation check
       When I run "itos-cc mutation run --no-coverage --workers 2 --timeout-factor 1 --json" for its file
       Then the endless printer's outcome is "over-limit", with "limit" "output", and it is counted in "killed"
       And it ended before its timeout, and every other mutant was judged as its tests decide
@@ -1490,6 +1498,7 @@ Feature: Mutation testing
     Scenario: A changed or missing fingerprint makes the listed kill stale
       Given mutation.tests.list prints the fingerprint "f1" for ID-A-02, and a run recorded a mutant ID-A-02 kills
       And the list now prints "f2" for ID-A-02
+      And itos-cc.yaml also declares every mutation check
       When I run "itos-cc mutation check"
       Then the problem is "mutation.stale" for that mutant's function, and its message names ID-A-02
       And "itos-cc mutation run" runs that mutant again, its own tests first
@@ -1804,6 +1813,7 @@ Feature: Mutation testing
     @slice-25 @ID-MUT-304
     Scenario Outline: A Go file only another system builds is not judged here, left out by <constraint>
       Given a Go package whose function Probe is split by <constraint> into a file only another system builds and a file this one builds, whose test reaches the second
+      And itos-cc.yaml also declares every mutation check
       When I run "itos-cc mutation run <flags> --json" for both files
       Then the first is in "not_built" with this system's platform, and not in "files"
       And stderr says it is not built on this system's platform, so not judged here
@@ -1935,6 +1945,7 @@ Feature: Mutation testing
       Given a committed Go module whose two init functions of board/setup.go each survive `<` → `<=` at the same place in the function
       And "itos-cc mutation run board/setup.go" recorded both surviving
       And a commit after "base" changed only the second init function of board/setup.go
+      And itos-cc.yaml also declares every mutation check
       When I run "itos-cc mutation run --since base board/setup.go"
       Then the exit code is 1
       And stdout says "… 1 survived, 0 uncovered in board/setup.go … (judged 1 of 2 functions)"
@@ -2137,6 +2148,7 @@ Feature: Mutation testing
     Scenario Outline: A comment-only change inside a function leaves its results fresh
       Given fresh results for every function of src/board.go, all killed
       And a commit after "base" only <changed> inside "Board#Place"
+      And itos-cc.yaml also declares every mutation check
       When I run "itos-cc mutation check --since base"
       Then the exit code is 0
       And "itos-cc mutation check --json src/board.go" gives "Board#Place" the state "fresh"
@@ -2210,6 +2222,7 @@ Feature: Mutation testing
     @mutation-check @ID-MUT-58 @language-tools
     Scenario: A function changed since its results is stale
       Given "Board#place" changed since the run that recorded it
+      And itos-cc.yaml also declares every mutation check
       When I run "itos-cc mutation check src/board.ts"
       Then the problem is "mutation.stale", with file "src/board.ts" and function "Board#place"
       And the exit code is 1
@@ -2217,6 +2230,7 @@ Feature: Mutation testing
     @mutation-check @ID-MUT-59 @language-tools
     Scenario: A function with no results is missing
       Given "Board#reset" was added after the last run
+      And itos-cc.yaml also declares every mutation check
       When I run "itos-cc mutation check src/board.ts"
       Then the problem is "mutation.missing", with file "src/board.ts" and function "Board#reset"
       And the exit code is 1
@@ -2225,6 +2239,7 @@ Feature: Mutation testing
     @mutation-check @ID-MUT-60 @language-tools
     Scenario: A recorded survivor fails the check
       Given a fresh run recorded a survivor in "Board#place"
+      And itos-cc.yaml also declares every mutation check
       When I run "itos-cc mutation check src/board.ts"
       Then the problem is "mutation.survived", with its file, line, column, function, original, and replacement
       And the exit code is 1
@@ -2240,6 +2255,7 @@ Feature: Mutation testing
     Scenario: With --since only the functions the range changed are checked
       Given only "Board#place" changed since "base", and its fresh results are all killed
       And "Board#clear", unchanged, has a recorded survivor
+      And itos-cc.yaml also declares every mutation check
       When I run "itos-cc mutation check --since base"
       Then the exit code is 0
 
@@ -2252,6 +2268,7 @@ Feature: Mutation testing
 
     @mutation-check @ID-MUT-64 @language-tools
     Scenario: Each function's state as JSON
+      And itos-cc.yaml also declares every mutation check
       When I run "itos-cc mutation check --json src/board.ts"
       Then each file in "files" has "functions", each with function and state "fresh", "stale" or "missing"
       And the problems are those the plain output prints
@@ -2268,6 +2285,7 @@ Feature: Mutation testing
     Scenario: A site the entry never recorded makes the function stale
       Given fresh results for every function of src/board.ts, all killed
       But the entry of "Board#place" does not record one of its sites, as when a newer itos-cc adds an operator
+      And itos-cc.yaml also declares every mutation check
       When I run "itos-cc mutation check src/board.ts"
       Then the problem is "mutation.stale", with file and function "Board#place", and its message names that site's line, column, original and replacement
       And the exit code is 1
@@ -2322,6 +2340,7 @@ Feature: Mutation testing
     Scenario: mutation check calls results stale when their tests changed
       Given fresh results for every function of src/board.ts, all killed
       And src/board.test.ts changed since they were recorded
+      And itos-cc.yaml also declares every mutation check
       When I run "itos-cc mutation check src/board.ts"
       Then each function of src/board.ts is a "mutation.stale" problem whose message names src/board.test.ts
       And the exit code is 1
@@ -2353,6 +2372,7 @@ Feature: Mutation testing
     Scenario: --since keeps the entries it does not judge, marked stale, when their tests changed
       Given fresh results for "Board#place" and "Board#clear", with a survivor recorded in "Board#clear"
       And a commit after "base" changed "Board#place" and src/board.test.ts
+      And itos-cc.yaml also declares every mutation check
       When I run "itos-cc mutation run --since base"
       Then .metrics/mutate/src/board.ts.json still holds the entry of "Board#clear" and its survivor, marked stale
       And "itos-cc mutation check src/board.ts" reports "Board#clear" as "mutation.stale", not "mutation.missing"
@@ -2392,6 +2412,7 @@ Feature: Mutation testing
     Scenario: A recorded kill that now survives is a mismatch
       Given the snapshot records the mutant `>` → `>=` at src/board.ts:5:9 in "Board#place" as killed
       But the tests no longer kill it
+      And itos-cc.yaml also declares every mutation check
       When I run "itos-cc mutation sample src/board.ts"
       Then the problem is "mutation.mismatch", with file, line, column, function, original, replacement, recorded "killed" and outcome "survived"
       And the exit code is 1
@@ -2400,6 +2421,7 @@ Feature: Mutation testing
     Scenario: A recorded survivor that is now killed is a mismatch too
       Given the snapshot records a mutant of "Board#place" as survived
       But the tests now kill it
+      And itos-cc.yaml also declares every mutation check
       When I run "itos-cc mutation sample src/board.ts"
       Then the problem is "mutation.mismatch", with recorded "survived" and outcome "killed"
       And the exit code is 1
@@ -2486,6 +2508,7 @@ Feature: Mutation testing
     # tests it ran with, a key added with sample-recorded-scope.
     @mutation-sample @ID-MUT-84 @language-tools
     Scenario: The sample as JSON
+      And itos-cc.yaml also declares every mutation check
       When I run "itos-cc mutation sample --json src/board.ts"
       Then stdout is one object with "schema": 1, "ok", "seed", and "files"
       And each file has "mutants", each sampled one with line, column, function, original, replacement, recorded, outcome, and scope
@@ -2525,6 +2548,7 @@ Feature: Mutation testing
     Scenario: A recorded kill its tests decide differently each run is flaky, not a mismatch
       Given the snapshot records the mutant `>` → `>=` at src/board.ts:5:9 in "Board#place" as killed
       But the tests miss it on one run and kill it on the next, with nothing they hash changed
+      And itos-cc.yaml also declares every mutation check
       When I run "itos-cc mutation sample src/board.ts"
       Then the problem is "mutation.flaky", with file, line, column, function, original, replacement, recorded "killed" and outcomes "survived", "killed"
       And no problem is "mutation.mismatch"
@@ -2535,6 +2559,7 @@ Feature: Mutation testing
     Scenario: A recorded survivor its tests decide differently each run is flaky too
       Given the snapshot records a mutant of "Board#place" as survived
       But the tests kill it on one run and miss it on the next, with nothing they hash changed
+      And itos-cc.yaml also declares every mutation check
       When I run "itos-cc mutation sample src/board.ts"
       Then the problem is "mutation.flaky", with recorded "survived" and outcomes "killed", "survived"
       And the exit code is 1
@@ -2543,6 +2568,7 @@ Feature: Mutation testing
     Scenario: A mismatch its re-runs repeat stays a mismatch
       Given the snapshot records the mutant `>` → `>=` at src/board.ts:5:9 in "Board#place" as killed
       But the tests no longer kill it
+      And itos-cc.yaml also declares every mutation check
       When I run "itos-cc mutation sample src/board.ts"
       Then the problem is "mutation.mismatch", with file, line, column, function, original, replacement, recorded "killed" and outcome "survived"
       And that mutant ran 3 times
@@ -2560,6 +2586,7 @@ Feature: Mutation testing
     Scenario: A survivor that runs past its timeout on one run and survives the next is flaky
       Given the snapshot records a mutant of "Board#place" as survived
       But it runs past its timeout on one run and survives the next
+      And itos-cc.yaml also declares every mutation check
       When I run "itos-cc mutation sample src/board.ts"
       Then the problem is "mutation.flaky", with recorded "survived" and outcomes "timeout", "survived"
       And the exit code is 1
@@ -2588,6 +2615,7 @@ Feature: Mutation testing
     Scenario: --repeat catches a flaky mutant that agreed with its recording once
       Given the snapshot records the mutant `>` → `>=` at src/board.ts:5:9 in "Board#place" as killed
       But the tests kill it on one run and miss it on the next, with nothing they hash changed
+      And itos-cc.yaml also declares every mutation check
       When I run "itos-cc mutation sample --repeat 3 src/board.ts"
       Then the problem is "mutation.flaky", with recorded "killed" and outcomes "killed", "survived", "killed"
       And the exit code is 1
@@ -2611,6 +2639,7 @@ Feature: Mutation testing
     Scenario: A counted run with --repeat fails on a flaky site
       Given a committed Go module whose "example.com/fx/board#Count" survives its test
       But its test kills that mutant on one run and misses it on the next, with nothing it hashes changed
+      And a commit adds every mutation check to itos-cc.yaml
       When I run "itos-cc mutation run --count 1 --repeat 2 --json"
       Then the problem is "mutation.flaky", with outcomes "killed", "survived"
       And the exit code is 1
@@ -2637,6 +2666,7 @@ Feature: Mutation testing
     Scenario: A retried survivor its tests decide differently each run is recorded flaky
       Given the snapshot records a mutant of "Board#place" as survived
       But the tests kill it on one run and miss it on the next, with nothing they hash changed
+      And itos-cc.yaml also declares every mutation check
       When I run "itos-cc mutation run --json src/board.ts"
       Then that mutant is recorded with "flaky": true and "outcomes" ["killed", "survived"]
       And stdout lists it on a "flaky" line, and src/board.ts's summary counts 1 flaky
@@ -2652,6 +2682,7 @@ Feature: Mutation testing
     @slice-57 @ID-MUT-347 @language-tools
     Scenario: mutation check fails on a recorded flaky mutant until a run settles it
       Given the snapshot records a mutant of "Board#place" as flaky, with outcomes killed and survived
+      And itos-cc.yaml also declares every mutation check
       When I run "itos-cc mutation check"
       Then the problem is "mutation.flaky", with recorded "killed" and outcomes "killed", "survived"
       And the exit code is 1
@@ -2798,6 +2829,7 @@ Feature: Mutation testing
     @ID-MUT-29 @language-tools
     Scenario Outline: Exit codes
       Given <situation>
+      And itos-cc.yaml also declares every mutation check
       When I run "itos-cc mutation run"
       Then the exit code is <code>
 
@@ -2860,6 +2892,7 @@ Feature: Mutation testing
 
     @ID-MUT-31 @language-tools
     Scenario: Results are cached per file
+      And itos-cc.yaml also declares every mutation check
       When I run "itos-cc mutation run src/billing/invoice.ts"
       Then .metrics/mutate/src/billing/invoice.ts.json records each function's hash and the outcome of every mutant
 
@@ -3135,6 +3168,7 @@ Feature: Mutation testing
       And itos-cc makes counted runs on this system
       And itos-cc.yaml excepts Count's `<` → `<=` with reason "x is never 5"
       And <change>
+      And a commit adds every mutation check to itos-cc.yaml
       When I run "itos-cc mutation run <args>"
       Then <then>
       And the exit code is 1
@@ -3354,6 +3388,7 @@ Feature: Mutation testing
       Given a Go module with a production function and a separate end-to-end _test.go file that runs its built binary without importing its package
       And a mutation run with <scope> recorded a mutant killed only by that end-to-end test
       And only that test file changed since, so it no longer kills the mutant
+      And itos-cc.yaml also declares every mutation check
       When I run "itos-cc mutation check --json" for the production file
       Then its function is stale, the problem is "mutation.stale", and its message names the changed end-to-end test file
       And the exit code is 1
@@ -3370,6 +3405,7 @@ Feature: Mutation testing
     Scenario Outline: Whole-suite outcomes notice support files added, changed or removed
       Given a Go whole-suite outcome recorded with <scope> and support globs matching a feature file
       And a support file was <change> since that outcome was recorded
+      And itos-cc.yaml also declares every mutation check
       When I run "itos-cc mutation check --json" for its production file
       Then the function is stale and its "mutation.stale" message names the support file
       And no test or list command runs
@@ -3628,6 +3664,7 @@ Feature: Mutation testing
       And a non-importing test and a configured support file changed since those outcomes were recorded
       And only one of its functions changed since "base"
       When a --since run judges that changed function
+      And itos-cc.yaml also declares every mutation check
       Then the unjudged function keeps its original test and support evidence, recorded scope, source hash and mutant outcomes
       And the judged function records current whole-suite evidence
       And mutation check reports the unjudged function stale and mutation sample excludes its outcomes
@@ -3846,6 +3883,7 @@ Feature: Mutation testing
       Given a <language> project whose test imports module A, where A imports module B and no test imports B directly
       And B's mutant has a recorded result
       When that test changes
+      And itos-cc.yaml also declares every mutation check
       Then "itos-cc mutation check" reports B's result stale, naming the test
       And a test that reaches neither A nor B changing leaves B's result fresh
       But in a Go module a test still reaches only its own package and the packages it imports, not a package two imports away
@@ -3870,6 +3908,7 @@ Feature: Mutation testing
     Scenario Outline: A Dart test reaches a library through <link>
       Given a Flutter package "demo" whose test reaches lib/a.dart only through <link>
       And a mutant of lib/a.dart has a recorded result
+      And itos-cc.yaml also declares every mutation check
       When that test changes
       Then "itos-cc mutation check" reports that result stale, naming the test
       And a test that reaches no library linking to lib/a.dart changing leaves that result fresh
@@ -3956,6 +3995,7 @@ Feature: Mutation testing
     Scenario Outline: A Dart result recorded by <run> stays fresh when only tests flutter test never runs change
       Given a Flutter package where test/a_test.dart reaches lib/a.dart, and integration_test/app_test.dart and test_driver/app.dart import lib/a.dart
       And a mutant of lib/a.dart has a result recorded by "<run>"
+      And itos-cc.yaml also declares every mutation check
       When integration_test/app_test.dart and test_driver/app.dart change, and nothing else
       Then "itos-cc mutation check --json" reports no result stale and exits 0
       But after test/a_test.dart changes, it reports that result stale
@@ -4010,6 +4050,7 @@ Feature: Mutation testing
     Scenario Outline: A <language> test reaches a file through <support>
       Given a <language> project whose test reaches module A only through <support>, which imports A
       And A's mutant has a recorded result
+      And itos-cc.yaml also declares every mutation check
       When that test changes
       Then "itos-cc mutation check" reports A's result stale, naming the test
       And a test that uses no support reaching A changing leaves A's result fresh
@@ -4669,6 +4710,7 @@ Feature: Mutation testing
       Given a committed Go module whose "example.com/fx/board#Count" survives its test
       And <snapshot>
       And "itos-cc mutation run --count 5 --json" reported the survivor `<` → `<=` at board/board.go:5:11 with its identity
+      And itos-cc.yaml also declares every mutation check
       When I except that identity with --reason 'x is never 5'
       Then itos-cc.yaml has one entry under mutation.exceptions
       And it records board/board.go, "example.com/fx/board#Count", the identity's hash, line_in_function 2, column 11, `<`, `<=`, the reason and line_text "return x < 5"
@@ -5164,6 +5206,7 @@ Feature: Mutation testing
       Given a committed Go module whose "example.com/fx/board#Count" survives its test
       And itos-cc makes counted runs on this system
       And <exception>
+      And a commit adds every mutation check to itos-cc.yaml
       When I run "itos-cc mutation run --site board/board.go:5:11 --json"
       Then <verdict>
       And the exit code is <exit>
@@ -5175,6 +5218,7 @@ Feature: Mutation testing
     @slice-63 @ID-MUT-358
     Scenario: A named site no test executes fails, with no trial, even without --fail-uncovered
       Given a committed Go module whose "example.com/fx/board#Count" no test calls
+      And a commit adds itos-cc.yaml holding 'checks: {mutation: {uncovered: functions}}'
       When I run "itos-cc mutation run --site board/board.go:5:11 --json"
       Then the problem is "mutation.uncovered", with file "board/board.go", line 5 and column 11
       And no mutation trial ran
@@ -5185,6 +5229,7 @@ Feature: Mutation testing
       Given a committed Go module whose "example.com/fx/board#Count" survives its test
       And board/board.go also holds Over, whose `>` → `>=` at board/board.go:10:11 its test survives too
       And a later commit's test also checks Count(5)
+      And a commit adds every mutation check to itos-cc.yaml
       When I run "itos-cc mutation run --site board/board.go:5:11 --site board/board.go:10:11 --site 'board/board.go:example.com/fx/board#Count@4:6:b1a8f41702cd975f:35:<><=' --json"
       Then "selected" lists two sites: Count's "killed" and Over's "survived"
       And exactly two mutation trials ran
@@ -5249,6 +5294,7 @@ Feature: Mutation testing
     Scenario: --repeat confirms a named kill is no flake
       Given a committed Go module whose "example.com/fx/board#Count" survives its test
       But its test kills that mutant on one run and misses it on the next, with nothing it hashes changed
+      And a commit adds every mutation check to itos-cc.yaml
       When I run "itos-cc mutation run --site board/board.go:5:11 --repeat 2 --json"
       Then the problem is "mutation.flaky", with outcomes "killed", "survived"
       And the exit code is 1
@@ -5257,6 +5303,7 @@ Feature: Mutation testing
     Scenario: A named site is judged at HEAD, and an uncommitted test is named as unjudged
       Given a committed Go module whose "example.com/fx/board#Count" survives its test
       And board/board_test.go now also checks Count(5), not committed
+      And a commit adds every mutation check to itos-cc.yaml
       When I run "itos-cc mutation run --site board/board.go:5:11"
       Then stderr warns that the run judged HEAD's commit and that board/board_test.go goes unjudged
       And the problem is "mutation.survived", at board/board.go line 5 column 11
@@ -5293,6 +5340,7 @@ Feature: Mutation testing
     Scenario: --own-tests judges a named site by its own tests alone, and says the listed tests did not run
       Given a committed Go module whose "example.com/fx/board#Count" survives its test
       And mutation.tests lists a test that reaches board/board.go line 5 and kills the mutant
+      And a commit adds every mutation check to itos-cc.yaml
       When I run "itos-cc mutation run --site board/board.go:5:11 --own-tests --json"
       Then the selected site's stages are "own" alone, survived
       And no listed test or listed coverage command ran
@@ -6283,6 +6331,7 @@ Feature: Mutation testing
     @mutation-counted-listed @ID-MUT-179
     Scenario: Fresh outcomes preserve survivor, exception and own-timeout meanings
       Given a counted selection has one covered mutation site
+      And a commit adds every mutation check to itos-cc.yaml
       When its complete applicable test sequence passes on the mutant
       Then the run fails for that selected survivor unless its matching exception is valid
       And an exception must not exclude the site from fresh selection or skip its trial
@@ -6476,6 +6525,7 @@ Feature: Mutation testing
     Scenario: The first actionable survivor stops admission of later mutants
       Given a run with several selected mutants and one worker
       And the first judged mutant survives its own tests and has no applicable listed tests or valid exception
+      And itos-cc.yaml also declares every mutation check
       When mutation run --fail-fast judges them
       Then it fails with mutation.survived for that mutant
       And no later mutant is started, and each is reported unattempted with no outcome
@@ -6529,6 +6579,7 @@ Feature: Mutation testing
     @fail-fast-run @ID-MUT-198
     Scenario: A file the stop cut short publishes no partial proof
       Given a fail-fast run that completes one file and stops inside another
+      And itos-cc.yaml also declares every mutation check
       When it returns
       Then the completed file's snapshot and annotation are written as without --fail-fast
       And the stopped file's annotated source bytes are unchanged, and its snapshot records no outcome for a site the stop left undecided
@@ -7124,6 +7175,7 @@ Feature: Mutation testing
     @slice-71 @ID-MUT-394
     Scenario: Strict Go evidence stays fresh when an exception is written
       Given a committed Go module whose "example.com/fx/board#Count" survives its test
+      And itos-cc.yaml also declares every mutation check
       And "itos-cc mutation run --fail-uncovered board/board.go" has recorded its coverage evidence
       When I run "itos-cc mutation except" on Count's survivor with --reason 'x is never 5'
       Then "itos-cc mutation check --fail-uncovered board/board.go --json" reports no stale coverage evidence
@@ -7226,23 +7278,24 @@ Feature: Mutation testing
       Then the JSON report identifies the uncovered line
       And the exit code is 0
 
-    # bug-19 (#121) separates the two choices in ID-MUT-434: 434 keeps
-    # exit 0 without --fail-uncovered. An explicit line check
-    # still fails on a missed changed line, even when survivors are advisory.
+    # #133 (the person, 2026-12-26) supersedes bug-19 (#121): --report-only
+    # is the one switch that warns, an explicit changed-line check included.
+    # The uncovered line is still reported in full. Without --report-only the
+    # check blocks (ID-MUT-450).
     @bug-19 @ID-MUT-444
-    Scenario: An explicit changed-line check fails a report-only run
+    Scenario: An explicit changed-line check warns in a report-only run
       Given a committed change adding an executable line the tests do not reach
       When I run mutation run with --report-only --since base --fail-uncovered=lines --json on that change
-      Then the failed JSON report names the uncovered file and line
-      And the exit code is 1
+      Then the warning JSON report names the uncovered file and line
+      And the exit code is 0
 
     @bug-19 @ID-MUT-445
-    Scenario: An explicit changed-line check fails a counted report-only run
+    Scenario: An explicit changed-line check warns in a counted report-only run
       Given a committed change adding an executable line the tests do not reach
       And itos-cc makes counted runs on this system
       When I run mutation run with --report-only --count 1 --seed 4813e48 --since base --fail-uncovered=lines --json on that change
-      Then the failed JSON report names the uncovered file and line
-      And the exit code is 1
+      Then the warning JSON report names the uncovered file and line
+      And the exit code is 0
 
     @bug-19 @ID-MUT-446
     Scenario: A covered survivor stays advisory when changed-line coverage is required
@@ -7301,7 +7354,7 @@ Feature: Mutation testing
   # the file refuses the key, so each declared row fails at its exit code.
   Rule: Mutation findings fail only when declared and not reported alone
 
-    @slice-115 @ID-MUT-447 @wip
+    @slice-115 @ID-MUT-447
     Scenario Outline: A completed run holds survivors only when they are declared
       Given a project with two distinct mutants that survive their tests
       And itos-cc.yaml holds '<config>'
@@ -7320,7 +7373,7 @@ Feature: Mutation testing
         | checks: {mutation: {flaky: true}}       |               | 0    | true  |
         | checks: {}                              |               | 0    | true  |
 
-    @slice-115 @ID-MUT-448 @wip
+    @slice-115 @ID-MUT-448
     Scenario Outline: A counted run holds its survivor the same way
       Given a committed project with one selectable mutant that survives its tests
       And a commit adds itos-cc.yaml holding '<config>'
@@ -7335,7 +7388,7 @@ Feature: Mutation testing
         | checks: {mutation: {survivors: true}} | --report-only | 0    | true  |
         | checks: {}                            |               | 0    | true  |
 
-    @slice-115 @ID-MUT-449 @wip
+    @slice-115 @ID-MUT-449
     Scenario Outline: A declared uncovered rule judges the run's functions or changed lines
       Given a committed change adding an executable line the tests do not reach
       And a commit adds itos-cc.yaml holding '<config>'
@@ -7352,7 +7405,7 @@ Feature: Mutation testing
         | checks: {mutation: {uncovered: functions}}  | --report-only                                      | 0    |
         | checks: {}                                  | --since base                                       | 0    |
 
-    @slice-115 @ID-MUT-450 @wip
+    @slice-115 @ID-MUT-450
     Scenario Outline: A changed-line check blocks without --report-only, survivors undeclared
       Given a committed change adding an executable line the tests do not reach
       And itos-cc makes counted runs on this system
@@ -7365,14 +7418,14 @@ Feature: Mutation testing
         |                          |
         | --count 1 --seed 4813e48 |
 
-    @slice-115 @ID-MUT-451 @wip
+    @slice-115 @ID-MUT-451
     Scenario: A covered survivor does not fail a changed-line check that declares no survivor rule
       Given a committed change with one selectable mutant that survives on a covered line
       When I run mutation run with --since base --fail-uncovered=lines --json on that change
       Then the exit code is 0
       And its JSON output has "problems.0.rule" equal to "mutation.survived"
 
-    @slice-115 @ID-MUT-452 @wip
+    @slice-115 @ID-MUT-452
     Scenario Outline: check holds missing results only when freshness is declared
       Given a project with two distinct mutants that survive their tests
       And itos-cc.yaml holds '<config>'
@@ -7388,7 +7441,7 @@ Feature: Mutation testing
         | checks: {mutation: {survivors: true}} |               | 0    | true  |
         | checks: {}                            |               | 0    | true  |
 
-    @slice-115 @ID-MUT-453 @wip
+    @slice-115 @ID-MUT-453
     Scenario Outline: check holds recorded survivors and stale results each by its own rule
       Given a project with two distinct mutants that survive their tests
       And itos-cc.yaml holds '<config>'
@@ -7416,7 +7469,7 @@ Feature: Mutation testing
         | checks: {mutation: {survivors: true, freshness: true}} | --report-only | 0 | 0 |
         | checks: {}                            |               | 0        | 0     |
 
-    @slice-115 @ID-MUT-454 @wip
+    @slice-115 @ID-MUT-454
     Scenario Outline: Coverage evidence a declared check lacks fails a warned check
       Given a project with two distinct mutants that survive their tests
       And itos-cc.yaml holds '<config>'
@@ -7429,7 +7482,7 @@ Feature: Mutation testing
         | checks: {mutation: {uncovered: functions}} |                  |
         | checks: {}                                 | --fail-uncovered |
 
-    @slice-115 @ID-MUT-455 @wip
+    @slice-115 @ID-MUT-455
     Scenario Outline: An exception that no longer holds fails unless it is reported alone
       Given a project with two distinct mutants that survive their tests
       And itos-cc.yaml holds:
@@ -7456,7 +7509,7 @@ Feature: Mutation testing
         | check            |               | 1    |
         | check            | --report-only | 0    |
 
-    @slice-115 @ID-MUT-456 @wip
+    @slice-115 @ID-MUT-456
     Scenario Outline: A warning stops no fail-fast run
       Given a project with two distinct mutants that survive their tests
       And itos-cc.yaml holds '<config>'
@@ -7470,7 +7523,7 @@ Feature: Mutation testing
         | checks: {mutation: {survivors: true}} | --report-only | 0    | false   |
         | checks: {}                            |               | 0    | false   |
 
-    @slice-115 @ID-MUT-457 @wip
+    @slice-115 @ID-MUT-457
     Scenario Outline: sample holds mismatches only when sample is declared
       Given the snapshot records the mutant `>` → `>=` at src/board.ts:5:9 in "Board#place" as killed
       But the tests no longer kill it
@@ -7486,7 +7539,7 @@ Feature: Mutation testing
         | checks: {mutation: {flaky: true}}  |               | 0    |
         | checks: {}                         |               | 0    |
 
-    @slice-115 @ID-MUT-458 @wip
+    @slice-115 @ID-MUT-458
     Scenario Outline: sample holds a flaky outcome by its sample rule
       Given the snapshot records a mutant of "Board#place" as survived
       But the tests kill it on one run and miss it on the next, with nothing they hash changed
@@ -7501,7 +7554,7 @@ Feature: Mutation testing
         | checks: {mutation: {sample: true}} | --report-only | 0    |
         | checks: {mutation: {flaky: true}}  |               | 0    |
 
-    @slice-115 @ID-MUT-459 @wip
+    @slice-115 @ID-MUT-459
     Scenario Outline: run holds a flaky mutant only when flaky is declared
       Given the snapshot records a mutant of "Board#place" as survived
       But the tests kill it on one run and miss it on the next, with nothing they hash changed
@@ -7516,7 +7569,7 @@ Feature: Mutation testing
         | checks: {mutation: {flaky: true}} | --report-only | 0    |
         | checks: {}                        |               | 0    |
 
-    @slice-115 @ID-MUT-460 @wip
+    @slice-115 @ID-MUT-460
     Scenario: An uncovered rule that is neither functions nor lines is refused with an example
       Given a project with two distinct mutants that survive their tests
       And itos-cc.yaml holds 'checks: {mutation: {uncovered: some}}'
@@ -7568,6 +7621,7 @@ Feature: Mutation testing
     @slice-94 @ID-MUT-440
     Scenario: An Examples value no step reads survived
       Given a project whose outline "ID-CART-01" has one Examples row, and whose listed test checks its quantity, price and total
+      And itos-cc.yaml also declares every mutation check
       When I run mutation run on features/cart.feature with "--workers 1 --json"
       Then the mutant of the note cell "first" is "survived", as "firsu"
       And the problem is "mutation.survived", at features/cart.feature, the note cell's line and column

@@ -252,7 +252,7 @@ func (c *cliState) mutationSample() error {
 	if err != nil {
 		return err
 	}
-	if want := "(ran 15, reused 0)"; code != 1 || !strings.Contains(stdout, want) {
+	if want := "(ran 15, reused 0)"; code != 0 || !strings.Contains(stdout, want) {
 		return fmt.Errorf("the first mutation run did not run the 15 mutants it reaches: exit %d\n%s%s", code, stdout, stderr)
 	}
 	changed := strings.NewReplacer("export function score(n: number)", "export function score(\n  n: number)",

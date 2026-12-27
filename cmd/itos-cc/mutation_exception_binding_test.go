@@ -133,6 +133,7 @@ func TestMutationExceptionConsumersRequireActualBindings(t *testing.T) {
 }
 func TestMutationSampleUsesActualReadAndExecutionBindings(t *testing.T) {
 	f, a, _ := exceptionBindingFixture(t)
+	writeFile(t, filepath.Join(f.root, "itos-cc.yaml"), declaredChecks)
 	args := []string{"mutation", "sample", "--seed", "fixed", "--count", "2", "--json", "board.go"}
 	writes := len(f.snapshots.Written)
 	if code, out := invokeRead(t, f, a, args...); code != 1 || !strings.Contains(out, "mutation.mismatch") {

@@ -49,6 +49,10 @@ each other but not with the recorded one, they are confirmed as above: a
 mutant that ran fewer than three times runs again until it has, flaky if
 a run agrees with the recorded outcome, else mutation.mismatch.
 
+A mismatch or a flaky mutant fails only where itos-cc.yaml declares
+checks: {mutation: {sample: true}}; without it they are reported and the
+command exits 0. --report-only warns about them although declared.
+
 It chooses as mutation check does: paths, --changed, and --since REF, which
 samples only the functions the commits since REF changed (git diff
 REF...HEAD).
@@ -98,8 +102,8 @@ selection of listed tests failed.`,
 			"flags.conflict            --since with --changed: flag",
 		},
 		Exits: []cli.Exit{
-			{Code: 0, Meaning: "every sampled mutant's outcome agrees with the one recorded, or there was nothing to sample"},
-			{Code: 1, Meaning: "a sampled mutant's outcome differs from the one recorded, or its tests decide it differently run to run, a file's tests fail before any mutant, or a selection of listed tests fails without any mutant"},
+			{Code: 0, Meaning: "every sampled mutant's outcome agrees with the one recorded, there was nothing to sample, or the findings are under no declared rule or --report-only"},
+			{Code: 1, Meaning: "under checks.mutation.sample, a sampled mutant's outcome differs from the one recorded, or its tests decide it differently run to run; or a file's tests fail before any mutant, or a selection of listed tests fails without any mutant"},
 			{Code: cli.CodeUsage, Meaning: "a usage error: a bad flag or path, a --count or --repeat below 1, a --since ref that is no commit, --since with --changed, or an itos-cc.yaml that cannot be read"},
 			{Code: cli.CodeEnvironment, Meaning: "outside a git repository: with no --seed, or with --changed or --since"},
 		},

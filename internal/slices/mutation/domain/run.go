@@ -209,6 +209,9 @@ func run(ctx context.Context, files []string, opt Options, ff *FailFast) ([]File
 			if stop = ff.Known; stop == nil {
 				stop = knownStop(states)
 			}
+			if stop != nil && ff.Warns[stop.Rule] {
+				stop = nil
+			}
 		}
 		if stop == nil {
 			if err := markUncovered(ctx, states, opt); err != nil {

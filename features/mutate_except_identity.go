@@ -170,7 +170,7 @@ func (i *identityException) noSnapshot() error {
 // snapshot stale, as mutation check says.
 func (i *identityException) staleSnapshot() error {
 	w := i.w
-	if err := i.recorded("mutation run --no-annotate "+identityFile, "survived", 1); err != nil {
+	if err := i.recorded("mutation run --no-annotate "+identityFile, "survived", 0); err != nil {
 		return err
 	}
 	if err := w.write("board/board_test.go", identityTest+"\nfunc TestCountTwo(t *testing.T) {\n\tif !Count(2) {\n\t\tt.Fatal(\"Count(2)\")\n\t}\n}\n"); err != nil {
@@ -186,7 +186,7 @@ func (i *identityException) staleSnapshot() error {
 	if err != nil {
 		return err
 	}
-	if code != 1 || !strings.Contains(out, `"mutation.stale"`) {
+	if code != 0 || !strings.Contains(out, `"mutation.stale"`) {
 		return fmt.Errorf("the snapshot of board/board.go is not stale: exit %d\n%s%s", code, out, errOut)
 	}
 	return nil
@@ -262,7 +262,7 @@ func (i *identityException) reported() error {
 			i.counted, _ = s["identity"].(string)
 		}
 	}
-	if i.counted == "" || w.exit != 1 {
+	if i.counted == "" || w.exit != 0 {
 		return fmt.Errorf("the counted run reported no survivor at board/board.go:5:11 with an identity\n%s", w.report())
 	}
 	return nil

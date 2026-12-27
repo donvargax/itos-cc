@@ -70,6 +70,8 @@ type FreshPlan struct {
 	// then lists no test and measures no listed reach, whatever the
 	// settings list, and leaves its Tests nil, so no trial runs one.
 	OwnTestsOnly bool
+	// Checks are checks.mutation as Commit's itos-cc.yaml declares them.
+	Checks MutationChecks
 	// ListedReuse, when set, serves the listed tests' coverage preparation
 	// measures from the cache of the live project, the plan's Root, which
 	// it never writes (MUT-185): preparation keys the frozen tree's inputs

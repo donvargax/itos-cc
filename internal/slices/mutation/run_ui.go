@@ -181,6 +181,7 @@ func (c Run) Run(ctx context.Context, ui *cli.UI, h Handler, given cli.Written) 
 		SelectionQuery:      SelectionQuery{Paths: c.Paths, Changed: c.Changed, Since: written.value("since", c.Since)},
 		FailUncovered:       c.FailUncovered != nil,
 		LinesOnly:           linesOnly,
+		ReportOnly:          c.ReportOnly,
 		FailFast:            c.FailFast,
 		NoCoverage:          c.NoCoverage,
 		NoCoverageCache:     c.NoCoverageCache,
@@ -197,11 +198,12 @@ func (c Run) Run(ctx context.Context, ui *cli.UI, h Handler, given cli.Written) 
 		Annotate:            !c.NoAnnotate,
 		Progress:            selectionProgress{Progress: Progress{Log: ui.Stderr, Rel: ui.Rel, QuietSurvivors: c.ReportOnly}, ui: ui},
 	})
-	p := &Presentation{UI: ui, JSON: c.JSON, ReportOnly: c.ReportOnly, ChangedLines: linesOnly, Root: found.Root, Tree: h.Tree}
+	p := &Presentation{UI: ui, JSON: c.JSON, ReportOnly: c.ReportOnly, Rules: found.Rules, Uncovered: found.Uncovered, Root: found.Root, Tree: h.Tree}
 	result.NotBuilt = p.sayNotBuilt(found.NotBuilt)
 	switch {
 	case found.Gaps != nil:
 		p.gaps(*found.Gaps)
+		p.judge()
 		return ui.Emit(c.JSON, result, p.Problems)
 	case found.NoSources:
 		ui.Line("no source files to mutate")
@@ -221,10 +223,12 @@ func (c Run) Run(ctx context.Context, ui *cli.UI, h Handler, given cli.Written) 
 				result.Stop = &runStop{Stopped: true, Rule: stop.Rule, Subject: p.stopSubject(stop)}
 			}
 			p.Problems = append(p.Problems, ui.Problems(found.Interrupted)...)
+			p.judge()
 			return ui.Emit(c.JSON, result, p.Problems)
 		}
 	}
 	if err != nil {
+		p.judge()
 		return ui.Emit(c.JSON, result, append(p.Problems, ui.Problems(runError(err, ui.Rel))...))
 	}
 	for _, orphan := range found.Orphans {
@@ -232,7 +236,7 @@ func (c Run) Run(ctx context.Context, ui *cli.UI, h Handler, given cli.Written) 
 	}
 	p.Orphans(result.Orphans, "was an orphan, and is removed")
 	p.stopped(found.Stop, &result)
-	p.reportFindings(found.Stop == nil)
+	p.judge()
 	result.Proof = runProof(result.Files, p.Problems)
 	return ui.Emit(c.JSON, result, p.Problems)
 }
@@ -293,7 +297,7 @@ func GapProblems(ui *cli.UI, ms []coverage.Unmeasured) []*cli.Problem {
 // present prints and reports each file's result a run judged, strict
 // coverage's findings first.
 func (c Run) present(ctx context.Context, p *Presentation, found RunFound, result *runResult, partial bool) {
-	ui, failUncovered, scope := p.UI, c.FailUncovered != nil, found.Lines
+	ui, failUncovered, scope := p.UI, found.Uncovered != "", found.Lines
 	if found.Strict {
 		p.strictCoverage(found.Results, scope)
 	}

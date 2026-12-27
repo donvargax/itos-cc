@@ -34,6 +34,7 @@ func TestMutationHandlerBindsDeclaredWorkersAndActualCopyTrace(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
+	writeFile(t, filepath.Join(root, "itos-cc.yaml"), declaredChecks)
 	trace := filepath.Join(root, "outside", "trace.jsonl")
 	declared := features.Tests{Language: "go", Command: "go test -count=1 -failfast ./.", Surviving: []features.Site{{File: "board.go", Line: 2, Original: "!", Replacement: ""}}, Trace: &features.TestTrace{File: trace, Source: "board.go"}}
 	if err := m.Tests(root, declared); err != nil {

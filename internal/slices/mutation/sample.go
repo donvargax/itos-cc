@@ -40,6 +40,8 @@ type SampleFound struct {
 	Seed      string
 	NoSources bool
 	Sampled   mutants.Sampled
+	// Rules are checks.mutation as the settings declare them.
+	Rules mutants.MutationChecks
 	// NotBuilt are the selected Go files only another system builds,
 	// none of whose recorded mutants is drawn.
 	NotBuilt []mutants.NotBuilt
@@ -77,6 +79,7 @@ func (h Handler) Sample(ctx context.Context, q SampleQuery) (SampleFound, error)
 	if err != nil {
 		return found, err
 	}
+	found.Rules = cfg.Checks.Mutation
 	tests, err := h.importingTests(ctx, root)
 	if err != nil {
 		return found, err

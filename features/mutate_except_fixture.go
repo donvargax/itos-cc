@@ -45,7 +45,7 @@ func (e *exceptionMutation) record() error {
 	if err := exceptionFields(f, map[string]any{"killed": float64(14), "survived": float64(1), "uncovered": float64(0), "baseline": "passed"}); err != nil {
 		return err
 	}
-	if e.s.m.w.exit != 1 {
+	if e.s.m.w.exit != 0 {
 		return fmt.Errorf("survivor record exit %d", e.s.m.w.exit)
 	}
 	e.recorded = true

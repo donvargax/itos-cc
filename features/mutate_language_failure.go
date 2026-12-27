@@ -278,7 +278,7 @@ func (l *languageMutation) failureFallback() error {
 	if err != nil {
 		return err
 	}
-	if code != 1 || f["ran"] != float64(1) || f["survived"] != float64(1) || !strings.Contains(log, "running every mutant") {
+	if code != 0 || f["ran"] != float64(1) || f["survived"] != float64(1) || !strings.Contains(log, "running every mutant") {
 		return fmt.Errorf("measurement fallback exit%d: %v\n%s", code, a, log)
 	}
 	return nil

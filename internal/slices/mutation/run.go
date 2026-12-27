@@ -23,8 +23,10 @@ import (
 type RunQuery struct {
 	SelectionQuery
 	FailUncovered, LinesOnly bool
-	FailFast                 bool
-	NoCoverage               bool
+	// ReportOnly reports every finding without failing on it.
+	ReportOnly bool
+	FailFast   bool
+	NoCoverage bool
 	// NoCoverageCache measures the listed tests' coverage with no entry of
 	// the cache read or written.
 	NoCoverageCache     bool
@@ -58,6 +60,10 @@ type RunFound struct {
 	Elsewhere []mutants.StaleException
 	Orphans   []mutants.Orphan
 	Lines     mutants.LineScope
+	// Rules are checks.mutation as the run's settings declare them, and
+	// Uncovered what it judged uncovered by, "" for none.
+	Rules     mutants.MutationChecks
+	Uncovered string
 	// NotBuilt are the selected Go files only another system builds,
 	// which the run leaves out.
 	NotBuilt []mutants.NotBuilt
@@ -92,9 +98,17 @@ func (h Handler) Run(ctx context.Context, q RunQuery) (RunFound, error) {
 	if err != nil {
 		return found, err
 	}
-	found.Root = root
+	found.Root, found.Rules = root, cfg.Checks.Mutation
 	if features, others := splitFeatures(q.Paths); len(features) > 0 {
-		return h.runExamples(ctx, q, cfg, features, others)
+		examples, err := h.runExamples(ctx, q, cfg, features, others)
+		examples.Rules = cfg.Checks.Mutation
+		return examples, err
+	}
+	uncovered := cfg.Checks.Mutation.UncoveredFor(uncoveredFlag(q.FailUncovered, q.LinesOnly), q.Since != nil)
+	q.FailUncovered, q.LinesOnly = uncovered != "", uncovered == mutants.UncoveredLines
+	found.Uncovered = uncovered
+	if uncovered != "" && q.NoCoverage {
+		return found, UncoveredWithoutCoverage{}
 	}
 	sources, judge, renamed, lines, excluded, err := h.selectSources(ctx, q.SelectionQuery)
 	if err != nil {
@@ -248,7 +262,8 @@ func (h Handler) Run(ctx context.Context, q RunQuery) (RunFound, error) {
 		}
 	}
 	if q.FailFast {
-		ff := mutants.FailFast{FailUncovered: q.FailUncovered, Lines: scope, Known: h.knownStop(root, elsewhere)}
+		ff := mutants.FailFast{FailUncovered: q.FailUncovered, Lines: scope, Known: h.knownStop(root, elsewhere),
+			Warns: warned(cfg.Checks.Mutation, uncovered, q.ReportOnly)}
 		found.Results, found.Stop, err = mutants.RunFailFast(ctx, sources, opt, ff)
 	} else {
 		found.Results, err = mutants.Run(ctx, sources, opt)

@@ -50,6 +50,8 @@ func failureError(failure Failure, rel func(string) string) error {
 			With("file", named("", failure.Path, rel)).With("key", "mutation.tests")
 	case LinesWithoutSince:
 		return cli.NewProblem(cli.CodeUsage, "flags.conflict", "--fail-uncovered=lines judges only the lines a --since range changed, and was given without --since", "Add --since REF, such as --since origin/main, or write --fail-uncovered alone to judge whole functions.").With("flag", "--fail-uncovered=lines")
+	case UncoveredWithoutCoverage:
+		return cli.NewProblem(cli.CodeUsage, "flags.conflict", "--no-coverage conflicts with checks.mutation.uncovered in itos-cc.yaml, which needs coverage measured", "Drop --no-coverage, or remove checks.mutation.uncovered.").With("flag", "--no-coverage")
 	case SinceWithChanged:
 		return cli.NewProblem(cli.CodeUsage, "flags.conflict", "--since and --changed cannot be combined: --since judges the functions of commits, --changed whole files of the working tree", "Drop --changed; commit the work to judge it with --since.").With("flag", "--changed")
 	case SinceUnavailable:

@@ -35,11 +35,11 @@ func (q *countedMutation) listedExcepted() error {
 // exceptRecordedSurvivor records subject.go's survivor by a complete run,
 // excepts it as a review would, and commits the entry.
 func (q *countedMutation) exceptRecordedSurvivor() error {
-	recorded, err := q.observe("mutation", "run", "--json", "--workers", "1", "--mutate-all", "--no-annotate", "subject.go")
+	recorded, err := q.observe("mutation", "run", "--report-only", "--json", "--workers", "1", "--mutate-all", "--no-annotate", "subject.go")
 	if err != nil {
 		return err
 	}
-	if recorded.result.Exit != 1 {
+	if recorded.result.Exit != 0 {
 		return fmt.Errorf("actual reviewed survivor setup: %v", recorded.object)
 	}
 	review, err := q.observe("mutation", "except", "--json", "subject.go:3:37", "--reason", "T81 equivalent fixture case")

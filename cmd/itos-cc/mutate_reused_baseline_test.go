@@ -36,7 +36,7 @@ func TestAReusedFileReportsTheBaselineItsPackageRan(t *testing.T) {
 	other := filepath.FromSlash("src/other.go")
 	extra := map[string]string{"src/other.go": "package board\n\nfunc twice(i int) int {\n\treturn i * 2\n}\n"}
 	maps.Copy(extra, clearTest)
-	boardRepo(t, extra)
+	boardRepo(t, declared(extra))
 	if o := mutateRun(t, boardSource, other); o.code != 1 {
 		t.Fatalf("the first run: exit %d, want 1 for the survivors\n%s%s", o.code, o.stdout, o.stderr)
 	}
