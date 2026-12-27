@@ -491,6 +491,93 @@ Feature: Tests: which tests a project's CI runs, whatever the language
     Then it exits with code 0
     And its standard output says "usage: itos-cc tests smoke check [options]"
 
+  # slice-113 (#133): checks.smoke in itos-cc.yaml is the declared rule for
+  # the smoke.missing and smoke.wip findings, the package rule with no
+  # feature file included. Declared, a finding fails; with --report-only, or
+  # with no declaration (checks.smoke absent or false), it is reported and
+  # the check exits 0. Custom tags, the feature folder, the counts and every
+  # finding stay as they are, and a wrong command line or a file that cannot
+  # be read still fails. Before the slice the file refuses the key and the
+  # check has no --report-only.
+  @ID-TESTS-313 @slice-113 @wip
+  Scenario Outline: The smoke set's findings fail only when declared and not reported alone
+    Given "features/cart.feature" holds:
+      """
+      Feature: Cart
+
+        @ID-CART-01
+        Scenario: Adding an item
+          When I add an item
+
+        @smoke @ID-CART-02 @wip
+        Scenario: Removing an item later
+          When I remove an item
+      """
+    And itos-cc.yaml holds '<config>'
+    When I run "itos-cc tests smoke check --json <flags>"
+    Then it exits with code <code>
+    And its JSON output has "ok" equal to <ok>
+    And its JSON output has "features" equal to 0
+    And the problem is "smoke.missing", with file "cart.feature"
+    And the problem is "smoke.wip"
+
+    Examples:
+      | config                 | flags         | code | ok    |
+      | checks: {smoke: true}  |               | 1    | false |
+      | checks: {smoke: true}  | --report-only | 0    | true  |
+      | checks: {smoke: false} |               | 0    | true  |
+      | checks: {}             |               | 0    | true  |
+
+  @ID-TESTS-314 @slice-113 @wip
+  Scenario Outline: A Go package with no smoke test follows the same rule
+    Given "go.mod" holds:
+      """
+      module example.com/shop
+
+      go 1.22
+      """
+    And "pay/pay_test.go" holds:
+      """
+      package pay
+
+      import "testing"
+
+      func TestPay(t *testing.T) {}
+      """
+    And itos-cc.yaml holds '<config>'
+    When I run "itos-cc tests smoke check --json <flags>"
+    Then it exits with code <code>
+    And the problem is "smoke.missing", with file "./pay"
+
+    Examples:
+      | config                | flags         | code |
+      | checks: {smoke: true} |               | 1    |
+      | checks: {smoke: true} | --report-only | 0    |
+      | checks: {}            |               | 0    |
+
+  @ID-TESTS-315 @slice-113 @wip
+  Scenario: A passing declared smoke set stays a pass
+    Given "features/cart.feature" holds:
+      """
+      Feature: Cart
+
+        @smoke @ID-CART-01
+        Scenario: Adding an item
+          When I add an item
+      """
+    And itos-cc.yaml holds 'checks: {smoke: true}'
+    When I run "itos-cc tests smoke check"
+    Then it exits with code 0
+    And its standard output says "smoke set complete: 1 feature file, 1 scenario, 0 unit tests"
+
+  @ID-TESTS-316 @slice-113 @wip
+  Scenario: --report-only does not pass a config that cannot be read
+    Given itos-cc.yaml holds 'checks: {smoke: 3}'
+    When I run "itos-cc tests smoke check --report-only --json"
+    Then the problem is "config.invalid"
+    And its fix says "checks: {smoke: true}"
+    And it exits with code 80
+
   @ID-TESTS-400 @slice-90
   Scenario: --full splits a package with per-test times across shards, with a catch-all for the untimed tests
     Given a Go project of a cart feature and two packages
