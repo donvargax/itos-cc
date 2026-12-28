@@ -69,7 +69,7 @@ jobs:
             {"name": "internal", "paths": "internal/cli internal/coverage internal/coveragetools internal/covrun internal/imports internal/lang internal/metricsdir internal/past internal/processes internal/project internal/release internal/selection internal/snapshot internal/version internal/workdir"},
             {"name": "mutation", "paths": "internal/slices/mutation/*.go internal/slices/mutation/adapters"},
             {"name": "mutation-domain", "paths": "internal/slices/mutation/domain"},
-            {"name": "rest", "paths": "internal/slices/coverage internal/slices/crap internal/slices/dry internal/slices/fuzz internal/slices/graph internal/slices/scrap internal/slices/tests internal/slices/units internal/slices/version server tools viewer"}
+            {"name": "rest", "paths": "internal/slices/coverage internal/slices/crap internal/slices/dry internal/slices/fuzz internal/slices/graph internal/slices/hot internal/slices/scrap internal/slices/tests internal/slices/units internal/slices/version server tools viewer"}
           ]
           JSON
           )
