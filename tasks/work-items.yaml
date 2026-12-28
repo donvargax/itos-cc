@@ -7408,3 +7408,10 @@ items:
       package with scenarios or properties. Delete examples only when the complete package
       comparison lists no source line covered solely by examples. Existing nightly mutation runs
       report losses afterwards. No mutation comparison per deletion.
+  - id: T-268
+    title: Include the hot slice in the Nightly mutation plan
+    phase: 1
+    owner: null
+    status: todo
+    depends_on: []
+    kind: task

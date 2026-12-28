@@ -7998,3 +7998,14 @@
     coverage. Keep shared measurement support reusable without coupling command slices. Bind disk
     and in-process adapters and exercise them through the scenario harness. Keep existing command
     behavior and limit wiring, ownership, documentation and harness changes to the report.
+- id: T-268
+  type: ci
+  title: Include the hot slice in the Nightly mutation plan
+  why: >
+    Issue #136. Scheduled run 52085929891 failed because five files in internal/slices/hot had no
+    mutation group. Include that subtree exactly once in the existing parallel groups. Keep the full
+    coverage check, report-only runs, separate group reports and combined snapshots unchanged.
+    Verify the existing plan step before and after the fix, then confirm plan passes in a scheduled
+    Nightly on main.
+  done_when:
+    - run: "grep -E '\"paths\": \"[^\"]*internal/slices/hot( |\")' .github/workflows/nightly.yml"
