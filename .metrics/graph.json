@@ -6,21 +6,21 @@
       "kind": "repo",
       "label": "itos-cc",
       "metrics": {
-        "functions": 5096,
-        "mutated": 2423,
+        "functions": 5166,
+        "mutated": 2530,
         "crap_bands": {
-          "low": 1675,
-          "medium": 751,
-          "high": 68,
-          "unknown": 2602
+          "low": 1696,
+          "medium": 782,
+          "high": 71,
+          "unknown": 2617
         },
         "max_crap": 2862,
-        "killed": 9283,
-        "survived": 2151,
-        "uncovered": 1141,
-        "stale": 2267,
-        "duplicates": 374,
-        "crap_grade": 7.9,
+        "killed": 9737,
+        "survived": 2269,
+        "uncovered": 1169,
+        "stale": 2272,
+        "duplicates": 400,
+        "crap_grade": 7.8,
         "mutation_grade": 8.3,
         "grade": 8.1
       }
@@ -31,23 +31,23 @@
       "kind": "dir",
       "label": "cmd",
       "metrics": {
-        "functions": 121,
-        "mutated": 109,
+        "functions": 123,
+        "mutated": 119,
         "crap_bands": {
-          "low": 106,
+          "low": 108,
           "medium": 13,
           "high": 1,
           "unknown": 1
         },
         "max_crap": 68,
-        "killed": 140,
-        "survived": 25,
+        "killed": 146,
+        "survived": 33,
         "uncovered": 13,
-        "stale": 109,
+        "stale": 119,
         "duplicates": 11,
         "crap_grade": 9.3,
-        "mutation_grade": 8.6,
-        "grade": 9
+        "mutation_grade": 8.3,
+        "grade": 8.8
       }
     },
     {
@@ -77,24 +77,24 @@
           "name": "HotHistory",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 138,
-          "end_line": 138,
+          "line": 143,
+          "end_line": 143,
           "complexity": 1,
           "coverage": 100,
           "crap": 1,
           "killed": 0,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
           "name": "FuzzToolchain",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 142,
-          "end_line": 142,
+          "line": 147,
+          "end_line": 147,
           "complexity": 1,
           "coverage": 100,
           "crap": 1,
@@ -109,8 +109,8 @@
           "name": "FuzzFindings",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 146,
-          "end_line": 146,
+          "line": 151,
+          "end_line": 151,
           "complexity": 1,
           "coverage": 100,
           "crap": 1,
@@ -125,8 +125,8 @@
           "name": "FloorsMeasurer",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 150,
-          "end_line": 150,
+          "line": 155,
+          "end_line": 155,
           "complexity": 1,
           "coverage": 0,
           "crap": 2,
@@ -141,8 +141,8 @@
           "name": "ChangedDiff",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 154,
-          "end_line": 154,
+          "line": 159,
+          "end_line": 159,
           "complexity": 1,
           "coverage": 0,
           "crap": 2,
@@ -157,8 +157,8 @@
           "name": "ChangedEnv",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 158,
-          "end_line": 158,
+          "line": 163,
+          "end_line": 163,
           "complexity": 1,
           "coverage": 0,
           "crap": 2,
@@ -173,8 +173,8 @@
           "name": "ChangedSummary",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 162,
-          "end_line": 162,
+          "line": 167,
+          "end_line": 167,
           "complexity": 1,
           "coverage": 0,
           "crap": 2,
@@ -189,8 +189,8 @@
           "name": "CoverageConfig",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 167,
-          "end_line": 169,
+          "line": 172,
+          "end_line": 174,
           "complexity": 1,
           "coverage": 0,
           "crap": 2,
@@ -205,8 +205,8 @@
           "name": "TestsFiles",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 173,
-          "end_line": 173,
+          "line": 178,
+          "end_line": 178,
           "complexity": 1,
           "coverage": 100,
           "crap": 1,
@@ -221,8 +221,8 @@
           "name": "TestsHistory",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 177,
-          "end_line": 177,
+          "line": 182,
+          "end_line": 182,
           "complexity": 1,
           "coverage": 100,
           "crap": 1,
@@ -237,8 +237,8 @@
           "name": "TestsEnv",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 181,
-          "end_line": 181,
+          "line": 186,
+          "end_line": 186,
           "complexity": 1,
           "coverage": 100,
           "crap": 1,
@@ -250,11 +250,43 @@
           "duplicates": 0
         },
         {
+          "name": "TestsInspector",
+          "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
+          "file": "cmd/itos-cc/adapters.go",
+          "line": 190,
+          "end_line": 190,
+          "complexity": 1,
+          "coverage": 100,
+          "crap": 1,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "TestsCoverage",
+          "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
+          "file": "cmd/itos-cc/adapters.go",
+          "line": 193,
+          "end_line": 193,
+          "complexity": 1,
+          "coverage": 100,
+          "crap": 1,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
           "name": "TestsLanguages",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 185,
-          "end_line": 185,
+          "line": 197,
+          "end_line": 197,
           "complexity": 1,
           "coverage": 100,
           "crap": 1,
@@ -269,8 +301,8 @@
           "name": "SelectionTree",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 188,
-          "end_line": 188,
+          "line": 200,
+          "end_line": 200,
           "complexity": 1,
           "coverage": 100,
           "crap": 1,
@@ -285,8 +317,8 @@
           "name": "LangSurroundings",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 191,
-          "end_line": 191,
+          "line": 203,
+          "end_line": 203,
           "complexity": 1,
           "coverage": 100,
           "crap": 1,
@@ -301,8 +333,8 @@
           "name": "PastCommits",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 194,
-          "end_line": 194,
+          "line": 206,
+          "end_line": 206,
           "complexity": 1,
           "coverage": 100,
           "crap": 1,
@@ -317,8 +349,8 @@
           "name": "SnapshotStore",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 198,
-          "end_line": 198,
+          "line": 210,
+          "end_line": 210,
           "complexity": 1,
           "coverage": 100,
           "crap": 1,
@@ -333,8 +365,8 @@
           "name": "CoverageMeasurer",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 204,
-          "end_line": 204,
+          "line": 216,
+          "end_line": 216,
           "complexity": 1,
           "coverage": 100,
           "crap": 1,
@@ -349,8 +381,8 @@
           "name": "BuildVersion",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 209,
-          "end_line": 209,
+          "line": 221,
+          "end_line": 221,
           "complexity": 1,
           "coverage": 100,
           "crap": 1,
@@ -365,8 +397,8 @@
           "name": "SelectionExclusion",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 214,
-          "end_line": 216,
+          "line": 226,
+          "end_line": 228,
           "complexity": 1,
           "coverage": 100,
           "crap": 1,
@@ -381,8 +413,8 @@
           "name": "MutationSettings",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 220,
-          "end_line": 220,
+          "line": 232,
+          "end_line": 232,
           "complexity": 1,
           "coverage": 100,
           "crap": 1,
@@ -397,55 +429,7 @@
           "name": "MutationSnapshotReader",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 224,
-          "end_line": 226,
-          "complexity": 1,
-          "coverage": 100,
-          "crap": 1,
-          "killed": 0,
-          "survived": 0,
-          "uncovered": 0,
-          "mutated": true,
-          "stale": true,
-          "duplicates": 0
-        },
-        {
-          "name": "MutationCatalog",
-          "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
-          "file": "cmd/itos-cc/adapters.go",
-          "line": 230,
-          "end_line": 230,
-          "complexity": 1,
-          "coverage": 100,
-          "crap": 1,
-          "killed": 0,
-          "survived": 0,
-          "uncovered": 0,
-          "mutated": true,
-          "stale": true,
-          "duplicates": 0
-        },
-        {
-          "name": "MutationSourcePresence",
-          "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
-          "file": "cmd/itos-cc/adapters.go",
-          "line": 234,
-          "end_line": 234,
-          "complexity": 1,
-          "coverage": 100,
-          "crap": 1,
-          "killed": 0,
-          "survived": 0,
-          "uncovered": 0,
-          "mutated": true,
-          "stale": true,
-          "duplicates": 0
-        },
-        {
-          "name": "MutationSourceStatus",
-          "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
-          "file": "cmd/itos-cc/adapters.go",
-          "line": 238,
+          "line": 236,
           "end_line": 238,
           "complexity": 1,
           "coverage": 100,
@@ -458,7 +442,7 @@
           "duplicates": 0
         },
         {
-          "name": "MutationHistory",
+          "name": "MutationCatalog",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
           "line": 242,
@@ -474,7 +458,7 @@
           "duplicates": 0
         },
         {
-          "name": "MutationToolchain",
+          "name": "MutationSourcePresence",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
           "line": 246,
@@ -490,7 +474,7 @@
           "duplicates": 0
         },
         {
-          "name": "MutationFingerprints",
+          "name": "MutationSourceStatus",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
           "line": 250,
@@ -506,11 +490,11 @@
           "duplicates": 0
         },
         {
-          "name": "MutationReach",
+          "name": "MutationHistory",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 253,
-          "end_line": 253,
+          "line": 254,
+          "end_line": 254,
           "complexity": 1,
           "coverage": 100,
           "crap": 1,
@@ -522,39 +506,39 @@
           "duplicates": 0
         },
         {
-          "name": "MutationStaticReach",
+          "name": "MutationToolchain",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 257,
-          "end_line": 257,
+          "line": 258,
+          "end_line": 258,
           "complexity": 1,
           "coverage": 100,
           "crap": 1,
           "killed": 0,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
-          "name": "DefinitionReach",
+          "name": "MutationFingerprints",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 261,
-          "end_line": 261,
+          "line": 262,
+          "end_line": 262,
           "complexity": 1,
           "coverage": 100,
           "crap": 1,
           "killed": 0,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
-          "name": "MutationWorkers",
+          "name": "MutationReach",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
           "line": 265,
@@ -570,7 +554,7 @@
           "duplicates": 0
         },
         {
-          "name": "MutationSnapshots",
+          "name": "MutationStaticReach",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
           "line": 269,
@@ -586,55 +570,55 @@
           "duplicates": 0
         },
         {
+          "name": "DefinitionReach",
+          "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
+          "file": "cmd/itos-cc/adapters.go",
+          "line": 273,
+          "end_line": 273,
+          "complexity": 1,
+          "coverage": 100,
+          "crap": 1,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": true,
+          "stale": true,
+          "duplicates": 0
+        },
+        {
+          "name": "MutationWorkers",
+          "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
+          "file": "cmd/itos-cc/adapters.go",
+          "line": 277,
+          "end_line": 277,
+          "complexity": 1,
+          "coverage": 100,
+          "crap": 1,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": true,
+          "stale": true,
+          "duplicates": 0
+        },
+        {
+          "name": "MutationSnapshots",
+          "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
+          "file": "cmd/itos-cc/adapters.go",
+          "line": 281,
+          "end_line": 281,
+          "complexity": 1,
+          "coverage": 100,
+          "crap": 1,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": true,
+          "stale": true,
+          "duplicates": 0
+        },
+        {
           "name": "MutationSourceEdits",
-          "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
-          "file": "cmd/itos-cc/adapters.go",
-          "line": 272,
-          "end_line": 272,
-          "complexity": 1,
-          "coverage": 100,
-          "crap": 1,
-          "killed": 0,
-          "survived": 0,
-          "uncovered": 0,
-          "mutated": true,
-          "stale": true,
-          "duplicates": 0
-        },
-        {
-          "name": "MutationTestLister",
-          "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
-          "file": "cmd/itos-cc/adapters.go",
-          "line": 276,
-          "end_line": 276,
-          "complexity": 1,
-          "coverage": 100,
-          "crap": 1,
-          "killed": 0,
-          "survived": 0,
-          "uncovered": 0,
-          "mutated": true,
-          "stale": true,
-          "duplicates": 0
-        },
-        {
-          "name": "MutationGapRunner",
-          "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
-          "file": "cmd/itos-cc/adapters.go",
-          "line": 280,
-          "end_line": 280,
-          "complexity": 1,
-          "coverage": 100,
-          "crap": 1,
-          "killed": 0,
-          "survived": 0,
-          "uncovered": 0,
-          "mutated": true,
-          "stale": true,
-          "duplicates": 0
-        },
-        {
-          "name": "MutationFresh",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
           "line": 284,
@@ -650,7 +634,7 @@
           "duplicates": 0
         },
         {
-          "name": "MutationFreshWorkers",
+          "name": "MutationTestLister",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
           "line": 288,
@@ -666,55 +650,55 @@
           "duplicates": 0
         },
         {
+          "name": "MutationGapRunner",
+          "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
+          "file": "cmd/itos-cc/adapters.go",
+          "line": 292,
+          "end_line": 292,
+          "complexity": 1,
+          "coverage": 100,
+          "crap": 1,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": true,
+          "stale": true,
+          "duplicates": 0
+        },
+        {
+          "name": "MutationFresh",
+          "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
+          "file": "cmd/itos-cc/adapters.go",
+          "line": 296,
+          "end_line": 296,
+          "complexity": 1,
+          "coverage": 100,
+          "crap": 1,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": true,
+          "stale": true,
+          "duplicates": 0
+        },
+        {
+          "name": "MutationFreshWorkers",
+          "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
+          "file": "cmd/itos-cc/adapters.go",
+          "line": 300,
+          "end_line": 300,
+          "complexity": 1,
+          "coverage": 100,
+          "crap": 1,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": true,
+          "stale": true,
+          "duplicates": 0
+        },
+        {
           "name": "CoverageMutationMeasurer",
-          "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
-          "file": "cmd/itos-cc/adapters.go",
-          "line": 293,
-          "end_line": 293,
-          "complexity": 1,
-          "coverage": 100,
-          "crap": 1,
-          "killed": 0,
-          "survived": 0,
-          "uncovered": 0,
-          "mutated": true,
-          "stale": true,
-          "duplicates": 0
-        },
-        {
-          "name": "MutationCoverageCache",
-          "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
-          "file": "cmd/itos-cc/adapters.go",
-          "line": 297,
-          "end_line": 297,
-          "complexity": 1,
-          "coverage": 100,
-          "crap": 1,
-          "killed": 0,
-          "survived": 0,
-          "uncovered": 0,
-          "mutated": true,
-          "stale": true,
-          "duplicates": 0
-        },
-        {
-          "name": "MutationPlatform",
-          "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
-          "file": "cmd/itos-cc/adapters.go",
-          "line": 301,
-          "end_line": 301,
-          "complexity": 1,
-          "coverage": 100,
-          "crap": 1,
-          "killed": 0,
-          "survived": 0,
-          "uncovered": 0,
-          "mutated": true,
-          "stale": true,
-          "duplicates": 0
-        },
-        {
-          "name": "WorkingDir",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
           "line": 305,
@@ -730,11 +714,59 @@
           "duplicates": 0
         },
         {
+          "name": "MutationCoverageCache",
+          "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
+          "file": "cmd/itos-cc/adapters.go",
+          "line": 309,
+          "end_line": 309,
+          "complexity": 1,
+          "coverage": 100,
+          "crap": 1,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": true,
+          "stale": true,
+          "duplicates": 0
+        },
+        {
+          "name": "MutationPlatform",
+          "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
+          "file": "cmd/itos-cc/adapters.go",
+          "line": 313,
+          "end_line": 313,
+          "complexity": 1,
+          "coverage": 100,
+          "crap": 1,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": true,
+          "stale": true,
+          "duplicates": 0
+        },
+        {
+          "name": "WorkingDir",
+          "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
+          "file": "cmd/itos-cc/adapters.go",
+          "line": 317,
+          "end_line": 317,
+          "complexity": 1,
+          "coverage": 100,
+          "crap": 1,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": true,
+          "stale": true,
+          "duplicates": 0
+        },
+        {
           "name": "MutationExceptions",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 310,
-          "end_line": 312,
+          "line": 322,
+          "end_line": 324,
           "complexity": 1,
           "coverage": 100,
           "crap": 1,
@@ -749,8 +781,8 @@
           "name": "MutationRepository",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 317,
-          "end_line": 319,
+          "line": 329,
+          "end_line": 331,
           "complexity": 1,
           "coverage": 100,
           "crap": 1,
@@ -765,8 +797,8 @@
           "name": "MutationPhysicalDir",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 323,
-          "end_line": 325,
+          "line": 335,
+          "end_line": 337,
           "complexity": 1,
           "coverage": 100,
           "crap": 1,
@@ -781,8 +813,8 @@
           "name": "ownedCommand",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 329,
-          "end_line": 334,
+          "line": 341,
+          "end_line": 346,
           "complexity": 1,
           "coverage": 100,
           "crap": 1,
@@ -797,8 +829,8 @@
           "name": "diskAdapters",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 343,
-          "end_line": 362,
+          "line": 355,
+          "end_line": 375,
           "complexity": 1,
           "coverage": 92.3,
           "crap": 1,
@@ -813,8 +845,8 @@
           "name": "pastCommits",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 367,
-          "end_line": 372,
+          "line": 380,
+          "end_line": 385,
           "complexity": 1,
           "coverage": 100,
           "crap": 1,
@@ -829,8 +861,8 @@
           "name": "Read",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.committedConfig",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 381,
-          "end_line": 381,
+          "line": 394,
+          "end_line": 394,
           "complexity": 1,
           "coverage": 100,
           "crap": 1,
@@ -845,8 +877,8 @@
           "name": "Read",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.diskConfig",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 388,
-          "end_line": 392,
+          "line": 401,
+          "end_line": 405,
           "complexity": 1,
           "coverage": 100,
           "crap": 1,
@@ -861,8 +893,8 @@
           "name": "exclusion",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 397,
-          "end_line": 406,
+          "line": 410,
+          "end_line": 419,
           "complexity": 3,
           "coverage": 83.3,
           "crap": 3,
@@ -877,72 +909,72 @@
           "name": "checks",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 411,
-          "end_line": 427,
+          "line": 424,
+          "end_line": 440,
           "complexity": 6,
           "coverage": 55.6,
           "crap": 9.2,
-          "killed": 0,
+          "killed": 1,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
           "name": "CrapThreshold",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 430,
-          "end_line": 433,
+          "line": 443,
+          "end_line": 446,
           "complexity": 1,
           "coverage": 100,
           "crap": 1,
           "killed": 0,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 2
         },
         {
           "name": "SmokeHeld",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 436,
-          "end_line": 439,
+          "line": 449,
+          "end_line": 452,
           "complexity": 1,
           "coverage": 100,
           "crap": 1,
           "killed": 0,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 2
         },
         {
           "name": "FuzzHeld",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc.adapters",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 442,
-          "end_line": 445,
+          "line": 455,
+          "end_line": 458,
           "complexity": 1,
           "coverage": 100,
           "crap": 1,
           "killed": 0,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 2
         },
         {
           "name": "settingsError",
           "namespace": "github.com/donvargax/itos-cc/cmd/itos-cc",
           "file": "cmd/itos-cc/adapters.go",
-          "line": 451,
-          "end_line": 469,
+          "line": 464,
+          "end_line": 482,
           "complexity": 6,
           "coverage": 81.8,
           "crap": 6.2,
@@ -1234,7 +1266,7 @@
           "complexity": 14,
           "coverage": 100,
           "crap": 14,
-          "killed": 7,
+          "killed": 8,
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
@@ -1538,11 +1570,11 @@
           "complexity": 5,
           "coverage": 62.5,
           "crap": 6.3,
-          "killed": 0,
+          "killed": 3,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -1555,10 +1587,10 @@
           "coverage": 100,
           "crap": 3,
           "killed": 0,
-          "survived": 0,
+          "survived": 4,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -1891,7 +1923,7 @@
           "coverage": 100,
           "crap": 5,
           "killed": 3,
-          "survived": 0,
+          "survived": 1,
           "uncovered": 0,
           "mutated": true,
           "stale": true,
@@ -1922,11 +1954,11 @@
           "complexity": 3,
           "coverage": 66.7,
           "crap": 3.3,
-          "killed": 0,
-          "survived": 0,
+          "killed": 1,
+          "survived": 3,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 1
         },
         {
@@ -2031,23 +2063,23 @@
         "time"
       ],
       "metrics": {
-        "functions": 121,
-        "mutated": 109,
+        "functions": 123,
+        "mutated": 119,
         "crap_bands": {
-          "low": 106,
+          "low": 108,
           "medium": 13,
           "high": 1,
           "unknown": 1
         },
         "max_crap": 68,
-        "killed": 140,
-        "survived": 25,
+        "killed": 146,
+        "survived": 33,
         "uncovered": 13,
-        "stale": 109,
+        "stale": 119,
         "duplicates": 11,
         "crap_grade": 1,
-        "mutation_grade": 8.6,
-        "grade": 4.8
+        "mutation_grade": 8.3,
+        "grade": 4.7
       },
       "layer": 7,
       "level": null
@@ -2277,6 +2309,8 @@
         "features/stray_files.go",
         "features/tests.go",
         "features/tests_report.go",
+        "features/tests_strategy.go",
+        "features/tests_strategy_fixture.go",
         "features/timestamps.go",
         "features/tool_setup.go",
         "features/units.go",
@@ -36287,8 +36321,8 @@
           "name": "names",
           "namespace": "github.com/donvargax/itos-cc/features",
           "file": "features/steps.go",
-          "line": 391,
-          "end_line": 397,
+          "line": 394,
+          "end_line": 400,
           "complexity": 2,
           "coverage": null,
           "crap": null,
@@ -36303,8 +36337,8 @@
           "name": "ids",
           "namespace": "github.com/donvargax/itos-cc/features",
           "file": "features/steps.go",
-          "line": 416,
-          "end_line": 436,
+          "line": 419,
+          "end_line": 439,
           "complexity": 6,
           "coverage": null,
           "crap": null,
@@ -36319,8 +36353,8 @@
           "name": "outcomes",
           "namespace": "github.com/donvargax/itos-cc/features.world",
           "file": "features/steps.go",
-          "line": 542,
-          "end_line": 551,
+          "line": 545,
+          "end_line": 554,
           "complexity": 3,
           "coverage": null,
           "crap": null,
@@ -36335,8 +36369,8 @@
           "name": "runEach",
           "namespace": "github.com/donvargax/itos-cc/features.world",
           "file": "features/steps.go",
-          "line": 556,
-          "end_line": 566,
+          "line": 559,
+          "end_line": 569,
           "complexity": 3,
           "coverage": null,
           "crap": null,
@@ -36351,8 +36385,8 @@
           "name": "Initialize",
           "namespace": "github.com/donvargax/itos-cc/features",
           "file": "features/steps.go",
-          "line": 571,
-          "end_line": 573,
+          "line": 574,
+          "end_line": 576,
           "complexity": 1,
           "coverage": null,
           "crap": null,
@@ -36367,8 +36401,8 @@
           "name": "initialize",
           "namespace": "github.com/donvargax/itos-cc/features",
           "file": "features/steps.go",
-          "line": 579,
-          "end_line": 738,
+          "line": 582,
+          "end_line": 741,
           "complexity": 15,
           "coverage": null,
           "crap": null,
@@ -36383,8 +36417,8 @@
           "name": "setUp",
           "namespace": "github.com/donvargax/itos-cc/features.world",
           "file": "features/steps.go",
-          "line": 741,
-          "end_line": 763,
+          "line": 744,
+          "end_line": 766,
           "complexity": 5,
           "coverage": null,
           "crap": null,
@@ -36399,8 +36433,8 @@
           "name": "cleanUp",
           "namespace": "github.com/donvargax/itos-cc/features.world",
           "file": "features/steps.go",
-          "line": 774,
-          "end_line": 792,
+          "line": 777,
+          "end_line": 795,
           "complexity": 6,
           "coverage": null,
           "crap": null,
@@ -36415,8 +36449,8 @@
           "name": "env",
           "namespace": "github.com/donvargax/itos-cc/features.world",
           "file": "features/steps.go",
-          "line": 796,
-          "end_line": 796,
+          "line": 799,
+          "end_line": 799,
           "complexity": 1,
           "coverage": null,
           "crap": null,
@@ -36431,8 +36465,8 @@
           "name": "withEnv",
           "namespace": "github.com/donvargax/itos-cc/features.world",
           "file": "features/steps.go",
-          "line": 805,
-          "end_line": 823,
+          "line": 808,
+          "end_line": 826,
           "complexity": 5,
           "coverage": null,
           "crap": null,
@@ -36447,8 +36481,8 @@
           "name": "runWith",
           "namespace": "github.com/donvargax/itos-cc/features.world",
           "file": "features/steps.go",
-          "line": 830,
-          "end_line": 840,
+          "line": 833,
+          "end_line": 843,
           "complexity": 3,
           "coverage": null,
           "crap": null,
@@ -36463,8 +36497,8 @@
           "name": "commandWords",
           "namespace": "github.com/donvargax/itos-cc/features",
           "file": "features/steps.go",
-          "line": 846,
-          "end_line": 883,
+          "line": 849,
+          "end_line": 886,
           "complexity": 9,
           "coverage": null,
           "crap": null,
@@ -36479,8 +36513,8 @@
           "name": "setEnv",
           "namespace": "github.com/donvargax/itos-cc/features",
           "file": "features/steps.go",
-          "line": 886,
-          "end_line": 888,
+          "line": 889,
+          "end_line": 891,
           "complexity": 1,
           "coverage": null,
           "crap": null,
@@ -36495,8 +36529,8 @@
           "name": "unsetEnv",
           "namespace": "github.com/donvargax/itos-cc/features",
           "file": "features/steps.go",
-          "line": 892,
-          "end_line": 900,
+          "line": 895,
+          "end_line": 903,
           "complexity": 3,
           "coverage": null,
           "crap": null,
@@ -36511,8 +36545,8 @@
           "name": "runEnv",
           "namespace": "github.com/donvargax/itos-cc/features.world",
           "file": "features/steps.go",
-          "line": 904,
-          "end_line": 909,
+          "line": 907,
+          "end_line": 912,
           "complexity": 1,
           "coverage": null,
           "crap": null,
@@ -36527,8 +36561,8 @@
           "name": "capture",
           "namespace": "github.com/donvargax/itos-cc/features.world",
           "file": "features/steps.go",
-          "line": 914,
-          "end_line": 923,
+          "line": 917,
+          "end_line": 926,
           "complexity": 3,
           "coverage": null,
           "crap": null,
@@ -36543,8 +36577,8 @@
           "name": "write",
           "namespace": "github.com/donvargax/itos-cc/features.world",
           "file": "features/steps.go",
-          "line": 929,
-          "end_line": 931,
+          "line": 932,
+          "end_line": 934,
           "complexity": 1,
           "coverage": null,
           "crap": null,
@@ -36559,8 +36593,8 @@
           "name": "configKept",
           "namespace": "github.com/donvargax/itos-cc/features.world",
           "file": "features/steps.go",
-          "line": 935,
-          "end_line": 947,
+          "line": 938,
+          "end_line": 950,
           "complexity": 4,
           "coverage": null,
           "crap": null,
@@ -36575,8 +36609,8 @@
           "name": "writeIn",
           "namespace": "github.com/donvargax/itos-cc/features.world",
           "file": "features/steps.go",
-          "line": 951,
-          "end_line": 953,
+          "line": 954,
+          "end_line": 956,
           "complexity": 1,
           "coverage": null,
           "crap": null,
@@ -36591,8 +36625,8 @@
           "name": "readIn",
           "namespace": "github.com/donvargax/itos-cc/features.world",
           "file": "features/steps.go",
-          "line": 956,
-          "end_line": 958,
+          "line": 959,
+          "end_line": 961,
           "complexity": 1,
           "coverage": null,
           "crap": null,
@@ -36607,8 +36641,8 @@
           "name": "git",
           "namespace": "github.com/donvargax/itos-cc/features.world",
           "file": "features/steps.go",
-          "line": 962,
-          "end_line": 964,
+          "line": 965,
+          "end_line": 967,
           "complexity": 1,
           "coverage": null,
           "crap": null,
@@ -37388,6 +37422,214 @@
           "duplicates": 0
         },
         {
+          "name": "strategyOf",
+          "namespace": "github.com/donvargax/itos-cc/features",
+          "file": "features/tests_strategy.go",
+          "line": 80,
+          "end_line": 97,
+          "complexity": 6,
+          "coverage": null,
+          "crap": null,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "strategyPairs",
+          "namespace": "github.com/donvargax/itos-cc/features",
+          "file": "features/tests_strategy.go",
+          "line": 99,
+          "end_line": 108,
+          "complexity": 3,
+          "coverage": null,
+          "crap": null,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "figure",
+          "namespace": "github.com/donvargax/itos-cc/features.strategyReport",
+          "file": "features/tests_strategy.go",
+          "line": 110,
+          "end_line": 117,
+          "complexity": 3,
+          "coverage": null,
+          "crap": null,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "strategyShown",
+          "namespace": "github.com/donvargax/itos-cc/features",
+          "file": "features/tests_strategy.go",
+          "line": 119,
+          "end_line": 124,
+          "complexity": 2,
+          "coverage": null,
+          "crap": null,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "onlyOf",
+          "namespace": "github.com/donvargax/itos-cc/features.strategyReport",
+          "file": "features/tests_strategy.go",
+          "line": 128,
+          "end_line": 142,
+          "complexity": 5,
+          "coverage": null,
+          "crap": null,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "testsStrategySteps",
+          "namespace": "github.com/donvargax/itos-cc/features",
+          "file": "features/tests_strategy.go",
+          "line": 144,
+          "end_line": 329,
+          "complexity": 52,
+          "coverage": null,
+          "crap": null,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "strategyDeclare",
+          "namespace": "github.com/donvargax/itos-cc/features",
+          "file": "features/tests_strategy_fixture.go",
+          "line": 361,
+          "end_line": 372,
+          "complexity": 2,
+          "coverage": null,
+          "crap": null,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "strategyProfile",
+          "namespace": "github.com/donvargax/itos-cc/features",
+          "file": "features/tests_strategy_fixture.go",
+          "line": 375,
+          "end_line": 386,
+          "complexity": 3,
+          "coverage": null,
+          "crap": null,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "strategyWrite",
+          "namespace": "github.com/donvargax/itos-cc/features",
+          "file": "features/tests_strategy_fixture.go",
+          "line": 388,
+          "end_line": 397,
+          "complexity": 4,
+          "coverage": null,
+          "crap": null,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "strategyShop",
+          "namespace": "github.com/donvargax/itos-cc/features",
+          "file": "features/tests_strategy_fixture.go",
+          "line": 399,
+          "end_line": 404,
+          "complexity": 2,
+          "coverage": null,
+          "crap": null,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "strategyBroken",
+          "namespace": "github.com/donvargax/itos-cc/features",
+          "file": "features/tests_strategy_fixture.go",
+          "line": 407,
+          "end_line": 413,
+          "complexity": 2,
+          "coverage": null,
+          "crap": null,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "strategyBare",
+          "namespace": "github.com/donvargax/itos-cc/features",
+          "file": "features/tests_strategy_fixture.go",
+          "line": 415,
+          "end_line": 424,
+          "complexity": 2,
+          "coverage": null,
+          "crap": null,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "strategyUnbuildable",
+          "namespace": "github.com/donvargax/itos-cc/features",
+          "file": "features/tests_strategy_fixture.go",
+          "line": 428,
+          "end_line": 436,
+          "complexity": 2,
+          "coverage": null,
+          "crap": null,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
           "name": "SetModTime",
           "namespace": "github.com/donvargax/itos-cc/features.binary",
           "file": "features/timestamps.go",
@@ -37957,13 +38199,13 @@
         "time"
       ],
       "metrics": {
-        "functions": 2227,
+        "functions": 2240,
         "mutated": 0,
         "crap_bands": {
           "low": 0,
           "medium": 0,
           "high": 0,
-          "unknown": 2227
+          "unknown": 2240
         },
         "killed": 0,
         "survived": 0,
@@ -37980,20 +38222,20 @@
       "kind": "dir",
       "label": "internal",
       "metrics": {
-        "functions": 2589,
-        "mutated": 2157,
+        "functions": 2644,
+        "mutated": 2254,
         "crap_bands": {
-          "low": 1488,
-          "medium": 678,
-          "high": 49,
-          "unknown": 374
+          "low": 1507,
+          "medium": 709,
+          "high": 52,
+          "unknown": 376
         },
-        "max_crap": 161.8,
-        "killed": 8500,
-        "survived": 1970,
-        "uncovered": 740,
-        "stale": 2132,
-        "duplicates": 356,
+        "max_crap": 186.4,
+        "killed": 8948,
+        "survived": 2080,
+        "uncovered": 768,
+        "stale": 2144,
+        "duplicates": 382,
         "crap_grade": 7.9,
         "mutation_grade": 8.3,
         "grade": 8.1
@@ -39965,8 +40207,8 @@
           "complexity": 12,
           "coverage": 90,
           "crap": 12.1,
-          "killed": 12,
-          "survived": 3,
+          "killed": 11,
+          "survived": 4,
           "uncovered": 0,
           "mutated": true,
           "stale": true,
@@ -40176,8 +40418,8 @@
           "killed": 0,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -40189,11 +40431,11 @@
           "complexity": 9,
           "coverage": 88,
           "crap": 9.1,
-          "killed": 0,
+          "killed": 13,
           "survived": 0,
-          "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "uncovered": 1,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -40646,7 +40888,7 @@
       ],
       "metrics": {
         "functions": 146,
-        "mutated": 92,
+        "mutated": 95,
         "crap_bands": {
           "low": 68,
           "medium": 18,
@@ -40654,13 +40896,13 @@
           "unknown": 60
         },
         "max_crap": 14,
-        "killed": 241,
-        "survived": 51,
-        "uncovered": 10,
-        "stale": 92,
+        "killed": 255,
+        "survived": 52,
+        "uncovered": 11,
+        "stale": 95,
         "duplicates": 12,
         "crap_grade": 8.9,
-        "mutation_grade": 8.4,
+        "mutation_grade": 8.5,
         "grade": 8.7
       },
       "layer": 2,
@@ -41104,11 +41346,11 @@
           "complexity": 1,
           "coverage": 100,
           "crap": 1,
-          "killed": 0,
+          "killed": 2,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         }
       ],
@@ -41117,7 +41359,7 @@
       ],
       "metrics": {
         "functions": 54,
-        "mutated": 26,
+        "mutated": 27,
         "crap_bands": {
           "low": 18,
           "medium": 0,
@@ -41125,12 +41367,13 @@
           "unknown": 36
         },
         "max_crap": 2,
-        "killed": 0,
+        "killed": 2,
         "survived": 0,
         "uncovered": 0,
-        "stale": 26,
+        "stale": 27,
         "duplicates": 0,
         "crap_grade": 10,
+        "mutation_grade": 10,
         "grade": 10
       },
       "layer": 0,
@@ -42057,11 +42300,11 @@
           "complexity": 11,
           "coverage": 89.7,
           "crap": 11.1,
-          "killed": 0,
-          "survived": 0,
+          "killed": 12,
+          "survived": 1,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -42075,9 +42318,9 @@
           "crap": 12,
           "killed": 0,
           "survived": 0,
-          "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "uncovered": 1,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -42089,11 +42332,11 @@
           "complexity": 3,
           "coverage": 100,
           "crap": 3,
-          "killed": 0,
+          "killed": 1,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -42105,11 +42348,11 @@
           "complexity": 6,
           "coverage": 100,
           "crap": 6,
-          "killed": 0,
+          "killed": 10,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -42257,7 +42500,7 @@
       ],
       "metrics": {
         "functions": 12,
-        "mutated": 8,
+        "mutated": 12,
         "crap_bands": {
           "low": 7,
           "medium": 5,
@@ -42265,14 +42508,14 @@
           "unknown": 0
         },
         "max_crap": 12,
-        "killed": 16,
-        "survived": 3,
-        "uncovered": 1,
-        "stale": 8,
+        "killed": 39,
+        "survived": 4,
+        "uncovered": 2,
+        "stale": 12,
         "duplicates": 0,
         "crap_grade": 7.5,
-        "mutation_grade": 8.6,
-        "grade": 8.1
+        "mutation_grade": 9.2,
+        "grade": 8.4
       },
       "layer": 5,
       "level": null
@@ -42288,6 +42531,7 @@
         "internal/covrun/dart.go",
         "internal/covrun/disk.go",
         "internal/covrun/gocoverdir.go",
+        "internal/covrun/gomodule.go",
         "internal/covrun/identities.go",
         "internal/covrun/inventory.go",
         "internal/covrun/jacoco.go",
@@ -42796,6 +43040,54 @@
           "uncovered": 0,
           "mutated": true,
           "stale": true,
+          "duplicates": 0
+        },
+        {
+          "name": "GoSources",
+          "namespace": "github.com/donvargax/itos-cc/internal/covrun",
+          "file": "internal/covrun/gomodule.go",
+          "line": 24,
+          "end_line": 41,
+          "complexity": 5,
+          "coverage": 0,
+          "crap": 30,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "GoStatements",
+          "namespace": "github.com/donvargax/itos-cc/internal/covrun",
+          "file": "internal/covrun/gomodule.go",
+          "line": 47,
+          "end_line": 70,
+          "complexity": 7,
+          "coverage": 82.4,
+          "crap": 7.3,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "GoProfile",
+          "namespace": "github.com/donvargax/itos-cc/internal/covrun",
+          "file": "internal/covrun/gomodule.go",
+          "line": 73,
+          "end_line": 84,
+          "complexity": 3,
+          "coverage": 88.9,
+          "crap": 3,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -43959,8 +44251,8 @@
           "complexity": 16,
           "coverage": 87,
           "crap": 16.6,
-          "killed": 14,
-          "survived": 6,
+          "killed": 15,
+          "survived": 5,
           "uncovered": 5,
           "mutated": true,
           "stale": true,
@@ -44425,17 +44717,17 @@
         "unicode"
       ],
       "metrics": {
-        "functions": 131,
+        "functions": 134,
         "mutated": 131,
         "crap_bands": {
-          "low": 86,
-          "medium": 40,
-          "high": 5,
+          "low": 87,
+          "medium": 41,
+          "high": 6,
           "unknown": 0
         },
         "max_crap": 161.8,
-        "killed": 487,
-        "survived": 140,
+        "killed": 488,
+        "survived": 139,
         "uncovered": 97,
         "stale": 131,
         "duplicates": 7,
@@ -44477,7 +44769,7 @@
           "killed": 0,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
+          "mutated": true,
           "stale": false,
           "duplicates": 0
         },
@@ -44493,7 +44785,7 @@
           "killed": 0,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
+          "mutated": true,
           "stale": false,
           "duplicates": 0
         },
@@ -44509,7 +44801,7 @@
           "killed": 0,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
+          "mutated": true,
           "stale": false,
           "duplicates": 0
         },
@@ -44525,7 +44817,7 @@
           "killed": 0,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
+          "mutated": true,
           "stale": false,
           "duplicates": 0
         },
@@ -44538,11 +44830,11 @@
           "complexity": 7,
           "coverage": 100,
           "crap": 7,
-          "killed": 0,
-          "survived": 0,
+          "killed": 5,
+          "survived": 5,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -44558,7 +44850,7 @@
           "survived": 0,
           "uncovered": 11,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -44574,7 +44866,7 @@
           "survived": 0,
           "uncovered": 5,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -44590,7 +44882,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -44606,7 +44898,7 @@
           "survived": 0,
           "uncovered": 12,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -44622,7 +44914,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -44638,7 +44930,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 1
         },
         {
@@ -44654,7 +44946,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -44670,7 +44962,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -44686,7 +44978,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -44702,7 +44994,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -44718,7 +45010,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -44734,7 +45026,7 @@
           "survived": 0,
           "uncovered": 1,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -44750,7 +45042,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -44766,7 +45058,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -44782,7 +45074,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -44798,7 +45090,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -44814,7 +45106,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -44830,7 +45122,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -44846,7 +45138,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -44862,7 +45154,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -44878,7 +45170,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -44894,7 +45186,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -44910,7 +45202,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -44926,7 +45218,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -44942,7 +45234,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 1
         },
         {
@@ -44958,7 +45250,7 @@
           "survived": 1,
           "uncovered": 9,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -44974,7 +45266,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -44990,7 +45282,7 @@
           "survived": 2,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -45006,7 +45298,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -45022,7 +45314,7 @@
           "survived": 5,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -45038,7 +45330,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -45070,7 +45362,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -45086,7 +45378,7 @@
           "survived": 1,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 2
         },
         {
@@ -45102,7 +45394,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -45118,7 +45410,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -45134,7 +45426,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -45150,7 +45442,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -45166,7 +45458,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -45194,8 +45486,8 @@
           "complexity": 2,
           "coverage": 66.7,
           "crap": 2.1,
-          "killed": 2,
-          "survived": 1,
+          "killed": 3,
+          "survived": 0,
           "uncovered": 0,
           "mutated": true,
           "stale": true,
@@ -45214,7 +45506,7 @@
           "survived": 2,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -45230,7 +45522,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 1
         },
         {
@@ -45246,7 +45538,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -45262,7 +45554,7 @@
           "survived": 4,
           "uncovered": 6,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -45278,7 +45570,7 @@
           "survived": 3,
           "uncovered": 1,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -45294,7 +45586,7 @@
           "survived": 3,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -45310,7 +45602,7 @@
           "survived": 0,
           "uncovered": 1,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -45326,7 +45618,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -45342,7 +45634,7 @@
           "survived": 1,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -45358,7 +45650,7 @@
           "survived": 17,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -45374,7 +45666,7 @@
           "survived": 2,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -45390,7 +45682,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -45406,7 +45698,7 @@
           "survived": 0,
           "uncovered": 8,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -45422,7 +45714,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -45438,7 +45730,7 @@
           "survived": 0,
           "uncovered": 1,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -45454,7 +45746,7 @@
           "survived": 0,
           "uncovered": 2,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         }
       ],
@@ -45470,7 +45762,7 @@
       ],
       "metrics": {
         "functions": 62,
-        "mutated": 57,
+        "mutated": 62,
         "crap_bands": {
           "low": 44,
           "medium": 15,
@@ -45478,14 +45770,14 @@
           "unknown": 1
         },
         "max_crap": 156,
-        "killed": 118,
-        "survived": 46,
+        "killed": 124,
+        "survived": 50,
         "uncovered": 59,
-        "stale": 57,
+        "stale": 4,
         "duplicates": 7,
         "crap_grade": 1,
-        "mutation_grade": 7.5,
-        "grade": 4.3
+        "mutation_grade": 7.4,
+        "grade": 4.2
       },
       "layer": 5,
       "level": null
@@ -45519,11 +45811,11 @@
           "complexity": 7,
           "coverage": 100,
           "crap": 7,
-          "killed": 0,
+          "killed": 17,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -45535,11 +45827,11 @@
           "complexity": 5,
           "coverage": 88.9,
           "crap": 5,
-          "killed": 0,
-          "survived": 0,
-          "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "killed": 10,
+          "survived": 3,
+          "uncovered": 1,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -45551,11 +45843,11 @@
           "complexity": 4,
           "coverage": 100,
           "crap": 4,
-          "killed": 0,
-          "survived": 0,
+          "killed": 3,
+          "survived": 1,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -45567,11 +45859,11 @@
           "complexity": 4,
           "coverage": 100,
           "crap": 4,
-          "killed": 0,
+          "killed": 5,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -45584,10 +45876,10 @@
           "coverage": 71.4,
           "crap": 3.2,
           "killed": 0,
-          "survived": 0,
+          "survived": 2,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -45599,11 +45891,11 @@
           "complexity": 3,
           "coverage": 100,
           "crap": 3,
-          "killed": 0,
-          "survived": 0,
+          "killed": 2,
+          "survived": 1,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -45615,11 +45907,11 @@
           "complexity": 11,
           "coverage": 50,
           "crap": 26.1,
-          "killed": 0,
-          "survived": 0,
-          "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "killed": 4,
+          "survived": 1,
+          "uncovered": 11,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -45631,11 +45923,11 @@
           "complexity": 3,
           "coverage": 100,
           "crap": 3,
-          "killed": 0,
+          "killed": 2,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 1
         },
         {
@@ -45647,11 +45939,11 @@
           "complexity": 3,
           "coverage": 100,
           "crap": 3,
-          "killed": 0,
+          "killed": 7,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -45663,11 +45955,11 @@
           "complexity": 5,
           "coverage": 77.8,
           "crap": 5.3,
-          "killed": 0,
-          "survived": 0,
+          "killed": 4,
+          "survived": 1,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -45679,11 +45971,11 @@
           "complexity": 7,
           "coverage": 100,
           "crap": 7,
-          "killed": 0,
-          "survived": 0,
+          "killed": 9,
+          "survived": 2,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -45695,11 +45987,11 @@
           "complexity": 3,
           "coverage": 100,
           "crap": 3,
-          "killed": 0,
-          "survived": 0,
+          "killed": 1,
+          "survived": 1,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -45711,11 +46003,11 @@
           "complexity": 9,
           "coverage": 84.6,
           "crap": 9.3,
-          "killed": 0,
-          "survived": 0,
+          "killed": 8,
+          "survived": 1,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -45727,11 +46019,11 @@
           "complexity": 4,
           "coverage": 100,
           "crap": 4,
-          "killed": 0,
-          "survived": 0,
+          "killed": 2,
+          "survived": 5,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -45743,11 +46035,11 @@
           "complexity": 11,
           "coverage": 77.8,
           "crap": 12.3,
-          "killed": 0,
-          "survived": 0,
-          "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "killed": 8,
+          "survived": 2,
+          "uncovered": 5,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -45759,11 +46051,11 @@
           "complexity": 4,
           "coverage": 100,
           "crap": 4,
-          "killed": 0,
+          "killed": 1,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -45775,11 +46067,11 @@
           "complexity": 7,
           "coverage": 100,
           "crap": 7,
-          "killed": 0,
+          "killed": 9,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -45792,10 +46084,10 @@
           "coverage": 100,
           "crap": 2,
           "killed": 0,
-          "survived": 0,
+          "survived": 2,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -45807,11 +46099,11 @@
           "complexity": 4,
           "coverage": 100,
           "crap": 4,
-          "killed": 0,
-          "survived": 0,
+          "killed": 2,
+          "survived": 1,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -45823,11 +46115,11 @@
           "complexity": 2,
           "coverage": 100,
           "crap": 2,
-          "killed": 0,
+          "killed": 3,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 2
         },
         {
@@ -45839,11 +46131,11 @@
           "complexity": 3,
           "coverage": 91.7,
           "crap": 3,
-          "killed": 0,
-          "survived": 0,
+          "killed": 3,
+          "survived": 1,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -46911,8 +47203,8 @@
           "complexity": 17,
           "coverage": 90,
           "crap": 17.3,
-          "killed": 18,
-          "survived": 0,
+          "killed": 22,
+          "survived": 1,
           "uncovered": 2,
           "mutated": true,
           "stale": true,
@@ -46991,9 +47283,9 @@
           "complexity": 15,
           "coverage": 82.6,
           "crap": 16.2,
-          "killed": 11,
-          "survived": 6,
-          "uncovered": 2,
+          "killed": 16,
+          "survived": 7,
+          "uncovered": 3,
           "mutated": true,
           "stale": true,
           "duplicates": 0
@@ -47183,7 +47475,7 @@
           "complexity": 8,
           "coverage": 100,
           "crap": 8,
-          "killed": 9,
+          "killed": 10,
           "survived": 2,
           "uncovered": 0,
           "mutated": true,
@@ -47199,11 +47491,11 @@
           "complexity": 3,
           "coverage": 100,
           "crap": 3,
-          "killed": 0,
+          "killed": 3,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -47840,7 +48132,7 @@
       ],
       "metrics": {
         "functions": 155,
-        "mutated": 122,
+        "mutated": 145,
         "crap_bands": {
           "low": 96,
           "medium": 49,
@@ -47848,10 +48140,10 @@
           "unknown": 10
         },
         "max_crap": 26.1,
-        "killed": 648,
-        "survived": 135,
-        "uncovered": 29,
-        "stale": 122,
+        "killed": 761,
+        "survived": 161,
+        "uncovered": 47,
+        "stale": 144,
         "duplicates": 11,
         "crap_grade": 8.2,
         "mutation_grade": 8.4,
@@ -47882,7 +48174,7 @@
           "killed": 0,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
+          "mutated": true,
           "stale": false,
           "duplicates": 0
         }
@@ -47893,7 +48185,7 @@
       ],
       "metrics": {
         "functions": 1,
-        "mutated": 0,
+        "mutated": 1,
         "crap_bands": {
           "low": 1,
           "medium": 0,
@@ -51468,7 +51760,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -51484,7 +51776,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -51500,7 +51792,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -51516,7 +51808,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -51532,7 +51824,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -51548,7 +51840,7 @@
           "survived": 1,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -51564,7 +51856,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -51580,7 +51872,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -51596,7 +51888,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -51612,7 +51904,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -51628,7 +51920,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -51644,7 +51936,7 @@
           "survived": 1,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -51660,7 +51952,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -51676,7 +51968,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         }
       ],
@@ -51707,7 +51999,7 @@
         "killed": 59,
         "survived": 2,
         "uncovered": 10,
-        "stale": 18,
+        "stale": 0,
         "duplicates": 0,
         "crap_grade": 7.9,
         "mutation_grade": 9.7,
@@ -51739,7 +52031,7 @@
           "survived": 0,
           "uncovered": 3,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -51755,7 +52047,7 @@
           "survived": 0,
           "uncovered": 6,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -51771,7 +52063,7 @@
           "survived": 0,
           "uncovered": 1,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -51787,7 +52079,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         }
       ],
@@ -51811,7 +52103,7 @@
         "killed": 0,
         "survived": 0,
         "uncovered": 10,
-        "stale": 4,
+        "stale": 0,
         "duplicates": 0,
         "crap_grade": 9.2,
         "grade": 9.2
@@ -52938,23 +53230,23 @@
       "kind": "dir",
       "label": "slices",
       "metrics": {
-        "functions": 1633,
-        "mutated": 1362,
+        "functions": 1685,
+        "mutated": 1424,
         "crap_bands": {
-          "low": 889,
-          "medium": 481,
-          "high": 38,
-          "unknown": 225
+          "low": 907,
+          "medium": 511,
+          "high": 40,
+          "unknown": 227
         },
-        "max_crap": 156,
-        "killed": 6015,
-        "survived": 1467,
-        "uncovered": 441,
-        "stale": 1337,
-        "duplicates": 275,
-        "crap_grade": 7.7,
+        "max_crap": 186.4,
+        "killed": 6306,
+        "survived": 1546,
+        "uncovered": 449,
+        "stale": 1392,
+        "duplicates": 301,
+        "crap_grade": 7.6,
         "mutation_grade": 8.2,
-        "grade": 8
+        "grade": 7.9
       }
     },
     {
@@ -52984,7 +53276,7 @@
           "uncovered": 1,
           "mutated": true,
           "stale": true,
-          "duplicates": 9
+          "duplicates": 10
         },
         {
           "name": "Run",
@@ -53272,7 +53564,7 @@
           "uncovered": 1,
           "mutated": true,
           "stale": true,
-          "duplicates": 9
+          "duplicates": 10
         },
         {
           "name": "Run",
@@ -53430,22 +53722,22 @@
       ],
       "metrics": {
         "functions": 64,
-        "mutated": 61,
+        "mutated": 60,
         "crap_bands": {
-          "low": 37,
-          "medium": 15,
-          "high": 9,
+          "low": 38,
+          "medium": 16,
+          "high": 7,
           "unknown": 3
         },
         "max_crap": 156,
         "killed": 98,
         "survived": 17,
-        "uncovered": 82,
-        "stale": 61,
-        "duplicates": 30,
-        "crap_grade": 6,
+        "uncovered": 81,
+        "stale": 60,
+        "duplicates": 35,
+        "crap_grade": 6.5,
         "mutation_grade": 8.7,
-        "grade": 7.4
+        "grade": 7.6
       },
       "layer": 4,
       "level": null
@@ -53457,22 +53749,22 @@
       "label": "adapters",
       "metrics": {
         "functions": 14,
-        "mutated": 14,
+        "mutated": 13,
         "crap_bands": {
-          "low": 4,
-          "medium": 6,
-          "high": 4,
+          "low": 5,
+          "medium": 7,
+          "high": 2,
           "unknown": 0
         },
         "max_crap": 90,
         "killed": 19,
         "survived": 1,
-        "uncovered": 42,
-        "stale": 14,
-        "duplicates": 0,
-        "crap_grade": 2.5,
+        "uncovered": 41,
+        "stale": 13,
+        "duplicates": 3,
+        "crap_grade": 4.7,
         "mutation_grade": 9.6,
-        "grade": 6.1
+        "grade": 7.2
       }
     },
     {
@@ -53587,7 +53879,7 @@
           "uncovered": 1,
           "mutated": true,
           "stale": true,
-          "duplicates": 0
+          "duplicates": 1
         },
         {
           "name": "command",
@@ -53603,7 +53895,7 @@
           "uncovered": 0,
           "mutated": true,
           "stale": true,
-          "duplicates": 0
+          "duplicates": 1
         },
         {
           "name": "run",
@@ -53641,11 +53933,11 @@
           "name": "statements",
           "namespace": "github.com/donvargax/itos-cc/internal/slices/coverage/adapters/gotool.Go",
           "file": "internal/slices/coverage/adapters/gotool/gotool.go",
-          "line": 115,
-          "end_line": 137,
-          "complexity": 7,
+          "line": 113,
+          "end_line": 120,
+          "complexity": 2,
           "coverage": 0,
-          "crap": 56,
+          "crap": 6,
           "killed": 0,
           "survived": 0,
           "uncovered": 9,
@@ -53654,14 +53946,30 @@
           "duplicates": 0
         },
         {
+          "name": "goCommand",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/coverage/adapters/gotool.Go",
+          "file": "internal/slices/coverage/adapters/gotool/gotool.go",
+          "line": 123,
+          "end_line": 125,
+          "complexity": 1,
+          "coverage": 0,
+          "crap": 2,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
           "name": "sources",
           "namespace": "github.com/donvargax/itos-cc/internal/slices/coverage/adapters/gotool.Go",
           "file": "internal/slices/coverage/adapters/gotool/gotool.go",
-          "line": 141,
-          "end_line": 158,
-          "complexity": 5,
+          "line": 129,
+          "end_line": 138,
+          "complexity": 3,
           "coverage": 0,
-          "crap": 30,
+          "crap": 12,
           "killed": 0,
           "survived": 0,
           "uncovered": 1,
@@ -53673,8 +53981,8 @@
           "name": "unit",
           "namespace": "github.com/donvargax/itos-cc/internal/slices/coverage/adapters/gotool.Go",
           "file": "internal/slices/coverage/adapters/gotool/gotool.go",
-          "line": 162,
-          "end_line": 171,
+          "line": 142,
+          "end_line": 151,
           "complexity": 2,
           "coverage": 0,
           "crap": 6,
@@ -53689,8 +53997,8 @@
           "name": "scenario",
           "namespace": "github.com/donvargax/itos-cc/internal/slices/coverage/adapters/gotool.Go",
           "file": "internal/slices/coverage/adapters/gotool/gotool.go",
-          "line": 175,
-          "end_line": 206,
+          "line": 155,
+          "end_line": 186,
           "complexity": 8,
           "coverage": 0,
           "crap": 72,
@@ -53702,27 +54010,11 @@
           "duplicates": 0
         },
         {
-          "name": "readProfile",
-          "namespace": "github.com/donvargax/itos-cc/internal/slices/coverage/adapters/gotool",
-          "file": "internal/slices/coverage/adapters/gotool/gotool.go",
-          "line": 209,
-          "end_line": 220,
-          "complexity": 3,
-          "coverage": 0,
-          "crap": 12,
-          "killed": 0,
-          "survived": 0,
-          "uncovered": 1,
-          "mutated": true,
-          "stale": true,
-          "duplicates": 0
-        },
-        {
           "name": "build",
           "namespace": "github.com/donvargax/itos-cc/internal/slices/coverage/adapters/gotool.Go",
           "file": "internal/slices/coverage/adapters/gotool/gotool.go",
-          "line": 224,
-          "end_line": 243,
+          "line": 190,
+          "end_line": 209,
           "complexity": 4,
           "coverage": 0,
           "crap": 20,
@@ -53737,8 +54029,8 @@
           "name": "envValue",
           "namespace": "github.com/donvargax/itos-cc/internal/slices/coverage/adapters/gotool",
           "file": "internal/slices/coverage/adapters/gotool/gotool.go",
-          "line": 246,
-          "end_line": 254,
+          "line": 212,
+          "end_line": 220,
           "complexity": 4,
           "coverage": 100,
           "crap": 4,
@@ -53747,7 +54039,7 @@
           "uncovered": 0,
           "mutated": true,
           "stale": true,
-          "duplicates": 0
+          "duplicates": 1
         }
       ],
       "external": [
@@ -53763,19 +54055,19 @@
       ],
       "metrics": {
         "functions": 12,
-        "mutated": 12,
+        "mutated": 11,
         "crap_bands": {
-          "low": 4,
-          "medium": 4,
-          "high": 4,
+          "low": 5,
+          "medium": 5,
+          "high": 2,
           "unknown": 0
         },
         "max_crap": 90,
         "killed": 2,
         "survived": 0,
-        "uncovered": 40,
-        "stale": 12,
-        "duplicates": 0,
+        "uncovered": 39,
+        "stale": 11,
+        "duplicates": 3,
         "crap_grade": 1,
         "mutation_grade": 10,
         "grade": 5.5
@@ -54250,7 +54542,7 @@
           "complexity": 3,
           "coverage": 85.7,
           "crap": 3,
-          "killed": 1,
+          "killed": 2,
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
@@ -54282,7 +54574,7 @@
           "complexity": 12,
           "coverage": 91.7,
           "crap": 12.1,
-          "killed": 4,
+          "killed": 5,
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
@@ -54298,11 +54590,11 @@
           "complexity": 9,
           "coverage": 84.2,
           "crap": 9.3,
-          "killed": 0,
-          "survived": 0,
+          "killed": 4,
+          "survived": 4,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -54314,8 +54606,8 @@
           "complexity": 27,
           "coverage": 100,
           "crap": 27,
-          "killed": 21,
-          "survived": 1,
+          "killed": 24,
+          "survived": 5,
           "uncovered": 0,
           "mutated": true,
           "stale": true,
@@ -54330,11 +54622,11 @@
           "complexity": 3,
           "coverage": 100,
           "crap": 3,
-          "killed": 0,
-          "survived": 0,
+          "killed": 3,
+          "survived": 1,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -54410,11 +54702,11 @@
           "complexity": 3,
           "coverage": 100,
           "crap": 3,
-          "killed": 0,
-          "survived": 0,
+          "killed": 1,
+          "survived": 2,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         }
       ],
@@ -54428,7 +54720,7 @@
       ],
       "metrics": {
         "functions": 23,
-        "mutated": 16,
+        "mutated": 23,
         "crap_bands": {
           "low": 20,
           "medium": 3,
@@ -54436,14 +54728,14 @@
           "unknown": 0
         },
         "max_crap": 27,
-        "killed": 60,
-        "survived": 11,
+        "killed": 89,
+        "survived": 25,
         "uncovered": 0,
-        "stale": 16,
+        "stale": 17,
         "duplicates": 7,
         "crap_grade": 9.3,
-        "mutation_grade": 8.6,
-        "grade": 9
+        "mutation_grade": 8,
+        "grade": 8.7
       },
       "layer": 4,
       "level": null
@@ -54467,11 +54759,11 @@
           "complexity": 2,
           "coverage": 100,
           "crap": 2,
-          "killed": 0,
-          "survived": 0,
+          "killed": 1,
+          "survived": 1,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -54483,10 +54775,10 @@
           "complexity": 2,
           "coverage": 100,
           "crap": 2,
-          "killed": 0,
+          "killed": 3,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
+          "mutated": true,
           "stale": false,
           "duplicates": 0
         },
@@ -54503,7 +54795,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 1
         },
         {
@@ -54519,7 +54811,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -54567,7 +54859,7 @@
           "survived": 2,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -54595,11 +54887,11 @@
           "complexity": 5,
           "coverage": 100,
           "crap": 5,
-          "killed": 0,
-          "survived": 0,
+          "killed": 7,
+          "survived": 2,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -54611,10 +54903,10 @@
           "complexity": 3,
           "coverage": 100,
           "crap": 3,
-          "killed": 0,
+          "killed": 5,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
+          "mutated": true,
           "stale": false,
           "duplicates": 0
         },
@@ -54631,7 +54923,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         }
       ],
@@ -54641,7 +54933,7 @@
       ],
       "metrics": {
         "functions": 11,
-        "mutated": 7,
+        "mutated": 11,
         "crap_bands": {
           "low": 11,
           "medium": 0,
@@ -54649,14 +54941,14 @@
           "unknown": 0
         },
         "max_crap": 5,
-        "killed": 29,
-        "survived": 5,
+        "killed": 45,
+        "survived": 8,
         "uncovered": 0,
-        "stale": 7,
+        "stale": 5,
         "duplicates": 1,
         "crap_grade": 10,
-        "mutation_grade": 8.7,
-        "grade": 9.4
+        "mutation_grade": 8.6,
+        "grade": 9.3
       },
       "layer": 3,
       "level": null
@@ -54685,7 +54977,7 @@
           "uncovered": 0,
           "mutated": true,
           "stale": true,
-          "duplicates": 9
+          "duplicates": 10
         },
         {
           "name": "NewHandler",
@@ -54903,7 +55195,7 @@
         "survived": 35,
         "uncovered": 10,
         "stale": 23,
-        "duplicates": 11,
+        "duplicates": 12,
         "crap_grade": 7.6,
         "mutation_grade": 8.7,
         "grade": 8.1
@@ -55349,7 +55641,7 @@
           "uncovered": 1,
           "mutated": true,
           "stale": true,
-          "duplicates": 11
+          "duplicates": 12
         },
         {
           "name": "Run",
@@ -55360,8 +55652,8 @@
           "complexity": 12,
           "coverage": 93.5,
           "crap": 12,
-          "killed": 8,
-          "survived": 4,
+          "killed": 12,
+          "survived": 3,
           "uncovered": 0,
           "mutated": true,
           "stale": true,
@@ -55450,14 +55742,14 @@
           "unknown": 5
         },
         "max_crap": 56,
-        "killed": 31,
-        "survived": 8,
+        "killed": 35,
+        "survived": 7,
         "uncovered": 11,
         "stale": 18,
-        "duplicates": 17,
+        "duplicates": 18,
         "crap_grade": 7.5,
-        "mutation_grade": 8.2,
-        "grade": 7.9
+        "mutation_grade": 8.5,
+        "grade": 8
       },
       "layer": 1,
       "level": null
@@ -55917,8 +56209,8 @@
           "killed": 0,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -55930,11 +56222,11 @@
           "complexity": 7,
           "coverage": 91.7,
           "crap": 7,
-          "killed": 0,
-          "survived": 0,
-          "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "killed": 5,
+          "survived": 5,
+          "uncovered": 1,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -55946,11 +56238,11 @@
           "complexity": 1,
           "coverage": 100,
           "crap": 1,
-          "killed": 0,
+          "killed": 1,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -55962,11 +56254,11 @@
           "complexity": 16,
           "coverage": 88.5,
           "crap": 16.4,
-          "killed": 0,
-          "survived": 0,
+          "killed": 16,
+          "survived": 4,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -55978,11 +56270,11 @@
           "complexity": 8,
           "coverage": 100,
           "crap": 8,
-          "killed": 0,
-          "survived": 0,
+          "killed": 9,
+          "survived": 1,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -55994,11 +56286,11 @@
           "complexity": 7,
           "coverage": 100,
           "crap": 7,
-          "killed": 0,
+          "killed": 4,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -56013,8 +56305,8 @@
           "killed": 0,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -56349,8 +56641,8 @@
           "killed": 0,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -56362,11 +56654,11 @@
           "complexity": 9,
           "coverage": 94.1,
           "crap": 9,
-          "killed": 0,
+          "killed": 11,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -56410,11 +56702,11 @@
           "complexity": 7,
           "coverage": 90,
           "crap": 7,
-          "killed": 0,
-          "survived": 0,
+          "killed": 6,
+          "survived": 7,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -56426,7 +56718,7 @@
           "complexity": 12,
           "coverage": 100,
           "crap": 12,
-          "killed": 4,
+          "killed": 11,
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
@@ -56445,8 +56737,8 @@
           "killed": 0,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -56458,11 +56750,11 @@
           "complexity": 4,
           "coverage": 83.3,
           "crap": 4.1,
-          "killed": 0,
-          "survived": 0,
+          "killed": 1,
+          "survived": 1,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -56474,11 +56766,11 @@
           "complexity": 3,
           "coverage": 100,
           "crap": 3,
-          "killed": 0,
+          "killed": 2,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -56490,11 +56782,11 @@
           "complexity": 13,
           "coverage": 96,
           "crap": 13,
-          "killed": 0,
-          "survived": 0,
-          "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "killed": 15,
+          "survived": 5,
+          "uncovered": 1,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -56506,11 +56798,11 @@
           "complexity": 1,
           "coverage": 100,
           "crap": 1,
-          "killed": 0,
+          "killed": 1,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 2
         },
         {
@@ -56522,11 +56814,11 @@
           "complexity": 12,
           "coverage": 100,
           "crap": 12,
-          "killed": 0,
-          "survived": 0,
+          "killed": 5,
+          "survived": 3,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -56541,8 +56833,8 @@
           "killed": 0,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -56554,11 +56846,11 @@
           "complexity": 8,
           "coverage": 100,
           "crap": 8,
-          "killed": 0,
-          "survived": 0,
+          "killed": 4,
+          "survived": 1,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -56570,11 +56862,11 @@
           "complexity": 15,
           "coverage": 100,
           "crap": 15,
-          "killed": 0,
-          "survived": 0,
+          "killed": 9,
+          "survived": 1,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -56586,11 +56878,11 @@
           "complexity": 2,
           "coverage": 100,
           "crap": 2,
-          "killed": 0,
+          "killed": 2,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -56605,8 +56897,8 @@
           "killed": 0,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -56762,8 +57054,8 @@
           "complexity": 9,
           "coverage": 94.1,
           "crap": 9,
-          "killed": 12,
-          "survived": 1,
+          "killed": 13,
+          "survived": 0,
           "uncovered": 1,
           "mutated": true,
           "stale": true,
@@ -56842,11 +57134,11 @@
           "complexity": 9,
           "coverage": 100,
           "crap": 9,
-          "killed": 0,
+          "killed": 8,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -57005,8 +57297,8 @@
           "killed": 0,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -57021,8 +57313,8 @@
           "killed": 0,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -57066,11 +57358,11 @@
           "complexity": 3,
           "coverage": 100,
           "crap": 3,
-          "killed": 0,
+          "killed": 1,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -57082,7 +57374,7 @@
           "complexity": 6,
           "coverage": 100,
           "crap": 6,
-          "killed": 2,
+          "killed": 1,
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
@@ -57098,8 +57390,8 @@
           "complexity": 10,
           "coverage": 100,
           "crap": 10,
-          "killed": 4,
-          "survived": 3,
+          "killed": 6,
+          "survived": 1,
           "uncovered": 0,
           "mutated": true,
           "stale": true,
@@ -57114,11 +57406,11 @@
           "complexity": 3,
           "coverage": 100,
           "crap": 3,
-          "killed": 0,
+          "killed": 4,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -57130,11 +57422,11 @@
           "complexity": 13,
           "coverage": 100,
           "crap": 13,
-          "killed": 0,
-          "survived": 0,
+          "killed": 18,
+          "survived": 2,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -57146,11 +57438,11 @@
           "complexity": 10,
           "coverage": 100,
           "crap": 10,
-          "killed": 0,
-          "survived": 0,
+          "killed": 6,
+          "survived": 7,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -57162,11 +57454,11 @@
           "complexity": 5,
           "coverage": 100,
           "crap": 5,
-          "killed": 0,
+          "killed": 1,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -57181,8 +57473,8 @@
           "killed": 0,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -57194,11 +57486,11 @@
           "complexity": 2,
           "coverage": 100,
           "crap": 2,
-          "killed": 0,
+          "killed": 2,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -57213,8 +57505,8 @@
           "killed": 0,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -57226,11 +57518,11 @@
           "complexity": 7,
           "coverage": 100,
           "crap": 7,
-          "killed": 0,
+          "killed": 6,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -57242,11 +57534,11 @@
           "complexity": 2,
           "coverage": 100,
           "crap": 2,
-          "killed": 0,
+          "killed": 1,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 1
         },
         {
@@ -57258,11 +57550,11 @@
           "complexity": 2,
           "coverage": 100,
           "crap": 2,
-          "killed": 0,
+          "killed": 1,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -57274,11 +57566,11 @@
           "complexity": 2,
           "coverage": 100,
           "crap": 2,
-          "killed": 0,
+          "killed": 2,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         }
       ],
@@ -57303,7 +57595,7 @@
       ],
       "metrics": {
         "functions": 86,
-        "mutated": 50,
+        "mutated": 86,
         "crap_bands": {
           "low": 59,
           "medium": 27,
@@ -57311,14 +57603,14 @@
           "unknown": 0
         },
         "max_crap": 20.3,
-        "killed": 168,
-        "survived": 57,
-        "uncovered": 9,
-        "stale": 50,
+        "killed": 318,
+        "survived": 91,
+        "uncovered": 11,
+        "stale": 86,
         "duplicates": 18,
         "crap_grade": 4.5,
-        "mutation_grade": 7.7,
-        "grade": 6.1
+        "mutation_grade": 8,
+        "grade": 6.3
       },
       "layer": 6,
       "level": null
@@ -57347,7 +57639,7 @@
           "uncovered": 0,
           "mutated": false,
           "stale": false,
-          "duplicates": 9
+          "duplicates": 10
         },
         {
           "name": "NewHandler",
@@ -57486,7 +57778,7 @@
         "survived": 0,
         "uncovered": 0,
         "stale": 0,
-        "duplicates": 11,
+        "duplicates": 12,
         "crap_grade": 5.3,
         "grade": 5.3
       },
@@ -57861,8 +58153,8 @@
           "complexity": 24,
           "coverage": 91.2,
           "crap": 24.4,
-          "killed": 23,
-          "survived": 7,
+          "killed": 25,
+          "survived": 8,
           "uncovered": 0,
           "mutated": true,
           "stale": true,
@@ -58005,8 +58297,8 @@
           "complexity": 43,
           "coverage": 89.4,
           "crap": 45.2,
-          "killed": 38,
-          "survived": 11,
+          "killed": 40,
+          "survived": 12,
           "uncovered": 2,
           "mutated": true,
           "stale": true,
@@ -58037,8 +58329,8 @@
           "complexity": 40,
           "coverage": 82.9,
           "crap": 48,
-          "killed": 27,
-          "survived": 19,
+          "killed": 29,
+          "survived": 21,
           "uncovered": 0,
           "mutated": true,
           "stale": true,
@@ -58149,7 +58441,7 @@
           "complexity": 5,
           "coverage": 100,
           "crap": 5,
-          "killed": 2,
+          "killed": 5,
           "survived": 1,
           "uncovered": 0,
           "mutated": true,
@@ -58181,7 +58473,7 @@
           "complexity": 22,
           "coverage": 100,
           "crap": 22,
-          "killed": 31,
+          "killed": 30,
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
@@ -59192,8 +59484,8 @@
           "killed": 0,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -59432,8 +59724,8 @@
           "killed": 0,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -60069,11 +60361,11 @@
           "complexity": 4,
           "coverage": 100,
           "crap": 4,
-          "killed": 0,
+          "killed": 2,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -60085,11 +60377,11 @@
           "complexity": 9,
           "coverage": 100,
           "crap": 9,
-          "killed": 0,
-          "survived": 0,
+          "killed": 12,
+          "survived": 1,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -60101,11 +60393,11 @@
           "complexity": 4,
           "coverage": 100,
           "crap": 4,
-          "killed": 0,
+          "killed": 3,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -60120,8 +60412,8 @@
           "killed": 0,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -60469,9 +60761,9 @@
           "complexity": 43,
           "coverage": 88.8,
           "crap": 45.6,
-          "killed": 41,
-          "survived": 4,
-          "uncovered": 6,
+          "killed": 51,
+          "survived": 7,
+          "uncovered": 1,
           "mutated": true,
           "stale": true,
           "duplicates": 0
@@ -60502,7 +60794,7 @@
           "coverage": 92.5,
           "crap": 36.5,
           "killed": 29,
-          "survived": 12,
+          "survived": 15,
           "uncovered": 1,
           "mutated": true,
           "stale": true,
@@ -60661,7 +60953,7 @@
           "complexity": 22,
           "coverage": 86.7,
           "crap": 23.1,
-          "killed": 17,
+          "killed": 21,
           "survived": 11,
           "uncovered": 0,
           "mutated": true,
@@ -60789,7 +61081,7 @@
           "complexity": 29,
           "coverage": 85.7,
           "crap": 31.5,
-          "killed": 26,
+          "killed": 25,
           "survived": 3,
           "uncovered": 2,
           "mutated": true,
@@ -61189,7 +61481,7 @@
           "complexity": 8,
           "coverage": 100,
           "crap": 8,
-          "killed": 5,
+          "killed": 6,
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
@@ -61566,7 +61858,7 @@
       ],
       "metrics": {
         "functions": 1177,
-        "mutated": 984,
+        "mutated": 1002,
         "crap_bands": {
           "low": 619,
           "medium": 323,
@@ -61574,10 +61866,10 @@
           "unknown": 209
         },
         "max_crap": 146.6,
-        "killed": 4393,
-        "survived": 1095,
-        "uncovered": 306,
-        "stale": 984,
+        "killed": 4484,
+        "survived": 1124,
+        "uncovered": 315,
+        "stale": 1002,
         "duplicates": 108,
         "crap_grade": 7.7,
         "mutation_grade": 8.2,
@@ -61593,7 +61885,7 @@
       "label": "adapters",
       "metrics": {
         "functions": 342,
-        "mutated": 338,
+        "mutated": 341,
         "crap_bands": {
           "low": 205,
           "medium": 125,
@@ -61601,10 +61893,10 @@
           "unknown": 0
         },
         "max_crap": 146.6,
-        "killed": 1516,
-        "survived": 414,
-        "uncovered": 171,
-        "stale": 338,
+        "killed": 1526,
+        "survived": 418,
+        "uncovered": 185,
+        "stale": 341,
         "duplicates": 36,
         "crap_grade": 7.4,
         "mutation_grade": 8.1,
@@ -62536,7 +62828,7 @@
           "crap": 18.1,
           "killed": 10,
           "survived": 1,
-          "uncovered": 0,
+          "uncovered": 1,
           "mutated": true,
           "stale": true,
           "duplicates": 0
@@ -62552,9 +62844,9 @@
           "crap": 6,
           "killed": 0,
           "survived": 0,
-          "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "uncovered": 1,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -62599,7 +62891,7 @@
           "coverage": 61,
           "crap": 23,
           "killed": 8,
-          "survived": 3,
+          "survived": 6,
           "uncovered": 3,
           "mutated": true,
           "stale": true,
@@ -63281,7 +63573,7 @@
       ],
       "metrics": {
         "functions": 46,
-        "mutated": 45,
+        "mutated": 46,
         "crap_bands": {
           "low": 20,
           "medium": 20,
@@ -63290,9 +63582,9 @@
         },
         "max_crap": 146.6,
         "killed": 269,
-        "survived": 101,
-        "uncovered": 40,
-        "stale": 45,
+        "survived": 104,
+        "uncovered": 42,
+        "stale": 46,
         "duplicates": 8,
         "crap_grade": 1,
         "mutation_grade": 7.5,
@@ -64008,11 +64300,11 @@
           "complexity": 7,
           "coverage": 100,
           "crap": 7,
-          "killed": 0,
+          "killed": 8,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -64104,7 +64396,7 @@
           "complexity": 19,
           "coverage": 100,
           "crap": 19,
-          "killed": 22,
+          "killed": 24,
           "survived": 4,
           "uncovered": 0,
           "mutated": true,
@@ -64403,7 +64695,7 @@
       ],
       "metrics": {
         "functions": 26,
-        "mutated": 25,
+        "mutated": 26,
         "crap_bands": {
           "low": 15,
           "medium": 11,
@@ -64411,10 +64703,10 @@
           "unknown": 0
         },
         "max_crap": 19,
-        "killed": 141,
+        "killed": 151,
         "survived": 16,
         "uncovered": 0,
-        "stale": 25,
+        "stale": 26,
         "duplicates": 0,
         "crap_grade": 5,
         "mutation_grade": 9.1,
@@ -66048,8 +66340,8 @@
           "coverage": 78.3,
           "crap": 13.5,
           "killed": 10,
-          "survived": 0,
-          "uncovered": 0,
+          "survived": 1,
+          "uncovered": 1,
           "mutated": true,
           "stale": true,
           "duplicates": 0
@@ -66065,9 +66357,9 @@
           "crap": 90,
           "killed": 0,
           "survived": 0,
-          "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "uncovered": 9,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -66081,7 +66373,7 @@
           "crap": 11.1,
           "killed": 1,
           "survived": 0,
-          "uncovered": 0,
+          "uncovered": 1,
           "mutated": true,
           "stale": true,
           "duplicates": 0
@@ -66190,7 +66482,7 @@
       ],
       "metrics": {
         "functions": 69,
-        "mutated": 68,
+        "mutated": 69,
         "crap_bands": {
           "low": 34,
           "medium": 32,
@@ -66199,9 +66491,9 @@
         },
         "max_crap": 90,
         "killed": 338,
-        "survived": 91,
-        "uncovered": 50,
-        "stale": 68,
+        "survived": 92,
+        "uncovered": 61,
+        "stale": 69,
         "duplicates": 9,
         "crap_grade": 1,
         "mutation_grade": 8.1,
@@ -66248,7 +66540,7 @@
           "crap": 30.2,
           "killed": 17,
           "survived": 2,
-          "uncovered": 0,
+          "uncovered": 1,
           "mutated": true,
           "stale": true,
           "duplicates": 0
@@ -66390,7 +66682,7 @@
         "max_crap": 30.2,
         "killed": 35,
         "survived": 10,
-        "uncovered": 1,
+        "uncovered": 2,
         "stale": 9,
         "duplicates": 1,
         "crap_grade": 1,
@@ -68125,10 +68417,10 @@
           "coverage": 100,
           "crap": 4,
           "killed": 0,
-          "survived": 0,
+          "survived": 4,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -68140,7 +68432,7 @@
           "complexity": 1,
           "coverage": 100,
           "crap": 1,
-          "killed": 5,
+          "killed": 7,
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
@@ -68172,7 +68464,7 @@
           "complexity": 3,
           "coverage": 100,
           "crap": 3,
-          "killed": 4,
+          "killed": 6,
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
@@ -68204,8 +68496,8 @@
           "complexity": 24,
           "coverage": 100,
           "crap": 24,
-          "killed": 18,
-          "survived": 0,
+          "killed": 19,
+          "survived": 1,
           "uncovered": 0,
           "mutated": true,
           "stale": true,
@@ -68559,8 +68851,8 @@
           "killed": 0,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -68573,10 +68865,10 @@
           "coverage": 100,
           "crap": 2,
           "killed": 0,
-          "survived": 0,
+          "survived": 1,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -68588,11 +68880,11 @@
           "complexity": 2,
           "coverage": 100,
           "crap": 2,
-          "killed": 0,
+          "killed": 1,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -68604,11 +68896,11 @@
           "complexity": 3,
           "coverage": 100,
           "crap": 3,
-          "killed": 0,
+          "killed": 1,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -68620,11 +68912,11 @@
           "complexity": 8,
           "coverage": 94.1,
           "crap": 8,
-          "killed": 0,
+          "killed": 7,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -68636,11 +68928,11 @@
           "complexity": 5,
           "coverage": 88.9,
           "crap": 5,
-          "killed": 0,
+          "killed": 5,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -69676,11 +69968,11 @@
           "complexity": 5,
           "coverage": 75,
           "crap": 5.4,
-          "killed": 0,
-          "survived": 0,
+          "killed": 3,
+          "survived": 3,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -69692,11 +69984,11 @@
           "complexity": 9,
           "coverage": 85.7,
           "crap": 9.2,
-          "killed": 0,
-          "survived": 0,
+          "killed": 7,
+          "survived": 6,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -69708,8 +70000,8 @@
           "complexity": 10,
           "coverage": 78.6,
           "crap": 11,
-          "killed": 9,
-          "survived": 7,
+          "killed": 7,
+          "survived": 4,
           "uncovered": 0,
           "mutated": true,
           "stale": true,
@@ -70492,8 +70784,8 @@
           "complexity": 7,
           "coverage": 94.4,
           "crap": 7,
-          "killed": 4,
-          "survived": 0,
+          "killed": 6,
+          "survived": 1,
           "uncovered": 0,
           "mutated": true,
           "stale": true,
@@ -72044,7 +72336,7 @@
           "complexity": 60,
           "coverage": 93,
           "crap": 61.2,
-          "killed": 53,
+          "killed": 56,
           "survived": 4,
           "uncovered": 0,
           "mutated": true,
@@ -72652,7 +72944,7 @@
           "complexity": 57,
           "coverage": 96.3,
           "crap": 57.2,
-          "killed": 45,
+          "killed": 50,
           "survived": 9,
           "uncovered": 0,
           "mutated": true,
@@ -72924,8 +73216,8 @@
           "complexity": 24,
           "coverage": 82.8,
           "crap": 26.9,
-          "killed": 12,
-          "survived": 12,
+          "killed": 14,
+          "survived": 13,
           "uncovered": 0,
           "mutated": true,
           "stale": true,
@@ -73228,7 +73520,7 @@
           "complexity": 20,
           "coverage": 100,
           "crap": 20,
-          "killed": 20,
+          "killed": 23,
           "survived": 1,
           "uncovered": 0,
           "mutated": true,
@@ -74605,7 +74897,7 @@
       ],
       "metrics": {
         "functions": 604,
-        "mutated": 421,
+        "mutated": 430,
         "crap_bands": {
           "low": 267,
           "medium": 138,
@@ -74613,10 +74905,10 @@
           "unknown": 194
         },
         "max_crap": 61.2,
-        "killed": 1967,
-        "survived": 402,
+        "killed": 2009,
+        "survived": 416,
         "uncovered": 60,
-        "stale": 421,
+        "stale": 430,
         "duplicates": 28,
         "crap_grade": 8,
         "mutation_grade": 8.5,
@@ -77518,7 +77810,7 @@
           "uncovered": 0,
           "mutated": true,
           "stale": true,
-          "duplicates": 11
+          "duplicates": 12
         },
         {
           "name": "NewHandler",
@@ -77610,7 +77902,7 @@
       ],
       "metrics": {
         "functions": 62,
-        "mutated": 60,
+        "mutated": 62,
         "crap_bands": {
           "low": 29,
           "medium": 33,
@@ -77618,14 +77910,14 @@
           "unknown": 0
         },
         "max_crap": 26,
-        "killed": 350,
-        "survived": 131,
-        "uncovered": 7,
-        "stale": 46,
-        "duplicates": 19,
+        "killed": 364,
+        "survived": 134,
+        "uncovered": 5,
+        "stale": 47,
+        "duplicates": 20,
         "crap_grade": 7.1,
-        "mutation_grade": 7.5,
-        "grade": 7.3
+        "mutation_grade": 7.6,
+        "grade": 7.4
       },
       "layer": 3,
       "level": null
@@ -77848,7 +78140,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -78228,11 +78520,11 @@
           "complexity": 3,
           "coverage": 100,
           "crap": 3,
-          "killed": 0,
+          "killed": 1,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 0
         },
         {
@@ -78244,11 +78536,11 @@
           "complexity": 3,
           "coverage": 100,
           "crap": 3,
-          "killed": 0,
+          "killed": 5,
           "survived": 0,
           "uncovered": 0,
-          "mutated": false,
-          "stale": false,
+          "mutated": true,
+          "stale": true,
           "duplicates": 1
         },
         {
@@ -78340,8 +78632,8 @@
           "complexity": 18,
           "coverage": 100,
           "crap": 18,
-          "killed": 13,
-          "survived": 4,
+          "killed": 14,
+          "survived": 6,
           "uncovered": 0,
           "mutated": true,
           "stale": true,
@@ -78452,9 +78744,9 @@
           "complexity": 26,
           "coverage": 100,
           "crap": 26,
-          "killed": 26,
+          "killed": 29,
           "survived": 4,
-          "uncovered": 1,
+          "uncovered": 0,
           "mutated": true,
           "stale": true,
           "duplicates": 0
@@ -78468,9 +78760,9 @@
           "complexity": 18,
           "coverage": 100,
           "crap": 18,
-          "killed": 21,
+          "killed": 22,
           "survived": 3,
-          "uncovered": 1,
+          "uncovered": 0,
           "mutated": true,
           "stale": true,
           "duplicates": 0
@@ -78516,8 +78808,8 @@
           "complexity": 8,
           "coverage": 100,
           "crap": 8,
-          "killed": 10,
-          "survived": 1,
+          "killed": 13,
+          "survived": 2,
           "uncovered": 0,
           "mutated": true,
           "stale": true,
@@ -78552,7 +78844,7 @@
       ],
       "metrics": {
         "functions": 56,
-        "mutated": 54,
+        "mutated": 56,
         "crap_bands": {
           "low": 26,
           "medium": 30,
@@ -78560,10 +78852,10 @@
           "unknown": 0
         },
         "max_crap": 26,
-        "killed": 322,
-        "survived": 130,
-        "uncovered": 7,
-        "stale": 40,
+        "killed": 336,
+        "survived": 133,
+        "uncovered": 5,
+        "stale": 41,
         "duplicates": 7,
         "crap_grade": 2.4,
         "mutation_grade": 7.4,
@@ -78582,6 +78874,7 @@
         "internal/slices/tests/plan.go",
         "internal/slices/tests/report.go",
         "internal/slices/tests/smoke.go",
+        "internal/slices/tests/strategy.go",
         "internal/slices/tests/tests.go"
       ],
       "units": [
@@ -78599,7 +78892,7 @@
           "uncovered": 0,
           "mutated": true,
           "stale": true,
-          "duplicates": 10
+          "duplicates": 11
         },
         {
           "name": "Plan",
@@ -78663,7 +78956,7 @@
           "uncovered": 1,
           "mutated": true,
           "stale": true,
-          "duplicates": 5
+          "duplicates": 6
         },
         {
           "name": "Report",
@@ -78807,7 +79100,7 @@
           "uncovered": 0,
           "mutated": true,
           "stale": true,
-          "duplicates": 11
+          "duplicates": 12
         },
         {
           "name": "Check",
@@ -78834,7 +79127,7 @@
           "complexity": 7,
           "coverage": 100,
           "crap": 7,
-          "killed": 4,
+          "killed": 7,
           "survived": 1,
           "uncovered": 0,
           "mutated": true,
@@ -78875,10 +79168,138 @@
         },
         {
           "name": "Contract",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests.Strategy",
+          "file": "internal/slices/tests/strategy.go",
+          "line": 26,
+          "end_line": 89,
+          "complexity": 1,
+          "coverage": 100,
+          "crap": 1,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 10
+        },
+        {
+          "name": "Run",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests.Strategy",
+          "file": "internal/slices/tests/strategy.go",
+          "line": 110,
+          "end_line": 152,
+          "complexity": 11,
+          "coverage": 88.9,
+          "crap": 11.2,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "coveragePlan",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests",
+          "file": "internal/slices/tests/strategy.go",
+          "line": 157,
+          "end_line": 175,
+          "complexity": 5,
+          "coverage": 100,
+          "crap": 5,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "writeStrategy",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests",
+          "file": "internal/slices/tests/strategy.go",
+          "line": 177,
+          "end_line": 238,
+          "complexity": 18,
+          "coverage": 79.1,
+          "crap": 21,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "writeComparison",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests",
+          "file": "internal/slices/tests/strategy.go",
+          "line": 240,
+          "end_line": 255,
+          "complexity": 5,
+          "coverage": 90,
+          "crap": 5,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "ranges",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests",
+          "file": "internal/slices/tests/strategy.go",
+          "line": 258,
+          "end_line": 273,
+          "complexity": 5,
+          "coverage": 80,
+          "crap": 5.2,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "oneWayLines",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests",
+          "file": "internal/slices/tests/strategy.go",
+          "line": 276,
+          "end_line": 300,
+          "complexity": 6,
+          "coverage": 94.4,
+          "crap": 6,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "figure",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests",
+          "file": "internal/slices/tests/strategy.go",
+          "line": 302,
+          "end_line": 307,
+          "complexity": 3,
+          "coverage": 66.7,
+          "crap": 3.3,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "Contract",
           "namespace": "github.com/donvargax/itos-cc/internal/slices/tests.CLI",
           "file": "internal/slices/tests/tests.go",
-          "line": 42,
-          "end_line": 55,
+          "line": 43,
+          "end_line": 58,
           "complexity": 1,
           "coverage": 100,
           "crap": 1,
@@ -78893,8 +79314,8 @@
           "name": "Contract",
           "namespace": "github.com/donvargax/itos-cc/internal/slices/tests.Smoke",
           "file": "internal/slices/tests/tests.go",
-          "line": 63,
-          "end_line": 69,
+          "line": 66,
+          "end_line": 72,
           "complexity": 1,
           "coverage": 100,
           "crap": 1,
@@ -78909,8 +79330,8 @@
           "name": "NewHandler",
           "namespace": "github.com/donvargax/itos-cc/internal/slices/tests",
           "file": "internal/slices/tests/tests.go",
-          "line": 96,
-          "end_line": 98,
+          "line": 104,
+          "end_line": 106,
           "complexity": 1,
           "coverage": 100,
           "crap": 1,
@@ -78928,28 +79349,30 @@
         "fmt",
         "io",
         "path",
+        "slices",
+        "strconv",
         "strings"
       ],
       "metrics": {
-        "functions": 137,
+        "functions": 189,
         "mutated": 131,
         "crap_bands": {
-          "low": 81,
-          "medium": 50,
-          "high": 0,
-          "unknown": 6
+          "low": 98,
+          "medium": 79,
+          "high": 4,
+          "unknown": 8
         },
-        "max_crap": 29,
-        "killed": 699,
+        "max_crap": 186.4,
+        "killed": 702,
         "survived": 112,
         "uncovered": 16,
         "stale": 131,
-        "duplicates": 41,
-        "crap_grade": 7.9,
+        "duplicates": 57,
+        "crap_grade": 7.2,
         "mutation_grade": 8.8,
-        "grade": 8.4
+        "grade": 8
       },
-      "layer": 1,
+      "layer": 4,
       "level": null
     },
     {
@@ -78958,23 +79381,23 @@
       "kind": "dir",
       "label": "adapters",
       "metrics": {
-        "functions": 29,
+        "functions": 61,
         "mutated": 29,
         "crap_bands": {
-          "low": 17,
-          "medium": 12,
-          "high": 0,
+          "low": 26,
+          "medium": 31,
+          "high": 4,
           "unknown": 0
         },
-        "max_crap": 24.3,
+        "max_crap": 186.4,
         "killed": 196,
         "survived": 5,
         "uncovered": 1,
         "stale": 29,
-        "duplicates": 2,
-        "crap_grade": 7.8,
+        "duplicates": 5,
+        "crap_grade": 6.1,
         "mutation_grade": 9.8,
-        "grade": 8.8
+        "grade": 8
       }
     },
     {
@@ -79128,7 +79551,7 @@
         "mutation_grade": 9.3,
         "grade": 9
       },
-      "layer": 1,
+      "layer": 4,
       "level": null
     },
     {
@@ -79575,7 +79998,577 @@
         "mutation_grade": 9.8,
         "grade": 6.9
       },
-      "layer": 1,
+      "layer": 4,
+      "level": null
+    },
+    {
+      "id": "itos-cc/internal/slices/tests/adapters/gostrategy",
+      "parent": "itos-cc/internal/slices/tests/adapters",
+      "kind": "module",
+      "label": "gostrategy",
+      "language": "go",
+      "files": [
+        "internal/slices/tests/adapters/gostrategy/inspect.go",
+        "internal/slices/tests/adapters/gostrategy/measure.go",
+        "internal/slices/tests/adapters/gostrategy/tests.go"
+      ],
+      "units": [
+        {
+          "name": "Inspect",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/adapters/gostrategy.Inspector",
+          "file": "internal/slices/tests/adapters/gostrategy/inspect.go",
+          "line": 68,
+          "end_line": 92,
+          "complexity": 5,
+          "coverage": 80,
+          "crap": 5.2,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "parse",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/adapters/gostrategy",
+          "file": "internal/slices/tests/adapters/gostrategy/inspect.go",
+          "line": 96,
+          "end_line": 146,
+          "complexity": 17,
+          "coverage": 75,
+          "crap": 21.5,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "importName",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/adapters/gostrategy",
+          "file": "internal/slices/tests/adapters/gostrategy/inspect.go",
+          "line": 149,
+          "end_line": 157,
+          "complexity": 4,
+          "coverage": 60,
+          "crap": 5,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "add",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/adapters/gostrategy.module",
+          "file": "internal/slices/tests/adapters/gostrategy/inspect.go",
+          "line": 159,
+          "end_line": 178,
+          "complexity": 8,
+          "coverage": 100,
+          "crap": 8,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "dirOf",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/adapters/gostrategy.module",
+          "file": "internal/slices/tests/adapters/gostrategy/inspect.go",
+          "line": 182,
+          "end_line": 188,
+          "complexity": 3,
+          "coverage": 75,
+          "crap": 3.1,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "reach",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/adapters/gostrategy.module",
+          "file": "internal/slices/tests/adapters/gostrategy/inspect.go",
+          "line": 191,
+          "end_line": 208,
+          "complexity": 6,
+          "coverage": 100,
+          "crap": 6,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "declarations",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/adapters/gostrategy",
+          "file": "internal/slices/tests/adapters/gostrategy/inspect.go",
+          "line": 220,
+          "end_line": 303,
+          "complexity": 21,
+          "coverage": 82.1,
+          "crap": 23.5,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "rows",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/adapters/gostrategy",
+          "file": "internal/slices/tests/adapters/gostrategy/inspect.go",
+          "line": 307,
+          "end_line": 349,
+          "complexity": 14,
+          "coverage": 87.5,
+          "crap": 14.4,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "scenarioLines",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/adapters/gostrategy",
+          "file": "internal/slices/tests/adapters/gostrategy/inspect.go",
+          "line": 352,
+          "end_line": 371,
+          "complexity": 6,
+          "coverage": 75,
+          "crap": 6.6,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "matches",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/adapters/gostrategy",
+          "file": "internal/slices/tests/adapters/gostrategy/inspect.go",
+          "line": 374,
+          "end_line": 382,
+          "complexity": 2,
+          "coverage": 100,
+          "crap": 2,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "domain",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/adapters/gostrategy.module",
+          "file": "internal/slices/tests/adapters/gostrategy/inspect.go",
+          "line": 386,
+          "end_line": 419,
+          "complexity": 15,
+          "coverage": 92,
+          "crap": 15.1,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "isPort",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/adapters/gostrategy",
+          "file": "internal/slices/tests/adapters/gostrategy/inspect.go",
+          "line": 424,
+          "end_line": 439,
+          "complexity": 6,
+          "coverage": 70,
+          "crap": 7,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "deferred",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/adapters/gostrategy.module",
+          "file": "internal/slices/tests/adapters/gostrategy/inspect.go",
+          "line": 442,
+          "end_line": 469,
+          "complexity": 14,
+          "coverage": 88.2,
+          "crap": 14.3,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "text",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/adapters/gostrategy",
+          "file": "internal/slices/tests/adapters/gostrategy/inspect.go",
+          "line": 472,
+          "end_line": 479,
+          "complexity": 3,
+          "coverage": 100,
+          "crap": 3,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "env",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/adapters/gostrategy.Measurer",
+          "file": "internal/slices/tests/adapters/gostrategy/measure.go",
+          "line": 36,
+          "end_line": 42,
+          "complexity": 2,
+          "coverage": 100,
+          "crap": 2,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 1
+        },
+        {
+          "name": "command",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/adapters/gostrategy.Measurer",
+          "file": "internal/slices/tests/adapters/gostrategy/measure.go",
+          "line": 44,
+          "end_line": 48,
+          "complexity": 1,
+          "coverage": 100,
+          "crap": 1,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 1
+        },
+        {
+          "name": "goCommand",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/adapters/gostrategy.Measurer",
+          "file": "internal/slices/tests/adapters/gostrategy/measure.go",
+          "line": 50,
+          "end_line": 52,
+          "complexity": 1,
+          "coverage": 100,
+          "crap": 1,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "Measure",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/adapters/gostrategy.Measurer",
+          "file": "internal/slices/tests/adapters/gostrategy/measure.go",
+          "line": 58,
+          "end_line": 92,
+          "complexity": 7,
+          "coverage": 60,
+          "crap": 10.1,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "scenarios",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/adapters/gostrategy.Measurer",
+          "file": "internal/slices/tests/adapters/gostrategy/measure.go",
+          "line": 98,
+          "end_line": 172,
+          "complexity": 18,
+          "coverage": 57.9,
+          "crap": 42.2,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "covered",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/adapters/gostrategy.Measurer",
+          "file": "internal/slices/tests/adapters/gostrategy/measure.go",
+          "line": 184,
+          "end_line": 203,
+          "complexity": 5,
+          "coverage": 80,
+          "crap": 5.2,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "others",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/adapters/gostrategy.Measurer",
+          "file": "internal/slices/tests/adapters/gostrategy/measure.go",
+          "line": 208,
+          "end_line": 276,
+          "complexity": 20,
+          "coverage": 61.2,
+          "crap": 43.4,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "exactly",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/adapters/gostrategy",
+          "file": "internal/slices/tests/adapters/gostrategy/measure.go",
+          "line": 278,
+          "end_line": 278,
+          "complexity": 1,
+          "coverage": 0,
+          "crap": 2,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "groups",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/adapters/gostrategy.Measurer",
+          "file": "internal/slices/tests/adapters/gostrategy/measure.go",
+          "line": 289,
+          "end_line": 355,
+          "complexity": 30,
+          "coverage": 44.2,
+          "crap": 186.4,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "events",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/adapters/gostrategy",
+          "file": "internal/slices/tests/adapters/gostrategy/measure.go",
+          "line": 370,
+          "end_line": 415,
+          "complexity": 16,
+          "coverage": 53.3,
+          "crap": 42.1,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "value",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/adapters/gostrategy",
+          "file": "internal/slices/tests/adapters/gostrategy/measure.go",
+          "line": 418,
+          "end_line": 426,
+          "complexity": 4,
+          "coverage": 100,
+          "crap": 4,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 1
+        },
+        {
+          "name": "isTest",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/adapters/gostrategy",
+          "file": "internal/slices/tests/adapters/gostrategy/tests.go",
+          "line": 20,
+          "end_line": 32,
+          "complexity": 9,
+          "coverage": 87.5,
+          "crap": 9.2,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "body",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/adapters/gostrategy.module",
+          "file": "internal/slices/tests/adapters/gostrategy/tests.go",
+          "line": 39,
+          "end_line": 85,
+          "complexity": 29,
+          "coverage": 100,
+          "crap": 29,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "kind",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/adapters/gostrategy",
+          "file": "internal/slices/tests/adapters/gostrategy/tests.go",
+          "line": 90,
+          "end_line": 106,
+          "complexity": 10,
+          "coverage": 87.5,
+          "crap": 10.2,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "tests",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/adapters/gostrategy.module",
+          "file": "internal/slices/tests/adapters/gostrategy/tests.go",
+          "line": 110,
+          "end_line": 149,
+          "complexity": 14,
+          "coverage": 88,
+          "crap": 14.3,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "covers",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/adapters/gostrategy",
+          "file": "internal/slices/tests/adapters/gostrategy/tests.go",
+          "line": 152,
+          "end_line": 158,
+          "complexity": 5,
+          "coverage": 50,
+          "crap": 8.1,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "optIns",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/adapters/gostrategy.module",
+          "file": "internal/slices/tests/adapters/gostrategy/tests.go",
+          "line": 162,
+          "end_line": 176,
+          "complexity": 6,
+          "coverage": 100,
+          "crap": 6,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "contracts",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/adapters/gostrategy.module",
+          "file": "internal/slices/tests/adapters/gostrategy/tests.go",
+          "line": 179,
+          "end_line": 259,
+          "complexity": 27,
+          "coverage": 100,
+          "crap": 27,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        }
+      ],
+      "external": [
+        "bufio",
+        "bytes",
+        "context",
+        "encoding/json",
+        "fmt",
+        "github.com/bmatcuk/doublestar/v4",
+        "github.com/cucumber/gherkin/go/v42",
+        "github.com/cucumber/messages/go/v34",
+        "go.yaml.in/yaml/v3",
+        "go/ast",
+        "go/parser",
+        "go/token",
+        "io",
+        "os",
+        "os/exec",
+        "path",
+        "path/filepath",
+        "regexp",
+        "slices",
+        "strconv",
+        "strings",
+        "unicode"
+      ],
+      "metrics": {
+        "functions": 32,
+        "mutated": 0,
+        "crap_bands": {
+          "low": 9,
+          "medium": 19,
+          "high": 4,
+          "unknown": 0
+        },
+        "max_crap": 186.4,
+        "killed": 0,
+        "survived": 0,
+        "uncovered": 0,
+        "stale": 0,
+        "duplicates": 3,
+        "crap_grade": 1,
+        "grade": 1
+      },
+      "layer": 5,
       "level": null
     },
     {
@@ -79586,6 +80579,7 @@
       "language": "go",
       "files": [
         "internal/slices/tests/domain/checks.go",
+        "internal/slices/tests/domain/compare.go",
         "internal/slices/tests/domain/config.go",
         "internal/slices/tests/domain/diff.go",
         "internal/slices/tests/domain/feature.go",
@@ -79595,6 +80589,8 @@
         "internal/slices/tests/domain/report.go",
         "internal/slices/tests/domain/report_text.go",
         "internal/slices/tests/domain/smoke.go",
+        "internal/slices/tests/domain/strategy.go",
+        "internal/slices/tests/domain/tally.go",
         "internal/slices/tests/domain/timings.go",
         "internal/slices/tests/domain/trailers.go"
       ],
@@ -79693,6 +80689,38 @@
           "uncovered": 1,
           "mutated": true,
           "stale": true,
+          "duplicates": 0
+        },
+        {
+          "name": "CompareOf",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/domain",
+          "file": "internal/slices/tests/domain/compare.go",
+          "line": 52,
+          "end_line": 110,
+          "complexity": 19,
+          "coverage": 97.5,
+          "crap": 19,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "Partial",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/domain",
+          "file": "internal/slices/tests/domain/compare.go",
+          "line": 115,
+          "end_line": 127,
+          "complexity": 6,
+          "coverage": 100,
+          "crap": 6,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -80800,6 +81828,134 @@
           "duplicates": 1
         },
         {
+          "name": "String",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/domain.Port",
+          "file": "internal/slices/tests/domain/strategy.go",
+          "line": 72,
+          "end_line": 72,
+          "complexity": 1,
+          "coverage": 100,
+          "crap": 1,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "Judge",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/domain",
+          "file": "internal/slices/tests/domain/strategy.go",
+          "line": 197,
+          "end_line": 246,
+          "complexity": 17,
+          "coverage": 96.7,
+          "crap": 17,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "runs",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/domain.Driver",
+          "file": "internal/slices/tests/domain/strategy.go",
+          "line": 249,
+          "end_line": 263,
+          "complexity": 6,
+          "coverage": 100,
+          "crap": 6,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "judgeRows",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/domain",
+          "file": "internal/slices/tests/domain/strategy.go",
+          "line": 266,
+          "end_line": 301,
+          "complexity": 13,
+          "coverage": 100,
+          "crap": 13,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "Key",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/domain.Driver",
+          "file": "internal/slices/tests/domain/strategy.go",
+          "line": 327,
+          "end_line": 327,
+          "complexity": 1,
+          "coverage": 100,
+          "crap": 1,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "Sample",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/domain.CoveragePlan",
+          "file": "internal/slices/tests/domain/strategy.go",
+          "line": 330,
+          "end_line": 330,
+          "complexity": 2,
+          "coverage": 100,
+          "crap": 2,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "TallyOf",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/domain",
+          "file": "internal/slices/tests/domain/tally.go",
+          "line": 40,
+          "end_line": 108,
+          "complexity": 19,
+          "coverage": 98,
+          "crap": 19,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "percent",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/domain",
+          "file": "internal/slices/tests/domain/tally.go",
+          "line": 111,
+          "end_line": 117,
+          "complexity": 2,
+          "coverage": 100,
+          "crap": 2,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
           "name": "ParseTimings",
           "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/domain",
           "file": "internal/slices/tests/domain/timings.go",
@@ -80903,6 +82059,8 @@
         "errors",
         "fmt",
         "go.yaml.in/yaml/v3",
+        "io",
+        "maps",
         "math",
         "path",
         "regexp",
@@ -80911,13 +82069,13 @@
         "strings"
       ],
       "metrics": {
-        "functions": 87,
+        "functions": 99,
         "mutated": 81,
         "crap_bands": {
-          "low": 52,
-          "medium": 29,
+          "low": 56,
+          "medium": 35,
           "high": 0,
-          "unknown": 6
+          "unknown": 8
         },
         "max_crap": 29,
         "killed": 420,
@@ -80925,11 +82083,11 @@
         "uncovered": 6,
         "stale": 81,
         "duplicates": 2,
-        "crap_grade": 8.1,
+        "crap_grade": 7.9,
         "mutation_grade": 8.5,
-        "grade": 8.3
+        "grade": 8.2
       },
-      "layer": 0,
+      "layer": 3,
       "level": null
     },
     {
@@ -80939,7 +82097,8 @@
       "label": "porttest",
       "language": "go",
       "files": [
-        "internal/slices/tests/domain/porttest/files.go"
+        "internal/slices/tests/domain/porttest/files.go",
+        "internal/slices/tests/domain/porttest/strategy.go"
       ],
       "units": [
         {
@@ -81037,23 +82196,56 @@
           "mutated": false,
           "stale": false,
           "duplicates": 0
+        },
+        {
+          "name": "Measure",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/domain/porttest.Coverage",
+          "file": "internal/slices/tests/domain/porttest/strategy.go",
+          "line": 23,
+          "end_line": 49,
+          "complexity": 8,
+          "coverage": null,
+          "crap": null,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
+        },
+        {
+          "name": "CoverageContract",
+          "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/domain/porttest",
+          "file": "internal/slices/tests/domain/porttest/strategy.go",
+          "line": 63,
+          "end_line": 95,
+          "complexity": 14,
+          "coverage": null,
+          "crap": null,
+          "killed": 0,
+          "survived": 0,
+          "uncovered": 0,
+          "mutated": false,
+          "stale": false,
+          "duplicates": 0
         }
       ],
       "external": [
         "context",
+        "io",
         "path",
         "slices",
         "strings",
         "testing"
       ],
       "metrics": {
-        "functions": 6,
+        "functions": 8,
         "mutated": 0,
         "crap_bands": {
           "low": 0,
           "medium": 0,
           "high": 0,
-          "unknown": 6
+          "unknown": 8
         },
         "killed": 0,
         "survived": 0,
@@ -81061,7 +82253,7 @@
         "stale": 0,
         "duplicates": 0
       },
-      "layer": 1,
+      "layer": 4,
       "level": null
     },
     {
@@ -81088,7 +82280,7 @@
           "uncovered": 0,
           "mutated": true,
           "stale": true,
-          "duplicates": 10
+          "duplicates": 11
         },
         {
           "name": "NewHandler",
@@ -81174,7 +82366,7 @@
         "survived": 1,
         "uncovered": 0,
         "stale": 5,
-        "duplicates": 12,
+        "duplicates": 13,
         "crap_grade": 9.3,
         "mutation_grade": 9.3,
         "grade": 9.3
@@ -81290,7 +82482,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 2
         }
       ],
@@ -81311,7 +82503,7 @@
         "killed": 5,
         "survived": 0,
         "uncovered": 0,
-        "stale": 12,
+        "stale": 11,
         "duplicates": 2,
         "crap_grade": 10,
         "mutation_grade": 10,
@@ -83097,7 +84289,7 @@
         "killed": 550,
         "survived": 118,
         "uncovered": 122,
-        "stale": 17,
+        "stale": 0,
         "duplicates": 7,
         "crap_grade": 6.5,
         "mutation_grade": 8.4,
@@ -83122,7 +84314,7 @@
         "killed": 550,
         "survived": 118,
         "uncovered": 122,
-        "stale": 17,
+        "stale": 0,
         "duplicates": 7,
         "crap_grade": 6.5,
         "mutation_grade": 8.4,
@@ -83681,7 +84873,7 @@
           "survived": 0,
           "uncovered": 3,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 1
         },
         {
@@ -83697,7 +84889,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -83713,7 +84905,7 @@
           "survived": 1,
           "uncovered": 1,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -83729,7 +84921,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -83745,7 +84937,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -83761,7 +84953,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -83777,7 +84969,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -83793,7 +84985,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -83809,7 +85001,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -83825,7 +85017,7 @@
           "survived": 0,
           "uncovered": 1,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -83841,7 +85033,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -83857,7 +85049,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -83873,7 +85065,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -83889,7 +85081,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -83905,7 +85097,7 @@
           "survived": 0,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -83921,7 +85113,7 @@
           "survived": 2,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         },
         {
@@ -83937,7 +85129,7 @@
           "survived": 2,
           "uncovered": 0,
           "mutated": true,
-          "stale": true,
+          "stale": false,
           "duplicates": 0
         }
       ],
@@ -83970,7 +85162,7 @@
         "killed": 87,
         "survived": 5,
         "uncovered": 5,
-        "stale": 17,
+        "stale": 0,
         "duplicates": 1,
         "crap_grade": 6.6,
         "mutation_grade": 9.5,
@@ -86500,6 +87692,12 @@
     },
     {
       "from": "itos-cc/cmd/itos-cc",
+      "to": "itos-cc/internal/slices/tests/adapters/gostrategy",
+      "count": 1,
+      "kind": "import"
+    },
+    {
+      "from": "itos-cc/cmd/itos-cc",
       "to": "itos-cc/internal/slices/tests/domain",
       "count": 1,
       "kind": "import"
@@ -86627,7 +87825,7 @@
     {
       "from": "itos-cc/internal/covrun",
       "to": "itos-cc/internal/coverage",
-      "count": 10,
+      "count": 11,
       "kind": "import"
     },
     {
@@ -87533,13 +88731,13 @@
     {
       "from": "itos-cc/internal/slices/tests",
       "to": "itos-cc/internal/cli",
-      "count": 4,
+      "count": 5,
       "kind": "import"
     },
     {
       "from": "itos-cc/internal/slices/tests",
       "to": "itos-cc/internal/slices/tests/domain",
-      "count": 4,
+      "count": 5,
       "kind": "import"
     },
     {
@@ -87567,9 +88765,39 @@
       "kind": "import"
     },
     {
+      "from": "itos-cc/internal/slices/tests/adapters/gostrategy",
+      "to": "itos-cc/internal/coverage",
+      "count": 1,
+      "kind": "import"
+    },
+    {
+      "from": "itos-cc/internal/slices/tests/adapters/gostrategy",
+      "to": "itos-cc/internal/covrun",
+      "count": 1,
+      "kind": "import"
+    },
+    {
+      "from": "itos-cc/internal/slices/tests/adapters/gostrategy",
+      "to": "itos-cc/internal/project",
+      "count": 1,
+      "kind": "import"
+    },
+    {
+      "from": "itos-cc/internal/slices/tests/adapters/gostrategy",
+      "to": "itos-cc/internal/slices/tests/domain",
+      "count": 3,
+      "kind": "import"
+    },
+    {
+      "from": "itos-cc/internal/slices/tests/domain",
+      "to": "itos-cc/internal/coverage",
+      "count": 2,
+      "kind": "import"
+    },
+    {
       "from": "itos-cc/internal/slices/tests/domain/porttest",
       "to": "itos-cc/internal/slices/tests/domain",
-      "count": 1,
+      "count": 2,
       "kind": "import"
     },
     {
@@ -87784,7 +89012,11 @@
       },
       {
         "id": "itos-cc/internal/project",
-        "count": 17
+        "count": 18
+      },
+      {
+        "id": "itos-cc/internal/coverage",
+        "count": 15
       },
       {
         "id": "itos-cc/internal/lang/port",
@@ -87797,10 +89029,6 @@
       {
         "id": "itos-cc/internal/slices/mutation/domain",
         "count": 14
-      },
-      {
-        "id": "itos-cc/internal/coverage",
-        "count": 13
       },
       {
         "id": "itos-cc/internal/snapshot/port",
@@ -87824,14 +89052,14 @@
       },
       {
         "id": "itos-cc/internal/covrun",
+        "count": 8
+      },
+      {
+        "id": "itos-cc/internal/slices/tests/domain",
         "count": 7
       },
       {
         "id": "itos-cc/internal/past",
-        "count": 6
-      },
-      {
-        "id": "itos-cc/internal/slices/tests/domain",
         "count": 6
       },
       {
@@ -88032,6 +89260,10 @@
       },
       {
         "id": "itos-cc/internal/slices/tests/adapters/golang",
+        "count": 1
+      },
+      {
+        "id": "itos-cc/internal/slices/tests/adapters/gostrategy",
         "count": 1
       },
       {
@@ -88138,7 +89370,7 @@
     "fan_out": [
       {
         "id": "itos-cc/cmd/itos-cc",
-        "count": 52
+        "count": 53
       },
       {
         "id": "itos-cc/internal/slices/crap",
@@ -88210,6 +89442,10 @@
       },
       {
         "id": "itos-cc/internal/slices/mutation/adapters/testtools",
+        "count": 4
+      },
+      {
+        "id": "itos-cc/internal/slices/tests/adapters/gostrategy",
         "count": 4
       },
       {
@@ -88373,6 +89609,10 @@
         "count": 1
       },
       {
+        "id": "itos-cc/internal/slices/tests/domain",
+        "count": 1
+      },
+      {
         "id": "itos-cc/internal/slices/tests/domain/porttest",
         "count": 1
       },
@@ -88453,10 +89693,6 @@
         "count": 0
       },
       {
-        "id": "itos-cc/internal/slices/tests/domain",
-        "count": 0
-      },
-      {
         "id": "itos-cc/internal/snapshot",
         "count": 0
       },
@@ -88496,35 +89732,35 @@
     "blast_radius": [
       {
         "id": "itos-cc/internal/lang/port",
-        "count": 50
+        "count": 56
       },
       {
         "id": "itos-cc/internal/lang/blood",
-        "count": 47
+        "count": 53
       },
       {
         "id": "itos-cc/internal/lang",
-        "count": 46
+        "count": 52
       },
       {
         "id": "itos-cc/internal/selection/port",
-        "count": 36
-      },
-      {
-        "id": "itos-cc/internal/selection",
-        "count": 32
-      },
-      {
-        "id": "itos-cc/internal/snapshot",
-        "count": 32
+        "count": 37
       },
       {
         "id": "itos-cc/internal/coverage/port",
-        "count": 29
+        "count": 36
       },
       {
         "id": "itos-cc/internal/coverage",
-        "count": 28
+        "count": 35
+      },
+      {
+        "id": "itos-cc/internal/selection",
+        "count": 33
+      },
+      {
+        "id": "itos-cc/internal/snapshot",
+        "count": 33
       },
       {
         "id": "itos-cc/internal/snapshot/port",
@@ -88532,7 +89768,7 @@
       },
       {
         "id": "itos-cc/internal/project",
-        "count": 22
+        "count": 23
       },
       {
         "id": "itos-cc/internal/slices/mutation/domain",
@@ -88544,11 +89780,15 @@
       },
       {
         "id": "itos-cc/internal/covrun",
-        "count": 9
+        "count": 10
       },
       {
         "id": "itos-cc/server",
         "count": 9
+      },
+      {
+        "id": "itos-cc/internal/slices/tests/domain",
+        "count": 7
       },
       {
         "id": "itos-cc/viewer/src/api",
@@ -88556,10 +89796,6 @@
       },
       {
         "id": "itos-cc/internal/past",
-        "count": 6
-      },
-      {
-        "id": "itos-cc/internal/slices/tests/domain",
         "count": 6
       },
       {
@@ -88756,6 +89992,10 @@
       },
       {
         "id": "itos-cc/internal/slices/tests/adapters/golang",
+        "count": 1
+      },
+      {
+        "id": "itos-cc/internal/slices/tests/adapters/gostrategy",
         "count": 1
       },
       {
@@ -88854,7 +90094,7 @@
     "dependency_cone": [
       {
         "id": "itos-cc/cmd/itos-cc",
-        "count": 58
+        "count": 59
       },
       {
         "id": "itos-cc/internal/slices/graph",
@@ -88917,6 +90157,10 @@
         "count": 11
       },
       {
+        "id": "itos-cc/internal/slices/tests/adapters/gostrategy",
+        "count": 11
+      },
+      {
         "id": "itos-cc/internal/imports",
         "count": 10
       },
@@ -88941,6 +90185,10 @@
         "count": 10
       },
       {
+        "id": "itos-cc/internal/slices/tests/adapters/git",
+        "count": 10
+      },
+      {
         "id": "itos-cc/internal/covrun",
         "count": 9
       },
@@ -88958,10 +90206,6 @@
       },
       {
         "id": "itos-cc/internal/slices/hot/adapters/git",
-        "count": 8
-      },
-      {
-        "id": "itos-cc/internal/slices/tests/adapters/git",
         "count": 8
       },
       {
@@ -88993,6 +90237,10 @@
         "count": 7
       },
       {
+        "id": "itos-cc/internal/slices/tests",
+        "count": 7
+      },
+      {
         "id": "itos-cc/viewer/src/App",
         "count": 7
       },
@@ -89005,6 +90253,18 @@
         "count": 6
       },
       {
+        "id": "itos-cc/internal/slices/tests/adapters/files",
+        "count": 6
+      },
+      {
+        "id": "itos-cc/internal/slices/tests/adapters/golang",
+        "count": 6
+      },
+      {
+        "id": "itos-cc/internal/slices/tests/domain/porttest",
+        "count": 6
+      },
+      {
         "id": "itos-cc/internal/coverage/port/porttest",
         "count": 5
       },
@@ -89014,6 +90274,10 @@
       },
       {
         "id": "itos-cc/internal/slices/crap/domain",
+        "count": 5
+      },
+      {
+        "id": "itos-cc/internal/slices/tests/domain",
         "count": 5
       },
       {
@@ -89077,10 +90341,6 @@
         "count": 2
       },
       {
-        "id": "itos-cc/internal/slices/tests",
-        "count": 2
-      },
-      {
         "id": "itos-cc/viewer/src/model",
         "count": 2
       },
@@ -89094,18 +90354,6 @@
       },
       {
         "id": "itos-cc/internal/slices/fuzz/domain/porttest",
-        "count": 1
-      },
-      {
-        "id": "itos-cc/internal/slices/tests/adapters/files",
-        "count": 1
-      },
-      {
-        "id": "itos-cc/internal/slices/tests/adapters/golang",
-        "count": 1
-      },
-      {
-        "id": "itos-cc/internal/slices/tests/domain/porttest",
         "count": 1
       },
       {
@@ -89166,10 +90414,6 @@
       },
       {
         "id": "itos-cc/internal/slices/fuzz/domain",
-        "count": 0
-      },
-      {
-        "id": "itos-cc/internal/slices/tests/domain",
         "count": 0
       },
       {

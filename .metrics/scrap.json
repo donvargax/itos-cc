@@ -25289,6 +25289,40 @@
       ]
     },
     {
+      "file": "internal/slices/tests/adapters/gostrategy/measure_test.go",
+      "language": "go",
+      "action": "LEAVE_ALONE",
+      "pressure": 3.5,
+      "examples": 1,
+      "setup_lines": 0,
+      "average_score": 4.5,
+      "max_score": 4.5,
+      "recommendations": [
+        {
+          "confidence": "MEDIUM",
+          "text": "\"TestRealCoverageContract\" (lines 13-32) takes 1 branch or loop: a test should not need logic; split the cases"
+        }
+      ],
+      "clusters": null,
+      "details": [
+        {
+          "name": "TestRealCoverageContract",
+          "start_line": 13,
+          "end_line": 32,
+          "table": true,
+          "score": 4.5,
+          "smells": [
+            "logic"
+          ],
+          "lines": 20,
+          "raw_lines": 20,
+          "decisions": 1,
+          "assertions": 2,
+          "mocks": 0
+        }
+      ]
+    },
+    {
       "file": "internal/slices/tests/domain/checks_test.go",
       "language": "go",
       "action": "AUTO_REFACTOR",
@@ -25767,6 +25801,39 @@
       ]
     },
     {
+      "file": "internal/slices/tests/domain/porttest/strategy_test.go",
+      "language": "go",
+      "action": "AUTO_REFACTOR",
+      "pressure": 6,
+      "examples": 1,
+      "setup_lines": 0,
+      "average_score": 7,
+      "max_score": 7,
+      "recommendations": [
+        {
+          "confidence": "HIGH",
+          "text": "\"TestMemoryCoverageContract\" (lines 11-23) asserts nothing: it passes whatever the code does; add an assertion"
+        }
+      ],
+      "clusters": null,
+      "details": [
+        {
+          "name": "TestMemoryCoverageContract",
+          "start_line": 11,
+          "end_line": 23,
+          "score": 7,
+          "smells": [
+            "no-assertions"
+          ],
+          "lines": 13,
+          "raw_lines": 13,
+          "decisions": 0,
+          "assertions": 0,
+          "mocks": 0
+        }
+      ]
+    },
+    {
       "file": "internal/slices/tests/domain/report_test.go",
       "language": "go",
       "action": "LEAVE_ALONE",
@@ -26022,6 +26089,81 @@
       ]
     },
     {
+      "file": "internal/slices/tests/domain/strategy_test.go",
+      "language": "go",
+      "action": "AUTO_REFACTOR",
+      "pressure": 39.4,
+      "examples": 3,
+      "setup_lines": 0,
+      "average_score": 14.1,
+      "max_score": 31.6,
+      "recommendations": [
+        {
+          "confidence": "HIGH",
+          "text": "\"TestAStatementIsCountedOnce\" (lines 35-67) is 33 lines: split it into examples that each check one behavior"
+        },
+        {
+          "confidence": "HIGH",
+          "text": "\"TestOnlyExamplesLinesAreCoveredByNoOther\" (lines 71-113) is 43 lines: split it into examples that each check one behavior"
+        },
+        {
+          "confidence": "MEDIUM",
+          "text": "\"TestEveryRowIsPlacedOnce\" (lines 16-31) takes 2 branches or loops: a test should not need logic; split the cases"
+        },
+        {
+          "confidence": "MEDIUM",
+          "text": "\"TestOnlyExamplesLinesAreCoveredByNoOther\" (lines 71-113) takes 10 branches or loops: a test should not need logic; split the cases"
+        }
+      ],
+      "clusters": null,
+      "details": [
+        {
+          "name": "TestEveryRowIsPlacedOnce",
+          "start_line": 16,
+          "end_line": 31,
+          "score": 6.2,
+          "smells": [
+            "logic"
+          ],
+          "lines": 16,
+          "raw_lines": 16,
+          "decisions": 2,
+          "assertions": 1,
+          "mocks": 0
+        },
+        {
+          "name": "TestAStatementIsCountedOnce",
+          "start_line": 35,
+          "end_line": 67,
+          "table": true,
+          "score": 4.6,
+          "smells": [
+            "large"
+          ],
+          "lines": 33,
+          "raw_lines": 33,
+          "decisions": 0,
+          "assertions": 3,
+          "mocks": 0
+        },
+        {
+          "name": "TestOnlyExamplesLinesAreCoveredByNoOther",
+          "start_line": 71,
+          "end_line": 113,
+          "score": 31.6,
+          "smells": [
+            "large",
+            "logic"
+          ],
+          "lines": 43,
+          "raw_lines": 43,
+          "decisions": 10,
+          "assertions": 1,
+          "mocks": 0
+        }
+      ]
+    },
+    {
       "file": "internal/slices/tests/plan_test.go",
       "language": "go",
       "action": "LEAVE_ALONE",
@@ -26094,8 +26236,8 @@
       "details": [
         {
           "name": "TestRunSaysACompleteSmokeSetIsComplete",
-          "start_line": 44,
-          "end_line": 49,
+          "start_line": 46,
+          "end_line": 51,
           "score": 1,
           "lines": 6,
           "raw_lines": 6,
@@ -26105,8 +26247,8 @@
         },
         {
           "name": "TestRunTakesTheSmokeTagWithOrWithoutItsAt",
-          "start_line": 51,
-          "end_line": 56,
+          "start_line": 53,
+          "end_line": 58,
           "score": 1,
           "lines": 6,
           "raw_lines": 6,
@@ -26116,8 +26258,8 @@
         },
         {
           "name": "TestRunWordsEachFindingAsAProblemWithItsFix",
-          "start_line": 58,
-          "end_line": 87,
+          "start_line": 60,
+          "end_line": 89,
           "table": true,
           "score": 4,
           "lines": 30,
@@ -26128,8 +26270,8 @@
         },
         {
           "name": "TestProblemOfWordsAPackageAndAScenarioByItsID",
-          "start_line": 89,
-          "end_line": 98,
+          "start_line": 91,
+          "end_line": 100,
           "score": 1,
           "lines": 10,
           "raw_lines": 10,
@@ -26139,8 +26281,8 @@
         },
         {
           "name": "TestRunReportsAFailedPortAsInternal",
-          "start_line": 104,
-          "end_line": 109,
+          "start_line": 106,
+          "end_line": 111,
           "score": 1,
           "lines": 6,
           "raw_lines": 6,
