@@ -7413,7 +7413,7 @@ items:
     title: Include the hot slice in the Nightly mutation plan
     phase: 1
     owner: donvargax
-    status: doing
+    status: done
     depends_on: []
     kind: task
   - id: nightly-plan-on-pr

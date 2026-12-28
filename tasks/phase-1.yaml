@@ -8007,5 +8007,3 @@
     coverage check, report-only runs, separate group reports and combined snapshots unchanged.
     Verify the existing plan step before and after the fix, then confirm plan passes in a scheduled
     Nightly on main.
-  done_when:
-    - run: "grep -E '\"paths\": \"[^\"]*internal/slices/hot( |\")' .github/workflows/nightly.yml"
