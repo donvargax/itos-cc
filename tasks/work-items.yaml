@@ -7415,3 +7415,14 @@ items:
     status: todo
     depends_on: []
     kind: task
+  - id: nightly-plan-on-pr
+    title: Catch missing Nightly mutation groups on pull requests
+    phase: 1
+    owner: null
+    status: todo
+    depends_on: []
+    kind: idea
+    why: >
+      In #136 five files reached main before Nightly reported the gap. Consider reusing the existing
+      plan job on pull requests, sharing one group list and coverage check. It only lists sites and
+      Go files. Keep actual mutation jobs and publication on Nightly.
