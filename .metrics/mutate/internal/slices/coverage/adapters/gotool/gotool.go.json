@@ -91,8 +91,9 @@
     "cmd/itos-cc/scenarios_running_test.go": "5e4926d8898458aa53c11c3e719772df7c5fe75f938c3ab6b1625c63875a92b6",
     "cmd/itos-cc/scenarios_settings_test.go": "94921db583d25e51ba913289841160f7bad666e4b2ef88c5feb502efed05158c",
     "cmd/itos-cc/scenarios_stale_entry_test.go": "39923eb8c5bef90bf855a4739673de1b69338db40630b19dbfb007fe48d9765d",
+    "cmd/itos-cc/scenarios_strategy_test.go": "b363c34fbb6e17eb906411949e67a974e1641bb0b7ca7d4c8c3bee718a3ec7cf",
     "cmd/itos-cc/scenarios_stray_test.go": "1c2f46ec52458aad4d24de2cf2b1161b286ba33b0c13a32eb789658f02beba1c",
-    "cmd/itos-cc/scenarios_test.go": "a4c46f4a0b6cb03421661b4b67ce3f385ff7d30ca5c6d562a14dbdffc4db16e1",
+    "cmd/itos-cc/scenarios_test.go": "52d95ca3eb620dd302763a11fe251a5a8e34071b560eb20d450b73392fdba76a",
     "cmd/itos-cc/scenarios_tests_history_test.go": "d188a17d167460c5abac5e7ea5b7f784697e64abab7b4db734eba2f71f6537dd",
     "cmd/itos-cc/scenarios_tests_test.go": "75ec66b7dfc0fdf33d535d824d4d190c8e34aeab12c902851f4d3a4fecbfe477",
     "cmd/itos-cc/scenarios_timestamps_test.go": "b732dad25e6e29898df031637f49de6d0ca4d8752c82d3a4a53ef57c6bf691ac",
@@ -252,82 +253,18 @@
     {
       "namespace": "github.com/donvargax/itos-cc/internal/slices/coverage/adapters/gotool.Go",
       "name": "statements",
-      "hash": "0c65f0527caf86c5",
-      "start_line": 115,
-      "end_line": 137,
+      "hash": "6d9ed15e6c21a43e",
+      "start_line": 113,
+      "end_line": 120,
       "killed": 0,
       "survived": 0,
-      "uncovered": 9,
-      "sites": 9,
+      "uncovered": 1,
+      "sites": 1,
       "mutants": [
         {
-          "line": 118,
-          "column": 96,
-          "offset": 265,
-          "original": "+",
-          "replacement": "-",
-          "outcome": "uncovered"
-        },
-        {
-          "line": 119,
-          "column": 32,
-          "offset": 315,
-          "original": "!=",
-          "replacement": "==",
-          "outcome": "uncovered"
-        },
-        {
-          "line": 124,
-          "column": 9,
-          "offset": 445,
-          "original": "!=",
-          "replacement": "==",
-          "outcome": "uncovered"
-        },
-        {
-          "line": 129,
-          "column": 49,
-          "offset": 597,
-          "original": ">",
-          "replacement": ">=",
-          "outcome": "uncovered"
-        },
-        {
-          "line": 129,
-          "column": 51,
-          "offset": 599,
-          "original": "0",
-          "replacement": "1",
-          "outcome": "uncovered"
-        },
-        {
-          "line": 129,
-          "column": 53,
-          "offset": 601,
-          "original": "&&",
-          "replacement": "||",
-          "outcome": "uncovered"
-        },
-        {
-          "line": 129,
-          "column": 56,
-          "offset": 604,
-          "original": "!",
-          "replacement": "",
-          "outcome": "uncovered"
-        },
-        {
-          "line": 130,
-          "column": 25,
-          "offset": 664,
-          "original": "+",
-          "replacement": "-",
-          "outcome": "uncovered"
-        },
-        {
-          "line": 133,
-          "column": 81,
-          "offset": 758,
+          "line": 115,
+          "column": 10,
+          "offset": 194,
           "original": "!=",
           "replacement": "==",
           "outcome": "uncovered"
@@ -336,19 +273,31 @@
     },
     {
       "namespace": "github.com/donvargax/itos-cc/internal/slices/coverage/adapters/gotool.Go",
+      "name": "goCommand",
+      "hash": "2119a2446419b977",
+      "start_line": 123,
+      "end_line": 125,
+      "killed": 0,
+      "survived": 0,
+      "uncovered": 0,
+      "sites": 0,
+      "mutants": []
+    },
+    {
+      "namespace": "github.com/donvargax/itos-cc/internal/slices/coverage/adapters/gotool.Go",
       "name": "sources",
-      "hash": "4179a95be7d9f21d",
-      "start_line": 141,
-      "end_line": 158,
+      "hash": "ce5ef488424265c7",
+      "start_line": 129,
+      "end_line": 138,
       "killed": 0,
       "survived": 0,
       "uncovered": 1,
       "sites": 1,
       "mutants": [
         {
-          "line": 145,
-          "column": 27,
-          "offset": 284,
+          "line": 134,
+          "column": 9,
+          "offset": 179,
           "original": "!=",
           "replacement": "==",
           "outcome": "uncovered"
@@ -358,16 +307,16 @@
     {
       "namespace": "github.com/donvargax/itos-cc/internal/slices/coverage/adapters/gotool.Go",
       "name": "unit",
-      "hash": "ece7c93d925972d1",
-      "start_line": 162,
-      "end_line": 171,
+      "hash": "8c57ff7557f10910",
+      "start_line": 142,
+      "end_line": 151,
       "killed": 0,
       "survived": 0,
       "uncovered": 2,
       "sites": 2,
       "mutants": [
         {
-          "line": 165,
+          "line": 145,
           "column": 82,
           "offset": 239,
           "original": "+",
@@ -375,7 +324,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 166,
+          "line": 146,
           "column": 32,
           "offset": 289,
           "original": "!=",
@@ -387,16 +336,16 @@
     {
       "namespace": "github.com/donvargax/itos-cc/internal/slices/coverage/adapters/gotool.Go",
       "name": "scenario",
-      "hash": "20b2b4b3df3ef24f",
-      "start_line": 175,
-      "end_line": 206,
+      "hash": "3f375251d3e2ebb6",
+      "start_line": 155,
+      "end_line": 186,
       "killed": 0,
       "survived": 0,
       "uncovered": 15,
       "sites": 15,
       "mutants": [
         {
-          "line": 178,
+          "line": 158,
           "column": 40,
           "offset": 266,
           "original": "!=",
@@ -404,7 +353,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 183,
+          "line": 163,
           "column": 19,
           "offset": 345,
           "original": "==",
@@ -412,7 +361,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 183,
+          "line": 163,
           "column": 22,
           "offset": 348,
           "original": "0",
@@ -420,7 +369,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 186,
+          "line": 166,
           "column": 50,
           "offset": 435,
           "original": "!=",
@@ -428,7 +377,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 190,
+          "line": 170,
           "column": 26,
           "offset": 561,
           "original": "+",
@@ -436,7 +385,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 190,
+          "line": 170,
           "column": 30,
           "offset": 565,
           "original": "+",
@@ -444,7 +393,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 190,
+          "line": 170,
           "column": 43,
           "offset": 578,
           "original": "+",
@@ -452,7 +401,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 190,
+          "line": 170,
           "column": 47,
           "offset": 582,
           "original": "+",
@@ -460,7 +409,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 190,
+          "line": 170,
           "column": 76,
           "offset": 611,
           "original": "+",
@@ -468,7 +417,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 193,
+          "line": 173,
           "column": 63,
           "offset": 763,
           "original": "!=",
@@ -476,7 +425,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 197,
+          "line": 177,
           "column": 50,
           "offset": 932,
           "original": "==",
@@ -484,7 +433,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 197,
+          "line": 177,
           "column": 53,
           "offset": 935,
           "original": "0",
@@ -492,7 +441,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 202,
+          "line": 182,
           "column": 81,
           "offset": 1162,
           "original": "+",
@@ -500,7 +449,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 202,
+          "line": 182,
           "column": 93,
           "offset": 1174,
           "original": "+",
@@ -508,30 +457,9 @@
           "outcome": "uncovered"
         },
         {
-          "line": 202,
+          "line": 182,
           "column": 116,
           "offset": 1197,
-          "original": "!=",
-          "replacement": "==",
-          "outcome": "uncovered"
-        }
-      ]
-    },
-    {
-      "namespace": "github.com/donvargax/itos-cc/internal/slices/coverage/adapters/gotool",
-      "name": "readProfile",
-      "hash": "a56b35eceb979280",
-      "start_line": 209,
-      "end_line": 220,
-      "killed": 0,
-      "survived": 0,
-      "uncovered": 1,
-      "sites": 1,
-      "mutants": [
-        {
-          "line": 211,
-          "column": 9,
-          "offset": 115,
           "original": "!=",
           "replacement": "==",
           "outcome": "uncovered"
@@ -542,15 +470,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/coverage/adapters/gotool.Go",
       "name": "build",
       "hash": "e964e4cd9113b699",
-      "start_line": 224,
-      "end_line": 243,
+      "start_line": 190,
+      "end_line": 209,
       "killed": 0,
       "survived": 0,
       "uncovered": 4,
       "sites": 4,
       "mutants": [
         {
-          "line": 228,
+          "line": 194,
           "column": 28,
           "offset": 329,
           "original": "!=",
@@ -558,7 +486,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 233,
+          "line": 199,
           "column": 16,
           "offset": 469,
           "original": "==",
@@ -566,7 +494,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 233,
+          "line": 199,
           "column": 19,
           "offset": 472,
           "original": "0",
@@ -574,7 +502,7 @@
           "outcome": "uncovered"
         },
         {
-          "line": 238,
+          "line": 204,
           "column": 32,
           "offset": 663,
           "original": "!=",
@@ -587,15 +515,15 @@
       "namespace": "github.com/donvargax/itos-cc/internal/slices/coverage/adapters/gotool",
       "name": "envValue",
       "hash": "190f81c2503a4db8",
-      "start_line": 246,
-      "end_line": 254,
+      "start_line": 212,
+      "end_line": 220,
       "killed": 1,
       "survived": 0,
       "uncovered": 0,
       "sites": 1,
       "mutants": [
         {
-          "line": 249,
+          "line": 215,
           "column": 43,
           "offset": 131,
           "original": "&&",
