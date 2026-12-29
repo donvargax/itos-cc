@@ -3996,7 +3996,6 @@
           "outcome": "survived",
           "scope": "listed",
           "tests": [
-            "ID-MUT-198",
             "ID-MUT-456"
           ]
         },
