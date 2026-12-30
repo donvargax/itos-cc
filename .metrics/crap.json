@@ -25738,8 +25738,8 @@
       "start_line": 111,
       "end_line": 117,
       "complexity": 2,
-      "coverage": 75,
-      "crap": 2.1
+      "coverage": 100,
+      "crap": 2
     },
     {
       "namespace": "github.com/donvargax/itos-cc/internal/slices/tests/domain",
