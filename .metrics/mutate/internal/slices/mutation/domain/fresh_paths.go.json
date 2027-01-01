@@ -731,7 +731,6 @@
           "outcome": "survived",
           "scope": "listed",
           "tests": [
-            "ID-MUT-397",
             "ID-MUT-398",
             "ID-MUT-213",
             "ID-MUT-226",
