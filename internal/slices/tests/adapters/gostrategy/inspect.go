@@ -18,7 +18,7 @@ import (
 
 	"github.com/bmatcuk/doublestar/v4"
 	gherkin "github.com/cucumber/gherkin/go/v42"
-	messages "github.com/cucumber/messages/go/v34"
+	messages "github.com/cucumber/messages/go/v35"
 	"go.yaml.in/yaml/v3"
 
 	"github.com/donvargax/itos-cc/internal/slices/tests/domain"

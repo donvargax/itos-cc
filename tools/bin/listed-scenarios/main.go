@@ -39,7 +39,7 @@ import (
 	"slices"
 
 	gherkin "github.com/cucumber/gherkin/go/v42"
-	messages "github.com/cucumber/messages/go/v34"
+	messages "github.com/cucumber/messages/go/v35"
 	"github.com/donvargax/itos-cc/features"
 )
 

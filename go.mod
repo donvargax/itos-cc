@@ -9,7 +9,7 @@ require (
 	github.com/bmatcuk/doublestar/v4 v4.10.7
 	github.com/cucumber/gherkin/go/v42 v42.0.1
 	github.com/cucumber/godog v0.16.0
-	github.com/cucumber/messages/go/v34 v34.2.1
+	github.com/cucumber/messages/go/v35 v35.0.0
 	github.com/donvargax/kong v1.17.1-itos.1
 	github.com/fwcd/tree-sitter-kotlin v0.0.0-20261031170920-d6af96d2e23e
 	github.com/tree-sitter/go-tree-sitter v0.25.0
@@ -24,6 +24,7 @@ require (
 
 require (
 	github.com/clipperhouse/uax29/v2 v2.7.0 // indirect
+	github.com/cucumber/messages/go/v34 v34.2.0 // indirect
 	github.com/fatih/color v1.19.0 // indirect
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/hashicorp/go-immutable-radix v1.3.1 // indirect
