@@ -19941,8 +19941,8 @@
       "start_line": 301,
       "end_line": 349,
       "complexity": 18,
-      "coverage": 77.8,
-      "crap": 21.6
+      "coverage": 75,
+      "crap": 23.1
     },
     {
       "namespace": "github.com/donvargax/itos-cc/internal/slices/mutation/domain",
