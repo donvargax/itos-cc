@@ -3993,7 +3993,12 @@
           "offset": 168,
           "original": "true",
           "replacement": "false",
-          "outcome": "survived"
+          "outcome": "survived",
+          "scope": "listed",
+          "tests": [
+            "ID-MUT-192",
+            "ID-MUT-456"
+          ]
         },
         {
           "line": 308,
