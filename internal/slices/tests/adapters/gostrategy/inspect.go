@@ -19,7 +19,7 @@ import (
 	"github.com/bmatcuk/doublestar/v4"
 	gherkin "github.com/cucumber/gherkin/go/v42"
 	messages "github.com/cucumber/messages/go/v34"
-	"go.yaml.in/yaml/v3"
+	"go.yaml.in/yaml/v4"
 
 	"github.com/donvargax/itos-cc/internal/slices/tests/domain"
 )
