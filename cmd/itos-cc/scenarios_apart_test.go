@@ -12,7 +12,7 @@ import (
 	"strings"
 	"testing"
 
-	gherkin "github.com/cucumber/gherkin/go/v42"
+	gherkin "github.com/cucumber/gherkin/go/v43"
 	"github.com/donvargax/itos-cc/features"
 	"github.com/donvargax/itos-cc/internal/covrun"
 )

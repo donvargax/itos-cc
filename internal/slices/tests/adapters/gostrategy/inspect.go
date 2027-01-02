@@ -17,7 +17,7 @@ import (
 	"strings"
 
 	"github.com/bmatcuk/doublestar/v4"
-	gherkin "github.com/cucumber/gherkin/go/v42"
+	gherkin "github.com/cucumber/gherkin/go/v43"
 	messages "github.com/cucumber/messages/go/v34"
 	"go.yaml.in/yaml/v3"
 
