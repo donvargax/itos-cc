@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"regexp"
 
-	"go.yaml.in/yaml/v3"
+	"go.yaml.in/yaml/v4"
 )
 
 // ConfigFile is the project's settings file, whose tests key the tests
